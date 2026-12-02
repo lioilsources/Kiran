@@ -1,0 +1,156 @@
+{
+  "skin": "luftrausers",
+  "picks": {
+    "l0": {
+      "z0": "S3",
+      "z1": "S1",
+      "z2": "B2",
+      "z3": "B2",
+      "z4": "S1",
+      "z5": "S1",
+      "z6": "S3"
+    },
+    "l1": {
+      "z0": "B1",
+      "z1": "B2",
+      "z2": "B2",
+      "z3": "B1",
+      "z4": "A4",
+      "z5": "B1",
+      "z6": "S1"
+    },
+    "l2": {
+      "z0": "S1",
+      "z1": "B1",
+      "z2": "B1",
+      "z3": "B1",
+      "z4": "B1",
+      "z5": "B1",
+      "z6": "S1"
+    },
+    "l3": {
+      "z0": "S1",
+      "z1": "S1",
+      "z2": "B2",
+      "z3": "S1",
+      "z4": "S1",
+      "z5": "B1",
+      "z6": "S1"
+    }
+  },
+  "note": "",
+  "baked": {
+    "layer_0_z0": {
+      "src": "l40s:comfy-out/kiran_bg/schnell_01065_.png",
+      "seam": true
+    },
+    "layer_0_z1": {
+      "src": "l40s:comfy-out/kiran_bg/schnell_00142_.png",
+      "seam": true
+    },
+    "layer_0_z2": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_0_z2_v2.jpg",
+      "seam": false
+    },
+    "layer_0_z3": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_0_z3_v2.jpg",
+      "seam": false
+    },
+    "layer_0_z4": {
+      "src": "l40s:kiran/bg-schnell/luftrausers/backgrounds/layer_0_z4_v1.jpg",
+      "seam": true
+    },
+    "layer_0_z5": {
+      "src": "l40s:kiran/bg-schnell/luftrausers/backgrounds/layer_0_z5_v1.jpg",
+      "seam": true
+    },
+    "layer_0_z6": {
+      "src": "l40s:comfy-out/kiran_bg/schnell_00567_.png",
+      "seam": true
+    },
+    "layer_1_z0": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_1_z0_v1.jpg",
+      "seam": false
+    },
+    "layer_1_z1": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_1_z1_v2.jpg",
+      "seam": false
+    },
+    "layer_1_z2": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_1_z2_v2.jpg",
+      "seam": false
+    },
+    "layer_1_z3": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_1_z3_v1.jpg",
+      "seam": false
+    },
+    "layer_1_z4": {
+      "src": "output/assets/skins/luftrausers/backgrounds/layer_1_z4_v4.jpg",
+      "seam": false
+    },
+    "layer_1_z5": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_1_z5_v1.jpg",
+      "seam": false
+    },
+    "layer_1_z6": {
+      "src": "l40s:kiran/bg-schnell/luftrausers/backgrounds/layer_1_z6_v1.jpg",
+      "seam": true
+    },
+    "layer_2_z0": {
+      "src": "l40s:kiran/bg-schnell/luftrausers/backgrounds/layer_2_v1.jpg",
+      "seam": true
+    },
+    "layer_2_z1": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_2_v1.jpg",
+      "seam": false
+    },
+    "layer_2_z2": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_2_v1.jpg",
+      "seam": false
+    },
+    "layer_2_z3": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_2_v1.jpg",
+      "seam": false
+    },
+    "layer_2_z4": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_2_v1.jpg",
+      "seam": false
+    },
+    "layer_2_z5": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_2_v1.jpg",
+      "seam": false
+    },
+    "layer_2_z6": {
+      "src": "l40s:kiran/bg-schnell/luftrausers/backgrounds/layer_2_v1.jpg",
+      "seam": true
+    },
+    "layer_3_z0": {
+      "src": "l40s:kiran/bg-schnell/luftrausers/backgrounds/layer_3_v1.jpg",
+      "seam": true
+    },
+    "layer_3_z1": {
+      "src": "l40s:kiran/bg-schnell/luftrausers/backgrounds/layer_3_v1.jpg",
+      "seam": true
+    },
+    "layer_3_z2": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_3_v2.jpg",
+      "seam": false
+    },
+    "layer_3_z3": {
+      "src": "l40s:kiran/bg-schnell/luftrausers/backgrounds/layer_3_v1.jpg",
+      "seam": true
+    },
+    "layer_3_z4": {
+      "src": "l40s:kiran/bg-schnell/luftrausers/backgrounds/layer_3_v1.jpg",
+      "seam": true
+    },
+    "layer_3_z5": {
+      "src": "output/bg_b/skins/luftrausers/backgrounds/layer_3_v1.jpg",
+      "seam": false
+    },
+    "layer_3_z6": {
+      "src": "l40s:kiran/bg-schnell/luftrausers/backgrounds/layer_3_v1.jpg",
+      "seam": true
+    }
+  }
+}
