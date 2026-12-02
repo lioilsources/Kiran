@@ -1,0 +1,141 @@
+{
+  "skin": "thunder_force",
+  "picks": {
+    "l0": {
+      "z0": "S3",
+      "z2": "B2",
+      "z3": "S1",
+      "z4": "B1",
+      "z5": "S3",
+      "z6": "B2"
+    },
+    "l1": {
+      "z0": "A2",
+      "z1": "A2",
+      "z2": "B1",
+      "z3": "A1",
+      "z4": "B2",
+      "z5": "B2",
+      "z6": "A2"
+    },
+    "l2": {
+      "z0": "A2",
+      "z1": "A2",
+      "z2": "A2",
+      "z3": "A2",
+      "z4": "A1",
+      "z5": "S1",
+      "z6": "A2"
+    },
+    "l3": {
+      "z0": "A2",
+      "z2": "A2",
+      "z3": "A1",
+      "z4": "A1",
+      "z6": "A2"
+    }
+  },
+  "note": "",
+  "baked": {
+    "layer_0_z0": {
+      "src": "l40s:comfy-out/kiran_bg/schnell_00652_.png",
+      "seam": true
+    },
+    "layer_0_z2": {
+      "src": "output/bg_b/skins/thunder_force/backgrounds/layer_0_z2_v2.jpg",
+      "seam": false
+    },
+    "layer_0_z3": {
+      "src": "l40s:kiran/bg-schnell/thunder_force/backgrounds/layer_0_z3_v1.jpg",
+      "seam": true
+    },
+    "layer_0_z4": {
+      "src": "output/bg_b/skins/thunder_force/backgrounds/layer_0_z4_v1.jpg",
+      "seam": false
+    },
+    "layer_0_z5": {
+      "src": "l40s:comfy-out/kiran_bg/schnell_00993_.png",
+      "seam": true
+    },
+    "layer_0_z6": {
+      "src": "output/bg_b/skins/thunder_force/backgrounds/layer_0_z6_v2.jpg",
+      "seam": false
+    },
+    "layer_1_z0": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_1_z0_v2.jpg",
+      "seam": false
+    },
+    "layer_1_z1": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_1_z1_v2.jpg",
+      "seam": false
+    },
+    "layer_1_z2": {
+      "src": "output/bg_b/skins/thunder_force/backgrounds/layer_1_z2_v1.jpg",
+      "seam": false
+    },
+    "layer_1_z3": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_1_z3_v1.jpg",
+      "seam": false
+    },
+    "layer_1_z4": {
+      "src": "output/bg_b/skins/thunder_force/backgrounds/layer_1_z4_v2.jpg",
+      "seam": false
+    },
+    "layer_1_z5": {
+      "src": "output/bg_b/skins/thunder_force/backgrounds/layer_1_z5_v2.jpg",
+      "seam": false
+    },
+    "layer_1_z6": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_1_z6_v2.jpg",
+      "seam": false
+    },
+    "layer_2_z0": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_2_v2.jpg",
+      "seam": false
+    },
+    "layer_2_z1": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_2_v2.jpg",
+      "seam": false
+    },
+    "layer_2_z2": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_2_v2.jpg",
+      "seam": false
+    },
+    "layer_2_z3": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_2_v2.jpg",
+      "seam": false
+    },
+    "layer_2_z4": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_2_v1.jpg",
+      "seam": false
+    },
+    "layer_2_z5": {
+      "src": "l40s:kiran/bg-schnell/thunder_force/backgrounds/layer_2_v1.jpg",
+      "seam": true
+    },
+    "layer_2_z6": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_2_v2.jpg",
+      "seam": false
+    },
+    "layer_3_z0": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_3_v2.jpg",
+      "seam": false
+    },
+    "layer_3_z2": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_3_v2.jpg",
+      "seam": false
+    },
+    "layer_3_z3": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_3_v1.jpg",
+      "seam": false
+    },
+    "layer_3_z4": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_3_v1.jpg",
+      "seam": false
+    },
+    "layer_3_z6": {
+      "src": "output/assets/skins/thunder_force/backgrounds/layer_3_v2.jpg",
+      "seam": false
+    }
+  }
+}

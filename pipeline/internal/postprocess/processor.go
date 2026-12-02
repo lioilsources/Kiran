@@ -347,19 +347,39 @@ func processBackgrounds(cfg Config, asset skin.ManifestAsset, bgDir string) erro
 		return fmt.Errorf("load %s: %w", srcPath, err)
 	}
 
+	out, opaque := BakeBackground(img, asset.Name, cfg.PaletteDescription, false)
+	outPath := filepath.Join(bgDir, asset.Name+".webp")
+	return saveWebP(outPath, out, opaque)
+}
+
+// BakeBackground turns a generated background source into the image the game
+// ships: 512x1024, opaque for the layer_0 base plate, luminance-keyed for the
+// overlays. seam applies the repeat guard from seam.go first (flatten a base
+// plate that sweeps top to bottom, fold every layer across its own edge).
+func BakeBackground(img image.Image, name, palette string, seam bool) (image.Image, bool) {
+	if seam {
+		if l, _, ok := parseLayerName(name); ok && l == 0 {
+			if gap := EdgeToneGap(img); gap > toneSweepMax {
+				img = FlattenVerticalTone(img)
+				fmt.Printf("  [seam] %s fades top to bottom (edge gap %.0f) — flattened to %.0f\n",
+					name, gap, EdgeToneGap(img))
+			}
+		}
+		img = FoldSeam(img)
+	}
 	resized := ResizeExact(img, 512, 1024)
 
 	// layer_0 is the opaque base plate; layer_1+ are luminous overlays drawn on
 	// black and composited over it. The decision rides on the parsed layer
 	// index, not the literal name, because zone variants are named layer_0_z3 —
-	// testing asset.Name == "layer_0" would key every zone's base plate and let
+	// testing name == "layer_0" would key every zone's base plate and let
 	// the starfield bleed through the sky.
 	//
 	// Overlays get AlphaFromLuminance rather than either chroma key. A key asks
 	// a yes/no question and so deletes the soft falloff that ought to read as
 	// translucent; on real art it left these layers 97% transparent. Luminance
 	// keying turns that same falloff into proportional alpha.
-	layerIdx, _, ok := parseLayerName(asset.Name)
+	layerIdx, _, ok := parseLayerName(name)
 	opaque := ok && layerIdx == 0
 	var out image.Image
 	if opaque {
@@ -371,17 +391,21 @@ func processBackgrounds(cfg Config, asset skin.ManifestAsset, bgDir string) erro
 		// rather than argued with the model. Loud, because a skin whose overlays
 		// keep needing this has a background prompt worth rewriting.
 		if sat := meanSaturationOpaque(keyed); sat < overlayGreyMax {
-			if pal := PaletteFromDescription(cfg.PaletteDescription); len(pal) >= 3 {
+			if pal := PaletteFromDescription(palette); len(pal) >= 3 {
 				fmt.Printf("  [overlay] %s came back grey (saturation %.2f) — recoloured to the skin palette\n",
-					asset.Name, sat)
+					name, sat)
 				keyed = RecolourOverlay(keyed, pal)
 			}
 		}
 		out = keyed
 	}
 
-	outPath := filepath.Join(bgDir, asset.Name+".webp")
-	return saveWebP(outPath, out, opaque)
+	return out, opaque
+}
+
+// SaveBackgroundWebP writes a baked background the way postprocess does.
+func SaveBackgroundWebP(path string, img image.Image, opaque bool) error {
+	return saveWebP(path, img, opaque)
 }
 
 // parseLayerName splits a background asset name into its parallax layer index
