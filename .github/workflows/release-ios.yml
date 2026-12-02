@@ -25,8 +25,9 @@ jobs:
       # Self-hosted only: Xcode through DEVELOPER_DIR, never xcode-select -s. The runner's
       # .env carries the machine default (setup-m2-runner.sh); vars.IOS_DEVELOPER_DIR
       # overrides it per repo, so a second Xcode can sit beside the first and apps
-      # move to it one at a time.
-      - name: Select Xcode (self-hosted)
+      # move to it one at a time. Pub and Go caches stay inside this runner instance
+      # instead of the Mac owner's ~/.pub-cache and ~/go.
+      - name: Self-hosted environment
         if: runner.environment == 'self-hosted'
         env:
           IOS_DEVELOPER_DIR: ${{ vars.IOS_DEVELOPER_DIR }}
@@ -34,7 +35,13 @@ jobs:
           DIR=${IOS_DEVELOPER_DIR:-${DEVELOPER_DIR:-}}
           [ -n "$DIR" ] || { echo "::error::No DEVELOPER_DIR on this runner and no vars.IOS_DEVELOPER_DIR"; exit 1; }
           [ -x "$DIR/usr/bin/xcodebuild" ] || { echo "::error::No Xcode at $DIR"; exit 1; }
-          echo "DEVELOPER_DIR=$DIR" >> "$GITHUB_ENV"
+          CACHE=$(dirname "$RUNNER_TEMP")/_cache
+          mkdir -p "$CACHE"
+          {
+            echo "DEVELOPER_DIR=$DIR"
+            echo "PUB_CACHE=$CACHE/pub"
+            echo "GOPATH=$CACHE/go"
+          } >> "$GITHUB_ENV"
 
       # App Store Connect rejects anything built with a beta Xcode, so stop here
       # rather than after a full archive. Release builds are digits plus one letter
