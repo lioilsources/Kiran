@@ -14,6 +14,7 @@ import 'challenge.dart';
 import 'capture_director.dart';
 import 'duel_space.dart';
 import 'frame_capture.dart';
+import 'promo_director.dart';
 import 'game_config.dart' as config;
 import 'platform_config.dart' as platform;
 import '../input/bindings.dart';
@@ -370,6 +371,9 @@ class TyrianGame extends FlameGame
 
   /// Filming a lesson for the tutorial videos (Prompts/29 §6.3).
   CaptureDirector? capture;
+
+  /// Promo footage with mid-run skin cuts (`--dart-define=PROMO=…`).
+  PromoDirector? promo;
 
   /// Set up the drill's lesson and the ghost that goes with it.
   void _setupDrill() {
@@ -1057,6 +1061,11 @@ class TyrianGame extends FlameGame
       if (cap.busy || cap.finished) return;
       dt = CaptureDirector.step;
     }
+    final promoCut = promo;
+    if (promoCut != null) {
+      if (promoCut.busy || promoCut.finished) return;
+      dt = PromoDirector.step;
+    }
     // The pad is polled on the wall clock; the arena's world runs at its own.
     _pollPad(dt);
     var inputDt = dt;
@@ -1181,6 +1190,7 @@ class TyrianGame extends FlameGame
     }
 
     capture?.afterStep();
+    promo?.afterStep();
   }
 
   /// Immersive experiment (Feature 1): dead-zone camera follow.
@@ -1891,6 +1901,8 @@ class TyrianGame extends FlameGame
     }
 
     _processFlightInput(dt);
+    // Promo footage steers both ships after the player's input.
+    promo?.beforeStep();
     _updateMouseLook();
   }
 
@@ -2166,6 +2178,7 @@ class TyrianGame extends FlameGame
   final List<FloatText> _messages = [];
 
   void showMessage(String msg, {double fontSize = 18, double duration = 2.0}) {
+    if (promo != null) return; // promo frames carry their own captions
     _messages.removeWhere((m) => m.isRemoved || m.age > _messageStackAge);
     final row = _messages.length.clamp(0, _messageRows - 1);
     final text = FloatText(
@@ -2428,6 +2441,19 @@ class TyrianGame extends FlameGame
   }
 
   /// Deep-copy stats and weapons from source vessel to target
+  /// Drops the floating lines already on screen (the sector title) before
+  /// promo filming starts.
+  void clearMessagesForPromo() {
+    for (final m in _messages) {
+      m.removeFromParent();
+    }
+    _messages.clear();
+  }
+
+  /// The promo wingman starts with the leader's loadout, as a co-op client does.
+  void cloneVesselStatsForPromo(Vessel src, Vessel dst) =>
+      _cloneVesselStats(src, dst);
+
   void _cloneVesselStats(Vessel src, Vessel dst) {
     // P2 flies the stock hull with empty racks, so it takes P1's stats with
     // P1's mod multipliers divided back out.
