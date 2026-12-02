@@ -23,6 +23,12 @@
 #                             iOS release for `notarytool`
 # Steam launch option for the macOS depot: executable `Kirian.app`, OS macOS.
 #
+# The Linux depot is built for Steam Linux Runtime 3.0 (sniper), and Steamworks
+# must launch it there: App Admin → Installation → Linux Runtime →
+# "Steam Linux Runtime 3.0 (sniper)", then publish. Under the default legacy
+# runtime (scout-on-soldier) the game starts but runs mute — that runtime has
+# no libvpx & co. for the bundled libmpv. See the build-linux job.
+#
 # A tag push uploads the build and sets it live on `beta` (password-protected
 # branch for testing), never on `default`. Setting it live on
 # `default` from here fails: v3.9.3 uploaded both depots and then died on
@@ -96,15 +102,61 @@ jobs:
           path: tyrian_mobile/build/windows/x64/runner/Release/
           if-no-files-found: error
 
-  build-linux:
-    name: Build Linux depot
-    # Pinned, not `ubuntu-latest`: the build host's glibc becomes the depot's
-    # minimum. 24.04 means glibc 2.39, which covers SteamOS and every current
-    # desktop distro. Letting `latest` drift to the next LTS would quietly
-    # raise that floor under players who are already running the game, so this
-    # moves only when we decide it does.
+  # The sonames the Steam Linux Runtime 3.0 (sniper) platform already ships.
+  # The Linux build bundles only what is NOT on this list (see
+  # tool/bundle_linux_libmpv.sh), and deploy checks the depot against the same
+  # image. Read from the platform image, not the SDK, because the SDK carries
+  # dev packages a player's runtime does not.
+  steamrt-sonames:
+    name: List Steam Linux Runtime libraries
     runs-on: ubuntu-24.04
     steps:
+      - name: ldconfig of the sniper platform image
+        run: |
+          docker run --rm registry.gitlab.steamos.cloud/steamrt/sniper/platform:latest \
+            bash -c "ldconfig -p | awk '/x86-64/ {print \$1}' | sort -u" > sniper-sonames.txt
+          wc -l sniper-sonames.txt
+          grep -qx 'libgtk-3.so.0' sniper-sonames.txt   # sanity: the list is real
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steamrt-sonames
+          path: sniper-sonames.txt
+          if-no-files-found: error
+
+  build-linux:
+    name: Build Linux depot
+    needs: [steamrt-sonames]
+    # Built INSIDE Valve's Steam Linux Runtime 3.0 (sniper) SDK, not on the
+    # Ubuntu host. Steam never runs a native Linux game on the player's own
+    # libraries: it runs it in a Steam Linux Runtime container, and Steamworks
+    # is set to launch Kirian in sniper (Debian 11: glibc 2.31, GLib 2.66,
+    # GTK 3.24). Whatever we link against must be no newer than that.
+    # Up to 3.10.2 this job ran on ubuntu-24.04 (GLib 2.80), and the GTK runner
+    # compiled G_DEFINE_TYPE into g_once_init_enter_pointer, a GLib 2.80
+    # symbol: every Steam launch died with "undefined symbol:
+    # g_once_init_enter_pointer" before the first frame. The SDK image is the
+    # runtime plus headers and toolchain, so a build here only links what the
+    # player's runtime has.
+    runs-on: ubuntu-24.04
+    container:
+      image: registry.gitlab.steamos.cloud/steamrt/sniper/sdk:latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      # The SDK already has clang, cmake, ninja, pkg-config and GTK 3 headers.
+      # jq is for flutter-action. libmpv1 (mpv 0.32, Debian 11) is the audio
+      # backend (media_kit); nothing in pub bundles it, so it is installed only
+      # to be copied into the depot below. It comes from Debian 11 like the
+      # runtime itself, so it needs nothing newer than sniper either.
+      - name: Install Linux build deps
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq jq patchelf libmpv1
+
       - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@v2
@@ -113,13 +165,8 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Install Linux build deps
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ninja-build libgtk-3-dev pkg-config cmake clang patchelf
-          # libmpv is the audio backend (media_kit); nothing in pub bundles it,
-          # so we install it here only to copy it into the depot below.
-          sudo apt-get install -y libmpv2 || sudo apt-get install -y libmpv1
+      # The checkout belongs to the runner's uid, the container runs as root.
+      - run: git config --global --add safe.directory '*'
 
       - run: flutter config --enable-linux-desktop
 
@@ -138,11 +185,23 @@ jobs:
         working-directory: tyrian_mobile
         run: flutter build linux --release --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
 
-      # Without this the depot has no audio backend at all on a machine that
-      # happens not to ship libmpv, which is most of them.
+      # libmpv → libcaca → ncurses → libtinfo, and inside the runtime
+      # libtinfo is often the host's (Mesa's LLVM needs it), which Debian's
+      # ncurses cannot use — libmpv would fail to load and the game run mute.
+      - name: Rebuild libcaca without terminal drivers
+        working-directory: tyrian_mobile
+        run: tool/steamrt_libcaca_no_tty.sh
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: steamrt-sonames
+          path: ${{ runner.temp }}/steamrt
+
+      # Without this the depot has no audio backend at all: the runtime ships
+      # no libmpv. Libraries the runtime already has are left to the runtime.
       - name: Bundle libmpv into the depot
         working-directory: tyrian_mobile
-        run: tool/bundle_linux_libmpv.sh build/linux/x64/release/bundle
+        run: tool/bundle_linux_libmpv.sh build/linux/x64/release/bundle "$RUNNER_TEMP/steamrt/sniper-sonames.txt"
 
       # Steam launches the raw bundle binary directly (launch option: kirian);
       # the AppImage from release-linux.yml is for direct download only.
@@ -273,6 +332,18 @@ jobs:
       # without this the Linux depot ships a `kirian` Steam cannot execute.
       - name: Restore executable bit on the Linux binary
         run: chmod +x steam-build/linux/kirian
+
+      # Last gate before players get it: resolve the binary (and through it
+      # every plugin) and the bundled libmpv inside the sniper platform image —
+      # the runtime Steam launches Kirian in — with full symbol relocation
+      # (ldd -r). A missing library, glibc version or GLib symbol fails the
+      # upload here instead of on launch. The 3.10.x depots fail this check
+      # (g_once_init_enter_pointer, GLIBC_2.34).
+      - name: Check the Linux depot against Steam Linux Runtime 3.0 (sniper)
+        run: |
+          docker run --rm -v "$PWD/steam-build/linux:/depot:ro" -w /depot \
+            registry.gitlab.steamos.cloud/steamrt/sniper/platform:latest \
+            bash -c 'out="$(ldd -r ./kirian lib/libmpv.so.* 2>&1)"; echo "$out" | grep -E "not found|undefined symbol" && exit 1; echo "depot resolves inside sniper"'
 
       - uses: actions/download-artifact@v4
         if: ${{ needs.build-macos.result == 'success' }}

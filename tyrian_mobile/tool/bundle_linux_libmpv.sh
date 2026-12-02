@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
 # Copies libmpv and its private dependencies into a Flutter Linux bundle's lib/.
 #
-#   tool/bundle_linux_libmpv.sh build/linux/x64/release/bundle
+#   tool/bundle_linux_libmpv.sh build/linux/x64/release/bundle [runtime-sonames]
+#
+# runtime-sonames (optional): a file with one soname per line that the target
+# runtime already provides — for the Steam depot, `ldconfig -p` of the Steam
+# Linux Runtime (sniper) platform image. Those are left out even when EXCLUDE
+# does not name them. Inside pressure-vessel a private copy of a runtime library
+# is worse than none: the container may swap the runtime's copy for the host's
+# (graphics-driver dependencies such as libtinfo), and our copy's siblings then
+# fail symbol versioning against it — a bundled libncursesw against the host's
+# libtinfo is how the first sniper build ran mute.
 #
 # Why this exists: `media_kit_libs_linux` sounds like it ships the libraries,
 # but all it does is wire up mimalloc — libmpv itself is expected to come from
@@ -23,9 +32,13 @@
 # cuts us off from the host's device configuration.
 set -euo pipefail
 
-BUNDLE="${1:?usage: bundle_linux_libmpv.sh <bundle-dir>}"
+BUNDLE="${1:?usage: bundle_linux_libmpv.sh <bundle-dir> [runtime-sonames]}"
+RUNTIME_SONAMES="${2:-}"
 DEST="$BUNDLE/lib"
 [ -d "$DEST" ] || { echo "not a Flutter Linux bundle: $BUNDLE" >&2; exit 1; }
+if [ -n "$RUNTIME_SONAMES" ]; then
+  [ -s "$RUNTIME_SONAMES" ] || { echo "runtime soname list empty or missing: $RUNTIME_SONAMES" >&2; exit 1; }
+fi
 command -v patchelf >/dev/null || { echo "patchelf not found — apt-get install patchelf" >&2; exit 1; }
 
 # Host-owned. Matched as a prefix against the soname.
@@ -34,6 +47,14 @@ command -v patchelf >/dev/null || { echo "patchelf not found — apt-get install
 # are safe to leave out for a second reason: the Flutter runner links libgtk-3
 # itself, so a machine that cannot run GTK cannot run the game either way.
 EXCLUDE='^(ld-linux|libc\.|libm\.|libdl\.|libpthread\.|librt\.|libresolv\.|libnsl\.|libutil\.|libcrypt\.|libgcc_s\.|libstdc\+\+\.|libGL|libEGL|libOpenGL|libGLX|libGLdispatch|libdrm|libgbm|libX|libxcb|libwayland|libasound|libpulse|libjack|libpipewire|libsystemd|libdbus|libudev|libgtk-3|libgdk-3|libglib-2|libgobject-2|libgio-2|libgmodule-2|libcairo|libgdk_pixbuf|libpango|libatk|libfontconfig|libfreetype|libharfbuzz|libfribidi|libz\.)'
+
+# Matched by EXCLUDE but bundled anyway: plain client libraries the Steam Linux
+# Runtime does not ship. libXv is libmpv's only one — without it libmpv fails
+# to load inside sniper ("libXv.so.1: cannot open shared object file") and the
+# game runs mute. It talks the X protocol, not to a driver, so a private copy
+# is as safe as libmpv's FFmpeg. The CI check against the sniper platform image
+# (steam-deploy.yml) fails if another one turns up.
+KEEP='^libXv\.'
 
 # No early exit in awk: under pipefail, ldconfig would die of SIGPIPE and take
 # the script with it.
@@ -45,7 +66,8 @@ echo "libmpv: $SRC"
 bundled=()
 while read -r soname path; do
   [ -n "$path" ] && [ -f "$path" ] || continue
-  if [[ "$soname" =~ $EXCLUDE ]]; then continue; fi
+  if [[ "$soname" =~ $EXCLUDE && ! "$soname" =~ $KEEP ]]; then continue; fi
+  if [ -n "$RUNTIME_SONAMES" ] && grep -qxF "$soname" "$RUNTIME_SONAMES"; then continue; fi
   # -L dereferences the symlink chain so the depot gets a real file, named by
   # the soname the loader will actually ask for.
   cp -Lf "$path" "$DEST/$soname"
