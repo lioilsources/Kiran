@@ -1,6 +1,7 @@
 library just_audio_media_kit;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 import 'package:just_audio_platform_interface/just_audio_platform_interface.dart';
@@ -40,6 +41,11 @@ class MediaKitPlayer extends AudioPlayerPlatform {
 
   /// The index that's currently playing
   int _currentIndex = 0;
+
+  /// Length of the playlist as last announced on [Player.stream.playlist].
+  /// Vendored fix (see VENDORED.md): `_player.state.playlist` can already be
+  /// empty when `completed` fires, so the end-of-playlist test uses this.
+  int _playlistLength = 0;
 
   /// [LoadRequest.initialPosition] or [seek] request before [Player.play] was called and/or finished loading.
   Duration? _setPosition;
@@ -127,13 +133,15 @@ class MediaKitPlayer extends AudioPlayerPlatform {
         _updatePlaybackEvent();
       }),
       _player.stream.volume.listen((volume) {
-        _dataController.add(PlayerDataMessage(volume: volume / 100.0));
+        _dataController.add(PlayerDataMessage(volume: _gainFromMpv(volume)));
       }),
       _player.stream.completed.listen((completed) {
         _bufferedPosition = _position = Duration.zero;
         if (completed &&
             // is at the end of the [Playlist]
-            _currentIndex == _player.state.playlist.medias.length - 1 &&
+            // Vendored fix: not `_player.state.playlist.medias.length`, which
+            // libmpv 0.32 leaves empty by the time EOF is reported.
+            _currentIndex >= _playlistLength - 1 &&
             // is not looping (technically this shouldn't be fired if the player is looping)
             _player.state.playlistMode == PlaylistMode.none) {
           _processingState = ProcessingStateMessage.completed;
@@ -154,6 +162,7 @@ class MediaKitPlayer extends AudioPlayerPlatform {
         _logger.severe('ERROR OCCURRED: $error');
       }),
       _player.stream.playlist.listen((playlist) {
+        if (playlist.medias.isNotEmpty) _playlistLength = playlist.medias.length;
         if (_currentIndex != playlist.index) {
           _bufferedPosition = _position = Duration.zero;
           _currentIndex = playlist.index;
@@ -286,9 +295,20 @@ class MediaKitPlayer extends AudioPlayerPlatform {
   @override
   Future<SetVolumeResponse> setVolume(SetVolumeRequest request) {
     return _player
-        .setVolume(request.volume * 100.0)
+        .setVolume(_mpvFromGain(request.volume))
         .then((value) => SetVolumeResponse());
   }
+
+  // Vendored fix (see VENDORED.md): just_audio's volume is a linear gain,
+  // mpv's `volume` property is cubic (amplitude = (volume / 100)^3). Passing
+  // gain * 100 straight through turned 0.5 into 0.125 (-18 dB instead of
+  // -6 dB), so every mix level below 1.0 came out far quieter than on the
+  // native iOS/Android backends it was tuned on.
+  static double _mpvFromGain(double gain) =>
+      gain <= 0 ? 0.0 : 100.0 * math.pow(gain, 1 / 3).toDouble();
+
+  static double _gainFromMpv(double volume) =>
+      volume <= 0 ? 0.0 : math.pow(volume / 100.0, 3).toDouble();
 
   @override
   Future<SetSpeedResponse> setSpeed(SetSpeedRequest request) {

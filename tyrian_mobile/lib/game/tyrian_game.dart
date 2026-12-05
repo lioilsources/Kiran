@@ -550,7 +550,11 @@ class TyrianGame extends FlameGame
     if (mode != GameMode.training) return false;
     arenaStats.knockouts++;
     if (gauntlet != null) {
-      _gauntletOver();
+      // Not here: this runs inside a collision walk (enemy shots, rams,
+      // beams), and the restart's loadSector empties the very lists being
+      // walked — the shot loop then indexed an empty list and the frame loop
+      // died, freezing the game. update() restarts once the walks are done.
+      _gauntletKnockout = true;
       return true;
     }
     v.hp = v.hpMax;
@@ -564,6 +568,7 @@ class TyrianGame extends FlameGame
   void leaveArena() {
     if (mode != GameMode.training) return;
     TelemetryProbe.sectorEnd(this, 'menu');
+    _gauntletKnockout = false;
     duel.reset();
     _leaveMission();
     vessel.caster.onReading = _onFieldReading;
@@ -590,6 +595,9 @@ class TyrianGame extends FlameGame
 
   /// The endless boss run, when the dial is on.
   Gauntlet? gauntlet;
+
+  /// A gauntlet knockout waiting for the end of the frame's collisions.
+  bool _gauntletKnockout = false;
   int gauntletBest = 0;
   static const _gauntletKey = 'gauntlet_best';
 
@@ -1163,6 +1171,11 @@ class TyrianGame extends FlameGame
 
     // Immersive experiment: pan the zoomed-in camera to follow the vessel.
     _updateImmersiveCamera(dt);
+
+    if (_gauntletKnockout) {
+      _gauntletKnockout = false;
+      if (mode == GameMode.training && gauntlet != null) _gauntletOver();
+    }
 
     // Check sector completion — once per sector, see _sectorCompleteFired.
     if (currentSector != null &&
