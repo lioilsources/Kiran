@@ -24,6 +24,10 @@ import 'package:image/image.dart' as img;
 /// Default number of Voronoi seed points per fragmentable sprite.
 const int kDefaultFragmentCount = 6;
 
+/// The boss breaks into many more: its death is a finale whose fragments
+/// fly at the camera (BossFinale), and six slabs read as a cardboard cut-out.
+const int kBossFragmentCount = 24;
+
 /// Padding between sprites, in pixels.
 ///
 /// 1 px was enough while the atlas was PNG. It is not enough for lossy WebP:
@@ -169,7 +173,10 @@ List<Point<double>> _generateSeeds(
   img.Image image,
 ) {
   final rng = Random(spriteName.hashCode);
-  final seeds = _generateSeeds(image, rng);
+  final seeds = _generateSeeds(image, rng,
+      count: spriteName.toLowerCase() == 'rododendron'
+          ? kBossFragmentCount
+          : kDefaultFragmentCount);
   final numCells = seeds.length;
 
   // Check if sprite has any non-transparent pixels at all
@@ -531,6 +538,10 @@ void main(List<String> args) async {
       .map((d) => d.uri.pathSegments.where((s) => s.isNotEmpty).last)
       .toList()
     ..sort();
+
+  // `dart run tool/pack_atlas.dart default abadox` packs just those skins.
+  final only = args.where((a) => !a.startsWith('--')).toSet();
+  if (only.isNotEmpty) skinDirs.retainWhere(only.contains);
 
   int packed = 0;
   int failed = 0;
