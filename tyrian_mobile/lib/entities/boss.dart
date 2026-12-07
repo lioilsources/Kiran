@@ -10,6 +10,8 @@ import '../systems/device.dart';
 import '../systems/duel_brain.dart';
 import '../systems/path_system.dart';
 import '../systems/training/duel_drill.dart';
+import '../game/boss_rigs.dart';
+import 'boss_rig.dart';
 import 'hostile.dart';
 import 'idle_anim.dart';
 import 'vessel.dart';
@@ -81,6 +83,13 @@ class Boss extends Hostile {
 
   /// Idle loop for skins whose boss is a creature (blink and twitch frames).
   final IdleAnimator _idle = IdleAnimator();
+
+  /// The bent-grid motion of a rigged boss (wings, tail, tentacles, eyes).
+  final BossMotion motion = BossMotion();
+  int _lastStruck = 0;
+
+  /// This skin's rig, or null for a boss that stays still.
+  BossRig? get rig => kBossRigs[AssetLibrary.instance.skinId];
   int _lastHit = 0;
   int _volleys = 0;
   int _burstLeft = 0;
@@ -288,6 +297,12 @@ class Boss extends Hostile {
     super.update(dt);
     if (isDead) return;
     _animate(dt);
+    final struck = hit > 0 && _lastStruck == 0;
+    _lastStruck = hit;
+    var step = dt * game.enemyTimeScale;
+    if (frostTimer > 0) step *= 0.5;
+    motion.step(step,
+        phase: phase, struck: struck, tell: brain?.telling ?? false);
     // Client: entities driven by host snapshots
     if (game.coopRole == CoopRole.client) return;
 
