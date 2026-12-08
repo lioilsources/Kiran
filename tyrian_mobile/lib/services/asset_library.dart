@@ -5,6 +5,7 @@ import 'package:flame/components.dart';
 import 'package:flame/flame.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
+import 'boss_loop.dart';
 
 import '../game/game_config.dart' as config;
 import 'skin_registry.dart';
@@ -106,6 +107,7 @@ class AssetLibrary {
     _atlasImage = null;
     _atlasRects.clear();
     _fragments.clear();
+    _bossLoop = null;
     _loaded = false;
     _manifest = null;
     // loadAll() rebuilds these, but only once the new atlas has decoded. Until
@@ -168,6 +170,7 @@ class AssetLibrary {
 
     // Try atlas-based loading first
     final atlasLoaded = await _tryLoadAtlas();
+    _bossLoop = await _tryLoadBossLoop(_skinId);
     if (atlasLoaded) {
       // Build vessel frames from atlas sprites
       _vesselFrames.clear();
@@ -398,6 +401,26 @@ class AssetLibrary {
     } catch (e) {
       print('Atlas load failed: $e');
       return false;
+    }
+  }
+
+  BossLoop? _bossLoop;
+
+  /// This skin's Wan idle loop for the boss, if it ships one.
+  BossLoop? get bossLoop => _bossLoop;
+
+  Future<BossLoop?> _tryLoadBossLoop(String skinId) async {
+    // Through Flame's cache, so a skin change disposes it with the atlas.
+    final img = await _tryLoadImage('skins/$skinId/boss_loop.webp');
+    if (img == null) return null;
+    try {
+      final j = jsonDecode(
+              await rootBundle.loadString('assets/skins/$skinId/boss_loop.json'))
+          as Map<String, dynamic>;
+      return BossLoop.fromJson(img, j);
+    } catch (e) {
+      print('Boss loop load failed: $e');
+      return null;
     }
   }
 

@@ -330,3 +330,13 @@ const double duelShipStartV = 0.85;     // where the ship starts, screen height
 const double duelBossHomeV = 0.28;      // where the boss settles, screen height
 const double duelAimLine = 140;         // px of the aiming line ahead of the nose
 const double duelBossTurnRate = 90 * pi / 180; // rad/s a ship boss turns to face you
+
+// ── Boss finale: bullet time and the shatter past the ship ──
+const double bulletTimeFloor = 0.2;      // world speed at the depth of the slow-down
+const double bulletTimeIn = 0.1;         // s (wall clock) to sink to the floor
+const double bulletTimeHold = 1.1;       // s held at the floor
+const double bulletTimeOut = 0.9;        // s to come back to full speed
+const List<double> finaleWaves = [0.3, 0.6, 0.95]; // s of game time: further bursts
+const int finaleWavePieces = 10;         // fragments each further burst throws
+const double finaleZoom = 5.5;           // how much nearer a fragment ends (scale ×)
+const double finaleEnd = 2.6;            // s of game time the finale holds the sector

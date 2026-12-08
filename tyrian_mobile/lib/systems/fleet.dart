@@ -186,8 +186,12 @@ class Fleet extends Component with HasGameReference<TyrianGame> {
               y: cy,
               text: family == null ? '' : '${family.name}:$id:${h.id}');
         }
-        // Spawn sprite shatter shards
-        if (h.sprite != null) {
+        // A boss core gets the finale instead: bullet time and its
+        // fragments flying at the camera.
+        if (h is Boss && h.sprite != null) {
+          game.startBossFinale(h);
+        } else if (h.sprite != null) {
+          // Spawn sprite shatter shards
           game.shardPool.spawn(
             h.sprite!,
             cx,
