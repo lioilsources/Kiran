@@ -8,6 +8,7 @@ import '../game/tyrian_game.dart';
 import '../entities/boss.dart';
 import '../entities/hostile.dart';
 import '../entities/projectile.dart';
+import '../services/asset_library.dart';
 import '../entities/structure.dart';
 import '../systems/fleet.dart';
 import 'boss_mesh.dart';
@@ -156,14 +157,46 @@ class HostileBatchRenderer extends Component
   final BossMesh _mesh = BossMesh();
   ui.Image? _meshAtlas;
 
+  final Paint _loopPaint = Paint();
+
+  /// A boss with a Wan loop plays it; one without bends its rig instead.
   void _drawMeshBoss(Canvas canvas, Boss b) {
+    final loop = AssetLibrary.instance.bossLoop;
+    if (loop != null) {
+      final src = loop.frameAt(b.motion.pose.t);
+      final tint = b.hit > 0
+          ? _hitColor
+          : (b.frostTimer > 0 ? _frostColor : _normalColor);
+      _loopPaint.filterQuality = config.spriteFilterQuality;
+      canvas.drawAtlas(
+        loop.image,
+        [
+          RSTransform.fromComponents(
+            rotation: b.drawAngle,
+            scale: b.size.x * loop.pad / loop.cell * b.visualScale,
+            anchorX: loop.cell / 2,
+            anchorY: loop.cell / 2,
+            translateX: b.position.x + b.size.x / 2,
+            translateY: b.position.y + b.size.y / 2,
+          )
+        ],
+        [src],
+        [tint],
+        BlendMode.modulate,
+        null,
+        _loopPaint,
+      );
+      return;
+    }
     final sprite = b.sprite!;
     if (!identical(sprite.image, _meshAtlas)) {
       // A skin swap brought a new atlas: drop the old one's shader.
       _mesh.clear();
       _meshAtlas = sprite.image;
     }
-    _mesh.draw(canvas, sprite.image, sprite.src, b.rig!, b.motion.pose,
+    final rig = b.rig;
+    if (rig == null) return;
+    _mesh.draw(canvas, sprite.image, sprite.src, rig, b.motion.pose,
         x: b.position.x + b.size.x / 2,
         y: b.position.y + b.size.y / 2,
         angle: b.drawAngle,
@@ -178,7 +211,7 @@ class HostileBatchRenderer extends Component
     if (h.isDead) return;
     final sprite = h.sprite;
     if (sprite == null) return;
-    if (h is Boss && h.rig != null) {
+    if (h is Boss && (h.rig != null || AssetLibrary.instance.bossLoop != null)) {
       _meshBosses.add(h);
       return;
     }
