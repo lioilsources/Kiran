@@ -117,7 +117,9 @@ class Sector extends Component with HasGameReference<TyrianGame> {
 
     // Check for sector completion (all fleets started and depleted)
     if (!complete && fleets.isNotEmpty && fleets.every((f) => f.started)) {
-      if (fleets.every((f) => !f.active) && !game.duel.holdsCompletion) {
+      if (fleets.every((f) => !f.active) &&
+          !game.duel.holdsCompletion &&
+          game.finales == 0) {
         completeTime += dt;
         if (completeTime >= config.delayOnComplete) {
           complete = true;

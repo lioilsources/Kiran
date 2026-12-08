@@ -44,6 +44,8 @@ import '../entities/vessel.dart';
 import '../entities/ship_frame.dart';
 import '../entities/sigil_fx.dart';
 import '../entities/boss.dart';
+import '../entities/boss_finale.dart';
+import 'bullet_time.dart';
 import '../entities/explosion.dart';
 import '../entities/death_effect.dart';
 import '../entities/collectable.dart';
@@ -212,6 +214,24 @@ class TyrianGame extends FlameGame
   /// hostiles, the boss and enemy shots; the player's side ignores it.
   double enemyTimeScale = 1.0;
   double _timewarpLeft = 0;
+
+  /// The slow-down of a boss's death (see [BossFinale]).
+  final BulletTime bulletTime = BulletTime();
+
+  /// Boss finales still playing; the sector waits for them to end.
+  int finales = 0;
+
+  /// A boss core went down in this game: break it up in front of the camera.
+  void startBossFinale(Boss boss) => world.add(BossFinale(boss));
+
+  /// Drop any finale in progress: a reset, or a skin swap whose atlas the
+  /// fragments were cut from.
+  void _clearFinales() {
+    bulletTime.stop();
+    for (final f in [...world.children.whereType<BossFinale>()]) {
+      f.removeFromParent();
+    }
+  }
 
   void startTimewarp(double scale, double seconds) {
     enemyTimeScale = scale;
@@ -905,6 +925,7 @@ class TyrianGame extends FlameGame
     // and cannot be re-pointed at the new atlas, so drop them. A skin switch
     // is already a full stall; nobody misses a second of debris.
     shardPool.clearAll();
+    _clearFinales();
 
     // Reconfigure shaders for new skin
     final skinId = AssetLibrary.instance.skinId;
@@ -1009,6 +1030,7 @@ class TyrianGame extends FlameGame
     explosionRenderer.clearAll();
     deathEffects.clearAll();
     shardPool.clearAll();
+    _clearFinales();
     for (final p in [...enemyProjectiles]) {
       p.removeFromParent();
     }
@@ -1071,6 +1093,12 @@ class TyrianGame extends FlameGame
     final hintSlow = _sigilHints(dt);
     if (hintSlow != 1) {
       dt *= hintSlow;
+      inputDt = dt;
+    }
+    // A boss's death slows everything, the ship included.
+    final slow = bulletTime.step(dt);
+    if (slow != 1) {
+      dt *= slow;
       inputDt = dt;
     }
     if (mode == GameMode.training) {

@@ -5,10 +5,13 @@ import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 import '../game/game_config.dart' as config;
 import '../game/tyrian_game.dart';
+import '../entities/boss.dart';
 import '../entities/hostile.dart';
 import '../entities/projectile.dart';
+import '../services/asset_library.dart';
 import '../entities/structure.dart';
 import '../systems/fleet.dart';
+import 'boss_mesh.dart';
 /// Renders all entities of a given type in batched draw calls using
 /// [Canvas.drawAtlas]. Each unique source [ui.Image] becomes one draw call.
 ///
@@ -128,6 +131,12 @@ class HostileBatchRenderer extends Component
       _addHostile(h);
     }
 
+    // Rigged bosses first, so the parts bolted onto them draw on top.
+    for (final b in _meshBosses) {
+      _drawMeshBoss(canvas, b);
+    }
+    _meshBosses.clear();
+
     // Draw all batches
     for (final b in _batches.values) {
       b.render(canvas, _paint);
@@ -144,10 +153,68 @@ class HostileBatchRenderer extends Component
     if (shift != 0) canvas.restore();
   }
 
+  final List<Boss> _meshBosses = [];
+  final BossMesh _mesh = BossMesh();
+  ui.Image? _meshAtlas;
+
+  final Paint _loopPaint = Paint();
+
+  /// A boss with a Wan loop plays it; one without bends its rig instead.
+  void _drawMeshBoss(Canvas canvas, Boss b) {
+    final loop = AssetLibrary.instance.bossLoop;
+    if (loop != null) {
+      final src = loop.frameAt(b.motion.pose.t);
+      final tint = b.hit > 0
+          ? _hitColor
+          : (b.frostTimer > 0 ? _frostColor : _normalColor);
+      _loopPaint.filterQuality = config.spriteFilterQuality;
+      canvas.drawAtlas(
+        loop.image,
+        [
+          RSTransform.fromComponents(
+            rotation: b.drawAngle,
+            scale: b.size.x * loop.pad / loop.cell * b.visualScale,
+            anchorX: loop.cell / 2,
+            anchorY: loop.cell / 2,
+            translateX: b.position.x + b.size.x / 2,
+            translateY: b.position.y + b.size.y / 2,
+          )
+        ],
+        [src],
+        [tint],
+        BlendMode.modulate,
+        null,
+        _loopPaint,
+      );
+      return;
+    }
+    final sprite = b.sprite!;
+    if (!identical(sprite.image, _meshAtlas)) {
+      // A skin swap brought a new atlas: drop the old one's shader.
+      _mesh.clear();
+      _meshAtlas = sprite.image;
+    }
+    final rig = b.rig;
+    if (rig == null) return;
+    _mesh.draw(canvas, sprite.image, sprite.src, rig, b.motion.pose,
+        x: b.position.x + b.size.x / 2,
+        y: b.position.y + b.size.y / 2,
+        angle: b.drawAngle,
+        scale: b.size.x / sprite.srcSize.x * b.visualScale,
+        tint: b.hit > 0
+            ? _hitColor
+            : (b.frostTimer > 0 ? _frostColor : _normalColor),
+        quality: config.spriteFilterQuality);
+  }
+
   void _addHostile(Hostile h) {
     if (h.isDead) return;
     final sprite = h.sprite;
     if (sprite == null) return;
+    if (h is Boss && (h.rig != null || AssetLibrary.instance.bossLoop != null)) {
+      _meshBosses.add(h);
+      return;
+    }
 
     final image = sprite.image;
     final batch = _batches.putIfAbsent(image, () => _AtlasBatch(image));
