@@ -1092,7 +1092,7 @@ class TyrianGame extends FlameGame
       dt = CaptureDirector.step;
     }
     final promoCut = promo;
-    if (promoCut != null) {
+    if (promoCut != null && !promoCut.uiScene) {
       if (promoCut.busy || promoCut.finished) return;
       dt = PromoDirector.step;
     }
@@ -1200,7 +1200,8 @@ class TyrianGame extends FlameGame
         if (flash > maxFlash) maxFlash = flash;
       }
     }
-    shaderPipeline.setDamageFlash(maxFlash);
+    // Promo footage: the autopilot never dies, so its hits are not news.
+    shaderPipeline.setDamageFlash(promo != null ? 0 : maxFlash);
 
     // Adaptive music: re-evaluate intensity and advance tier crossfades.
     musicDirector?.update(dt);

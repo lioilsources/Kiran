@@ -1321,6 +1321,8 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     }
 
     return GestureDetector(
+      // Keys for the promo driver (test_driver/promo_ui_test.dart).
+      key: ValueKey('promo_chip_${slot.name}_$index'),
       onTap: () => _tapChip(slot, index),
       child: Opacity(
         opacity: unlocked ? 1.0 : 0.35,
@@ -1483,12 +1485,15 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     if (pending != null) {
       final affordable = vessel.credit >= pending.price;
       buttons.add(
-        _button(
-          label: '${_l.buy}\n${fmtNum(pending.price)}',
-          color: affordable ? _theme.success : _theme.danger,
-          onTap: affordable ? () => _buy(pending, slot) : null,
-          focused: _cellFocused(slot, const _ActionCell()),
-          hint: _padHint('B'),
+        KeyedSubtree(
+          key: ValueKey('promo_buy_${slot.name}'),
+          child: _button(
+            label: '${_l.buy}\n${fmtNum(pending.price)}',
+            color: affordable ? _theme.success : _theme.danger,
+            onTap: affordable ? () => _buy(pending, slot) : null,
+            focused: _cellFocused(slot, const _ActionCell()),
+            hint: _padHint('B'),
+          ),
         ),
       );
     } else if (fitted != null) {
@@ -1514,12 +1519,15 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   Widget _upgradeButton(WeaponSlot slot, Device device) {
     final atMax = device.level >= Device.maxLevel;
     final affordable = vessel.credit >= device.price;
-    return _button(
-      label: atMax ? _l.max : '${_l.upgradeShort}\n${fmtNum(device.price)}',
-      color: _theme.upgrade,
-      onTap: atMax || !affordable ? null : () => _upgradeSlot(slot),
-      focused: _cellFocused(slot, const _ActionCell()),
-      hint: atMax ? null : _padHint('B'),
+    return KeyedSubtree(
+      key: ValueKey('promo_upg_${slot.name}'),
+      child: _button(
+        label: atMax ? _l.max : '${_l.upgradeShort}\n${fmtNum(device.price)}',
+        color: _theme.upgrade,
+        onTap: atMax || !affordable ? null : () => _upgradeSlot(slot),
+        focused: _cellFocused(slot, const _ActionCell()),
+        hint: atMax ? null : _padHint('B'),
+      ),
     );
   }
 
