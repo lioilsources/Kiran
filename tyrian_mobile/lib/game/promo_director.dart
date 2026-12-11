@@ -9,6 +9,7 @@ import '../input/pad_scheme.dart';
 import '../rendering/bg_zones.dart';
 import '../services/asset_library.dart';
 import '../systems/dev_type.dart';
+import '../systems/device.dart';
 import '../systems/mods/mod_rack.dart';
 import '../systems/mods/mod_spec.dart';
 import '../services/skin_registry.dart';
@@ -55,6 +56,27 @@ class PromoDirector {
 
   bool get coop => scenario.contains('coop');
 
+  /// `ui`: the normal app on a 16:9 window for screen recording (the menus
+  /// are Flutter widgets, not in the game canvas). Nothing is filmed or
+  /// stepped here; in flight the ship weaves and fires on its own, and a
+  /// driver ([kill]) can end the run on cue.
+  bool get uiScene => scenario == 'ui';
+  bool _mortal = false;
+
+  /// The live director, for the driver extension of `ui` takes.
+  static PromoDirector? current;
+
+  /// End the run on camera: the hull takes a lethal hit.
+  void kill() {
+    _mortal = true;
+    final v = game.vessel;
+    v.shield = 0;
+    v.takeDamage(v.hpMax.round() * 10);
+  }
+
+  /// Back to an invulnerable autopilot for the next flight.
+  void revive() => _mortal = false;
+
   /// `PROMO_KIT=true`: both ships carry mods (3.x only — 2.x has none), and
   /// the wingman flies a different gun set from the leader.
   static const bool kit = bool.fromEnvironment('PROMO_KIT');
@@ -81,6 +103,14 @@ class PromoDirector {
   final List<Map<String, dynamic>> _sfx = [];
 
   Future<void> start() async {
+    current = this;
+    if (uiScene) {
+      Tutor.silent = true;
+      PadSettings.scheme = PadScheme.classic;
+      // ignore: avoid_print
+      print('[PROMO] ui: driver-controlled');
+      return;
+    }
     const base = String.fromEnvironment('PROMO_DIR');
     _root = Directory(base.isNotEmpty
         ? base
@@ -113,6 +143,7 @@ class PromoDirector {
           RackKind.hull: ['satellite'],
         });
       }
+      _fitGuns(game.vessel);
       await _setSkin(0);
       _report();
     } finally {
@@ -180,6 +211,49 @@ class PromoDirector {
     v2.resetPosition();
   }
 
+  /// `PROMO_GUNS=Laser,Small Laser` (DevType names): the leader's guns for the take, front
+  /// weapons on the nose, side weapons on both wings, at the seeded level.
+  void _fitGuns(Vessel v) {
+    _levelGuns(v);
+    const wanted = String.fromEnvironment('PROMO_GUNS');
+    if (wanted.isEmpty) return;
+    final lvl = v.devices
+        .where((d) => d.slot == WeaponSlot.frontGun)
+        .map((d) => d.level)
+        .fold<int>(1, (a, b) => b > a ? b : a);
+    for (final name in wanted.split(',')) {
+      final t = DevType.byName(name.trim());
+      if (t == null) {
+        // ignore: avoid_print
+        print('[PROMO] unknown gun $name');
+        continue;
+      }
+      final slots = DevType.frontWeapons.contains(t)
+          ? const [WeaponSlot.frontGun]
+          : const [WeaponSlot.leftGun, WeaponSlot.rightGun];
+      for (final slot in slots) {
+        final d = v.equipWeapon(t, slot);
+        for (var i = 1; i < lvl; i++) {
+          d.upgrade();
+        }
+      }
+    }
+    _levelGuns(v);
+  }
+
+  /// `PROMO_GUN_LEVEL=n`: every gun brought up to level n (a boss take
+  /// that should see the boss fall within the minute).
+  void _levelGuns(Vessel v) {
+    const n = int.fromEnvironment('PROMO_GUN_LEVEL');
+    if (n <= 0) return;
+    for (final d in v.devices) {
+      if (d.slot == WeaponSlot.generator) continue;
+      while (d.level < n && d.level < Device.maxLevel) {
+        d.upgrade();
+      }
+    }
+  }
+
   int _uid = 0;
 
   void _fitMods(Vessel v, Map<RackKind, List<String>> plan) {
@@ -242,6 +316,10 @@ class PromoDirector {
 
   /// Before a step is simulated: steer both ships.
   void beforeStep() {
+    if (uiScene) {
+      if (game.state != GameState.playing || _mortal) return;
+      _t += step;
+    }
     _fly(game.vessel, 0);
     final v2 = game.vessel2;
     if (v2 != null) _fly(v2, 1);
@@ -269,7 +347,7 @@ class PromoDirector {
   /// After one fixed step was simulated: film every second one, and decide
   /// whether the skin changes before the next.
   void afterStep() {
-    if (finished) return;
+    if (finished || uiScene) return;
     _step++;
     _t += step;
     if (_step.isOdd) return; // 60 Hz world, 30 fps film
@@ -288,7 +366,7 @@ class PromoDirector {
         final alive = _bossAlive;
         if (alive) _bossSeen = true;
         if (_bossSeen && !alive) _afterBoss += step * 2;
-        if (_afterBoss > 2.5) {
+        if (_afterBoss > 2.5 && game.finales == 0) {
           await _finish();
           return;
         }

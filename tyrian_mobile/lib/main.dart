@@ -174,6 +174,8 @@ void main() async {
     if (PromoDirector.requested) {
       await windowManager.setTitleBarStyle(TitleBarStyle.hidden);
       await windowManager.setSize(const Size(1280, 720));
+      // A fixed spot, so a `ui` take can record the screen region.
+      await windowManager.setPosition(const Offset(40, 40));
     }
     if (!windowed &&
         !PromoDirector.requested &&
@@ -347,7 +349,12 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         _game.previewBoss();
       }
       // PROMO=<scenario>: film promo footage with mid-run skin cuts and quit.
-      if (PromoDirector.requested) {
+      if (PromoDirector.requested && PromoDirector.scenario == 'ui') {
+        // Screen-recorded menus: the app runs as usual, the director only
+        // flies the ship in flight (see PromoDirector.uiScene).
+        _game.promo = PromoDirector(_game);
+        await _game.promo!.start();
+      } else if (PromoDirector.requested) {
         if (!_runInProgress) _game.resetForNewGame();
         _runInProgress = true;
         final boss = PromoDirector.scenario.contains('boss');

@@ -1,9 +1,11 @@
 import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
+import 'package:flutter_driver/driver_extension.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:tyrian_mobile/game/game_config.dart' as config;
+import 'package:tyrian_mobile/game/promo_director.dart';
 import 'package:tyrian_mobile/main.dart' as app;
 import 'package:tyrian_mobile/services/save_service.dart';
 import 'package:tyrian_mobile/services/skin_registry.dart';
@@ -70,6 +72,18 @@ Future<void> _seed() async {
 }
 
 Future<void> main() async {
+  // `PROMO=ui` takes are driven by test_driver/promo_ui_test.dart.
+  if (PromoDirector.scenario == 'ui') {
+    enableFlutterDriverExtension(handler: (msg) async {
+      switch (msg) {
+        case 'kill':
+          PromoDirector.current?.kill();
+        case 'revive':
+          PromoDirector.current?.revive();
+      }
+      return 'ok';
+    });
+  }
   WidgetsFlutterBinding.ensureInitialized();
   await _seed();
   app.showFpsOverlay = false;
