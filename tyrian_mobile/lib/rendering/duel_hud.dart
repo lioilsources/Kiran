@@ -34,7 +34,11 @@ class DuelHud extends Component with HasGameReference<TyrianGame> {
   void update(double dt) {
     _pulse += dt;
     final d = game.duel;
-    if (d.wantsHint && _hint == null && game.state == GameState.playing) {
+    // Promo footage films the duel without the controls card.
+    if (d.wantsHint &&
+        _hint == null &&
+        game.state == GameState.playing &&
+        game.promo == null) {
       final l = L10n.current;
       // What the player holds, not what is plugged in (Prompts/36 §3.7).
       _hint = LastInput.pad

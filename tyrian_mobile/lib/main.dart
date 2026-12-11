@@ -16,6 +16,7 @@ import 'game/platform_config.dart' as platform;
 import 'game/tyrian_game.dart';
 import 'ui/arena_panel.dart';
 import 'game/capture_director.dart';
+import 'game/promo_director.dart';
 import 'systems/sigils/sigil_catalog.dart';
 import 'ui/grimoire.dart';
 import 'input/pad_scheme.dart';
@@ -169,7 +170,14 @@ void main() async {
     if (CaptureDirector.requested) {
       await windowManager.setSize(const Size(900, 900));
     }
-    if (!windowed && (prefs.getBool('fullscreen') ?? true)) {
+    // Promo films 16:9: 1280×720 logical, rendered at 1.5× to 1920×1080.
+    if (PromoDirector.requested) {
+      await windowManager.setTitleBarStyle(TitleBarStyle.hidden);
+      await windowManager.setSize(const Size(1280, 720));
+    }
+    if (!windowed &&
+        !PromoDirector.requested &&
+        (prefs.getBool('fullscreen') ?? true)) {
       await windowManager.setFullScreen(true);
     }
   } else {
@@ -338,6 +346,26 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         _game.startGame();
         _game.previewBoss();
       }
+      // PROMO=<scenario>: film promo footage with mid-run skin cuts and quit.
+      if (PromoDirector.requested) {
+        if (!_runInProgress) _game.resetForNewGame();
+        _runInProgress = true;
+        final boss = PromoDirector.scenario.contains('boss');
+        _game.currentSectorIndex = Sector.firstIndexForLevel(
+            int.tryParse(const String.fromEnvironment('PROMO_LEVEL')) ??
+                (boss ? 10 : 7));
+        await AssetLibrary.instance
+            .loadZoneBackgrounds(_game.zoneForIndex(_game.currentSectorIndex));
+        if (!mounted) return;
+        setState(() {
+          _screen = _ScreenState.game;
+          _showComCenter = false;
+        });
+        _game.startGame();
+        if (boss) _game.previewBoss();
+        _game.promo = PromoDirector(_game);
+        await _game.promo!.start();
+      }
       // LESSON_CAPTURE=<sigil>: film it for the tutorial videos and quit.
       final kind = SigilCatalog.byId(CaptureDirector.sigilId)?.kind;
       if (kind != null) {
@@ -504,7 +532,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     }
     // A film runs off the wall clock and nobody is playing it: another
     // window taking focus must not pause it halfway through a take.
-    if (_game.capture != null || const bool.fromEnvironment('FRAME_STEP')) return;
+    if (_game.capture != null ||
+        _game.promo != null ||
+        const bool.fromEnvironment('FRAME_STEP')) {
+      return;
+    }
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.inactive) {
       // Keys and buttons held as the window lost focus never report their

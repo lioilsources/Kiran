@@ -1,0 +1,351 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import '../entities/vessel.dart';
+import '../input/pad_scheme.dart';
+import '../rendering/bg_zones.dart';
+import '../services/asset_library.dart';
+import '../systems/dev_type.dart';
+import '../systems/mods/mod_rack.dart';
+import '../systems/mods/mod_spec.dart';
+import '../services/skin_registry.dart';
+import '../services/sound_service.dart';
+import '../systems/tutor.dart';
+import 'game_config.dart' as config;
+import 'tyrian_game.dart';
+
+/// Films promo footage off real time (`--dart-define=PROMO=<scenario>`):
+/// the game advances one fixed 1/60 s step, every second step is rendered to
+/// PNG (30 fps on disk), and the next step waits until the file is written.
+///
+/// What makes it a promo rather than a lesson: the skin changes mid-run.
+/// A skin swap is a full stall in the live game (atlas decode); here the
+/// world simply holds still until the new atlas is in, so the film cuts
+/// from one skin to the next on the very same moment of play.
+///
+/// The ship flies itself (a smooth weave, always firing, never dies). In the
+/// `*coop*` scenarios a second ship joins locally — the same Vessel the co-op
+/// host creates for a client, steered here instead of by the network.
+///
+/// Scenarios: `skins` (a dense mid-game sector), `zones` (per skin, the
+/// backgrounds of zone 0..6 in turn), `boss` (straight to the
+/// first boss's doors), `coop-boss` (the same, two ships). Dart-defines:
+/// `PROMO_DIR` output root (default: temp, inside the sandbox container),
+/// `PROMO_SWITCH` seconds per skin, `PROMO_SECONDS` length cap,
+/// `PROMO_SKINS` comma list of skin ids, `PROMO_LEVEL` starting level.
+class PromoDirector {
+  PromoDirector(this.game);
+
+  static const String scenario = String.fromEnvironment('PROMO');
+  static bool get requested => scenario.isNotEmpty;
+
+  /// Output frames are rendered at this multiple of the window's logical
+  /// size, so a 1280×720 window films 1920×1080.
+  static const double renderScale = 1.5;
+
+  static const double step = 1 / 60;
+
+  final TyrianGame game;
+
+  bool busy = false;
+  bool finished = false;
+
+  bool get coop => scenario.contains('coop');
+
+  /// `PROMO_KIT=true`: both ships carry mods (3.x only — 2.x has none), and
+  /// the wingman flies a different gun set from the leader.
+  static const bool kit = bool.fromEnvironment('PROMO_KIT');
+  bool get bossScene => scenario.contains('boss');
+
+  /// `zones`: each skin walks its parallax art from zone 0 to the last, the
+  /// background thickening level by level while the fight goes on.
+  bool get zoneScene => scenario.contains('zones');
+  int _zone = 0;
+
+  late final Directory _root;
+  late final List<String> _skins;
+  late final double _switchEvery;
+  late final double _maxSeconds;
+
+  int _step = 0;
+  int _frame = 0;
+  double _t = 0;
+  double _sinceSwitch = 0;
+  int _skinIdx = 0;
+  bool _bossSeen = false;
+  double _afterBoss = 0;
+  final List<Map<String, dynamic>> _cuts = [];
+  final List<Map<String, dynamic>> _sfx = [];
+
+  Future<void> start() async {
+    const base = String.fromEnvironment('PROMO_DIR');
+    _root = Directory(base.isNotEmpty
+        ? base
+        : '${Directory.systemTemp.path}/kirian_promo/$scenario')
+      ..createSync(recursive: true);
+    _switchEvery =
+        double.tryParse(const String.fromEnvironment('PROMO_SWITCH')) ?? 1.0;
+    _maxSeconds =
+        double.tryParse(const String.fromEnvironment('PROMO_SECONDS')) ?? 40;
+    const wanted = String.fromEnvironment('PROMO_SKINS');
+    _skins = wanted.isNotEmpty
+        ? wanted.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList()
+        : [for (final s in kSkins) s.id];
+    // ignore: avoid_print
+    print('[PROMO] $scenario → ${_root.path} (${_skins.length} skins, '
+        'switch ${_switchEvery}s, cap ${_maxSeconds}s)');
+    // A clean frame: no coaching lines, no sigil pad on the right.
+    Tutor.silent = true;
+    game.clearMessagesForPromo();
+    PadSettings.scheme = PadScheme.classic;
+    SoundService.onPlay = (e) => _sfx.add({'f': _frame, 's': e.name});
+    busy = true;
+    try {
+      if (coop) await _addWingman();
+      if (kit) {
+        _fitMods(game.vessel, const {
+          RackKind.front: ['triple', 'rate_plus'],
+          RackKind.side: ['crossfire'],
+          RackKind.gen: ['reactor'],
+          RackKind.hull: ['satellite'],
+        });
+      }
+      await _setSkin(0);
+      _report();
+    } finally {
+      busy = false;
+    }
+    // Step the world ourselves instead of on the display's vsync: an
+    // occluded window, another Space or a sleeping display stops Flutter's
+    // frames, and a take that waits on them stalls for good.
+    game.pauseEngine();
+    unawaited(_drive());
+  }
+
+  Future<void> _drive() async {
+    while (!finished) {
+      // The boss fell and the sector closed (or the run ended): the take is
+      // over — the game would sit in the ComCenter and film nothing more.
+      if (!busy && game.state != GameState.playing) {
+        await _finish();
+        return;
+      }
+      if (busy) {
+        await Future<void>.delayed(const Duration(milliseconds: 1));
+        continue;
+      }
+      game.update(step);
+      await Future<void>.delayed(Duration.zero);
+    }
+  }
+
+  Future<void> _addWingman() async {
+    if (game.vessel2 != null) return;
+    final v2 = Vessel(playerIndex: 1)..pilotName = 'WINGMAN';
+    await v2.init();
+    game.world.add(v2);
+    game.vessel2 = v2;
+    game.cloneVesselStatsForPromo(game.vessel, v2);
+    // Its own guns: a Vulcan up front and Small Lasers on the wings, at the
+    // leader's level, so the two ships read apart on screen.
+    final lvl = game.vessel.devices
+        .where((d) => d.slot == WeaponSlot.frontGun)
+        .map((d) => d.level)
+        .fold<int>(1, (a, b) => b > a ? b : a);
+    for (final (t, slot) in const [
+      (DevType.vulcanCannon, WeaponSlot.frontGun),
+      (DevType.smallLaser, WeaponSlot.leftGun),
+      (DevType.smallLaser, WeaponSlot.rightGun),
+    ]) {
+      final d = v2.equipWeapon(t, slot);
+      for (var i = 1; i < lvl; i++) {
+        d.upgrade();
+      }
+    }
+    v2.genMax = game.vessel.genMax;
+    v2.genPower = game.vessel.genPower;
+    v2.genValue = v2.genMax;
+    if (kit) {
+      _fitMods(v2, const {
+        RackKind.front: ['chain', 'double'],
+        RackKind.side: ['rearguard'],
+        RackKind.gen: ['coil_plus'],
+        RackKind.hull: ['nova'],
+      });
+    }
+    v2.visible = true;
+    v2.resetPosition();
+  }
+
+  int _uid = 0;
+
+  void _fitMods(Vessel v, Map<RackKind, List<String>> plan) {
+    plan.forEach((rack, ids) {
+      for (final id in ids) {
+        final why = v.fitMod(ModInstance('promo${_uid++}', id), rack);
+        // ignore: avoid_print
+        if (why != null) print('[PROMO] mod $id refused: ${why.name}');
+      }
+    });
+  }
+
+  void _report() {
+    for (final v in [game.vessel, if (game.vessel2 != null) game.vessel2!]) {
+      // ignore: avoid_print
+      print('[PROMO] P${v.playerIndex + 1} guns='
+          '${v.devices.map((d) => '${d.name}:${d.level}:${d.slot.name}').join(',')} '
+          'gen=${v.genValue.toStringAsFixed(0)}/${v.genMax.toStringAsFixed(0)} '
+          '+${v.genPower.toStringAsFixed(2)} '
+          'shots=${v.devices.fold<int>(0, (a, d) => a + d.projectiles.length)} '
+          'fire=${v.fire} visible=${v.visible}');
+    }
+  }
+
+  Future<void> _setSkin(int i) async {
+    _skinIdx = i % _skins.length;
+    final id = _skins[_skinIdx];
+    if (AssetLibrary.instance.skinId != id) {
+      await AssetLibrary.instance.loadSkin(id);
+    }
+    if (zoneScene) {
+      await _setZone(0);
+      return;
+    }
+    _cuts.add({'frame': _frame, 't': _t, 'skin': id, 'name': _nameOf(id)});
+    // ignore: avoid_print
+    print('[PROMO] frame $_frame skin $id');
+  }
+
+  Future<void> _setZone(int z) async {
+    _zone = z;
+    await AssetLibrary.instance.loadZoneBackgrounds(z);
+    // Levels 1..7 carry zones 0..6 (BgZones.forLevel), untinted.
+    game.parallaxBg.setLevel(z + 1);
+    final id = _skins[_skinIdx];
+    _cuts.add({
+      'frame': _frame,
+      't': _t,
+      'skin': id,
+      'name': _nameOf(id),
+      'zone': z,
+      'level': z + 1,
+    });
+    // ignore: avoid_print
+    print('[PROMO] frame $_frame skin $id zone $z');
+  }
+
+  String _nameOf(String id) =>
+      kSkins.firstWhere((s) => s.id == id, orElse: () => kSkins.last).name;
+
+  /// Before a step is simulated: steer both ships.
+  void beforeStep() {
+    _fly(game.vessel, 0);
+    final v2 = game.vessel2;
+    if (v2 != null) _fly(v2, 1);
+  }
+
+  void _fly(Vessel v, int who) {
+    final t = _t + who * 1.7;
+    final w = config.gameWidth.toDouble();
+    final h = config.gameHeight.toDouble();
+    final side = coop ? (who == 0 ? -0.18 : 0.18) : 0.0;
+    final x = w * (0.5 + side) +
+        w * (coop ? 0.16 : 0.28) * math.sin(t * 0.85) +
+        w * 0.06 * math.sin(t * 2.3);
+    final y = h * 0.74 + h * 0.07 * math.sin(t * 1.25 + who);
+    v.adjustPosition(x, y);
+    v.fire = true;
+    v.visible = true;
+    v.hp = v.hpMax;
+    v.shield = v.shieldMax;
+  }
+
+  bool get _bossAlive => game.activeFleets.any(
+      (f) => f.bossSpec != null && f.hostiles.any((h) => h.hp > 0));
+
+  /// After one fixed step was simulated: film every second one, and decide
+  /// whether the skin changes before the next.
+  void afterStep() {
+    if (finished) return;
+    _step++;
+    _t += step;
+    if (_step.isOdd) return; // 60 Hz world, 30 fps film
+    busy = true;
+    _shootAndAdvance();
+  }
+
+  Future<void> _shootAndAdvance() async {
+    try {
+      await _shoot('${_root.path}/frame_${_frame.toString().padLeft(5, '0')}.png');
+      _frame++;
+      if (_frame % 60 == 0) _report();
+      _sinceSwitch += step * 2;
+
+      if (bossScene) {
+        final alive = _bossAlive;
+        if (alive) _bossSeen = true;
+        if (_bossSeen && !alive) _afterBoss += step * 2;
+        if (_afterBoss > 2.5) {
+          await _finish();
+          return;
+        }
+      }
+      if (_t >= _maxSeconds) {
+        await _finish();
+        return;
+      }
+
+      // In a boss scene the skins hold still until the boss is on screen.
+      final switching = !bossScene || _bossSeen;
+      if (switching && _sinceSwitch >= _switchEvery) {
+        _sinceSwitch = 0;
+        if (zoneScene && _zone < BgZones.count - 1) {
+          await _setZone(_zone + 1);
+        } else if (zoneScene && _skinIdx == _skins.length - 1) {
+          await _finish();
+          return;
+        } else {
+          await _setSkin(_skinIdx + 1);
+        }
+      }
+    } finally {
+      busy = false;
+    }
+  }
+
+  Future<void> _shoot(String path) async {
+    final w = game.canvasSize.x, h = game.canvasSize.y;
+    final rec = ui.PictureRecorder();
+    final canvas = ui.Canvas(rec)..scale(renderScale);
+    game.render(canvas);
+    final img = await rec
+        .endRecording()
+        .toImage((w * renderScale).round(), (h * renderScale).round());
+    final png = await img.toByteData(format: ui.ImageByteFormat.png);
+    img.dispose();
+    if (png != null) await File(path).writeAsBytes(png.buffer.asUint8List());
+  }
+
+  Future<void> _finish() async {
+    if (finished) return;
+    finished = true;
+    await File('${_root.path}/events.json').writeAsString(
+        const JsonEncoder.withIndent(' ').convert({
+      'scenario': scenario,
+      'fps': 30,
+      'frames': _frame,
+      'width': (game.canvasSize.x * renderScale).round(),
+      'height': (game.canvasSize.y * renderScale).round(),
+      // Desktop films the field turned on its side (camera rotation).
+      'orientation': 'landscape',
+      'cuts': _cuts,
+      'sfx': _sfx,
+    }));
+    // ignore: avoid_print
+    print('[PROMO] done: $_frame frames, ${_cuts.length} cuts');
+    exit(0);
+  }
+}
