@@ -39,37 +39,11 @@ review with a launch campaign puts an unpredictable Apple queue on the
 critical path. 14 skins is not a weak hand. Ship v3 afterwards as a second
 beat with its own, smaller post.
 
-## Provenance — the part that needs a real decision
+## Provenance
 
-The original VB6 game is a friend's work, written recently, with his
-permission and a 50/50 revenue split. He also wrote it while incarcerated,
-which is the actual reason the stack is a decade out of date.
-
-That last fact is a strong story hook and it is also **his** private
-information. Agreeing to the port is not agreeing to have his incarceration
-posted to a permanently-indexed forum where the comments will absolutely ask
-which prison and what for. It can follow him into parole hearings, job
-applications and everything after.
-
-So: **ask him specifically about this**, separately from the port agreement,
-and let him say no without friction. Three levels, pick after that
-conversation:
-
-- **A — omit (default, used in the posts below).** "A friend wrote the
-  original in VB6." No explanation of the stack. Costs you a good hook,
-  costs him nothing.
-- **B — vague.** "He wrote it somewhere with no internet and a decade-old
-  toolchain, which is why it's VB6." True, gives the stack a reason,
-  identifies nothing. Best value if he is uneasy about specifics.
-- **C — explicit.** Only with his clear yes. If used, say it once, plainly,
-  and do not make it the headline — a title that leads with prison gets the
-  game read as a novelty act instead of a game.
-
-Practical, separate from publishing: **check how he can actually receive
-money** before revenue starts flowing. Incarceration commonly complicates
-bank accounts, and some facilities restrict earning outside income. Sort the
-mechanics of the 50/50 split now, in writing, rather than after the first
-payout lands.
+The original VB6 game is a friend's work, ported with his permission. In posts:
+"A friend wrote the original in VB6." Nothing more about him; questions about
+the author get the same one sentence.
 
 ## Posting order
 
@@ -257,7 +231,5 @@ gated: every sector, weapon, mode, co-op and leaderboard is in the free game,
 the skins change nothing but how it looks, and there are no ads, no
 subscription, no energy and no consumables. Say it once and move on.
 
-**"Who actually wrote this?"** See the provenance section. Whatever level you
-agreed with him — A, B or C — write the sentence out in advance and use that
-sentence. Improvising this one in a comment box is how a private detail gets
-published by accident.
+**"Who actually wrote this?"** One sentence, from the provenance section: "A
+friend wrote the original in VB6."
