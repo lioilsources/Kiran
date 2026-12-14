@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:io';
 import 'package:flutter/services.dart';
 
@@ -25,7 +26,7 @@ class GamepadInput {
 
   /// Poll native API for current controller states.
   Future<void> poll() async {
-    if (!Platform.isMacOS && !Platform.isWindows && !Platform.isLinux) return;
+    if (kIsWeb || (!Platform.isMacOS && !Platform.isWindows && !Platform.isLinux)) return;
     try {
       final result = await _channel.invokeMethod<List<dynamic>>('poll');
       if (result == null) {

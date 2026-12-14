@@ -1008,5 +1008,13 @@
   "hintStreamKeys": "Press E: two or three streams. Q steps back",
   "@hintStreamKeys": {
     "description": "Sigil hint for keyboard: E raises OVERSTREAM to two or three streams, Q lowers it"
-  }
+  },
+  "webDemoEndTitle": "LEVEL 1 CLEARED",
+  "@webDemoEndTitle": {"description": "Browser demo: title shown after the first level, where the demo ends"},
+  "webDemoEndBody": "That was the web demo. The full game, with every level, the campaign, the arena, co-op and all the skins, is in the app.",
+  "@webDemoEndBody": {"description": "Browser demo end: the rest of the game is in the store apps"},
+  "webDemoGetApp": "GET THE APP",
+  "@webDemoGetApp": {"description": "Browser demo end: button opening the store for the visitor's device"},
+  "webDemoReplay": "PLAY AGAIN",
+  "@webDemoReplay": {"description": "Browser demo end: button restarting the demo from the first sector"}
 }

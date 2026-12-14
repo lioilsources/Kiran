@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:io' show Platform;
 
 import 'package:games_services/games_services.dart';
@@ -36,7 +37,8 @@ class LeaderboardService {
   /// lumps macOS in with desktop, but macOS *has* Game Center — except in the
   /// Steam build, which is signed outside the App Store and has none.
   bool get supported =>
-      Platform.isIOS || (Platform.isMacOS && !steamBuild) || Platform.isAndroid;
+      !kIsWeb &&
+      (Platform.isIOS || (Platform.isMacOS && !steamBuild) || Platform.isAndroid);
 
   /// True only when a native leaderboard is actually usable — a supported
   /// platform with a signed-in player. UI keys its "Leaderboard" button off

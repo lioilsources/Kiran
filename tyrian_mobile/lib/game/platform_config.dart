@@ -1,9 +1,19 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:io';
 import 'dart:math' show pi;
 
-/// Platform detection — resolved once at startup.
+/// Platform detection — resolved once at startup. dart:io's [Platform] throws
+/// in a browser, so every check is guarded by [kIsWeb] first.
+const bool isWeb = kIsWeb;
+final bool isIOS = !kIsWeb && Platform.isIOS;
+final bool isAndroid = !kIsWeb && Platform.isAndroid;
+final bool isMacOS = !kIsWeb && Platform.isMacOS;
 final bool isDesktop =
-    Platform.isMacOS || Platform.isWindows || Platform.isLinux;
+    !kIsWeb && (Platform.isMacOS || Platform.isWindows || Platform.isLinux);
+
+/// For logs: `ios`, `macos`, …, or `web`.
+final String osName = kIsWeb ? 'web' : Platform.operatingSystem;
+final String osVersion = kIsWeb ? '' : Platform.operatingSystemVersion;
 
 /// Set by the Steam workflow (`--dart-define=STEAM_BUILD=true`). The Steam
 /// macOS build is signed with Developer ID, which cannot carry the Game Center
