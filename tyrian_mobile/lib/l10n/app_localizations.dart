@@ -2317,6 +2317,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Press E: two or three streams. Q steps back'**
   String get hintStreamKeys;
+
+  /// Browser demo: title shown after the first level, where the demo ends
+  ///
+  /// In en, this message translates to:
+  /// **'LEVEL 1 CLEARED'**
+  String get webDemoEndTitle;
+
+  /// Browser demo end: the rest of the game is in the store apps
+  ///
+  /// In en, this message translates to:
+  /// **'That was the web demo. The full game, with every level, the campaign, the arena, co-op and all the skins, is in the app.'**
+  String get webDemoEndBody;
+
+  /// Browser demo end: button opening the store for the visitor's device
+  ///
+  /// In en, this message translates to:
+  /// **'GET THE APP'**
+  String get webDemoGetApp;
+
+  /// Browser demo end: button restarting the demo from the first sector
+  ///
+  /// In en, this message translates to:
+  /// **'PLAY AGAIN'**
+  String get webDemoReplay;
 }
 
 class _AppLocalizationsDelegate

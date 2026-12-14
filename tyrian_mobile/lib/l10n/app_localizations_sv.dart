@@ -1310,4 +1310,17 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get hintStreamKeys =>
       'Tryck E: två eller tre strålar. Q backar ett steg';
+
+  @override
+  String get webDemoEndTitle => 'LEVEL 1 CLEARED';
+
+  @override
+  String get webDemoEndBody =>
+      'That was the web demo. The full game, with every level, the campaign, the arena, co-op and all the skins, is in the app.';
+
+  @override
+  String get webDemoGetApp => 'GET THE APP';
+
+  @override
+  String get webDemoReplay => 'PLAY AGAIN';
 }

@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../web/web_demo.dart';
 import 'set_ladder.dart';
 import 'skin_registry.dart';
 import 'telemetry_service.dart';
@@ -54,7 +55,7 @@ class SkinStoreService extends ChangeNotifier {
   /// Platforms where skins are actually gated behind IAP.
   bool get supported =>
       _supportedOverride ??
-      ((Platform.isIOS || Platform.isAndroid) && !testerUnlock);
+      (!kIsWeb && (Platform.isIOS || Platform.isAndroid) && !testerUnlock);
 
   /// Skin with a purchase flow currently in flight (spinner on its card).
   String? get pendingSkinId => _pendingSkinId;
@@ -66,6 +67,7 @@ class SkinStoreService extends ChangeNotifier {
   bool get ownsAllSkins => _bundles.isNotEmpty;
 
   bool isUnlocked(String skinId) {
+    if (webDemo) return skinId == webDemoSkin;
     if (!supported) return true;
     if (skinById(skinId)?.productId == null) return true;
     // Any step of the bundle unlocks every paid skin, including ones added
@@ -180,6 +182,11 @@ class SkinStoreService extends ChangeNotifier {
   }
 
   Future<void> buy(String skinId) async {
+    // The web demo sells nothing: a locked skin leads to the store app.
+    if (webDemo) {
+      openUrl(storeUrl);
+      return;
+    }
     if (!supported || isUnlocked(skinId) || _busy) return;
     final productId = skinById(skinId)?.productId;
     final details = productId == null ? null : _products[productId];

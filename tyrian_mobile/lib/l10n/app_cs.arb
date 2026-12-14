@@ -355,5 +355,9 @@
   "grimoireHintKeys": "Piš tvary na numerické klávesnici nebo na U I O / J K L / M , . Drž Shift pro ARMS, Ctrl pro WING, oba pro MEGA BLAST.",
   "hintHopKeys": "Ťukni na jednu klávesu numpadu: skočíš tím směrem",
   "hintLoopKeys": "Napiš na numpadu kruh: přeletíš přes střely",
-  "hintStreamKeys": "Stiskni E: dva nebo tři proudy. Q ubere"
+  "hintStreamKeys": "Stiskni E: dva nebo tři proudy. Q ubere",
+  "webDemoEndTitle": "ÚROVEŇ 1 HOTOVÁ",
+  "webDemoEndBody": "Tohle bylo webové demo. Celá hra se všemi úrovněmi, kampaní, arénou, co-opem a všemi skiny je v appce.",
+  "webDemoGetApp": "STÁHNOUT APPKU",
+  "webDemoReplay": "HRÁT ZNOVU"
 }

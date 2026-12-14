@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
@@ -298,7 +299,7 @@ class AchievementService {
   }
 
   Future<void> _submitAll() async {
-    final onApple = Platform.isIOS || Platform.isMacOS;
+    final onApple = !kIsWeb && (Platform.isIOS || Platform.isMacOS);
     for (final def in _defs) {
       final stat = _stats[def.statKey] ?? 0;
       if (stat <= 0) continue;

@@ -1,0 +1,87 @@
+# Browser demo (tyrian_mobile/lib/web/web_demo.dart) → GitHub Pages: docs/ stays at the root
+# (privacy.html, support.html, index.html linked from the store listings), the game under /play/.
+# Deploys only once Settings → Pages → Source is "GitHub Actions" (build_type "workflow"); while the
+# repo still serves docs/ from the branch (legacy), the deploy job is skipped and nothing changes.
+# The switch is the repo owner's decision, not this workflow's.
+name: Web
+
+on:
+  push:
+    branches: [main]
+    paths: ['tyrian_mobile/lib/**', 'tyrian_mobile/assets/**', 'tyrian_mobile/web/**', 'tyrian_mobile/shaders/**',
+            'tyrian_mobile/pubspec.*', 'tyrian_mobile/tool/web_demo_assets.sh', 'docs/**', '.github/workflows/web.yml']
+  pull_request:
+    paths: ['tyrian_mobile/lib/**', 'tyrian_mobile/web/**', 'tyrian_mobile/pubspec.*',
+            'tyrian_mobile/tool/web_demo_assets.sh', '.github/workflows/web.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Flutter web build (demo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.x'
+          channel: stable
+          cache: true
+      - name: Build
+        working-directory: tyrian_mobile
+        run: |
+          flutter pub get
+          flutter build web --release --base-href "/${{ github.event.repository.name }}/play/"
+          # Only the demo skin is playable on the web; the others keep just their preview.
+          tool/web_demo_assets.sh build/web
+      - name: Assemble site (docs/ at root, game under /play/)
+        run: |
+          mkdir -p _site
+          cp -R docs/. _site/
+          mkdir -p _site/play
+          cp -R tyrian_mobile/build/web/. _site/play/
+          # The legacy site serves these; the new one must too.
+          for f in index.html privacy.html support.html play/index.html play/main.dart.js; do
+            test -f "_site/$f" || { echo "missing $f"; exit 1; }
+          done
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  pages-mode:
+    name: Pages source is GitHub Actions?
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      build_type: ${{ steps.mode.outputs.build_type }}
+    steps:
+      - id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo unknown)
+          echo "Pages build_type: $t"
+          echo "build_type=$t" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    if: needs.pages-mode.outputs.build_type == 'workflow'
+    needs: [build, pages-mode]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}play/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

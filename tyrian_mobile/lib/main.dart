@@ -13,6 +13,8 @@ import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 import 'l10n/l10n.dart';
 
 import 'game/platform_config.dart' as platform;
+import 'web/web_demo.dart';
+import 'ui/web_demo_end.dart';
 import 'game/tyrian_game.dart';
 import 'ui/arena_panel.dart';
 import 'game/capture_director.dart';
@@ -173,7 +175,7 @@ void main() async {
       await windowManager.setFullScreen(true);
     }
   } else {
-    if (Platform.isIOS && _iosLacksOggDecoder()) {
+    if (platform.isIOS && _iosLacksOggDecoder()) {
       // Apple's CoreAudio only learned to open Ogg containers in iOS 18.4;
       // every asset here is Ogg Opus, so on older iOS all of them fail to
       // load and SoundService trips its failure breaker into total silence
@@ -193,8 +195,7 @@ void main() async {
             'FAILED (${e.runtimeType}: $e), falling back to native');
       }
     } else {
-      audioLog('${Platform.operatingSystem} '
-          '${Platform.operatingSystemVersion} — backend: native');
+      audioLog('${platform.osName} ${platform.osVersion} — backend: native');
     }
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
@@ -273,6 +274,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   // Auto-host state (active from ComCenter through gameplay)
   CoopHost? _autoHost;
+  bool _showWebDemoEnd = false;
   CoopDiscovery? _autoDiscovery;
   // Nearby (Multipeer) players who accepted the host's advertisement
   StreamSubscription<MultipeerEvent>? _nearbySub;
@@ -402,6 +404,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           if (result != null) _game.finishCampaignNode(result);
           _game.saveProgress();
           setState(() => _showCampaignResult = true);
+          return;
+        }
+        if (webDemo && _game.currentSectorIndex + 1 >= webDemoSectors) {
+          // The browser demo ends with the first level (lib/web/web_demo.dart).
+          setState(() => _showWebDemoEnd = true);
           return;
         }
         if (_game.coopRole != CoopRole.client) {
@@ -966,8 +973,9 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                   _game.refreshSprites();
                   _startAsAutoHost();
                 },
-                onCampaign: _startCampaign,
-                onArena: _game.sigilsAvailable ? _openArena : null),
+                onCampaign: webDemo ? null : _startCampaign,
+                onArena:
+                    !webDemo && _game.sigilsAvailable ? _openArena : null),
 
           // Game screen overlays
           if (_game.isLoaded && _screen == _ScreenState.game) ...[
@@ -1063,9 +1071,13 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               ComCenterScreen(
                 game: _game,
                 onStart: _onComCenterStart,
-                onJoin:
-                    _game.mode == GameMode.campaign ? null : _showJoinDialog,
-                onHost: _game.mode == GameMode.campaign ? null : _startHosting,
+                // No LAN in a browser: the web demo is single-player.
+                onJoin: webDemo || _game.mode == GameMode.campaign
+                    ? null
+                    : _showJoinDialog,
+                onHost: webDemo || _game.mode == GameMode.campaign
+                    ? null
+                    : _startHosting,
               ),
 
             // Campaign node map (between missions)
@@ -1096,6 +1108,17 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             // Client waiting overlay (P2)
             if (_clientWaiting)
               _buildWaitingOverlay(),
+
+            if (_showWebDemoEnd)
+              WebDemoEnd(onReplay: () {
+                // Back to the first sector with the loadout earned so far,
+                // through the ComCenter like any sector change.
+                setState(() => _showWebDemoEnd = false);
+                _game.currentSectorIndex = -1;
+                _game.advanceToNextSector();
+                _game.openComCenter();
+                _game.saveProgress();
+              }),
 
             // Game Over
             if (_game.state == GameState.gameOver)

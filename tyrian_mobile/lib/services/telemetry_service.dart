@@ -321,6 +321,7 @@ class TelemetryService {
   }
 
   static String _platform() {
+    if (kIsWeb) return 'web';
     for (final p in const ['ios', 'android', 'macos', 'windows', 'linux']) {
       if (Platform.operatingSystem == p) return p;
     }

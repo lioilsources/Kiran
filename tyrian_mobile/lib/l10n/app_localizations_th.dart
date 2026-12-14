@@ -1274,4 +1274,17 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get hintStreamKeys => 'กด E: สองหรือสามสาย Q ลดลง';
+
+  @override
+  String get webDemoEndTitle => 'LEVEL 1 CLEARED';
+
+  @override
+  String get webDemoEndBody =>
+      'That was the web demo. The full game, with every level, the campaign, the arena, co-op and all the skins, is in the app.';
+
+  @override
+  String get webDemoGetApp => 'GET THE APP';
+
+  @override
+  String get webDemoReplay => 'PLAY AGAIN';
 }
