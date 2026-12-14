@@ -70,7 +70,7 @@ dart run tool/pack_atlas.dart           # pack sprites → atlas.png + atlas.jso
 
 ## Constraints
 
-- **No web target** — `web/` folder does not exist; do not add it.
+- **Web = demo only** — `tyrian_mobile/web/` builds the browser demo (first level, `default` skin, store links; `lib/web/web_demo.dart`, deployed by `.github/workflows/web.yml` under `/play/`). Platform checks go through `kIsWeb`-safe helpers in `platform_config.dart`; never call `dart:io` `Platform` unguarded.
 - **VB6 parity — stats only (since v2.4.0)** — HP, damage, prices and per-level economy (±20%) still track the original VB6 values. Sector *composition* does not: waves are hand-authored in `lib/systems/sector_parts.dart`, three ~60s parts per level, with design rules enforced by `test/sector_parts_test.dart`.
 - **Difficulty**: `Challenge` (`lib/game/challenge.dart`) multiplies enemy HP, damage, cadence and score at four choke points. `normal` is 1.0 everywhere — that is where VB6 parity lives and what the parity tests build at. Do not add a fifth scaling site; route new enemy damage through `spawnEnemyProjectile`.
 - **Audio**: Use `just_audio` only — `flame_audio` was removed for cross-platform `.ogg` support.
