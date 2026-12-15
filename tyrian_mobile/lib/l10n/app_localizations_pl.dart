@@ -111,6 +111,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get difficulty => 'POZIOM TRUDNOŚCI';
 
   @override
+  String get language => 'JĘZYK';
+
+  @override
+  String get languageAuto => 'AUTOMATYCZNIE';
+
+  @override
   String get difficultyEasy => 'ŁATWY';
 
   @override

@@ -31,6 +31,8 @@
   "quitToDesktop": "ВЫЙТИ ИЗ ИГРЫ",
   "selectSkin": "ВЫБОР СКИНА",
   "difficulty": "СЛОЖНОСТЬ",
+  "language": "ЯЗЫК",
+  "languageAuto": "АВТО",
   "difficultyEasy": "ЛЕГКО",
   "difficultyNormal": "НОРМАЛЬНО",
   "difficultyHard": "СЛОЖНО",

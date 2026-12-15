@@ -111,6 +111,12 @@ class AppLocalizationsKn extends AppLocalizations {
   String get difficulty => 'ಕಠಿಣತೆ';
 
   @override
+  String get language => 'ಭಾಷೆ';
+
+  @override
+  String get languageAuto => 'ಸ್ವಯಂಚಾಲಿತ';
+
+  @override
   String get difficultyEasy => 'ಸುಲಭ';
 
   @override

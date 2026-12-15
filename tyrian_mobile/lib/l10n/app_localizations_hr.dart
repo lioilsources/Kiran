@@ -110,6 +110,12 @@ class AppLocalizationsHr extends AppLocalizations {
   String get difficulty => 'TEŽINA';
 
   @override
+  String get language => 'JEZIK';
+
+  @override
+  String get languageAuto => 'AUTOMATSKI';
+
+  @override
   String get difficultyEasy => 'LAKO';
 
   @override

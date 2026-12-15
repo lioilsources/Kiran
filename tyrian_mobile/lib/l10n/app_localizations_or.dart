@@ -111,6 +111,12 @@ class AppLocalizationsOr extends AppLocalizations {
   String get difficulty => 'କାଠିନ୍ୟ';
 
   @override
+  String get language => 'ଭାଷା';
+
+  @override
+  String get languageAuto => 'ସ୍ୱୟଂଚାଳିତ';
+
+  @override
   String get difficultyEasy => 'ସହଜ';
 
   @override

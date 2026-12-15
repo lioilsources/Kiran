@@ -111,6 +111,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get difficulty => 'MOEILIJKHEID';
 
   @override
+  String get language => 'TAAL';
+
+  @override
+  String get languageAuto => 'AUTOMATISCH';
+
+  @override
   String get difficultyEasy => 'MAKKELIJK';
 
   @override

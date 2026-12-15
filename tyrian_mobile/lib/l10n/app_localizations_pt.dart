@@ -112,6 +112,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get difficulty => 'DIFICULDADE';
 
   @override
+  String get language => 'IDIOMA';
+
+  @override
+  String get languageAuto => 'AUTOMÁTICO';
+
+  @override
   String get difficultyEasy => 'FÁCIL';
 
   @override
@@ -1437,6 +1443,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get difficulty => 'DIFICULDADE';
+
+  @override
+  String get language => 'IDIOMA';
+
+  @override
+  String get languageAuto => 'AUTOMÁTICO';
 
   @override
   String get difficultyEasy => 'FÁCIL';

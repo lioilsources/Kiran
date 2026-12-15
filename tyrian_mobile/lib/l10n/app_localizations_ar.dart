@@ -111,6 +111,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get difficulty => 'الصعوبة';
 
   @override
+  String get language => 'اللغة';
+
+  @override
+  String get languageAuto => 'تلقائي';
+
+  @override
   String get difficultyEasy => 'سهل';
 
   @override

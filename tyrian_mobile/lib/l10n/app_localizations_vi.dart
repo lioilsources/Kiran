@@ -111,6 +111,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get difficulty => 'ĐỘ KHÓ';
 
   @override
+  String get language => 'NGÔN NGỮ';
+
+  @override
+  String get languageAuto => 'TỰ ĐỘNG';
+
+  @override
   String get difficultyEasy => 'DỄ';
 
   @override

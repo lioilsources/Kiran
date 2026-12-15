@@ -31,6 +31,8 @@
   "quitToDesktop": "NAAR BUREAUBLAD",
   "selectSkin": "KIES SKIN",
   "difficulty": "MOEILIJKHEID",
+  "language": "TAAL",
+  "languageAuto": "AUTOMATISCH",
   "difficultyEasy": "MAKKELIJK",
   "difficultyNormal": "NORMAAL",
   "difficultyHard": "MOEILIJK",

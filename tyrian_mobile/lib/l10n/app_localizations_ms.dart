@@ -111,6 +111,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get difficulty => 'KESUKARAN';
 
   @override
+  String get language => 'BAHASA';
+
+  @override
+  String get languageAuto => 'AUTOMATIK';
+
+  @override
   String get difficultyEasy => 'MUDAH';
 
   @override

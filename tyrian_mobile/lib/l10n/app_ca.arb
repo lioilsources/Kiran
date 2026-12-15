@@ -31,6 +31,8 @@
   "quitToDesktop": "SURT A L'ESCRIPTORI",
   "selectSkin": "TRIA L'ASPECTE",
   "difficulty": "DIFICULTAT",
+  "language": "IDIOMA",
+  "languageAuto": "AUTOMÀTIC",
   "difficultyEasy": "FÀCIL",
   "difficultyNormal": "NORMAL",
   "difficultyHard": "DIFÍCIL",

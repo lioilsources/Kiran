@@ -111,6 +111,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get difficulty => 'СКЛАДНІСТЬ';
 
   @override
+  String get language => 'МОВА';
+
+  @override
+  String get languageAuto => 'АВТО';
+
+  @override
   String get difficultyEasy => 'ЛЕГКО';
 
   @override

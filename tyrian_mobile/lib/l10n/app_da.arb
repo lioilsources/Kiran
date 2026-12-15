@@ -31,6 +31,8 @@
   "quitToDesktop": "AFSLUT TIL SKRIVEBORD",
   "selectSkin": "VÆLG SKIN",
   "difficulty": "SVÆRHEDSGRAD",
+  "language": "SPROG",
+  "languageAuto": "AUTOMATISK",
   "difficultyEasy": "LET",
   "difficultyNormal": "NORMAL",
   "difficultyHard": "SVÆR",

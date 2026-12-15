@@ -111,6 +111,12 @@ class AppLocalizationsTa extends AppLocalizations {
   String get difficulty => 'கடினம்';
 
   @override
+  String get language => 'மொழி';
+
+  @override
+  String get languageAuto => 'தானியங்கு';
+
+  @override
   String get difficultyEasy => 'எளிது';
 
   @override

@@ -31,6 +31,8 @@
   "quitToDesktop": "デスクトップに戻る",
   "selectSkin": "スキン選択",
   "difficulty": "難易度",
+  "language": "言語",
+  "languageAuto": "自動",
   "difficultyEasy": "イージー",
   "difficultyNormal": "ノーマル",
   "difficultyHard": "ハード",
