@@ -111,6 +111,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get difficulty => 'VAIKEUSTASO';
 
   @override
+  String get language => 'KIELI';
+
+  @override
+  String get languageAuto => 'AUTOMAATTINEN';
+
+  @override
   String get difficultyEasy => 'HELPPO';
 
   @override

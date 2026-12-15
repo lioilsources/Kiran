@@ -31,6 +31,8 @@
   "quitToDesktop": "ออกสู่เดสก์ท็อป",
   "selectSkin": "เลือกสกิน",
   "difficulty": "ความยาก",
+  "language": "ภาษา",
+  "languageAuto": "อัตโนมัติ",
   "difficultyEasy": "ง่าย",
   "difficultyNormal": "ปกติ",
   "difficultyHard": "ยาก",

@@ -31,6 +31,8 @@
   "quitToDesktop": "الخروج إلى سطح المكتب",
   "selectSkin": "اختر المظهر",
   "difficulty": "الصعوبة",
+  "language": "اللغة",
+  "languageAuto": "تلقائي",
   "difficultyEasy": "سهل",
   "difficultyNormal": "عادي",
   "difficultyHard": "صعب",

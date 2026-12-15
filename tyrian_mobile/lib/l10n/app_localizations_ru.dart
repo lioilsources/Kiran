@@ -111,6 +111,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get difficulty => 'СЛОЖНОСТЬ';
 
   @override
+  String get language => 'ЯЗЫК';
+
+  @override
+  String get languageAuto => 'АВТО';
+
+  @override
   String get difficultyEasy => 'ЛЕГКО';
 
   @override

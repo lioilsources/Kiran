@@ -31,6 +31,8 @@
   "quitToDesktop": "SAIR PARA A ÁREA DE TRABALHO",
   "selectSkin": "ESCOLHA O VISUAL",
   "difficulty": "DIFICULDADE",
+  "language": "IDIOMA",
+  "languageAuto": "AUTOMÁTICO",
   "difficultyEasy": "FÁCIL",
   "difficultyNormal": "NORMAL",
   "difficultyHard": "DIFÍCIL",

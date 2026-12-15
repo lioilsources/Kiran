@@ -31,6 +31,8 @@
   "quitToDesktop": "KELUAR KE DESKTOP",
   "selectSkin": "PILIH KULIT",
   "difficulty": "KESUKARAN",
+  "language": "BAHASA",
+  "languageAuto": "AUTOMATIK",
   "difficultyEasy": "MUDAH",
   "difficultyNormal": "BIASA",
   "difficultyHard": "SUKAR",

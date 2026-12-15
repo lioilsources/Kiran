@@ -31,6 +31,8 @@
   "quitToDesktop": "IZHOD NA NAMIZJE",
   "selectSkin": "IZBERI VIDEZ",
   "difficulty": "TEŽAVNOST",
+  "language": "JEZIK",
+  "languageAuto": "SAMODEJNO",
   "difficultyEasy": "LAHKO",
   "difficultyNormal": "NORMALNO",
   "difficultyHard": "TEŽKO",

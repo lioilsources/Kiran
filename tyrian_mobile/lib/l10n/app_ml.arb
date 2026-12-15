@@ -31,6 +31,8 @@
   "quitToDesktop": "ഡെസ്ക്ടോപ്പിലേക്ക് പുറത്തുകടക്കൂ",
   "selectSkin": "സ്കിൻ തിരഞ്ഞെടുക്കൂ",
   "difficulty": "ബുദ്ധിമുട്ട്",
+  "language": "ഭാഷ",
+  "languageAuto": "സ്വയമേവ",
   "difficultyEasy": "എളുപ്പം",
   "difficultyNormal": "സാധാരണം",
   "difficultyHard": "കഠിനം",

@@ -111,6 +111,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get difficulty => 'কাঠিন্য';
 
   @override
+  String get language => 'ভাষা';
+
+  @override
+  String get languageAuto => 'স্বয়ংক্রিয়';
+
+  @override
   String get difficultyEasy => 'সহজ';
 
   @override

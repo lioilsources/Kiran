@@ -109,6 +109,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get difficulty => '難度';
 
   @override
+  String get language => '语言';
+
+  @override
+  String get languageAuto => '自动';
+
+  @override
   String get difficultyEasy => '簡單';
 
   @override
@@ -1379,6 +1385,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get difficulty => '難度';
+
+  @override
+  String get language => '語言';
+
+  @override
+  String get languageAuto => '自動';
 
   @override
   String get difficultyEasy => '簡單';

@@ -31,6 +31,8 @@
   "quitToDesktop": "IZLAZ NA RADNU POVRŠINU",
   "selectSkin": "ODABERI IZGLED",
   "difficulty": "TEŽINA",
+  "language": "JEZIK",
+  "languageAuto": "AUTOMATSKI",
   "difficultyEasy": "LAKO",
   "difficultyNormal": "NORMALNO",
   "difficultyHard": "TEŠKO",

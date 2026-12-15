@@ -111,6 +111,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get difficulty => 'ZORLUK';
 
   @override
+  String get language => 'DİL';
+
+  @override
+  String get languageAuto => 'OTOMATİK';
+
+  @override
   String get difficultyEasy => 'KOLAY';
 
   @override

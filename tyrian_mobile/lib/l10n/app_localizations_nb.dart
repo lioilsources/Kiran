@@ -111,6 +111,12 @@ class AppLocalizationsNb extends AppLocalizations {
   String get difficulty => 'VANSKELIGHETSGRAD';
 
   @override
+  String get language => 'SPRÅK';
+
+  @override
+  String get languageAuto => 'AUTOMATISK';
+
+  @override
   String get difficultyEasy => 'LETT';
 
   @override

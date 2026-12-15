@@ -111,6 +111,12 @@ class AppLocalizationsGu extends AppLocalizations {
   String get difficulty => 'મુશ્કેલી';
 
   @override
+  String get language => 'ભાષા';
+
+  @override
+  String get languageAuto => 'આપોઆપ';
+
+  @override
   String get difficultyEasy => 'સરળ';
 
   @override

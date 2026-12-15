@@ -111,6 +111,12 @@ class AppLocalizationsDa extends AppLocalizations {
   String get difficulty => 'SVÆRHEDSGRAD';
 
   @override
+  String get language => 'SPROG';
+
+  @override
+  String get languageAuto => 'AUTOMATISK';
+
+  @override
   String get difficultyEasy => 'LET';
 
   @override

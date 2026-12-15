@@ -31,6 +31,8 @@
   "quitToDesktop": "LOPETA TYÖPÖYDÄLLE",
   "selectSkin": "VALITSE ULKOASU",
   "difficulty": "VAIKEUSTASO",
+  "language": "KIELI",
+  "languageAuto": "AUTOMAATTINEN",
   "difficultyEasy": "HELPPO",
   "difficultyNormal": "NORMAALI",
   "difficultyHard": "VAIKEA",

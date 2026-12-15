@@ -31,6 +31,8 @@
   "quitToDesktop": "డెస్క్‌టాప్‌కు నిష్క్రమించు",
   "selectSkin": "స్కిన్ ఎంచుకో",
   "difficulty": "కష్టం",
+  "language": "భాష",
+  "languageAuto": "స్వయంచాలక",
   "difficultyEasy": "సులభం",
   "difficultyNormal": "సాధారణం",
   "difficultyHard": "కఠినం",

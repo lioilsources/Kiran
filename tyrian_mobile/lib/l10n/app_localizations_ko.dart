@@ -109,6 +109,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get difficulty => '난이도';
 
   @override
+  String get language => '언어';
+
+  @override
+  String get languageAuto => '자동';
+
+  @override
   String get difficultyEasy => '쉬움';
 
   @override

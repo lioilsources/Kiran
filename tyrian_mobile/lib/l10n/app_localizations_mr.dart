@@ -111,6 +111,12 @@ class AppLocalizationsMr extends AppLocalizations {
   String get difficulty => 'कठीणता';
 
   @override
+  String get language => 'भाषा';
+
+  @override
+  String get languageAuto => 'स्वयंचलित';
+
+  @override
   String get difficultyEasy => 'सोपे';
 
   @override

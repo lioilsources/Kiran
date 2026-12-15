@@ -11,6 +11,7 @@ import 'package:audio_session/audio_session.dart';
 import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 
 import 'l10n/l10n.dart';
+import 'l10n/language_choice.dart';
 
 import 'game/platform_config.dart' as platform;
 import 'web/web_demo.dart';
@@ -220,6 +221,7 @@ void main() async {
 
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
+  await LanguageChoice.load();
   runApp(const TyrianApp());
 }
 
@@ -228,21 +230,26 @@ class TyrianApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Kirian',
-      debugShowCheckedModeBanner: false,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      // Keep the context-free accessor (Flame world, data classes) on the
-      // locale the app resolved to.
-      builder: (context, child) {
-        L10n.current = AppLocalizations.of(context);
-        return child!;
-      },
-      theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: Colors.black,
+    // The in-game language choice (main menu) overrides the system locale.
+    return ValueListenableBuilder<Locale?>(
+      valueListenable: LanguageChoice.current,
+      builder: (context, locale, _) => MaterialApp(
+        title: 'Kirian',
+        debugShowCheckedModeBanner: false,
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        // Keep the context-free accessor (Flame world, data classes) on the
+        // locale the app resolved to.
+        builder: (context, child) {
+          L10n.current = AppLocalizations.of(context);
+          return child!;
+        },
+        theme: ThemeData.dark().copyWith(
+          scaffoldBackgroundColor: Colors.black,
+        ),
+        home: const GameScreen(),
       ),
-      home: const GameScreen(),
     );
   }
 }

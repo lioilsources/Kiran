@@ -111,6 +111,12 @@ class AppLocalizationsSk extends AppLocalizations {
   String get difficulty => 'OBTIAŽNOSŤ';
 
   @override
+  String get language => 'JAZYK';
+
+  @override
+  String get languageAuto => 'AUTOMATICKY';
+
+  @override
   String get difficultyEasy => 'ĽAHKÁ';
 
   @override
