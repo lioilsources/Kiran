@@ -111,6 +111,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get difficulty => 'OBTÍŽNOST';
 
   @override
+  String get language => 'JAZYK';
+
+  @override
+  String get languageAuto => 'AUTOMATICKY';
+
+  @override
   String get difficultyEasy => 'LEHKÁ';
 
   @override

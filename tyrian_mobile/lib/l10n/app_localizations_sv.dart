@@ -111,6 +111,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get difficulty => 'SVÅRIGHETSGRAD';
 
   @override
+  String get language => 'SPRÅK';
+
+  @override
+  String get languageAuto => 'AUTOMATISKT';
+
+  @override
   String get difficultyEasy => 'LÄTT';
 
   @override

@@ -111,6 +111,12 @@ class AppLocalizationsPa extends AppLocalizations {
   String get difficulty => 'ਮੁਸ਼ਕਲ';
 
   @override
+  String get language => 'ਭਾਸ਼ਾ';
+
+  @override
+  String get languageAuto => 'ਸਵੈਚਲਿਤ';
+
+  @override
   String get difficultyEasy => 'ਆਸਾਨ';
 
   @override

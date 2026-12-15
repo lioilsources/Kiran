@@ -111,6 +111,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get difficulty => 'مشکل';
 
   @override
+  String get language => 'زبان';
+
+  @override
+  String get languageAuto => 'خودکار';
+
+  @override
   String get difficultyEasy => 'آسان';
 
   @override

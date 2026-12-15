@@ -31,6 +31,8 @@
   "quitToDesktop": "ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ನಿರ್ಗಮಿಸಿ",
   "selectSkin": "ಸ್ಕಿನ್ ಆಯ್ಕೆಮಾಡಿ",
   "difficulty": "ಕಠಿಣತೆ",
+  "language": "ಭಾಷೆ",
+  "languageAuto": "ಸ್ವಯಂಚಾಲಿತ",
   "difficultyEasy": "ಸುಲಭ",
   "difficultyNormal": "ಸಾಮಾನ್ಯ",
   "difficultyHard": "ಕಠಿಣ",

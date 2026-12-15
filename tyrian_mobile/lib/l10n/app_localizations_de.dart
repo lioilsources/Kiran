@@ -112,6 +112,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get difficulty => 'SCHWIERIGKEIT';
 
   @override
+  String get language => 'SPRACHE';
+
+  @override
+  String get languageAuto => 'AUTOMATISCH';
+
+  @override
   String get difficultyEasy => 'LEICHT';
 
   @override

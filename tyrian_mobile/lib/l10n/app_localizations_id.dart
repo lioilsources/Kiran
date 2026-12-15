@@ -111,6 +111,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get difficulty => 'KESULITAN';
 
   @override
+  String get language => 'BAHASA';
+
+  @override
+  String get languageAuto => 'OTOMATIS';
+
+  @override
   String get difficultyEasy => 'MUDAH';
 
   @override

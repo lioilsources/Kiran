@@ -110,6 +110,12 @@ class AppLocalizationsHe extends AppLocalizations {
   String get difficulty => 'רמת קושי';
 
   @override
+  String get language => 'שפה';
+
+  @override
+  String get languageAuto => 'אוטומטי';
+
+  @override
   String get difficultyEasy => 'קל';
 
   @override

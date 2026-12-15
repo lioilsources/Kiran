@@ -111,6 +111,12 @@ class AppLocalizationsMl extends AppLocalizations {
   String get difficulty => 'ബുദ്ധിമുട്ട്';
 
   @override
+  String get language => 'ഭാഷ';
+
+  @override
+  String get languageAuto => 'സ്വയമേവ';
+
+  @override
   String get difficultyEasy => 'എളുപ്പം';
 
   @override

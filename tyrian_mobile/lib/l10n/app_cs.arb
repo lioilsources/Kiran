@@ -31,6 +31,8 @@
   "quitToDesktop": "UKONČIT NA PLOCHU",
   "selectSkin": "VYBER VZHLED",
   "difficulty": "OBTÍŽNOST",
+  "language": "JAZYK",
+  "languageAuto": "AUTOMATICKY",
   "difficultyEasy": "LEHKÁ",
   "difficultyNormal": "NORMÁLNÍ",
   "difficultyHard": "TĚŽKÁ",

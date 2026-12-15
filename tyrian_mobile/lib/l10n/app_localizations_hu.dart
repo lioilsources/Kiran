@@ -111,6 +111,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get difficulty => 'NEHÉZSÉG';
 
   @override
+  String get language => 'NYELV';
+
+  @override
+  String get languageAuto => 'AUTOMATIKUS';
+
+  @override
   String get difficultyEasy => 'KÖNNYŰ';
 
   @override

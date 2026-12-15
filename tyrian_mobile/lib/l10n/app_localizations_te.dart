@@ -111,6 +111,12 @@ class AppLocalizationsTe extends AppLocalizations {
   String get difficulty => 'కష్టం';
 
   @override
+  String get language => 'భాష';
+
+  @override
+  String get languageAuto => 'స్వయంచాలక';
+
+  @override
   String get difficultyEasy => 'సులభం';
 
   @override

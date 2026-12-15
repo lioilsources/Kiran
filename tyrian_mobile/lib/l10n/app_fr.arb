@@ -31,6 +31,8 @@
   "quitToDesktop": "QUITTER LE JEU",
   "selectSkin": "CHOISIR UNE APPARENCE",
   "difficulty": "DIFFICULTÉ",
+  "language": "LANGUE",
+  "languageAuto": "AUTO",
   "difficultyEasy": "FACILE",
   "difficultyNormal": "NORMAL",
   "difficultyHard": "DIFFICILE",

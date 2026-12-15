@@ -109,6 +109,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get difficulty => '難易度';
 
   @override
+  String get language => '言語';
+
+  @override
+  String get languageAuto => '自動';
+
+  @override
   String get difficultyEasy => 'イージー';
 
   @override

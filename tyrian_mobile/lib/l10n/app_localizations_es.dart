@@ -112,6 +112,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get difficulty => 'DIFICULTAD';
 
   @override
+  String get language => 'IDIOMA';
+
+  @override
+  String get languageAuto => 'AUTOMÁTICO';
+
+  @override
   String get difficultyEasy => 'FÁCIL';
 
   @override
