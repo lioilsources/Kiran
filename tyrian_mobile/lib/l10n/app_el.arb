@@ -31,6 +31,8 @@
   "quitToDesktop": "ΕΞΟΔΟΣ ΣΤΗΝ ΕΠΙΦΑΝΕΙΑ ΕΡΓΑΣΙΑΣ",
   "selectSkin": "ΕΠΙΛΟΓΗ ΕΜΦΑΝΙΣΗΣ",
   "difficulty": "ΔΥΣΚΟΛΙΑ",
+  "language": "ΓΛΩΣΣΑ",
+  "languageAuto": "ΑΥΤΟΜΑΤΑ",
   "difficultyEasy": "ΕΥΚΟΛΟ",
   "difficultyNormal": "ΚΑΝΟΝΙΚΟ",
   "difficultyHard": "ΔΥΣΚΟΛΟ",

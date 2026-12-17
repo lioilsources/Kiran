@@ -31,6 +31,8 @@
   "quitToDesktop": "IEȘIRE PE DESKTOP",
   "selectSkin": "ALEGE SKINUL",
   "difficulty": "DIFICULTATE",
+  "language": "LIMBĂ",
+  "languageAuto": "AUTOMAT",
   "difficultyEasy": "UȘOR",
   "difficultyNormal": "NORMAL",
   "difficultyHard": "GREU",

@@ -111,6 +111,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get difficulty => 'OBTÍŽNOST';
 
   @override
+  String get language => 'JAZYK';
+
+  @override
+  String get languageAuto => 'AUTOMATICKY';
+
+  @override
   String get difficultyEasy => 'LEHKÁ';
 
   @override
@@ -1298,4 +1304,17 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get hintStreamKeys => 'Stiskni E: dva nebo tři proudy. Q ubere';
+
+  @override
+  String get webDemoEndTitle => 'ÚROVEŇ 1 HOTOVÁ';
+
+  @override
+  String get webDemoEndBody =>
+      'Tohle bylo webové demo. Celá hra se všemi úrovněmi, kampaní, arénou, co-opem a všemi skiny je v appce.';
+
+  @override
+  String get webDemoGetApp => 'STÁHNOUT APPKU';
+
+  @override
+  String get webDemoReplay => 'HRÁT ZNOVU';
 }

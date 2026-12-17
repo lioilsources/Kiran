@@ -111,6 +111,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get difficulty => 'VAIKEUSTASO';
 
   @override
+  String get language => 'KIELI';
+
+  @override
+  String get languageAuto => 'AUTOMAATTINEN';
+
+  @override
   String get difficultyEasy => 'HELPPO';
 
   @override
@@ -1306,4 +1312,17 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hintStreamKeys => 'Paina E: kaksi tai kolme suihkua. Q vähentää';
+
+  @override
+  String get webDemoEndTitle => 'LEVEL 1 CLEARED';
+
+  @override
+  String get webDemoEndBody =>
+      'That was the web demo. The full game, with every level, the campaign, the arena, co-op and all the skins, is in the app.';
+
+  @override
+  String get webDemoGetApp => 'GET THE APP';
+
+  @override
+  String get webDemoReplay => 'PLAY AGAIN';
 }

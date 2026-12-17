@@ -119,8 +119,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -128,9 +127,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -367,6 +364,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'DIFFICULTY'**
   String get difficulty;
+
+  /// Main-menu stepper label for the in-game language choice.
+  ///
+  /// In en, this message translates to:
+  /// **'LANGUAGE'**
+  String get language;
+
+  /// Language stepper value: follow the system language.
+  ///
+  /// In en, this message translates to:
+  /// **'AUTO'**
+  String get languageAuto;
 
   /// No description provided for @difficultyEasy.
   ///
@@ -2317,6 +2326,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Press E: two or three streams. Q steps back'**
   String get hintStreamKeys;
+
+  /// Browser demo: title shown after the first level, where the demo ends
+  ///
+  /// In en, this message translates to:
+  /// **'LEVEL 1 CLEARED'**
+  String get webDemoEndTitle;
+
+  /// Browser demo end: the rest of the game is in the store apps
+  ///
+  /// In en, this message translates to:
+  /// **'That was the web demo. The full game, with every level, the campaign, the arena, co-op and all the skins, is in the app.'**
+  String get webDemoEndBody;
+
+  /// Browser demo end: button opening the store for the visitor's device
+  ///
+  /// In en, this message translates to:
+  /// **'GET THE APP'**
+  String get webDemoGetApp;
+
+  /// Browser demo end: button restarting the demo from the first sector
+  ///
+  /// In en, this message translates to:
+  /// **'PLAY AGAIN'**
+  String get webDemoReplay;
 }
 
 class _AppLocalizationsDelegate

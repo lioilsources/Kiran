@@ -31,6 +31,8 @@
   "quitToDesktop": "데스크톱으로 나가기",
   "selectSkin": "스킨 선택",
   "difficulty": "난이도",
+  "language": "언어",
+  "languageAuto": "자동",
   "difficultyEasy": "쉬움",
   "difficultyNormal": "보통",
   "difficultyHard": "어려움",

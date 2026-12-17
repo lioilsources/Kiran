@@ -31,6 +31,8 @@
   "quitToDesktop": "SALIR AL ESCRITORIO",
   "selectSkin": "ELIGE ASPECTO",
   "difficulty": "DIFICULTAD",
+  "language": "IDIOMA",
+  "languageAuto": "AUTOMÁTICO",
   "difficultyEasy": "FÁCIL",
   "difficultyNormal": "NORMAL",
   "difficultyHard": "DIFÍCIL",

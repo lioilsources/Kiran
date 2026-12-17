@@ -111,6 +111,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get difficulty => 'الصعوبة';
 
   @override
+  String get language => 'اللغة';
+
+  @override
+  String get languageAuto => 'تلقائي';
+
+  @override
   String get difficultyEasy => 'سهل';
 
   @override
@@ -1302,4 +1308,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hintStreamKeys => 'اضغط E: تياران أو ثلاثة. Q يُنقص';
+
+  @override
+  String get webDemoEndTitle => 'LEVEL 1 CLEARED';
+
+  @override
+  String get webDemoEndBody =>
+      'That was the web demo. The full game, with every level, the campaign, the arena, co-op and all the skins, is in the app.';
+
+  @override
+  String get webDemoGetApp => 'GET THE APP';
+
+  @override
+  String get webDemoReplay => 'PLAY AGAIN';
 }

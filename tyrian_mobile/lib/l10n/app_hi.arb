@@ -31,6 +31,8 @@
   "quitToDesktop": "डेस्कटॉप पर लौटें",
   "selectSkin": "स्किन चुनें",
   "difficulty": "कठिनाई",
+  "language": "भाषा",
+  "languageAuto": "स्वचालित",
   "difficultyEasy": "आसान",
   "difficultyNormal": "सामान्य",
   "difficultyHard": "कठिन",

@@ -31,6 +31,8 @@
   "quitToDesktop": "WYJDŹ DO PULPITU",
   "selectSkin": "WYBIERZ SKÓRKĘ",
   "difficulty": "POZIOM TRUDNOŚCI",
+  "language": "JĘZYK",
+  "languageAuto": "AUTOMATYCZNIE",
   "difficultyEasy": "ŁATWY",
   "difficultyNormal": "NORMALNY",
   "difficultyHard": "TRUDNY",

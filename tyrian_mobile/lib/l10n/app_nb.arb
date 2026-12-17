@@ -31,6 +31,8 @@
   "quitToDesktop": "AVSLUTT TIL SKRIVEBORDET",
   "selectSkin": "VELG SKIN",
   "difficulty": "VANSKELIGHETSGRAD",
+  "language": "SPRÅK",
+  "languageAuto": "AUTOMATISK",
   "difficultyEasy": "LETT",
   "difficultyNormal": "NORMAL",
   "difficultyHard": "VANSKELIG",

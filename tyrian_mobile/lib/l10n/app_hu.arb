@@ -31,6 +31,8 @@
   "quitToDesktop": "KILÉPÉS AZ ASZTALRA",
   "selectSkin": "VÁLASSZ SKINT",
   "difficulty": "NEHÉZSÉG",
+  "language": "NYELV",
+  "languageAuto": "AUTOMATIKUS",
   "difficultyEasy": "KÖNNYŰ",
   "difficultyNormal": "NORMÁL",
   "difficultyHard": "NEHÉZ",

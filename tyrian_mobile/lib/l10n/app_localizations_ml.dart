@@ -111,6 +111,12 @@ class AppLocalizationsMl extends AppLocalizations {
   String get difficulty => 'ബുദ്ധിമുട്ട്';
 
   @override
+  String get language => 'ഭാഷ';
+
+  @override
+  String get languageAuto => 'സ്വയമേവ';
+
+  @override
   String get difficultyEasy => 'എളുപ്പം';
 
   @override
@@ -1309,4 +1315,17 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get hintStreamKeys => 'E അമർത്തുക: രണ്ടോ മൂന്നോ ധാരകൾ. Q കുറയ്ക്കും';
+
+  @override
+  String get webDemoEndTitle => 'LEVEL 1 CLEARED';
+
+  @override
+  String get webDemoEndBody =>
+      'That was the web demo. The full game, with every level, the campaign, the arena, co-op and all the skins, is in the app.';
+
+  @override
+  String get webDemoGetApp => 'GET THE APP';
+
+  @override
+  String get webDemoReplay => 'PLAY AGAIN';
 }

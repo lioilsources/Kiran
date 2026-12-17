@@ -31,6 +31,8 @@
   "quitToDesktop": "ESCI AL DESKTOP",
   "selectSkin": "SCEGLI SKIN",
   "difficulty": "DIFFICOLTÀ",
+  "language": "LINGUA",
+  "languageAuto": "AUTOMATICA",
   "difficultyEasy": "FACILE",
   "difficultyNormal": "NORMALE",
   "difficultyHard": "DIFFICILE",

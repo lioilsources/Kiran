@@ -18,6 +18,7 @@ import '../game/platform_config.dart' as platform;
 import '../game/telemetry_probe.dart';
 import '../input/gamepad_input.dart';
 import '../l10n/l10n.dart';
+import '../l10n/language_choice.dart';
 
 /// Full-screen skin selection overlay (dark gradient, cyan accents).
 class SkinSelector extends StatefulWidget {
@@ -67,6 +68,7 @@ class _SkinSelectorState extends State<SkinSelector> {
   bool _prevDiscard = true;
 
   final FocusNode _focusNode = FocusNode();
+  final ScrollController _gridScroll = ScrollController();
   final Map<String, GlobalKey> _cardKeys = {
     for (final s in kSkins) s.id: GlobalKey(),
   };
@@ -106,6 +108,7 @@ class _SkinSelectorState extends State<SkinSelector> {
     SkinStoreService.instance.removeListener(_onStoreChanged);
     _pollTimer?.cancel();
     _focusNode.dispose();
+    _gridScroll.dispose();
     super.dispose();
   }
 
@@ -174,16 +177,18 @@ class _SkinSelectorState extends State<SkinSelector> {
   bool get _hasArena => widget.onArena != null;
 
   /// Pseudo focus indices for the entries under the grid: DIFFICULTY first,
-  /// then CAMPAIGN, then QUIT, each one past the last.
+  /// then LANGUAGE, CAMPAIGN, ARENA and QUIT, each one past the last.
   int get _challengeIndex => _skins.length;
-  int get _campaignIndex => _skins.length + 1;
-  int get _arenaIndex => _skins.length + 1 + (_hasCampaign ? 1 : 0);
+  int get _languageIndex => _skins.length + 1;
+  int get _campaignIndex => _skins.length + 2;
+  int get _arenaIndex => _skins.length + 2 + (_hasCampaign ? 1 : 0);
   int get _quitIndex =>
-      _skins.length + 1 + (_hasCampaign ? 1 : 0) + (_hasArena ? 1 : 0);
+      _skins.length + 2 + (_hasCampaign ? 1 : 0) + (_hasArena ? 1 : 0);
 
   /// The entries below the grid, top to bottom.
   List<int> get _footer => [
         _challengeIndex,
+        _languageIndex,
         if (_hasCampaign) _campaignIndex,
         if (_hasArena) _arenaIndex,
         if (_hasQuit) _quitIndex,
@@ -195,6 +200,13 @@ class _SkinSelectorState extends State<SkinSelector> {
   void _stepChallenge(int dir) {
     final c = dir < 0 ? Challenge.selected.previous : Challenge.selected.next;
     Challenge.select(c);
+    setState(() {});
+  }
+
+  /// LANGUAGE is a stepper like DIFFICULTY: AUTO, then every shipped locale.
+  /// The whole app rebuilds in the new language right away.
+  void _stepLanguage(int dir) {
+    LanguageChoice.step(dir);
     setState(() {});
   }
 
@@ -218,6 +230,8 @@ class _SkinSelectorState extends State<SkinSelector> {
   void _activateFocus() {
     if (_focusIndex == _challengeIndex) {
       _stepChallenge(1);
+    } else if (_focusIndex == _languageIndex) {
+      _stepLanguage(1);
     } else if (_hasQuit && _focusIndex == _quitIndex) {
       _quit();
     } else if (_hasCampaign && _focusIndex == _campaignIndex) {
@@ -242,6 +256,8 @@ class _SkinSelectorState extends State<SkinSelector> {
     if (fi >= 0) {
       if (dx != 0 && _focusIndex == _challengeIndex) {
         _stepChallenge(dx);
+      } else if (dx != 0 && _focusIndex == _languageIndex) {
+        _stepLanguage(dx);
       } else if (dy < 0) {
         setState(() => _focusIndex = fi == 0 ? count - 1 : footer[fi - 1]);
         if (fi == 0) _scrollToFocus();
@@ -274,12 +290,29 @@ class _SkinSelectorState extends State<SkinSelector> {
   void _scrollToFocus() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      if (_focusIndex >= _skins.length) return; // QUIT entry has no card
+      if (_focusIndex >= _skins.length) return; // footer entries have no card
       final ctx = _cardKeys[_skins[_focusIndex].id]?.currentContext;
-      if (ctx == null) return;
-      Scrollable.ensureVisible(ctx,
-          duration: const Duration(milliseconds: 150),
-          curve: Curves.easeOut);
+      if (ctx != null) {
+        Scrollable.ensureVisible(ctx,
+            alignment: 0.5,
+            duration: const Duration(milliseconds: 150),
+            curve: Curves.easeOut);
+        return;
+      }
+      // The grid builds lazily: a card far off screen has no context yet, so
+      // ensureVisible cannot find it and the cursor would leave the viewport
+      // (Steam review, Full Controller Support). Scroll by row geometry
+      // instead; once the card exists the next move refines it.
+      if (!_gridScroll.hasClients) return;
+      final pos = _gridScroll.position;
+      final cols = platform.isLandscape ? 4 : 2;
+      final rows = (_skins.length + cols - 1) ~/ cols;
+      final rowExtent = (pos.maxScrollExtent + pos.viewportDimension) / rows;
+      final row = _focusIndex ~/ cols;
+      final target = (row * rowExtent - (pos.viewportDimension - rowExtent) / 2)
+          .clamp(0.0, pos.maxScrollExtent);
+      _gridScroll.animateTo(target,
+          duration: const Duration(milliseconds: 150), curve: Curves.easeOut);
     });
   }
 
@@ -381,6 +414,7 @@ class _SkinSelectorState extends State<SkinSelector> {
                     : Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: GridView.count(
+                          controller: _gridScroll,
                           crossAxisCount: platform.isLandscape ? 4 : 2,
                           mainAxisSpacing: 12,
                           crossAxisSpacing: 12,
@@ -430,6 +464,51 @@ class _SkinSelectorState extends State<SkinSelector> {
                                     : Colors.cyanAccent.withAlpha(200)),
                             fontSize: 14,
                             letterSpacing: 4,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: InkWell(
+                  onTap: () => _stepLanguage(1),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 24, vertical: 8),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: _focusIndex == _languageIndex
+                            ? Colors.cyanAccent
+                            : Colors.cyanAccent.withAlpha(110),
+                        width: _focusIndex == _languageIndex ? 2 : 1,
+                      ),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          context.l10n.language,
+                          style: TextStyle(
+                            color: Colors.cyanAccent.withAlpha(140),
+                            fontSize: 11,
+                            letterSpacing: 3,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Text(
+                          '‹ ${_languageLabel(context)} ›',
+                          style: TextStyle(
+                            color: _focusIndex == _languageIndex
+                                ? Colors.cyanAccent
+                                : Colors.cyanAccent.withAlpha(200),
+                            fontSize: 14,
+                            letterSpacing: 2,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -549,6 +628,11 @@ class _SkinSelectorState extends State<SkinSelector> {
         ),
       ),
     );
+  }
+
+  String _languageLabel(BuildContext context) {
+    final l = LanguageChoice.current.value;
+    return l == null ? context.l10n.languageAuto : LanguageChoice.nativeName(l);
   }
 
   Widget _buildSkinCard(int index) {

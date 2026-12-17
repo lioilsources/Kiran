@@ -109,6 +109,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get difficulty => '난이도';
 
   @override
+  String get language => '언어';
+
+  @override
+  String get languageAuto => '자동';
+
+  @override
   String get difficultyEasy => '쉬움';
 
   @override
@@ -1265,4 +1271,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hintStreamKeys => 'E를 누르세요: 두세 줄기. Q로 줄입니다';
+
+  @override
+  String get webDemoEndTitle => 'LEVEL 1 CLEARED';
+
+  @override
+  String get webDemoEndBody =>
+      'That was the web demo. The full game, with every level, the campaign, the arena, co-op and all the skins, is in the app.';
+
+  @override
+  String get webDemoGetApp => 'GET THE APP';
+
+  @override
+  String get webDemoReplay => 'PLAY AGAIN';
 }

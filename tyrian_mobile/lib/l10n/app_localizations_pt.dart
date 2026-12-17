@@ -112,6 +112,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get difficulty => 'DIFICULDADE';
 
   @override
+  String get language => 'IDIOMA';
+
+  @override
+  String get languageAuto => 'AUTOMÁTICO';
+
+  @override
   String get difficultyEasy => 'FÁCIL';
 
   @override
@@ -1316,6 +1322,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hintStreamKeys => 'Aperte E: dois ou três fluxos. Q volta um';
+
+  @override
+  String get webDemoEndTitle => 'LEVEL 1 CLEARED';
+
+  @override
+  String get webDemoEndBody =>
+      'That was the web demo. The full game, with every level, the campaign, the arena, co-op and all the skins, is in the app.';
+
+  @override
+  String get webDemoGetApp => 'GET THE APP';
+
+  @override
+  String get webDemoReplay => 'PLAY AGAIN';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1424,6 +1443,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get difficulty => 'DIFICULDADE';
+
+  @override
+  String get language => 'IDIOMA';
+
+  @override
+  String get languageAuto => 'AUTOMÁTICO';
 
   @override
   String get difficultyEasy => 'FÁCIL';

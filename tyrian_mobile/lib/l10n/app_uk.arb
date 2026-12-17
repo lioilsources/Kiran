@@ -31,6 +31,8 @@
   "quitToDesktop": "ВИЙТИ НА РОБОЧИЙ СТІЛ",
   "selectSkin": "ВИБЕРІТЬ СКІН",
   "difficulty": "СКЛАДНІСТЬ",
+  "language": "МОВА",
+  "languageAuto": "АВТО",
   "difficultyEasy": "ЛЕГКО",
   "difficultyNormal": "НОРМАЛЬНО",
   "difficultyHard": "ВАЖКО",
