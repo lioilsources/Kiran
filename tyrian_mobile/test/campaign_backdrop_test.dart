@@ -84,7 +84,7 @@ void main() {
         MaterialApp(
           home: RepaintBoundary(
             key: key,
-            child: CampaignBackdrop(nodeIndex: node, locked: false),
+            child: CampaignBackdrop(nodeIndex: node),
           ),
         ),
       );
@@ -110,21 +110,5 @@ void main() {
     expect(await shot(9), isNot(first));
     await tester.pumpWidget(const SizedBox());
     expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('tapping a locked checkpoint previews it as silhouettes', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: CampaignBackdrop(nodeIndex: 0, locked: false)),
-    );
-    await tester.pumpWidget(
-      const MaterialApp(home: CampaignBackdrop(nodeIndex: 4, locked: true)),
-    );
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(tester.takeException(), isNull);
-    final b = tester.widget<CampaignBackdrop>(find.byType(CampaignBackdrop));
-    expect(b.locked, isTrue);
-    await tester.pumpWidget(const SizedBox());
   });
 }
