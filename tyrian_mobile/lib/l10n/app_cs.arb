@@ -248,6 +248,8 @@
   "padSchemeClassic": "PAD: KLASICKY",
   "padSouthpawOn": "LEVÁK: ZAP",
   "padSouthpawOff": "LEVÁK: VYP",
+  "orientationLandscape": "OBRAZOVKA: NA ŠÍŘKU",
+  "orientationPortrait": "OBRAZOVKA: NA VÝŠKU",
   "sigilDescHop": "Rychlý odskok tam, kam švihneš",
   "sigilDescSidestep": "Dlouhý úkrok napříč polem",
   "sigilDescStrike": "Výpad vpřed se třemi těžkými střelami a zpět",

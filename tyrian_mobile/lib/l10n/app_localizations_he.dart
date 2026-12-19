@@ -923,6 +923,12 @@ class AppLocalizationsHe extends AppLocalizations {
   String get padSouthpawOff => 'שמאלי: כבוי';
 
   @override
+  String get orientationLandscape => 'מסך: לרוחב';
+
+  @override
+  String get orientationPortrait => 'מסך: לאורך';
+
+  @override
   String get sigilDescHop => 'קפיצה מהירה לכיוון ההנפה';
 
   @override

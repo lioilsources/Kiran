@@ -70,7 +70,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
     super.initState();
     _theme = UiTheme.forSkin(AssetLibrary.instance.skinId);
     _focus = _state.currentNode.clamp(0, kCampaignNodes.length - 1);
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _pollTimer = Timer.periodic(
           const Duration(milliseconds: 16), (_) => _pollGamepad());
     }

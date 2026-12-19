@@ -248,6 +248,8 @@
   "padSchemeClassic": "PAD: CLASSICO",
   "padSouthpawOn": "MANCINO: SÌ",
   "padSouthpawOff": "MANCINO: NO",
+  "orientationLandscape": "SCHERMO: ORIZZONTALE",
+  "orientationPortrait": "SCHERMO: VERTICALE",
   "sigilDescHop": "Un balzo rapido nella direzione dello stick",
   "sigilDescSidestep": "Un lungo passo laterale attraverso il campo",
   "sigilDescStrike": "Affondo in avanti con tre colpi pesanti, poi indietro",

@@ -248,6 +248,8 @@
   "padSchemeClassic": "پیڈ: کلاسک",
   "padSouthpawOn": "بایاں ہاتھ: آن",
   "padSouthpawOff": "بایاں ہاتھ: آف",
+  "orientationLandscape": "اسکرین: افقی",
+  "orientationPortrait": "اسکرین: عمودی",
   "sigilDescHop": "جھٹکے کی سمت ایک تیز چھلانگ",
   "sigilDescSidestep": "میدان کے پار لمبا سائیڈ اسٹیپ",
   "sigilDescStrike": "تین بھاری گولیوں کے ساتھ آگے جھپٹ کر واپس",

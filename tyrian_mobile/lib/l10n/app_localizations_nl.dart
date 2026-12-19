@@ -923,6 +923,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get padSouthpawOff => 'LINKSHANDIG: UIT';
 
   @override
+  String get orientationLandscape => 'SCHERM: LIGGEND';
+
+  @override
+  String get orientationPortrait => 'SCHERM: STAAND';
+
+  @override
   String get sigilDescHop => 'Een snelle sprong in je veegrichting';
 
   @override

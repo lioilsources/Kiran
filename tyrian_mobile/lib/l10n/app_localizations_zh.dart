@@ -909,6 +909,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get padSouthpawOff => '左手模式：关';
 
   @override
+  String get orientationLandscape => '屏幕：横屏';
+
+  @override
+  String get orientationPortrait => '屏幕：竖屏';
+
+  @override
   String get sigilDescHop => '朝摇杆拨动方向快速小跳';
 
   @override
@@ -2185,6 +2191,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get padSouthpawOff => '左手模式：關';
+
+  @override
+  String get orientationLandscape => '螢幕：橫向';
+
+  @override
+  String get orientationPortrait => '螢幕：直向';
 
   @override
   String get sigilDescHop => '朝搖桿撥動方向快速小跳';

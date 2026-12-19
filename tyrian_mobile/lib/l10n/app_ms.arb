@@ -248,6 +248,8 @@
   "padSchemeClassic": "PAD: KLASIK",
   "padSouthpawOn": "KIDAL: HIDUP",
   "padSouthpawOff": "KIDAL: MATI",
+  "orientationLandscape": "SKRIN: LANDSKAP",
+  "orientationPortrait": "SKRIN: POTRET",
   "sigilDescHop": "Lompatan pantas ke arah jentikan",
   "sigilDescSidestep": "Langkah sisi panjang merentas medan",
   "sigilDescStrike": "Menerpa ke depan dengan tiga tembakan berat, lalu undur",

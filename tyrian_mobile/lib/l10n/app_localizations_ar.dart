@@ -939,6 +939,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get padSouthpawOff => 'أعسر: إيقاف';
 
   @override
+  String get orientationLandscape => 'الشاشة: أفقي';
+
+  @override
+  String get orientationPortrait => 'الشاشة: عمودي';
+
+  @override
   String get sigilDescHop => 'قفزة سريعة باتجاه التحريك';
 
   @override

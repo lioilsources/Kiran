@@ -248,6 +248,8 @@
   "padSchemeClassic": "KRMILNIK: KLASIČNO",
   "padSouthpawOn": "LEVIČAR: VKLOP",
   "padSouthpawOff": "LEVIČAR: IZKLOP",
+  "orientationLandscape": "ZASLON: LEŽEČE",
+  "orientationPortrait": "ZASLON: POKONČNO",
   "sigilDescHop": "Hiter skok v smeri zamaha",
   "sigilDescSidestep": "Dolg korak vstran čez polje",
   "sigilDescStrike": "Izpad naprej s tremi težkimi streli, nato nazaj",

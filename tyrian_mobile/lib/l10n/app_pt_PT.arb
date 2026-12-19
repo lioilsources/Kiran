@@ -248,6 +248,8 @@
   "padSchemeClassic": "COMANDO: CLÁSSICO",
   "padSouthpawOn": "CANHOTO: SIM",
   "padSouthpawOff": "CANHOTO: NÃO",
+  "orientationLandscape": "ECRÃ: HORIZONTAL",
+  "orientationPortrait": "ECRÃ: VERTICAL",
   "sigilDescHop": "Um salto rápido na direção do gesto",
   "sigilDescSidestep": "Um longo passo lateral pelo campo",
   "sigilDescStrike": "Investida com três tiros pesados e regresso",

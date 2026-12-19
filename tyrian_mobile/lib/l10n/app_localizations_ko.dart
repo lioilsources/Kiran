@@ -911,6 +911,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get padSouthpawOff => '왼손잡이: 끔';
 
   @override
+  String get orientationLandscape => '화면: 가로';
+
+  @override
+  String get orientationPortrait => '화면: 세로';
+
+  @override
   String get sigilDescHop => '튕긴 방향으로 빠르게 도약';
 
   @override

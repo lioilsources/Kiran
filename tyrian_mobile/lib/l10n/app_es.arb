@@ -248,6 +248,8 @@
   "padSchemeClassic": "MANDO: CLÁSICO",
   "padSouthpawOn": "ZURDO: SÍ",
   "padSouthpawOff": "ZURDO: NO",
+  "orientationLandscape": "PANTALLA: HORIZONTAL",
+  "orientationPortrait": "PANTALLA: VERTICAL",
   "sigilDescHop": "Un salto rápido hacia donde apuntes",
   "sigilDescSidestep": "Un largo paso lateral por el campo",
   "sigilDescStrike": "Embestida al frente con tres disparos pesados, y atrás",

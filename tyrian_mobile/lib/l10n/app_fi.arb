@@ -248,6 +248,8 @@
   "padSchemeClassic": "PAD: KLASSINEN",
   "padSouthpawOn": "VASENKÄTINEN: PÄÄLLÄ",
   "padSouthpawOff": "VASENKÄTINEN: POIS",
+  "orientationLandscape": "NÄYTTÖ: VAAKA",
+  "orientationPortrait": "NÄYTTÖ: PYSTY",
   "sigilDescHop": "Nopea hyppy pyyhkäisyn suuntaan",
   "sigilDescSidestep": "Pitkä sivuaskel kentän poikki",
   "sigilDescStrike": "Syöksy eteen kolmella raskaalla laukauksella ja takaisin",

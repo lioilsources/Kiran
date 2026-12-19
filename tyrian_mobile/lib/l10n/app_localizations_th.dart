@@ -915,6 +915,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get padSouthpawOff => 'ถนัดซ้าย: ปิด';
 
   @override
+  String get orientationLandscape => 'หน้าจอ: แนวนอน';
+
+  @override
+  String get orientationPortrait => 'หน้าจอ: แนวตั้ง';
+
+  @override
   String get sigilDescHop => 'กระโดดเร็วไปทางที่สะบัดสติ๊ก';
 
   @override

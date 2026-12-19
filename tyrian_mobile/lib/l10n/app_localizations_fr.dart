@@ -928,6 +928,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get padSouthpawOff => 'GAUCHER : NON';
 
   @override
+  String get orientationLandscape => 'ÉCRAN : PAYSAGE';
+
+  @override
+  String get orientationPortrait => 'ÉCRAN : PORTRAIT';
+
+  @override
   String get sigilDescHop => 'Un bond rapide dans le sens du stick';
 
   @override

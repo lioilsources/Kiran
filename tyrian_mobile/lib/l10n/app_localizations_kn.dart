@@ -922,6 +922,12 @@ class AppLocalizationsKn extends AppLocalizations {
   String get padSouthpawOff => 'ಎಡಗೈ: ಆಫ್';
 
   @override
+  String get orientationLandscape => 'ಪರದೆ: ಅಡ್ಡ';
+
+  @override
+  String get orientationPortrait => 'ಪರದೆ: ಲಂಬ';
+
+  @override
   String get sigilDescHop => 'ಫ್ಲಿಕ್ ದಿಕ್ಕಿನಲ್ಲಿ ವೇಗದ ಜಿಗಿತ';
 
   @override

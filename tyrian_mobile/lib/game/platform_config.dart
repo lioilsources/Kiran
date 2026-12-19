@@ -20,8 +20,19 @@ final String osVersion = kIsWeb ? '' : Platform.operatingSystemVersion;
 /// entitlement, so anything that needs an App Store identity stays off there.
 const bool steamBuild = bool.fromEnvironment('STEAM_BUILD');
 
-/// Desktop always runs landscape; mobile always portrait.
-final bool isLandscape = isDesktop;
+/// A phone or tablet (not the web build).
+final bool isMobile = isIOS || isAndroid;
+
+/// Reads game controllers: desktop, and phones and tablets — Backbone,
+/// Kishi and Bluetooth pads, through the same `com.tyrian/gamepad` channel.
+final bool padCapable = isDesktop || isMobile;
+
+/// Phones and tablets play landscape unless the player picks portrait in
+/// the main menu (OrientationSettings); set before the first frame.
+bool mobileLandscape = true;
+
+/// Desktop always runs landscape; mobile by [mobileLandscape].
+bool get isLandscape => isDesktop || (isMobile && mobileLandscape);
 
 /// Camera angle in landscape. The camera shows the portrait field turned a
 /// quarter counter-clockwise, so game UP (the way the ship flies) renders as

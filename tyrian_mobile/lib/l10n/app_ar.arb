@@ -248,6 +248,8 @@
   "padSchemeClassic": "اليد: كلاسيكي",
   "padSouthpawOn": "أعسر: تشغيل",
   "padSouthpawOff": "أعسر: إيقاف",
+  "orientationLandscape": "الشاشة: أفقي",
+  "orientationPortrait": "الشاشة: عمودي",
   "sigilDescHop": "قفزة سريعة باتجاه التحريك",
   "sigilDescSidestep": "خطوة جانبية طويلة عبر الساحة",
   "sigilDescStrike": "اندفاع بثلاث طلقات ثقيلة ثم عودة",

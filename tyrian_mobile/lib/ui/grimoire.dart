@@ -65,7 +65,7 @@ class _GrimoireOverlayState extends State<GrimoireOverlay> {
   @override
   void initState() {
     super.initState();
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _poll = Timer.periodic(const Duration(milliseconds: 16), (_) => _pollPad());
     }
   }

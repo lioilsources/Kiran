@@ -925,6 +925,12 @@ class AppLocalizationsHr extends AppLocalizations {
   String get padSouthpawOff => 'LJEVORUKI: ISKLJ.';
 
   @override
+  String get orientationLandscape => 'ZASLON: POLOŽENO';
+
+  @override
+  String get orientationPortrait => 'ZASLON: USPRAVNO';
+
+  @override
   String get sigilDescHop => 'Brzi skok u smjeru zamaha';
 
   @override

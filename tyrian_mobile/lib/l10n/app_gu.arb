@@ -248,6 +248,8 @@
   "padSchemeClassic": "પેડ: ક્લાસિક",
   "padSouthpawOn": "ડાબોડી: ચાલુ",
   "padSouthpawOff": "ડાબોડી: બંધ",
+  "orientationLandscape": "સ્ક્રીન: આડી",
+  "orientationPortrait": "સ્ક્રીન: ઊભી",
   "sigilDescHop": "ફ્લિકની દિશામાં ઝડપી કૂદકો",
   "sigilDescSidestep": "મેદાન પાર લાંબું બાજુ-પગલું",
   "sigilDescStrike": "ત્રણ ભારે શોટ સાથે આગળ ધસારો, પછી પાછા",

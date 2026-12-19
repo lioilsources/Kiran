@@ -926,6 +926,12 @@ class AppLocalizationsCa extends AppLocalizations {
   String get padSouthpawOff => 'ESQUERRÀ: NO';
 
   @override
+  String get orientationLandscape => 'PANTALLA: HORITZONTAL';
+
+  @override
+  String get orientationPortrait => 'PANTALLA: VERTICAL';
+
+  @override
   String get sigilDescHop => 'Un salt ràpid cap on llisques';
 
   @override

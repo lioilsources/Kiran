@@ -248,6 +248,8 @@
   "padSchemeClassic": "पैड: क्लासिक",
   "padSouthpawOn": "बाएँ हाथ वाला: चालू",
   "padSouthpawOff": "बाएँ हाथ वाला: बंद",
+  "orientationLandscape": "स्क्रीन: लैंडस्केप",
+  "orientationPortrait": "स्क्रीन: पोर्ट्रेट",
   "sigilDescHop": "फ्लिक की दिशा में तेज़ छलांग",
   "sigilDescSidestep": "मैदान के पार लंबा साइड-स्टेप",
   "sigilDescStrike": "तीन भारी शॉट के साथ आगे झपट्टा, फिर वापस",

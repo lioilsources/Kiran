@@ -248,6 +248,8 @@
   "padSchemeClassic": "പാഡ്: ക്ലാസിക്",
   "padSouthpawOn": "ഇടംകൈ: ഓൺ",
   "padSouthpawOff": "ഇടംകൈ: ഓഫ്",
+  "orientationLandscape": "സ്ക്രീൻ: തിരശ്ചീനം",
+  "orientationPortrait": "സ്ക്രീൻ: ലംബം",
   "sigilDescHop": "ഫ്ലിക്ക് ദിശയിൽ വേഗത്തിലൊരു ചാട്ടം",
   "sigilDescSidestep": "മൈതാനം കുറുകെ നീണ്ട വശച്ചുവട്",
   "sigilDescStrike": "മൂന്ന് ഭാരിച്ച വെടികളോടെ മുന്നോട്ട് കുതിച്ച്, തിരികെ",

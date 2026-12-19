@@ -248,6 +248,8 @@
   "padSchemeClassic": "TAY CẦM: CỔ ĐIỂN",
   "padSouthpawOn": "TAY TRÁI: BẬT",
   "padSouthpawOff": "TAY TRÁI: TẮT",
+  "orientationLandscape": "MÀN HÌNH: NGANG",
+  "orientationPortrait": "MÀN HÌNH: DỌC",
   "sigilDescHop": "Nhảy nhanh theo hướng gạt cần",
   "sigilDescSidestep": "Bước ngang dài băng qua chiến trường",
   "sigilDescStrike": "Lao lên với ba phát đạn nặng rồi lùi lại",

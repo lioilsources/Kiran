@@ -923,6 +923,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get padSouthpawOff => 'VÄNSTERHÄNT: AV';
 
   @override
+  String get orientationLandscape => 'SKÄRM: LIGGANDE';
+
+  @override
+  String get orientationPortrait => 'SKÄRM: STÅENDE';
+
+  @override
   String get sigilDescHop => 'Ett snabbt hopp åt det håll du snärtar';
 
   @override

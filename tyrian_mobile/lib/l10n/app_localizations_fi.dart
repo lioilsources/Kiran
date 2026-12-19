@@ -921,6 +921,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get padSouthpawOff => 'VASENKÄTINEN: POIS';
 
   @override
+  String get orientationLandscape => 'NÄYTTÖ: VAAKA';
+
+  @override
+  String get orientationPortrait => 'NÄYTTÖ: PYSTY';
+
+  @override
   String get sigilDescHop => 'Nopea hyppy pyyhkäisyn suuntaan';
 
   @override

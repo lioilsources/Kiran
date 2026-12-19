@@ -921,6 +921,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get padSouthpawOff => 'बाएँ हाथ वाला: बंद';
 
   @override
+  String get orientationLandscape => 'स्क्रीन: लैंडस्केप';
+
+  @override
+  String get orientationPortrait => 'स्क्रीन: पोर्ट्रेट';
+
+  @override
   String get sigilDescHop => 'फ्लिक की दिशा में तेज़ छलांग';
 
   @override

@@ -248,6 +248,8 @@
   "padSchemeClassic": "ГЕЙМПАД: КЛАСИКА",
   "padSouthpawOn": "ЛІВША: УВІМК.",
   "padSouthpawOff": "ЛІВША: ВИМК.",
+  "orientationLandscape": "ЕКРАН: АЛЬБОМНИЙ",
+  "orientationPortrait": "ЕКРАН: ПОРТРЕТНИЙ",
   "sigilDescHop": "Швидкий стрибок у бік ривка",
   "sigilDescSidestep": "Довгий крок убік через поле",
   "sigilDescStrike": "Випад уперед із трьома важкими пострілами й назад",

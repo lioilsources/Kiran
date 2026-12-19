@@ -248,6 +248,8 @@
   "padSchemeClassic": "MANETTE : CLASSIQUE",
   "padSouthpawOn": "GAUCHER : OUI",
   "padSouthpawOff": "GAUCHER : NON",
+  "orientationLandscape": "ÉCRAN : PAYSAGE",
+  "orientationPortrait": "ÉCRAN : PORTRAIT",
   "sigilDescHop": "Un bond rapide dans le sens du stick",
   "sigilDescSidestep": "Un long pas de côté à travers le terrain",
   "sigilDescStrike": "Fente en avant avec trois tirs lourds, puis retour",

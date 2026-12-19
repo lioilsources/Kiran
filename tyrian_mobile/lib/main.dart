@@ -48,6 +48,7 @@ import 'game/telemetry_probe.dart';
 import 'package:multipeer_coop/multipeer_coop.dart';
 
 import 'net/channel.dart';
+import 'services/orientation_settings.dart';
 import 'net/coop_host.dart';
 import 'net/coop_client.dart';
 import 'net/discovery.dart';
@@ -198,10 +199,8 @@ void main() async {
     } else {
       audioLog('${platform.osName} ${platform.osVersion} — backend: native');
     }
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
+    // Landscape by default, as on desktop; portrait from the main menu.
+    await OrientationSettings.init();
   }
   // One audio session for the whole game, configured and activated once.
   // Every AudioPlayer is built with handleAudioSessionActivation:false, so
@@ -1288,7 +1287,7 @@ class _GameOverOverlayState extends State<_GameOverOverlay> {
   @override
   void initState() {
     super.initState();
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _pollTimer = Timer.periodic(
         const Duration(milliseconds: 16),
         (_) => _pollGamepad(),
@@ -1471,6 +1470,17 @@ class _PauseMenuState extends State<_PauseMenu> {
           (TelemetryService.instance.enabled ? context.l10n.statsOn : context.l10n.statsOff,
               () => setState(() => TelemetryService.instance
                   .setEnabled(!TelemetryService.instance.enabled))),
+        // Phones and tablets: landscape (the default) or portrait, at once.
+        if (platform.isMobile)
+          (
+            platform.mobileLandscape
+                ? context.l10n.orientationLandscape
+                : context.l10n.orientationPortrait,
+            () => OrientationSettings.setLandscape(!platform.mobileLandscape)
+                .then((_) {
+              if (mounted) setState(() {});
+            }),
+          ),
         if (platform.isDesktop)
           (
             PadSettings.scheme == PadScheme.sigil
@@ -1506,7 +1516,7 @@ class _PauseMenuState extends State<_PauseMenu> {
   @override
   void initState() {
     super.initState();
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _pollTimer = Timer.periodic(
           const Duration(milliseconds: 16), (_) => _pollGamepad());
     }

@@ -933,6 +933,12 @@ class AppLocalizationsSl extends AppLocalizations {
   String get padSouthpawOff => 'LEVIČAR: IZKLOP';
 
   @override
+  String get orientationLandscape => 'ZASLON: LEŽEČE';
+
+  @override
+  String get orientationPortrait => 'ZASLON: POKONČNO';
+
+  @override
   String get sigilDescHop => 'Hiter skok v smeri zamaha';
 
   @override

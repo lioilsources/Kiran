@@ -911,6 +911,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get padSouthpawOff => '左利き: オフ';
 
   @override
+  String get orientationLandscape => '画面：横向き';
+
+  @override
+  String get orientationPortrait => '画面：縦向き';
+
+  @override
   String get sigilDescHop => '弾いた方向へ素早く跳ぶ';
 
   @override

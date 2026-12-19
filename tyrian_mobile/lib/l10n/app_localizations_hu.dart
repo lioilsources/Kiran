@@ -924,6 +924,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get padSouthpawOff => 'BALKEZES: KI';
 
   @override
+  String get orientationLandscape => 'KÉPERNYŐ: FEKVŐ';
+
+  @override
+  String get orientationPortrait => 'KÉPERNYŐ: ÁLLÓ';
+
+  @override
   String get sigilDescHop => 'Gyors szökkenés a pöccintés irányába';
 
   @override

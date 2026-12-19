@@ -916,6 +916,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get padSouthpawOff => 'KIDAL: MATI';
 
   @override
+  String get orientationLandscape => 'SKRIN: LANDSKAP';
+
+  @override
+  String get orientationPortrait => 'SKRIN: POTRET';
+
+  @override
   String get sigilDescHop => 'Lompatan pantas ke arah jentikan';
 
   @override

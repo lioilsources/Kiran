@@ -1683,20 +1683,26 @@ class TyrianGame extends FlameGame
   void touchSteer(Vector2 delta) {
     // Divide by camera zoom so a finger drag still moves the vessel 1:1 on screen
     // when the immersive camera is zoomed in (zoom is 1.0 otherwise → no-op).
-    final scale = config.gameWidth / size.x / camera.viewfinder.zoom;
+    // In landscape the field's width spans the screen's height and the
+    // camera is turned, so the drag turns with it.
+    final landscape = platform.isLandscape;
+    final scale = config.gameWidth /
+        (landscape ? size.y : size.x) /
+        camera.viewfinder.zoom;
+    final (dx, dy) = platform.screenToGame(delta.x, delta.y);
 
     if (coopRole == CoopRole.client) {
       // Client: compute target and send to host
-      _clientTargetX += delta.x * scale;
-      _clientTargetY += delta.y * scale;
+      _clientTargetX += dx * scale;
+      _clientTargetY += dy * scale;
       // Clamp to screen
       _clientTargetX = _clientTargetX.clamp(0, config.gameWidth);
       _clientTargetY = _clientTargetY.clamp(0, config.gameHeight);
       coopClient?.sendInput(_clientTargetX, _clientTargetY, _clientFire);
     } else {
       vessel.adjustPosition(
-        vessel.position.x + delta.x * scale,
-        vessel.position.y + delta.y * scale,
+        vessel.position.x + dx * scale,
+        vessel.position.y + dy * scale,
       );
     }
   }
@@ -1725,7 +1731,7 @@ class TyrianGame extends FlameGame
   /// (Prompts/36 §3.6): they move the same target the touch moves and send
   /// it the same way. Position and fire only, as ever.
   void _processClientInput(double dt) {
-    if (!platform.isDesktop) return;
+    if (!platform.padCapable) return;
     final gp = gamepadInput.primary;
     var dx = GamepadInput.deadzone(gp.leftStickX);
     var dy = GamepadInput.deadzone(gp.leftStickY);
@@ -1787,6 +1793,9 @@ class TyrianGame extends FlameGame
 
   /// The second set held from the keyboard or the mouse (classic scheme).
   bool _kbmAlternate = false;
+
+  /// The pad flew the ship last frame — its release hands the fire back.
+  bool _padFlew = false;
 
   /// Where the ship is flying under the mouse, while it has not caught up.
   Vector2? mouseReticle;
@@ -1890,7 +1899,7 @@ class TyrianGame extends FlameGame
 
   /// Poll the gamepad (~60Hz to avoid MethodChannel overhead).
   void _pollPad(double realDt) {
-    if (!platform.isDesktop) return;
+    if (!platform.padCapable) return;
     _gamepadPollTimer += realDt;
     if (_gamepadPollTimer >= 1 / 60) {
       _gamepadPollTimer = 0;
@@ -1900,7 +1909,10 @@ class TyrianGame extends FlameGame
 
   /// Process keyboard + gamepad input — called at the start of update().
   void _processDesktopInput(double dt) {
-    if (!platform.isDesktop) return;
+    // Phones and tablets too: a Backbone or Bluetooth pad flies the ship
+    // there exactly as on desktop. They have no mouse to read, and the
+    // touch's fire is left alone unless a pad or key just let go.
+    if (!platform.padCapable) return;
 
     final gpNow = gamepadInput.primary;
     _readMouse(dt,
@@ -1968,6 +1980,7 @@ class TyrianGame extends FlameGame
       _applyMovement(vessel, gpDx, gpDy, _kbSpeed, dt);
       vessel.fire = gp.fire;
       vessel.fireRateMult = gp.fireRate;
+      _padFlew = true;
     } else {
       vessel.fireRateMult = 1.0;
       // ── Keyboard, else the mouse ──
@@ -1978,7 +1991,11 @@ class TyrianGame extends FlameGame
       } else if (_mouseSteers) {
         _followMouse(dt, SteerFreedom.full);
       }
-      vessel.fire = keyboardInput.fire || _mouseFire;
+      final held = keyboardInput.fire || _mouseFire;
+      // On a phone the finger owns the fire: write it only while a key
+      // holds it or the frame the pad let go of it.
+      if (platform.isDesktop || held || _padFlew) vessel.fire = held;
+      _padFlew = false;
     }
 
     // ── Gamepad P2 (local co-op) ──

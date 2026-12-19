@@ -248,6 +248,8 @@
   "padSchemeClassic": "שלט: קלאסי",
   "padSouthpawOn": "שמאלי: פעיל",
   "padSouthpawOff": "שמאלי: כבוי",
+  "orientationLandscape": "מסך: לרוחב",
+  "orientationPortrait": "מסך: לאורך",
   "sigilDescHop": "קפיצה מהירה לכיוון ההנפה",
   "sigilDescSidestep": "צעד צד ארוך לרוחב השדה",
   "sigilDescStrike": "הסתערות עם שלוש יריות כבדות וחזרה",

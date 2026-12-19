@@ -926,6 +926,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get padSouthpawOff => 'MANCINO: NO';
 
   @override
+  String get orientationLandscape => 'SCHERMO: ORIZZONTALE';
+
+  @override
+  String get orientationPortrait => 'SCHERMO: VERTICALE';
+
+  @override
   String get sigilDescHop => 'Un balzo rapido nella direzione dello stick';
 
   @override

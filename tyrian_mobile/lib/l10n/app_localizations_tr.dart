@@ -917,6 +917,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get padSouthpawOff => 'SOLAK: KAPALI';
 
   @override
+  String get orientationLandscape => 'EKRAN: YATAY';
+
+  @override
+  String get orientationPortrait => 'EKRAN: DİKEY';
+
+  @override
   String get sigilDescHop => 'Analogu ittiğin yöne hızlı bir sıçrama';
 
   @override

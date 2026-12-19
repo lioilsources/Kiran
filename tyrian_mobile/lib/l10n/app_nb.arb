@@ -248,6 +248,8 @@
   "padSchemeClassic": "PAD: KLASSISK",
   "padSouthpawOn": "VENSTREHENDT: PÅ",
   "padSouthpawOff": "VENSTREHENDT: AV",
+  "orientationLandscape": "SKJERM: LIGGENDE",
+  "orientationPortrait": "SKJERM: STÅENDE",
   "sigilDescHop": "Et raskt hopp dit du sveiper",
   "sigilDescSidestep": "Et langt sidesteg over feltet",
   "sigilDescStrike": "Utfall fremover med tre tunge skudd, så tilbake",

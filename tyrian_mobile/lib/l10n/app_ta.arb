@@ -248,6 +248,8 @@
   "padSchemeClassic": "பேட்: கிளாசிக்",
   "padSouthpawOn": "இடக்கை: ஆன்",
   "padSouthpawOff": "இடக்கை: ஆஃப்",
+  "orientationLandscape": "திரை: கிடைமட்டம்",
+  "orientationPortrait": "திரை: செங்குத்து",
   "sigilDescHop": "சுண்டும் திசையில் விரைவுத் தாவல்",
   "sigilDescSidestep": "களம் முழுதும் நீண்ட பக்கவாட்டு நகர்வு",
   "sigilDescStrike": "மூன்று கனமான சுடுதலுடன் முன்பாய்ந்து திரும்பு",

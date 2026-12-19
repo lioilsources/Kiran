@@ -924,6 +924,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get padSouthpawOff => 'ZURDO: NO';
 
   @override
+  String get orientationLandscape => 'PANTALLA: HORIZONTAL';
+
+  @override
+  String get orientationPortrait => 'PANTALLA: VERTICAL';
+
+  @override
   String get sigilDescHop => 'Un salto rápido hacia donde apuntes';
 
   @override

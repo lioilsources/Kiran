@@ -248,6 +248,8 @@
   "padSchemeClassic": "CONTROLE: CLÁSSICO",
   "padSouthpawOn": "CANHOTO: SIM",
   "padSouthpawOff": "CANHOTO: NÃO",
+  "orientationLandscape": "TELA: PAISAGEM",
+  "orientationPortrait": "TELA: RETRATO",
   "sigilDescHop": "Um salto rápido na direção do analógico",
   "sigilDescSidestep": "Um longo passo lateral pelo campo",
   "sigilDescStrike": "Investida à frente com três tiros pesados, e volta",

@@ -915,6 +915,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get padSouthpawOff => 'TAY TRÁI: TẮT';
 
   @override
+  String get orientationLandscape => 'MÀN HÌNH: NGANG';
+
+  @override
+  String get orientationPortrait => 'MÀN HÌNH: DỌC';
+
+  @override
   String get sigilDescHop => 'Nhảy nhanh theo hướng gạt cần';
 
   @override

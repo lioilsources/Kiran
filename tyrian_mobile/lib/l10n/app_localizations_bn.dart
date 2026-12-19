@@ -920,6 +920,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get padSouthpawOff => 'বাঁহাতি: বন্ধ';
 
   @override
+  String get orientationLandscape => 'স্ক্রিন: আড়াআড়ি';
+
+  @override
+  String get orientationPortrait => 'স্ক্রিন: লম্বালম্বি';
+
+  @override
   String get sigilDescHop => 'ফ্লিকের দিকে দ্রুত লাফ';
 
   @override

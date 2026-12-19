@@ -248,6 +248,8 @@
   "padSchemeClassic": "手柄：经典",
   "padSouthpawOn": "左手模式：开",
   "padSouthpawOff": "左手模式：关",
+  "orientationLandscape": "屏幕：横屏",
+  "orientationPortrait": "屏幕：竖屏",
   "sigilDescHop": "朝摇杆拨动方向快速小跳",
   "sigilDescSidestep": "横穿战场的长距离侧移",
   "sigilDescStrike": "带三发重弹向前突进，再退回",

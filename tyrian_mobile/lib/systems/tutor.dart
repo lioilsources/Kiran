@@ -85,7 +85,8 @@ class Tutor {
   @visibleForTesting
   static bool? touchOverride;
 
-  bool get _touch => touchOverride ?? !platform.isDesktop;
+  bool get _touch =>
+      touchOverride ?? !(platform.isDesktop || LastInput.pad);
 
   // ── This round ──
   int _creditsAtStart = 0;
