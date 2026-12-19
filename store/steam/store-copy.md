@@ -30,10 +30,10 @@ Steam for the same reason it held on the App Store.
 ## Short description (limit 300)
 
 ```
-A vertical arcade shooter with a roguelike spine. Dying costs you the hull, never the progress: keep every weapon, credit and point, drop back to Sector 1 and push deeper. Twenty-four skins restyle the entire game — ships, enemies, backgrounds, interface, sound. All of them included.
+An arcade space shooter with permanent upgrades. Dying costs you the hull, never the progress: keep every weapon, credit and point, drop back to Sector 1 and push deeper. Twenty-four skins restyle the entire game: ships, enemies, backgrounds, interface, sound. All of them included.
 ```
 
-**281 chars.** This is the text under the capsule in search and on the page
+**282 chars.** This is the text under the capsule in search and on the page
 header, so it front-loads the hook and closes on the thing that separates this
 release from the mobile one — everything is in the price.
 
@@ -41,7 +41,7 @@ release from the mobile one — everything is in the price.
 
 ```
 [h2]Death is a setback, not an ending[/h2]
-Fly a lone gunship up an endless corridor of hostiles, one sixty-second sector at a time. Losing your vessel does not end the run. You keep every weapon, every credit, every point you earned, and drop back to Sector 1 to push deeper than last time. Progress is permanent. Only your hull resets.
+Fly a lone gunship through an endless corridor of hostiles, one sixty-second sector at a time. Losing your vessel does not end the run. You keep every weapon, every credit, every point you earned, and drop back to Sector 1 to push deeper than last time. Progress is permanent. Only your hull resets.
 
 [h2]Two ways to fly[/h2]
 [b]Endless run.[/b] Eighteen hand-authored sectors across six zones, each a tight sixty-second script with its own formations and rhythm. Past them a generator takes over and never stops, difficulty climbing without a ceiling, a boss waiting at every fifth level.
@@ -61,7 +61,7 @@ Every skin restyles the whole thing: ships, enemies, backgrounds, interface, sou
 Two players over the local network with automatic discovery. No accounts, no servers, no internet. One machine hosts, the other joins, and you fly the same sector together.
 
 [h2]Built to feel right[/h2]
-GPU shaders drive bloom, scanlines, vignette and chromatic aberration. Enemies shatter into physics-driven fragments cut from their own sprites. Play with a controller or the keyboard, windowed or fullscreen, on Windows, Linux or Steam Deck.
+GPU shaders drive bloom, scanlines, vignette and chromatic aberration. Enemies shatter into physics-driven fragments cut from their own sprites. On PC the action runs sideways across a landscape screen; there is no vertical (tate) mode. Play with a controller or the keyboard, windowed or fullscreen, on Windows, macOS, Linux or Steam Deck.
 
 [hr][/hr]
 Kirian is a remake of a game written by Tomáš Burian, rebuilt from the original source with his blessing.
@@ -72,12 +72,12 @@ Kirian is a remake of a game written by Tomáš Burian, rebuilt from the origina
 Steam takes up to 20 but weights the first ones hardest, so this is ordered,
 not alphabetical. Everything here is a thing the game demonstrably is — tags
 that oversell get reported by players and hurt the store algorithm more than
-the extra reach helps.
+the extra reach helps. Not *Roguelite*: a death keeps every
+upgrade, and r/shmups called the label out on launch day (2026-12-19).
 
 ```
 Shoot 'Em Up
 Bullet Hell
-Roguelite
 Arcade
 Action
 Top-Down Shooter
