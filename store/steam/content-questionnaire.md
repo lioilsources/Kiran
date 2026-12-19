@@ -30,7 +30,7 @@ The art and audio in Kirian were produced with generative AI tools in the develo
 
 The game itself contains no AI at runtime — nothing is generated while you play — and runs fully offline. When online, it sends only anonymous gameplay statistics (no account, name or identifier) to help balance the levels; they can be switched off in the pause menu.
 
-Kirian began as a port of a VB6 game by Tomáš Burian, rebuilt from his original source with his blessing. Much of the code was written with an AI coding assistant (Claude) under the developer's direction; the game design, level design, balance and playtesting are the developer's own work.
+Kirian began as a port of a VB6 game written by a friend of the developer, rebuilt from the original source with his blessing. Much of the code was written with an AI coding assistant (Claude) under the developer's direction; the game design, level design, balance and playtesting are the developer's own work.
 ```
 
 **Changed 2026-12-19:** the last paragraph used to say the code was the
