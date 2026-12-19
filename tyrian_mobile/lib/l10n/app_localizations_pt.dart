@@ -923,12 +923,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get padSouthpawOff => 'CANHOTO: NÃO';
 
   @override
-  String get orientationLandscape => 'TELA: PAISAGEM';
-
-  @override
-  String get orientationPortrait => 'TELA: RETRATO';
-
-  @override
   String get sigilDescHop => 'Um salto rápido na direção do analógico';
 
   @override
@@ -2262,12 +2256,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get padSouthpawOff => 'CANHOTO: NÃO';
-
-  @override
-  String get orientationLandscape => 'ECRÃ: HORIZONTAL';
-
-  @override
-  String get orientationPortrait => 'ECRÃ: VERTICAL';
 
   @override
   String get sigilDescHop => 'Um salto rápido na direção do gesto';

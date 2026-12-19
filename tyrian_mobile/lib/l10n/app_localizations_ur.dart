@@ -920,12 +920,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get padSouthpawOff => 'بایاں ہاتھ: آف';
 
   @override
-  String get orientationLandscape => 'اسکرین: افقی';
-
-  @override
-  String get orientationPortrait => 'اسکرین: عمودی';
-
-  @override
   String get sigilDescHop => 'جھٹکے کی سمت ایک تیز چھلانگ';
 
   @override

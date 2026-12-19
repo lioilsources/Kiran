@@ -248,8 +248,6 @@
   "padSchemeClassic": "PAD: CLASIC",
   "padSouthpawOn": "STÂNGACI: DA",
   "padSouthpawOff": "STÂNGACI: NU",
-  "orientationLandscape": "ECRAN: ORIZONTAL",
-  "orientationPortrait": "ECRAN: VERTICAL",
   "sigilDescHop": "Un salt rapid în direcția gestului",
   "sigilDescSidestep": "Un pas lateral lung peste câmp",
   "sigilDescStrike": "Atac înainte cu trei focuri grele, apoi înapoi",

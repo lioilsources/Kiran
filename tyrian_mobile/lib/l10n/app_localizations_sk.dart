@@ -932,12 +932,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get padSouthpawOff => 'ĽAVÁK: VYP';
 
   @override
-  String get orientationLandscape => 'OBRAZOVKA: NA ŠÍRKU';
-
-  @override
-  String get orientationPortrait => 'OBRAZOVKA: NA VÝŠKU';
-
-  @override
   String get sigilDescHop => 'Rýchly skok v smere švihu';
 
   @override

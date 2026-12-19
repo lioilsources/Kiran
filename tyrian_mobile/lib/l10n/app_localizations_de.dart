@@ -925,12 +925,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get padSouthpawOff => 'LINKSHÄNDER: AUS';
 
   @override
-  String get orientationLandscape => 'BILDSCHIRM: QUER';
-
-  @override
-  String get orientationPortrait => 'BILDSCHIRM: HOCH';
-
-  @override
   String get sigilDescHop => 'Ein schneller Satz in Stickrichtung';
 
   @override

@@ -931,12 +931,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get padSouthpawOff => 'ЛІВША: ВИМК.';
 
   @override
-  String get orientationLandscape => 'ЕКРАН: АЛЬБОМНИЙ';
-
-  @override
-  String get orientationPortrait => 'ЕКРАН: ПОРТРЕТНИЙ';
-
-  @override
   String get sigilDescHop => 'Швидкий стрибок у бік ривка';
 
   @override

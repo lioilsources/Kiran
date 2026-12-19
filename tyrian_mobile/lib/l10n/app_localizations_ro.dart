@@ -929,12 +929,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get padSouthpawOff => 'STÂNGACI: NU';
 
   @override
-  String get orientationLandscape => 'ECRAN: ORIZONTAL';
-
-  @override
-  String get orientationPortrait => 'ECRAN: VERTICAL';
-
-  @override
   String get sigilDescHop => 'Un salt rapid în direcția gestului';
 
   @override

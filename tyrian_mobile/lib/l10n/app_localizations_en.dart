@@ -920,12 +920,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get padSouthpawOff => 'LEFT-HANDED: OFF';
 
   @override
-  String get orientationLandscape => 'SCREEN: LANDSCAPE';
-
-  @override
-  String get orientationPortrait => 'SCREEN: PORTRAIT';
-
-  @override
   String get sigilDescHop => 'A quick hop the way you flick';
 
   @override

@@ -932,12 +932,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get padSouthpawOff => 'LEWORĘCZNY: WYŁ.';
 
   @override
-  String get orientationLandscape => 'EKRAN: POZIOMO';
-
-  @override
-  String get orientationPortrait => 'EKRAN: PIONOWO';
-
-  @override
   String get sigilDescHop => 'Szybki skok w kierunku machnięcia';
 
   @override

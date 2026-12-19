@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'dart:io';
 import 'dart:math' show pi;
 
@@ -21,18 +21,22 @@ final String osVersion = kIsWeb ? '' : Platform.operatingSystemVersion;
 const bool steamBuild = bool.fromEnvironment('STEAM_BUILD');
 
 /// A phone or tablet (not the web build).
-final bool isMobile = isIOS || isAndroid;
+bool get isMobile => mobileOverride ?? (isIOS || isAndroid);
+
+/// Lets a test on a desktop machine stand in for a phone.
+@visibleForTesting
+bool? mobileOverride;
 
 /// Reads game controllers: desktop, and phones and tablets — Backbone,
 /// Kishi and Bluetooth pads, through the same `com.tyrian/gamepad` channel.
-final bool padCapable = isDesktop || isMobile;
+bool get padCapable => isDesktop || isMobile;
 
-/// Phones and tablets play landscape unless the player picks portrait in
-/// the main menu (OrientationSettings); set before the first frame.
-bool mobileLandscape = true;
+/// Phones and tablets play portrait, and landscape while a controller is
+/// connected (PadOrientation).
+bool mobileLandscape = false;
 
 /// Desktop always runs landscape; mobile by [mobileLandscape].
-bool get isLandscape => isDesktop || (isMobile && mobileLandscape);
+bool get isLandscape => isMobile ? mobileLandscape : isDesktop;
 
 /// Camera angle in landscape. The camera shows the portrait field turned a
 /// quarter counter-clockwise, so game UP (the way the ship flies) renders as

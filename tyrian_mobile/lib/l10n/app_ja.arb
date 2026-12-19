@@ -248,8 +248,6 @@
   "padSchemeClassic": "パッド: クラシック",
   "padSouthpawOn": "左利き: オン",
   "padSouthpawOff": "左利き: オフ",
-  "orientationLandscape": "画面：横向き",
-  "orientationPortrait": "画面：縦向き",
   "sigilDescHop": "弾いた方向へ素早く跳ぶ",
   "sigilDescSidestep": "フィールドを横切る長い横移動",
   "sigilDescStrike": "重いショット3発で前へ突進し、戻る",

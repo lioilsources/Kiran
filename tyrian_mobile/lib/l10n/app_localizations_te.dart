@@ -924,12 +924,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get padSouthpawOff => 'ఎడమచేతి: ఆఫ్';
 
   @override
-  String get orientationLandscape => 'స్క్రీన్: అడ్డం';
-
-  @override
-  String get orientationPortrait => 'స్క్రీన్: నిలువు';
-
-  @override
   String get sigilDescHop => 'మీరు విసిరిన దిశలో వేగవంతమైన గెంతు';
 
   @override

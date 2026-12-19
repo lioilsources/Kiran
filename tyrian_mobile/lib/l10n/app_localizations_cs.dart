@@ -925,12 +925,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get padSouthpawOff => 'LEVÁK: VYP';
 
   @override
-  String get orientationLandscape => 'OBRAZOVKA: NA ŠÍŘKU';
-
-  @override
-  String get orientationPortrait => 'OBRAZOVKA: NA VÝŠKU';
-
-  @override
   String get sigilDescHop => 'Rychlý odskok tam, kam švihneš';
 
   @override

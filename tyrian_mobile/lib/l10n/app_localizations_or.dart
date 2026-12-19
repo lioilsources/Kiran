@@ -920,12 +920,6 @@ class AppLocalizationsOr extends AppLocalizations {
   String get padSouthpawOff => 'ବାମହାତି: ଅଫ';
 
   @override
-  String get orientationLandscape => 'ସ୍କ୍ରିନ୍: ଆଡ଼';
-
-  @override
-  String get orientationPortrait => 'ସ୍କ୍ରିନ୍: ଠିଆ';
-
-  @override
   String get sigilDescHop => 'ଫ୍ଲିକ ଦିଗରେ ଶୀଘ୍ର ଡେଇଁ';
 
   @override

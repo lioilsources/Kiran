@@ -919,12 +919,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get padSouthpawOff => 'ડાબોડી: બંધ';
 
   @override
-  String get orientationLandscape => 'સ્ક્રીન: આડી';
-
-  @override
-  String get orientationPortrait => 'સ્ક્રીન: ઊભી';
-
-  @override
   String get sigilDescHop => 'ફ્લિકની દિશામાં ઝડપી કૂદકો';
 
   @override

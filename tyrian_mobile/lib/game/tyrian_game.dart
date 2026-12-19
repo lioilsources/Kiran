@@ -1,5 +1,5 @@
 import 'dart:async' show unawaited;
-import 'dart:math' show cos, exp, min, pi, sqrt;
+import 'dart:math' show cos, exp, max, min, pi, sqrt;
 import 'dart:typed_data';
 import 'package:cute_kid_fonts/cute_kid_fonts.dart' show KidPalette;
 import 'package:flame/camera.dart';
@@ -20,6 +20,7 @@ import '../input/bindings.dart';
 import '../input/keyboard_input.dart';
 import '../input/mouse_input.dart';
 import '../input/gamepad_input.dart';
+import '../input/pad_orientation.dart';
 import '../input/pad_scheme.dart';
 import '../input/keyboard_sigils.dart';
 import '../input/duel_stick.dart';
@@ -772,6 +773,7 @@ class TyrianGame extends FlameGame
     AssetLibrary.instance.onSkinAssetsChanged = refreshSprites;
 
     isLoaded = true;
+    PadOrientation.onTurn = onPadTurn;
     onLoaded?.call();
   }
 
@@ -785,20 +787,32 @@ class TyrianGame extends FlameGame
   /// renders in the top-left corner, off-screen. Android reports a valid size
   /// immediately, hence iOS-only. We only overwrite `gameHeight` when the size
   /// is valid; [onGameResize] re-runs this once a real size arrives.
-  void _applyViewportLayout() {
+  ///
+  /// [keepField] turns the camera only: a sector in flight was laid out for
+  /// the field it started with.
+  void _applyViewportLayout({bool keepField = false}) {
     // The widget's size. FlameGame.size is the viewport's virtual size once
     // the first fixed viewport is set, so reading it here kept the first
     // window's aspect through every later resize.
     final size = canvasSize;
-    final valid = size.x > 0 && size.y > 0;
+    final valid = size.x > 0 && size.y > 0 && !keepField;
+    // A phone's field is the same either way up, and it is often measured
+    // before the window has finished turning: go by the long side.
+    final mobileHeight =
+        config.gameWidth * max(size.x, size.y) / min(size.x, size.y);
     if (platform.isLandscape) {
       // Desktop landscape: game height scales with screen WIDTH (fills after -90° rotation)
-      if (valid) config.gameHeight = config.gameWidth * (size.x / size.y);
+      if (valid) {
+        config.gameHeight = platform.isMobile
+            ? mobileHeight
+            : config.gameWidth * (size.x / size.y);
+      }
 
       camera.viewport = FixedResolutionViewport(
         resolution: Vector2(config.gameHeight, config.gameWidth), // landscape dims
       );
       camera.viewfinder.anchor = Anchor.center;
+      camera.viewfinder.zoom = 1;
       camera.viewfinder.position =
           Vector2(config.gameWidth / 2, config.gameHeight / 2);
       // Game UP → screen LEFT: the ship flies right to left.
@@ -806,7 +820,9 @@ class TyrianGame extends FlameGame
     } else {
       // Mobile portrait: width=600, height scaled to device aspect ratio
       if (valid) {
-        config.gameHeight = config.gameWidth * (size.y / size.x);
+        config.gameHeight = platform.isMobile
+            ? mobileHeight
+            : config.gameWidth * (size.y / size.x);
         if (config.gameHeight < config.gameWidth) {
           config.gameHeight = config.gameWidth;
         }
@@ -815,6 +831,7 @@ class TyrianGame extends FlameGame
       camera.viewport = FixedResolutionViewport(
         resolution: Vector2(config.gameWidth, config.gameHeight),
       );
+      camera.viewfinder.angle = 0;
       if (config.immersiveCameraEnabled) {
         // Immersive experiment: zoom in so only ~immersiveVisibleFraction of the
         // play field is visible; the field stays gameWidth wide (VB6 parity), the
@@ -882,6 +899,16 @@ class TyrianGame extends FlameGame
     if (state == GameState.playing || state == GameState.paused) return;
     _applyViewportLayout();
     if (!vessel.visible) vessel.resetPosition();
+  }
+
+  /// A controller came or went on a phone: turn the camera with the screen.
+  /// A flight stops in the pause menu, where the hands can settle.
+  void onPadTurn() {
+    if (!isLoaded) return;
+    if (state == GameState.playing) togglePause();
+    final inFlight = state == GameState.paused;
+    _applyViewportLayout(keepField: inFlight);
+    if (!inFlight && !vessel.visible) vessel.resetPosition();
   }
 
   /// Re-fetch sprites on all entities after a skin change.

@@ -922,12 +922,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get padSouthpawOff => 'VENSTREHÅNDET: FRA';
 
   @override
-  String get orientationLandscape => 'SKÆRM: LIGGENDE';
-
-  @override
-  String get orientationPortrait => 'SKÆRM: STÅENDE';
-
-  @override
   String get sigilDescHop => 'Et hurtigt hop i den retning, du svirper';
 
   @override

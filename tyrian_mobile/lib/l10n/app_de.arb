@@ -248,8 +248,6 @@
   "padSchemeClassic": "PAD: KLASSISCH",
   "padSouthpawOn": "LINKSHÄNDER: AN",
   "padSouthpawOff": "LINKSHÄNDER: AUS",
-  "orientationLandscape": "BILDSCHIRM: QUER",
-  "orientationPortrait": "BILDSCHIRM: HOCH",
   "sigilDescHop": "Ein schneller Satz in Stickrichtung",
   "sigilDescSidestep": "Ein langer Seitschritt quer übers Feld",
   "sigilDescStrike": "Vorstoß mit drei schweren Schüssen, dann zurück",

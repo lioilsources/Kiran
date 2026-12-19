@@ -248,8 +248,6 @@
   "padSchemeClassic": "PAD: KLASYCZNY",
   "padSouthpawOn": "LEWORĘCZNY: WŁ.",
   "padSouthpawOff": "LEWORĘCZNY: WYŁ.",
-  "orientationLandscape": "EKRAN: POZIOMO",
-  "orientationPortrait": "EKRAN: PIONOWO",
   "sigilDescHop": "Szybki skok w kierunku machnięcia",
   "sigilDescSidestep": "Długi unik w bok przez całe pole",
   "sigilDescStrike": "Wypad naprzód z trzema ciężkimi strzałami i powrót",

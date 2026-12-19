@@ -926,12 +926,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get padSouthpawOff => 'ഇടംകൈ: ഓഫ്';
 
   @override
-  String get orientationLandscape => 'സ്ക്രീൻ: തിരശ്ചീനം';
-
-  @override
-  String get orientationPortrait => 'സ്ക്രീൻ: ലംബം';
-
-  @override
   String get sigilDescHop => 'ഫ്ലിക്ക് ദിശയിൽ വേഗത്തിലൊരു ചാട്ടം';
 
   @override

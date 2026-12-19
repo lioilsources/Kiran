@@ -248,8 +248,6 @@
   "padSchemeClassic": "패드: 클래식",
   "padSouthpawOn": "왼손잡이: 켬",
   "padSouthpawOff": "왼손잡이: 끔",
-  "orientationLandscape": "화면: 가로",
-  "orientationPortrait": "화면: 세로",
   "sigilDescHop": "튕긴 방향으로 빠르게 도약",
   "sigilDescSidestep": "필드를 가로지르는 긴 측면 이동",
   "sigilDescStrike": "무거운 탄 세 발과 함께 돌진 후 복귀",

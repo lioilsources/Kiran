@@ -248,8 +248,6 @@
   "padSchemeClassic": "PAD: KLASSZIKUS",
   "padSouthpawOn": "BALKEZES: BE",
   "padSouthpawOff": "BALKEZES: KI",
-  "orientationLandscape": "KÉPERNYŐ: FEKVŐ",
-  "orientationPortrait": "KÉPERNYŐ: ÁLLÓ",
   "sigilDescHop": "Gyors szökkenés a pöccintés irányába",
   "sigilDescSidestep": "Hosszú oldallépés a pályán át",
   "sigilDescStrike": "Előrerontás három erős lövéssel, majd vissza",

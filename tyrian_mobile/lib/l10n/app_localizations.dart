@@ -1667,18 +1667,6 @@ abstract class AppLocalizations {
   /// **'LEFT-HANDED: OFF'**
   String get padSouthpawOff;
 
-  /// Main-menu toggle on phones and tablets: the game plays in landscape.
-  ///
-  /// In en, this message translates to:
-  /// **'SCREEN: LANDSCAPE'**
-  String get orientationLandscape;
-
-  /// Main-menu toggle on phones and tablets: the game plays in portrait.
-  ///
-  /// In en, this message translates to:
-  /// **'SCREEN: PORTRAIT'**
-  String get orientationPortrait;
-
   /// No description provided for @sigilDescHop.
   ///
   /// In en, this message translates to:

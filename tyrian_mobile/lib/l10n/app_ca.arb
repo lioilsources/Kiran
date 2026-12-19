@@ -248,8 +248,6 @@
   "padSchemeClassic": "PAD: CLÀSSIC",
   "padSouthpawOn": "ESQUERRÀ: SÍ",
   "padSouthpawOff": "ESQUERRÀ: NO",
-  "orientationLandscape": "PANTALLA: HORITZONTAL",
-  "orientationPortrait": "PANTALLA: VERTICAL",
   "sigilDescHop": "Un salt ràpid cap on llisques",
   "sigilDescSidestep": "Un llarg pas lateral pel camp",
   "sigilDescStrike": "Envestida amb tres trets pesants i tornada",

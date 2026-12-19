@@ -927,12 +927,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get padSouthpawOff => 'இடக்கை: ஆஃப்';
 
   @override
-  String get orientationLandscape => 'திரை: கிடைமட்டம்';
-
-  @override
-  String get orientationPortrait => 'திரை: செங்குத்து';
-
-  @override
   String get sigilDescHop => 'சுண்டும் திசையில் விரைவுத் தாவல்';
 
   @override

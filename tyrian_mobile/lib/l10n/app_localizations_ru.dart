@@ -930,12 +930,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get padSouthpawOff => 'ЛЕВША: ВЫКЛ';
 
   @override
-  String get orientationLandscape => 'ЭКРАН: АЛЬБОМНЫЙ';
-
-  @override
-  String get orientationPortrait => 'ЭКРАН: ПОРТРЕТНЫЙ';
-
-  @override
   String get sigilDescHop => 'Быстрый скачок туда, куда дёрнешь стик';
 
   @override

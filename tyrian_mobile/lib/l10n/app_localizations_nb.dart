@@ -921,12 +921,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get padSouthpawOff => 'VENSTREHENDT: AV';
 
   @override
-  String get orientationLandscape => 'SKJERM: LIGGENDE';
-
-  @override
-  String get orientationPortrait => 'SKJERM: STÅENDE';
-
-  @override
   String get sigilDescHop => 'Et raskt hopp dit du sveiper';
 
   @override

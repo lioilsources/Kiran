@@ -928,12 +928,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get padSouthpawOff => 'ΑΡΙΣΤΕΡΟΧΕΙΡΑΣ: ΟΧΙ';
 
   @override
-  String get orientationLandscape => 'ΟΘΟΝΗ: ΟΡΙΖΟΝΤΙΑ';
-
-  @override
-  String get orientationPortrait => 'ΟΘΟΝΗ: ΚΑΤΑΚΟΡΥΦΗ';
-
-  @override
   String get sigilDescHop => 'Γρήγορο άλμα προς την κατεύθυνση της κίνησης';
 
   @override
