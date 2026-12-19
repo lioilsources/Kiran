@@ -42,12 +42,6 @@
     "end": ["YA DISPONIBLE EN STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
     "vo": ["Muere. Consérvalo todo.", "El progreso es permanente. Solo se reinicia tu casco.", "La energía es limitada. Cada equipamiento es un compromiso.", "Veinte nodos. Cuatro jefes, cada uno construido sobre el anterior.", "Veinticuatro juegos en uno. Todo incluido.", "Cooperativo local para dos jugadores.", "Kirian. Ya disponible en Steam."]
   },
-  "uk": {
-    "voice": null, "engine": null,
-    "cards": [["ЗАГИНЬ. ЗБЕРЕЖИ ВСЕ.", null], ["ПРОГРЕС НАЗАВЖДИ", "СКИДАЄТЬСЯ ЛИШЕ КОРПУС"], ["ЕНЕРГІЯ ОБМЕЖЕНА", "КОЖНЕ СПОРЯДЖЕННЯ — КОМПРОМІС"], ["20 ВУЗЛІВ. 4 БОСИ", "КОЖЕН ПОБУДОВАНИЙ НА ПОПЕРЕДНЬОМУ"], ["24 ГРИ В ОДНІЙ", "УСЕ ВКЛЮЧЕНО"], ["ЛОКАЛЬНИЙ КООПЕРАТИВ НА ДВОХ", null]],
-    "end": ["ВЖЕ В STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["Загинь. Збережи все.", "Прогрес назавжди. Скидається лише корпус.", "Енергія обмежена. Кожне спорядження — компроміс.", "Двадцять вузлів. Чотири боси, кожен побудований на попередньому.", "Двадцять чотири гри в одній. Усе включено.", "Локальний кооператив на двох гравців.", "Кіріан. Вже в Steam."]
-  },
   "ru": {
     "voice": "chatterbox:default", "engine": "chatterbox",
     "cards": [["УМРИ. СОХРАНИ ВСЁ.", null], ["ПРОГРЕСС НАВСЕГДА", "СБРАСЫВАЕТСЯ ТОЛЬКО КОРПУС"], ["ЭНЕРГИЯ ОГРАНИЧЕНА", "КАЖДОЕ СНАРЯЖЕНИЕ — КОМПРОМИСС"], ["20 УЗЛОВ. 4 БОССА", "КАЖДЫЙ ПОСТРОЕН НА ПРЕДЫДУЩЕМ"], ["24 ИГРЫ В ОДНОЙ", "ВСЁ ВКЛЮЧЕНО"], ["ЛОКАЛЬНЫЙ КООПЕРАТИВ НА ДВОИХ", null]],
