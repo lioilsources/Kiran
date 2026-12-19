@@ -176,11 +176,12 @@ void main() async {
       await windowManager.setSize(const Size(900, 900));
     }
     // Promo films 16:9: 1280×720 logical, rendered at 1.5× to 1920×1080;
-    // vertical takes 540×960 at 2× to 1080×1920, small enough for a laptop.
+    // vertical takes 432×768 at 2.5× to 1080×1920: a taller window does not
+    // fit a laptop's screen, macOS shrinks it and the frames come out short.
     if (PromoDirector.requested) {
       await windowManager.setTitleBarStyle(TitleBarStyle.hidden);
       await windowManager.setSize(platform.promoPortrait
-          ? const Size(540, 960)
+          ? const Size(432, 768)
           : const Size(1280, 720));
       // A fixed spot, so a `ui` take can record the screen region.
       await windowManager.setPosition(const Offset(40, 40));

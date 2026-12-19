@@ -50,9 +50,13 @@ class PromoDirector {
   static bool get requested => scenario.isNotEmpty;
 
   /// Output frames are rendered at this multiple of the window's logical
-  /// size, so a 1280×720 window films 1920×1080 and a vertical 540×960 one
+  /// size, so a 1280×720 window films 1920×1080 and a vertical 432×768 one
   /// 1080×1920.
-  static const double renderScale = platform.promoPortrait ? 2.0 : 1.5;
+  static const double renderScale = platform.promoPortrait ? 2.5 : 1.5;
+
+  /// The frame size bin/promo_run.sh tells ffmpeg to expect.
+  static const int filmW = platform.promoPortrait ? 1080 : 1920;
+  static const int filmH = platform.promoPortrait ? 1920 : 1080;
 
   static const double step = 1 / 60;
 
@@ -516,6 +520,16 @@ class PromoDirector {
   Future<void> _shoot(String path) async {
     if (raw) {
       final w = game.canvasSize.x, h = game.canvasSize.y;
+      // Raw frames carry no size: one that differs from what ffmpeg reads
+      // shears every frame after it into the next. Stop instead.
+      if ((w * renderScale).round() != filmW ||
+          (h * renderScale).round() != filmH) {
+        // ignore: avoid_print
+        print('[PROMO] ABORT: window films ${(w * renderScale).round()}x'
+            '${(h * renderScale).round()}, expected ${filmW}x$filmH');
+        await _finish();
+        return;
+      }
       final rec = ui.PictureRecorder();
       final canvas = ui.Canvas(rec)..scale(renderScale);
       game.render(canvas);
