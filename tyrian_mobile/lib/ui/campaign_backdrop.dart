@@ -124,16 +124,11 @@ class _Rock {
 }
 
 /// The living sky behind the campaign route: the focused node's art zone with
-/// its [NodePreview] flying through it. A locked node shows silhouettes.
+/// its [NodePreview] flying through it, whether the node is open yet or not.
 class CampaignBackdrop extends StatefulWidget {
   final int nodeIndex;
-  final bool locked;
 
-  const CampaignBackdrop({
-    super.key,
-    required this.nodeIndex,
-    required this.locked,
-  });
+  const CampaignBackdrop({super.key, required this.nodeIndex});
 
   @override
   State<CampaignBackdrop> createState() => _CampaignBackdropState();
@@ -166,9 +161,7 @@ class _CampaignBackdropState extends State<CampaignBackdrop>
   @override
   void didUpdateWidget(CampaignBackdrop old) {
     super.didUpdateWidget(old);
-    if (old.nodeIndex != widget.nodeIndex || old.locked != widget.locked) {
-      _showNode();
-    }
+    if (old.nodeIndex != widget.nodeIndex) _showNode();
   }
 
   @override
@@ -179,10 +172,7 @@ class _CampaignBackdropState extends State<CampaignBackdrop>
   }
 
   void _showNode() {
-    _scene.show(
-      _previews[widget.nodeIndex] ??= NodePreview(widget.nodeIndex),
-      locked: widget.locked,
-    );
+    _scene.show(_previews[widget.nodeIndex] ??= NodePreview(widget.nodeIndex));
     _loadZone(kCampaignNodes[widget.nodeIndex].zone);
   }
 
@@ -240,7 +230,6 @@ class _Scene extends ChangeNotifier {
   double scroll = 0;
   double time = _headStart;
   NodePreview? preview;
-  bool locked = false;
 
   bool get hasLayers => layers.isNotEmpty;
   List<ui.Image> get leaving => _leaving;
@@ -248,9 +237,8 @@ class _Scene extends ChangeNotifier {
   double get actorAlpha =>
       ((time - _headStart) / _actorFade + 0.15).clamp(0.0, 1.0);
 
-  void show(NodePreview next, {required bool locked}) {
+  void show(NodePreview next) {
     preview = next;
-    this.locked = locked;
     time = _headStart;
     notifyListeners();
   }
@@ -449,12 +437,6 @@ class _BackdropPainter extends CustomPainter {
     final paint = Paint()
       ..color = Colors.white.withValues(alpha: alpha * _cast * scene.actorAlpha)
       ..filterQuality = config.spriteFilterQuality;
-    if (scene.locked) {
-      paint.colorFilter = const ColorFilter.mode(
-        Color(0xFF05070C),
-        BlendMode.srcIn,
-      );
-    }
     canvas.save();
     canvas.translate(at.dx, at.dy);
     canvas.rotate(angle);

@@ -185,10 +185,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
         child: Stack(
           children: [
             Positioned.fill(
-              child: CampaignBackdrop(
-                nodeIndex: _focus,
-                locked: !state.isUnlocked(_focus),
-              ),
+              child: CampaignBackdrop(nodeIndex: _focus),
             ),
             SafeArea(
               child: Column(
