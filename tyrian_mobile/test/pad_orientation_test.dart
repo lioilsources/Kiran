@@ -8,6 +8,8 @@ import 'package:tyrian_mobile/game/platform_config.dart' as platform;
 import 'package:tyrian_mobile/game/tyrian_game.dart';
 import 'package:tyrian_mobile/input/gamepad_input.dart';
 import 'package:tyrian_mobile/input/pad_orientation.dart';
+import 'package:tyrian_mobile/input/pad_scheme.dart';
+import 'package:tyrian_mobile/systems/duel_director.dart';
 
 /// On a phone a connected controller turns the game to landscape, and its
 /// leaving turns it back.
@@ -38,6 +40,7 @@ void main() {
     platform.mobileOverride = null;
     platform.mobileLandscape = false;
     PadOrientation.onTurn = null;
+    PadOrientation.holds = null;
     config.gameHeight = fieldHeight;
     messenger.setMockMethodCallHandler(pad, null);
     messenger.setMockMethodCallHandler(SystemChannels.platform, null);
@@ -112,5 +115,42 @@ void main() {
     expect(config.gameHeight, closeTo(600 * 844 / 390, 0.01));
     game.onGameResize(Vector2(844, 390));
     expect(config.gameHeight, closeTo(600 * 844 / 390, 0.01));
+  });
+
+  test('sigils, the duel and the arena come with the controller', () {
+    PadSettings.scheme = PadScheme.sigil;
+    final game = TyrianGame()..vessel = Vessel();
+    expect(game.sigilsEnabled, isFalse);
+    expect(game.duelEnabled, isFalse);
+    PadOrientation.note(true);
+    expect(game.sigilsEnabled, isTrue);
+    expect(game.sigilsAvailable, isTrue);
+    expect(game.duelEnabled, isTrue);
+  });
+
+  test('a controller lost mid-duel pauses once and turns after the duel', () {
+    final game = TyrianGame()..vessel = Vessel();
+    PadOrientation.note(true);
+    game.onGameResize(Vector2(844, 390));
+    game.isLoaded = true;
+    PadOrientation.onTurn = game.onPadTurn;
+    PadOrientation.holds = game.holdsPadTurn;
+    game.state = GameState.playing;
+    game.duel.phase = DuelPhase.fight;
+
+    PadOrientation.note(false);
+    expect(game.state, GameState.paused);
+    expect(platform.isLandscape, isTrue);
+
+    game.togglePause();
+    PadOrientation.note(false);
+    expect(game.state, GameState.playing, reason: 'resumed by touch');
+    expect(platform.isLandscape, isTrue);
+    expect(game.touchFlies, isTrue, reason: 'the finger is all there is');
+
+    game.duel.phase = DuelPhase.none;
+    PadOrientation.note(false);
+    expect(platform.isLandscape, isFalse);
+    expect(game.camera.viewfinder.angle, 0);
   });
 }

@@ -9,6 +9,9 @@ abstract final class PadOrientation {
   /// The running game: called after [platform.mobileLandscape] changed.
   static void Function()? onTurn;
 
+  /// The running game may put a turn off; it is asked again on every poll.
+  static bool Function()? holds;
+
   /// Lock the screen to portrait until a controller reports. Call before the
   /// first frame.
   static Future<void> init() async {
@@ -18,6 +21,7 @@ abstract final class PadOrientation {
   /// Every successful poll says whether a controller is there.
   static void note(bool connected) {
     if (!platform.isMobile || connected == platform.mobileLandscape) return;
+    if (holds?.call() ?? false) return;
     platform.mobileLandscape = connected;
     _lock();
     onTurn?.call();
