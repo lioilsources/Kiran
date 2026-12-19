@@ -61,11 +61,26 @@ dependencies:
   # see packages/just_audio_media_kit/VENDORED.md.
   just_audio_media_kit:
     path: packages/just_audio_media_kit
+  # Ol1n Pass: one purchase that unlocks every Ol1n app. Off unless the build
+  # gets the RC_* keys — see lib/services/pass_access.dart.
+  ol1n_pass:
+    git:
+      url: https://github.com/lioilsources/Pass.git
+      ref: v0.2.0
+      path: ol1n_pass
   media_kit_libs_linux: ^1.2.1
   media_kit_libs_windows_audio: ^1.0.9
   # Ogg Opus decoding on iOS < 18.4 (CoreAudio has no Ogg support there);
   # registered at runtime only on those versions — see main.dart.
   media_kit_libs_ios_audio: ^1.1.4
+
+dependency_overrides:
+  # ol1n_pass needs secure storage on iOS only; keep the native desktop
+  # implementations (libsecret on Linux) out of the Steam builds.
+  flutter_secure_storage_linux:
+    path: packages/flutter_secure_storage_stub_linux
+  flutter_secure_storage_windows:
+    path: packages/flutter_secure_storage_stub_windows
 
 dev_dependencies:
   flutter_test:
