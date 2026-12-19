@@ -2,74 +2,74 @@
   "_doc": "Trailer cards and voice-over per language. cards[i] = [main, accent|null] in the order of make_cards.CARDS; end = [line2, line3] under the KIRIAN wordmark; vo[i] = the spoken line for card i, vo[6] for the end card. tts_lang = the TTS service language code where the key is not one. voice = TTS voice (custom:ol1n-mikes is Olin's clone), engine = TTS engine, null = no TTS for that language (cards only).",
   "en": {
     "voice": "kokoro:am_michael", "engine": "kokoro",
-    "cards": [["DIE. KEEP EVERYTHING.", null], ["PROGRESS IS PERMANENT", "ONLY YOUR HULL RESETS"], ["POWER IS FINITE", "EVERY LOADOUT IS A TRADE"], ["20 NODES. 4 BOSSES", "EACH BUILT ON THE LAST"], ["24 GAMES IN ONE", "ALL INCLUDED"], ["LOCAL TWO-PLAYER CO-OP", null]],
+    "cards": [["DIE. KEEP EVERYTHING.", null], ["PROGRESS IS PERMANENT", "ONLY YOUR HULL RESETS"], ["POWER IS FINITE", "EVERY LOADOUT IS A TRADE"], ["20 NODES. 4 BOSSES", "EACH BUILT ON THE LAST"], ["24 VISUAL STYLES", "ALL INCLUDED"], ["LOCAL TWO-PLAYER CO-OP", null]],
     "end": ["AVAILABLE NOW ON STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["Die. Keep everything.", "Progress is permanent. Only your hull resets.", "Power is finite. Every loadout is a trade.", "Twenty nodes. Four bosses, each built on the last.", "Twenty-four games in one. All included.", "Local two-player co-op.", "Kirian. Available now on Steam."]
+    "vo": ["Die. Keep everything.", "Progress is permanent. Only your hull resets.", "Power is finite. Every loadout is a trade.", "Twenty nodes. Four bosses, each built on the last.", "Twenty-four visual styles. All included.", "Local two-player co-op.", "Kirian. Available now on Steam."]
   },
   "cs": {
     "voice": "custom:ol1n-mikes", "engine": "chatterbox",
-    "cards": [["ZEMŘI. NIC NEZTRATÍŠ.", null], ["POKROK ZŮSTÁVÁ", "RESETUJE SE JEN TRUP"], ["ENERGIE JE OMEZENÁ", "KAŽDÁ VÝZBROJ JE KOMPROMIS"], ["20 UZLŮ. 4 BOSSOVÉ", "KAŽDÝ STAVÍ NA TOM PŘEDCHOZÍM"], ["24 HER V JEDNÉ", "VŠECHNO V CENĚ"], ["LOKÁLNÍ KOOPERACE VE DVOU", null]],
+    "cards": [["ZEMŘI. NIC NEZTRATÍŠ.", null], ["POKROK ZŮSTÁVÁ", "RESETUJE SE JEN TRUP"], ["ENERGIE JE OMEZENÁ", "KAŽDÁ VÝZBROJ JE KOMPROMIS"], ["20 UZLŮ. 4 BOSSOVÉ", "KAŽDÝ STAVÍ NA TOM PŘEDCHOZÍM"], ["24 VIZUÁLNÍCH STYLŮ", "VŠECHNO V CENĚ"], ["LOKÁLNÍ KOOPERACE VE DVOU", null]],
     "end": ["UŽ TEĎ NA STEAMU", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["Zemři. Nic neztratíš.", "Pokrok zůstává. Resetuje se jen trup lodi.", "Energie je omezená. Každá výzbroj je kompromis.", "Dvacet uzlů. Čtyři bossové, každý stojí na tom předchozím.", "Čtyřiadvacet her v jedné hře. Všechno je v ceně.", "Lokální kooperace ve dvou.", "Kirian je už teď na Steamu."]
+    "vo": ["Zemři. Nic neztratíš.", "Pokrok zůstává. Resetuje se jen trup lodi.", "Energie je omezená. Každá výzbroj je kompromis.", "Dvacet uzlů. Čtyři bossové, každý stojí na tom předchozím.", "Čtyřiadvacet vizuálních stylů. Všechno je v ceně.", "Lokální kooperace ve dvou.", "Kirian je už teď na Steamu."]
   },
   "de": {
     "voice": "chatterbox:default", "engine": "chatterbox",
-    "cards": [["STIRB. BEHALTE ALLES.", null], ["FORTSCHRITT BLEIBT", "NUR DEINE HÜLLE WIRD ZURÜCKGESETZT"], ["ENERGIE IST BEGRENZT", "JEDE AUSRÜSTUNG IST EIN KOMPROMISS"], ["20 KNOTEN. 4 BOSSE", "JEDER BAUT AUF DEM LETZTEN AUF"], ["24 SPIELE IN EINEM", "ALLES INKLUSIVE"], ["LOKALER KOOP FÜR ZWEI", null]],
+    "cards": [["STIRB. BEHALTE ALLES.", null], ["FORTSCHRITT BLEIBT", "NUR DEINE HÜLLE WIRD ZURÜCKGESETZT"], ["ENERGIE IST BEGRENZT", "JEDE AUSRÜSTUNG IST EIN KOMPROMISS"], ["20 KNOTEN. 4 BOSSE", "JEDER BAUT AUF DEM LETZTEN AUF"], ["24 VISUELLE STILE", "ALLES INKLUSIVE"], ["LOKALER KOOP FÜR ZWEI", null]],
     "end": ["JETZT AUF STEAM ERHÄLTLICH", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["Stirb. Behalte alles.", "Fortschritt bleibt. Nur deine Hülle wird zurückgesetzt.", "Energie ist begrenzt. Jede Ausrüstung ist ein Kompromiss.", "Zwanzig Knoten. Vier Bosse, jeder baut auf dem letzten auf.", "Vierundzwanzig Spiele in einem. Alles inklusive.", "Lokaler Koop für zwei Spieler.", "Kirian. Jetzt auf Steam erhältlich."]
+    "vo": ["Stirb. Behalte alles.", "Fortschritt bleibt. Nur deine Hülle wird zurückgesetzt.", "Energie ist begrenzt. Jede Ausrüstung ist ein Kompromiss.", "Zwanzig Knoten. Vier Bosse, jeder baut auf dem letzten auf.", "Vierundzwanzig visuelle Stile. Alles inklusive.", "Lokaler Koop für zwei Spieler.", "Kirian. Jetzt auf Steam erhältlich."]
   },
   "fr": {
     "voice": "kokoro:ff_siwis", "engine": "kokoro",
-    "cards": [["MEURS. GARDE TOUT.", null], ["LA PROGRESSION EST PERMANENTE", "SEULE TA COQUE SE RÉINITIALISE"], ["L'ÉNERGIE EST LIMITÉE", "CHAQUE ÉQUIPEMENT EST UN COMPROMIS"], ["20 NŒUDS. 4 BOSS", "CHACUN BÂTI SUR LE PRÉCÉDENT"], ["24 JEUX EN UN", "TOUT EST INCLUS"], ["COOP LOCALE À DEUX", null]],
+    "cards": [["MEURS. GARDE TOUT.", null], ["LA PROGRESSION EST PERMANENTE", "SEULE TA COQUE SE RÉINITIALISE"], ["L'ÉNERGIE EST LIMITÉE", "CHAQUE ÉQUIPEMENT EST UN COMPROMIS"], ["20 NŒUDS. 4 BOSS", "CHACUN BÂTI SUR LE PRÉCÉDENT"], ["24 STYLES VISUELS", "TOUT EST INCLUS"], ["COOP LOCALE À DEUX", null]],
     "end": ["DISPONIBLE SUR STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["Meurs. Garde tout.", "La progression est permanente. Seule ta coque se réinitialise.", "L'énergie est limitée. Chaque équipement est un compromis.", "Vingt nœuds. Quatre boss, chacun bâti sur le précédent.", "Vingt-quatre jeux en un. Tout est inclus.", "Coopération locale à deux joueurs.", "Kirian. Disponible dès maintenant sur Steam."]
+    "vo": ["Meurs. Garde tout.", "La progression est permanente. Seule ta coque se réinitialise.", "L'énergie est limitée. Chaque équipement est un compromis.", "Vingt nœuds. Quatre boss, chacun bâti sur le précédent.", "Vingt-quatre styles visuels. Tout est inclus.", "Coopération locale à deux joueurs.", "Kirian. Disponible dès maintenant sur Steam."]
   },
   "pl": {
     "voice": "chatterbox:default", "engine": "chatterbox",
-    "cards": [["GIŃ. ZACHOWAJ WSZYSTKO.", null], ["POSTĘP JEST TRWAŁY", "RESETUJE SIĘ TYLKO KADŁUB"], ["ENERGIA JEST OGRANICZONA", "KAŻDE UZBROJENIE TO KOMPROMIS"], ["20 WĘZŁÓW. 4 BOSSY", "KAŻDY ZBUDOWANY NA POPRZEDNIM"], ["24 GRY W JEDNEJ", "WSZYSTKO W CENIE"], ["LOKALNY CO-OP DLA DWÓCH", null]],
+    "cards": [["GIŃ. ZACHOWAJ WSZYSTKO.", null], ["POSTĘP JEST TRWAŁY", "RESETUJE SIĘ TYLKO KADŁUB"], ["ENERGIA JEST OGRANICZONA", "KAŻDE UZBROJENIE TO KOMPROMIS"], ["20 WĘZŁÓW. 4 BOSSY", "KAŻDY ZBUDOWANY NA POPRZEDNIM"], ["24 STYLE WIZUALNE", "WSZYSTKO W CENIE"], ["LOKALNY CO-OP DLA DWÓCH", null]],
     "end": ["JUŻ DOSTĘPNE NA STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["Giń. Zachowaj wszystko.", "Postęp jest trwały. Resetuje się tylko kadłub.", "Energia jest ograniczona. Każde uzbrojenie to kompromis.", "Dwadzieścia węzłów. Cztery bossy, każdy zbudowany na poprzednim.", "Dwadzieścia cztery gry w jednej. Wszystko w cenie.", "Lokalna kooperacja dla dwóch graczy.", "Kirian. Już dostępne na Steam."]
+    "vo": ["Giń. Zachowaj wszystko.", "Postęp jest trwały. Resetuje się tylko kadłub.", "Energia jest ograniczona. Każde uzbrojenie to kompromis.", "Dwadzieścia węzłów. Cztery bossy, każdy zbudowany na poprzednim.", "Dwadzieścia cztery style wizualne. Wszystko w cenie.", "Lokalna kooperacja dla dwóch graczy.", "Kirian. Już dostępne na Steam."]
   },
   "it": {
     "voice": "kokoro:im_nicola", "engine": "kokoro",
-    "cards": [["MUORI. TIENI TUTTO.", null], ["I PROGRESSI SONO PERMANENTI", "SI AZZERA SOLO LO SCAFO"], ["L'ENERGIA È LIMITATA", "OGNI EQUIPAGGIAMENTO È UN COMPROMESSO"], ["20 NODI. 4 BOSS", "OGNUNO COSTRUITO SUL PRECEDENTE"], ["24 GIOCHI IN UNO", "TUTTO INCLUSO"], ["COOPERATIVA LOCALE A DUE", null]],
+    "cards": [["MUORI. TIENI TUTTO.", null], ["I PROGRESSI SONO PERMANENTI", "SI AZZERA SOLO LO SCAFO"], ["L'ENERGIA È LIMITATA", "OGNI EQUIPAGGIAMENTO È UN COMPROMESSO"], ["20 NODI. 4 BOSS", "OGNUNO COSTRUITO SUL PRECEDENTE"], ["24 STILI VISIVI", "TUTTO INCLUSO"], ["COOPERATIVA LOCALE A DUE", null]],
     "end": ["DISPONIBILE ORA SU STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["Muori. Tieni tutto.", "I progressi sono permanenti. Si azzera solo lo scafo.", "L'energia è limitata. Ogni equipaggiamento è un compromesso.", "Venti nodi. Quattro boss, ognuno costruito sul precedente.", "Ventiquattro giochi in uno. Tutto incluso.", "Cooperativa locale per due giocatori.", "Kirian. Disponibile ora su Steam."]
+    "vo": ["Muori. Tieni tutto.", "I progressi sono permanenti. Si azzera solo lo scafo.", "L'energia è limitata. Ogni equipaggiamento è un compromesso.", "Venti nodi. Quattro boss, ognuno costruito sul precedente.", "Ventiquattro stili visivi. Tutto incluso.", "Cooperativa locale per due giocatori.", "Kirian. Disponibile ora su Steam."]
   },
   "es": {
     "voice": "kokoro:em_alex", "engine": "kokoro",
-    "cards": [["MUERE. CONSÉRVALO TODO.", null], ["EL PROGRESO ES PERMANENTE", "SOLO SE REINICIA TU CASCO"], ["LA ENERGÍA ES LIMITADA", "CADA EQUIPAMIENTO ES UN COMPROMISO"], ["20 NODOS. 4 JEFES", "CADA UNO CONSTRUIDO SOBRE EL ANTERIOR"], ["24 JUEGOS EN UNO", "TODO INCLUIDO"], ["COOPERATIVO LOCAL PARA DOS", null]],
+    "cards": [["MUERE. CONSÉRVALO TODO.", null], ["EL PROGRESO ES PERMANENTE", "SOLO SE REINICIA TU CASCO"], ["LA ENERGÍA ES LIMITADA", "CADA EQUIPAMIENTO ES UN COMPROMISO"], ["20 NODOS. 4 JEFES", "CADA UNO CONSTRUIDO SOBRE EL ANTERIOR"], ["24 ESTILOS VISUALES", "TODO INCLUIDO"], ["COOPERATIVO LOCAL PARA DOS", null]],
     "end": ["YA DISPONIBLE EN STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["Muere. Consérvalo todo.", "El progreso es permanente. Solo se reinicia tu casco.", "La energía es limitada. Cada equipamiento es un compromiso.", "Veinte nodos. Cuatro jefes, cada uno construido sobre el anterior.", "Veinticuatro juegos en uno. Todo incluido.", "Cooperativo local para dos jugadores.", "Kirian. Ya disponible en Steam."]
+    "vo": ["Muere. Consérvalo todo.", "El progreso es permanente. Solo se reinicia tu casco.", "La energía es limitada. Cada equipamiento es un compromiso.", "Veinte nodos. Cuatro jefes, cada uno construido sobre el anterior.", "Veinticuatro estilos visuales. Todo incluido.", "Cooperativo local para dos jugadores.", "Kirian. Ya disponible en Steam."]
   },
   "ru": {
     "voice": "chatterbox:default", "engine": "chatterbox",
-    "cards": [["УМРИ. СОХРАНИ ВСЁ.", null], ["ПРОГРЕСС НАВСЕГДА", "СБРАСЫВАЕТСЯ ТОЛЬКО КОРПУС"], ["ЭНЕРГИЯ ОГРАНИЧЕНА", "КАЖДОЕ СНАРЯЖЕНИЕ — КОМПРОМИСС"], ["20 УЗЛОВ. 4 БОССА", "КАЖДЫЙ ПОСТРОЕН НА ПРЕДЫДУЩЕМ"], ["24 ИГРЫ В ОДНОЙ", "ВСЁ ВКЛЮЧЕНО"], ["ЛОКАЛЬНЫЙ КООПЕРАТИВ НА ДВОИХ", null]],
+    "cards": [["УМРИ. СОХРАНИ ВСЁ.", null], ["ПРОГРЕСС НАВСЕГДА", "СБРАСЫВАЕТСЯ ТОЛЬКО КОРПУС"], ["ЭНЕРГИЯ ОГРАНИЧЕНА", "КАЖДОЕ СНАРЯЖЕНИЕ — КОМПРОМИСС"], ["20 УЗЛОВ. 4 БОССА", "КАЖДЫЙ ПОСТРОЕН НА ПРЕДЫДУЩЕМ"], ["24 ВИЗУАЛЬНЫХ СТИЛЯ", "ВСЁ ВКЛЮЧЕНО"], ["ЛОКАЛЬНЫЙ КООПЕРАТИВ НА ДВОИХ", null]],
     "end": ["УЖЕ В STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["Умри. Сохрани всё.", "Прогресс навсегда. Сбрасывается только корпус.", "Энергия ограничена. Каждое снаряжение — компромисс.", "Двадцать узлов. Четыре босса, каждый построен на предыдущем.", "Двадцать четыре игры в одной. Всё включено.", "Локальный кооператив на двоих игроков.", "Кириан. Уже в Стиме."]
+    "vo": ["Умри. Сохрани всё.", "Прогресс навсегда. Сбрасывается только корпус.", "Энергия ограничена. Каждое снаряжение — компромисс.", "Двадцать узлов. Четыре босса, каждый построен на предыдущем.", "Двадцать четыре визуальных стиля. Всё включено.", "Локальный кооператив на двоих игроков.", "Кириан. Уже в Стиме."]
   },
   "vi": {
     "voice": null, "engine": null,
-    "cards": [["CHẾT. GIỮ LẠI MỌI THỨ.", null], ["TIẾN TRÌNH LÀ VĨNH VIỄN", "CHỈ THÂN TÀU BỊ ĐẶT LẠI"], ["NĂNG LƯỢNG CÓ HẠN", "MỖI CÁCH TRANG BỊ LÀ MỘT SỰ ĐÁNH ĐỔI"], ["20 NÚT. 4 TRÙM", "MỖI TRÙM XÂY TRÊN TRÙM TRƯỚC"], ["24 TRÒ CHƠI TRONG MỘT", "BAO GỒM TẤT CẢ"], ["CHƠI HỢP TÁC HAI NGƯỜI", null]],
+    "cards": [["CHẾT. GIỮ LẠI MỌI THỨ.", null], ["TIẾN TRÌNH LÀ VĨNH VIỄN", "CHỈ THÂN TÀU BỊ ĐẶT LẠI"], ["NĂNG LƯỢNG CÓ HẠN", "MỖI CÁCH TRANG BỊ LÀ MỘT SỰ ĐÁNH ĐỔI"], ["20 NÚT. 4 TRÙM", "MỖI TRÙM XÂY TRÊN TRÙM TRƯỚC"], ["24 PHONG CÁCH HÌNH ẢNH", "BAO GỒM TẤT CẢ"], ["CHƠI HỢP TÁC HAI NGƯỜI", null]],
     "end": ["ĐÃ CÓ TRÊN STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["Chết. Giữ lại mọi thứ.", "Tiến trình là vĩnh viễn. Chỉ thân tàu bị đặt lại.", "Năng lượng có hạn. Mỗi cách trang bị là một sự đánh đổi.", "Hai mươi nút. Bốn trùm, mỗi trùm xây trên trùm trước.", "Hai mươi bốn trò chơi trong một. Bao gồm tất cả.", "Chơi hợp tác hai người.", "Kirian. Đã có trên Steam."]
+    "vo": ["Chết. Giữ lại mọi thứ.", "Tiến trình là vĩnh viễn. Chỉ thân tàu bị đặt lại.", "Năng lượng có hạn. Mỗi cách trang bị là một sự đánh đổi.", "Hai mươi nút. Bốn trùm, mỗi trùm xây trên trùm trước.", "Hai mươi bốn phong cách hình ảnh. Bao gồm tất cả.", "Chơi hợp tác hai người.", "Kirian. Đã có trên Steam."]
   },
   "ja": {
     "voice": "chatterbox:default", "engine": "chatterbox",
-    "cards": [["死んでも、すべてを残せ。", null], ["進行は永遠に", "リセットされるのは機体だけ"], ["エネルギーは有限", "装備はすべてトレードオフ"], ["20のノード、4体のボス", "それぞれが前のボスの上に築かれる"], ["24のゲームがひとつに", "すべて収録"], ["ローカル2人協力プレイ", null]],
+    "cards": [["死んでも、すべてを残せ。", null], ["進行は永遠に", "リセットされるのは機体だけ"], ["エネルギーは有限", "装備はすべてトレードオフ"], ["20のノード、4体のボス", "それぞれが前のボスの上に築かれる"], ["24のビジュアルスタイル", "すべて収録"], ["ローカル2人協力プレイ", null]],
     "end": ["STEAMで配信中", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["死んでも、すべてを残せ。", "進行は永遠に。リセットされるのは機体だけ。", "エネルギーは有限。装備はすべてトレードオフ。", "二十のノード。よんたいのボス。それぞれが前のボスの上に築かれる。", "二十四のゲームがひとつに。すべて収録。", "ローカル二人協力プレイ。", "キリアン。スチームで配信中。"]
+    "vo": ["死んでも、すべてを残せ。", "進行は永遠に。リセットされるのは機体だけ。", "エネルギーは有限。装備はすべてトレードオフ。", "二十のノード。よんたいのボス。それぞれが前のボスの上に築かれる。", "にじゅうよんのビジュアルスタイル。すべて収録。", "ローカル二人協力プレイ。", "キリアン。スチームで配信中。"]
   },
   "pt_BR": {
     "voice": "kokoro:pm_alex", "engine": "kokoro", "tts_lang": "pt",
-    "cards": [["MORRA. GUARDE TUDO.", null], ["O PROGRESSO É PERMANENTE", "SÓ O CASCO É REINICIADO"], ["A ENERGIA É LIMITADA", "CADA EQUIPAMENTO É UMA ESCOLHA"], ["20 NÓS. 4 CHEFES", "CADA UM CONSTRUÍDO SOBRE O ANTERIOR"], ["24 JOGOS EM UM", "TUDO INCLUSO"], ["COOPERATIVO LOCAL PARA DOIS", null]],
+    "cards": [["MORRA. GUARDE TUDO.", null], ["O PROGRESSO É PERMANENTE", "SÓ O CASCO É REINICIADO"], ["A ENERGIA É LIMITADA", "CADA EQUIPAMENTO É UMA ESCOLHA"], ["20 NÓS. 4 CHEFES", "CADA UM CONSTRUÍDO SOBRE O ANTERIOR"], ["24 ESTILOS VISUAIS", "TUDO INCLUSO"], ["COOPERATIVO LOCAL PARA DOIS", null]],
     "end": ["JÁ DISPONÍVEL NA STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["Morra. Guarde tudo.", "O progresso é permanente. Só o casco é reiniciado.", "A energia é limitada. Cada equipamento é uma escolha.", "Vinte nós. Quatro chefes, cada um construído sobre o anterior.", "Vinte e quatro jogos em um. Tudo incluso.", "Cooperativo local para dois jogadores.", "Kirian. Já disponível na Steam."]
+    "vo": ["Morra. Guarde tudo.", "O progresso é permanente. Só o casco é reiniciado.", "A energia é limitada. Cada equipamento é uma escolha.", "Vinte nós. Quatro chefes, cada um construído sobre o anterior.", "Vinte e quatro estilos visuais. Tudo incluso.", "Cooperativo local para dois jogadores.", "Kirian. Já disponível na Steam."]
   },
   "ko": {
     "voice": "chatterbox:default", "engine": "chatterbox",
-    "cards": [["죽어도, 모든 것을 지켜라.", null], ["진행은 영구적이다", "초기화되는 건 기체뿐"], ["에너지는 유한하다", "모든 장비는 선택의 대가"], ["20개의 노드, 4명의 보스", "각 보스는 이전 보스 위에 세워진다"], ["24개의 게임을 하나로", "모두 포함"], ["로컬 2인 협동 플레이", null]],
+    "cards": [["죽어도, 모든 것을 지켜라.", null], ["진행은 영구적이다", "초기화되는 건 기체뿐"], ["에너지는 유한하다", "모든 장비는 선택의 대가"], ["20개의 노드, 4명의 보스", "각 보스는 이전 보스 위에 세워진다"], ["24가지 비주얼 스타일", "모두 포함"], ["로컬 2인 협동 플레이", null]],
     "end": ["지금 STEAM에서 출시", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
-    "vo": ["죽어도, 모든 것을 지켜라.", "진행은 영구적이다. 초기화되는 건 기체뿐.", "에너지는 유한하다. 모든 장비는 선택의 대가.", "스무 개의 노드. 네 명의 보스, 각 보스는 이전 보스 위에 세워진다.", "스물네 개의 게임을 하나로. 모두 포함.", "로컬 이인 협동 플레이.", "키리안. 지금 스팀에서 출시."]
+    "vo": ["죽어도, 모든 것을 지켜라.", "진행은 영구적이다. 초기화되는 건 기체뿐.", "에너지는 유한하다. 모든 장비는 선택의 대가.", "스무 개의 노드. 네 명의 보스, 각 보스는 이전 보스 위에 세워진다.", "스물네 가지 비주얼 스타일. 모두 포함.", "로컬 이인 협동 플레이.", "키리안. 지금 스팀에서 출시."]
   }
 }

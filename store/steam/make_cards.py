@@ -63,7 +63,7 @@ CARDS = [
     ('progress_permanent', 'PROGRESS IS PERMANENT', 'ONLY YOUR HULL RESETS'),
     ('power_is_finite', 'POWER IS FINITE', 'EVERY LOADOUT IS A TRADE'),
     ('campaign', '20 NODES. 4 BOSSES', 'EACH BUILT ON THE LAST'),
-    ('skins', '24 GAMES IN ONE', 'ALL INCLUDED'),
+    ('skins', '24 VISUAL STYLES', 'ALL INCLUDED'),
     ('coop', 'LOCAL TWO-PLAYER CO-OP', None),
 ]
 # The end card is not one of these: it is the only place the game's name
