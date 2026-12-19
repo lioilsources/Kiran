@@ -37,7 +37,7 @@ CARDS = [
 # appears in the whole film, so it gets the wordmark lockup rather than a
 # line of copy. See end_card().
 END = ('07_coming_soon', 'KIRIAN', 'COMING SOON',
-       'WINDOWS  ·  LINUX  ·  STEAM DECK')
+       'WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK')
 
 
 def card(main, accent):

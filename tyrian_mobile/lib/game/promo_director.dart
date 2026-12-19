@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import '../entities/boss.dart';
 import '../entities/vessel.dart';
 import '../input/pad_scheme.dart';
 import '../rendering/bg_zones.dart';
@@ -213,10 +214,22 @@ class PromoDirector {
 
   /// `PROMO_GUNS=Laser,Small Laser` (DevType names): the leader's guns for the take, front
   /// weapons on the nose, side weapons on both wings, at the seeded level.
+  /// `PROMO_GUNS` may hold several loadouts split by `;`: the take cycles
+  /// through them every `PROMO_GUN_EVERY` seconds (the elemental montage).
+  static const String _gunPlan = String.fromEnvironment('PROMO_GUNS');
+  static final List<String> _loadouts =
+      _gunPlan.isEmpty ? const [] : _gunPlan.split(';');
+  static final double _gunEvery =
+      double.tryParse(const String.fromEnvironment('PROMO_GUN_EVERY')) ?? 4;
+  int _loadout = 0;
+  double _sinceGuns = 0;
+
   void _fitGuns(Vessel v) {
     _levelGuns(v);
-    const wanted = String.fromEnvironment('PROMO_GUNS');
-    if (wanted.isEmpty) return;
+    if (_loadouts.isEmpty) return;
+    final wanted = _loadouts[_loadout % _loadouts.length];
+    // ignore: avoid_print
+    print('[PROMO] frame $_frame guns $wanted');
     final lvl = v.devices
         .where((d) => d.slot == WeaponSlot.frontGun)
         .map((d) => d.level)
@@ -334,11 +347,50 @@ class PromoDirector {
         w * (coop ? 0.16 : 0.28) * math.sin(t * 0.85) +
         w * 0.06 * math.sin(t * 2.3);
     final y = h * 0.74 + h * 0.07 * math.sin(t * 1.25 + who);
-    v.adjustPosition(x, y);
+    // With a boss up, stay under it so the guns land: the take is about
+    // the boss going down, not the weave.
+    final boss = _bossCentre();
+    final bx = boss == null
+        ? x
+        : boss + w * (coop ? (who == 0 ? -0.05 : 0.05) : 0) +
+            w * 0.04 * math.sin(t * 1.9);
+    v.adjustPosition(bx, y);
     v.fire = true;
     v.visible = true;
+    // A full generator: the guns fire at their rate, not the reactor's.
+    v.genValue = v.genMax;
     v.hp = v.hpMax;
     v.shield = v.shieldMax;
+  }
+
+  double? _bossCentre() {
+    for (final f in game.activeFleets) {
+      if (f.bossSpec == null) continue;
+      for (final h in f.hostiles) {
+        if (h.hp > 0) return h.position.x + h.size.x / 2;
+      }
+    }
+    return null;
+  }
+
+  /// `PROMO_BOSS_KILL=s`: seconds of boss fight before the autopilot's
+  /// guns win on cue — parts first (they shield the core), then the core,
+  /// through the normal damage path so the finale plays as in a real run.
+  static final double bossKillAfter =
+      double.tryParse(const String.fromEnvironment('PROMO_BOSS_KILL')) ?? 18;
+  double _bossOnScreen = 0;
+
+  void _felBoss() {
+    for (final f in game.activeFleets) {
+      if (f.bossSpec == null) continue;
+      for (final h in List.of(f.hostiles)) {
+        if (h is! Boss || h.hp <= 0) continue;
+        for (final p in h.parts) {
+          if (p.hp > 0) p.takeDamage(1 << 30, game, attacker: game.vessel);
+        }
+        h.takeDamage(1 << 30, game, attacker: game.vessel);
+      }
+    }
   }
 
   bool get _bossAlive => game.activeFleets.any(
@@ -361,10 +413,20 @@ class PromoDirector {
       _frame++;
       if (_frame % 60 == 0) _report();
       _sinceSwitch += step * 2;
+      if (_loadouts.length > 1) {
+        _sinceGuns += step * 2;
+        if (_sinceGuns >= _gunEvery) {
+          _sinceGuns = 0;
+          _loadout++;
+          _fitGuns(game.vessel);
+        }
+      }
 
       if (bossScene) {
         final alive = _bossAlive;
         if (alive) _bossSeen = true;
+        if (alive) _bossOnScreen += step * 2;
+        if (alive && _bossOnScreen >= bossKillAfter) _felBoss();
         if (_bossSeen && !alive) _afterBoss += step * 2;
         if (_afterBoss > 2.5 && game.finales == 0) {
           await _finish();
@@ -394,7 +456,28 @@ class PromoDirector {
     }
   }
 
+  /// `PROMO_RAW=true`: frames go as raw RGBA into one stream,
+  /// `<PROMO_DIR>/frames.rgba` (a FIFO that bin/promo_run.sh feeds to
+  /// ffmpeg), instead of one PNG each — PNG encoding is most of a take.
+  static const bool raw = bool.fromEnvironment('PROMO_RAW');
+  IOSink? _rawSink;
+
   Future<void> _shoot(String path) async {
+    if (raw) {
+      final w = game.canvasSize.x, h = game.canvasSize.y;
+      final rec = ui.PictureRecorder();
+      final canvas = ui.Canvas(rec)..scale(renderScale);
+      game.render(canvas);
+      final img = await rec
+          .endRecording()
+          .toImage((w * renderScale).round(), (h * renderScale).round());
+      final bytes = await img.toByteData(format: ui.ImageByteFormat.rawRgba);
+      img.dispose();
+      final sink = _rawSink ??= File('${_root.path}/frames.rgba').openWrite();
+      if (bytes != null) sink.add(bytes.buffer.asUint8List());
+      await sink.flush();
+      return;
+    }
     final w = game.canvasSize.x, h = game.canvasSize.y;
     final rec = ui.PictureRecorder();
     final canvas = ui.Canvas(rec)..scale(renderScale);
@@ -422,6 +505,7 @@ class PromoDirector {
       'cuts': _cuts,
       'sfx': _sfx,
     }));
+    await _rawSink?.close();
     // ignore: avoid_print
     print('[PROMO] done: $_frame frames, ${_cuts.length} cuts');
     exit(0);

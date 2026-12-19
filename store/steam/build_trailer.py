@@ -37,7 +37,7 @@ SHOTS = [
     (3, 10.0, 'Hull explodes, back to Sector 1, same upgraded loadout', '02_progress_permanent.png', 5.0),
     (4, 12.0, 'Elemental montage — water, ice, flame, lightning, plasma', None, 0),
     (5, 10.0, 'Com Center — gun goes up a tier, generator bar drops', '03_power_is_finite.png', 4.0),
-    (6, 12.0, 'Campaign — route map, objective card, boss 1 vs boss 4', '04_campaign.png', 5.0),
+    (6, 12.0, 'Bosses — living bosses across skins, one falls in bullet time', '04_campaign.png', 1.0),
     (7, 10.0, 'Skin riff — one held moment, style cut every 6-8 frames', '05_skins.png', 4.5),
     (8, 4.0, 'Co-op — two ships, one screen', '06_coop.png', 0.5),
 ]
@@ -71,7 +71,13 @@ def segment(tmp, idx, shot, seconds, desc, card, card_at, clip):
     out = tmp / f'seg{idx:02d}.mp4'
     overlays, inputs = [], []
 
-    if clip:
+    if clip and clip.suffix.lower() in ('.png', '.jpg'):
+        # A still (the capsule art behind the end card): a slow pan across it.
+        inputs += ['-loop', '1', '-t', str(seconds), '-i', str(clip)]
+        base = (f'[0:v]scale=-2:{H},crop={W}:{H}:'
+                f"x='(iw-{W})/2+(t-{seconds / 2:.2f})*30':y=0,"
+                f'fps={FPS},setsar=1[bg]')
+    elif clip:
         inputs += ['-t', str(seconds), '-i', str(clip)]
         base = (f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,'
                 f'crop={W}:{H},fps={FPS},setsar=1[bg]')
@@ -107,6 +113,11 @@ def main():
                     help='directory of gameplay clips named 1.*, 2.* …')
     ap.add_argument('-sting', type=pathlib.Path,
                     default=VIDEO / 'sting_v1.webm')
+    ap.add_argument('-sting-still', type=pathlib.Path,
+                    default=ROOT / 'store/steam/out/library_hero_3840x1240.png',
+                    help='used behind the end card when there is no sting clip')
+    ap.add_argument('-music', type=pathlib.Path, default=None,
+                    help="the game's own theme, laid under the cut and faded out")
     ap.add_argument('-out', type=pathlib.Path,
                     default=VIDEO / 'kirian_trailer.mp4')
     args = ap.parse_args()
@@ -132,7 +143,8 @@ def main():
             print(f'shot {shot}: {"clip " + clip.name if clip else "SLATE"}', flush=True)
 
         shot, secs, desc, card, at = STING
-        sting = args.sting if args.sting.exists() else None
+        sting = args.sting if args.sting.exists() else (
+            args.sting_still if args.sting_still.exists() else None)
         if not sting:
             missing.append(shot)
         segs.append(segment(tmp, 9, shot, secs, desc, card, at, sting))
@@ -140,10 +152,20 @@ def main():
 
         lst = tmp / 'concat.txt'
         lst.write_text(''.join(f"file '{s}'\n" for s in segs))
-        run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst),
-             '-c', 'copy', str(args.out)])
-
         total = sum(s[1] for s in SHOTS) + STING[1]
+        if args.music:
+            silent = tmp / 'silent.mp4'
+            run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst),
+                 '-c', 'copy', str(silent)])
+            run(['ffmpeg', '-y', '-i', str(silent), '-i', str(args.music),
+                 '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                 '-af', f'afade=t=in:d=0.3,afade=t=out:st={total - 2.5:.2f}:d=2.5',
+                 '-c:a', 'aac', '-b:a', '192k', '-t', f'{total:.2f}',
+                 str(args.out)])
+        else:
+            run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst),
+                 '-c', 'copy', str(args.out)])
+
         print(f'\n{args.out.relative_to(ROOT)}  {total:.0f}s  {W}x{H}@{FPS}')
         if missing:
             print(f'slates still standing in for shots: '
