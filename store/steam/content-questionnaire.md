@@ -26,12 +26,17 @@ This is shown to players in its own section, so it is written for them, not for
 a compliance form:
 
 ```
-The art and audio in Kirian were produced with generative AI tools as part of the development pipeline, then hand-selected, post-processed and assembled by the developer. This covers the ship, enemy and environment sprites, the background layers, the interface elements, the 24 visual skins, and the music and sound effects.
+The art and audio in Kirian were produced with generative AI tools in the developer's own pipeline, running locally on an NVIDIA DGX Spark, then hand-selected, post-processed and assembled by the developer. This covers the ship, enemy and environment sprites, the background layers, the interface elements, the 24 visual skins, and the music and sound effects.
 
 The game itself contains no AI at runtime — nothing is generated while you play — and runs fully offline. When online, it sends only anonymous gameplay statistics (no account, name or identifier) to help balance the levels; they can be switched off in the pause menu.
 
-Gameplay, level design, balance and code are the developer's own work, ported from the original game by Tomáš Burian.
+Kirian began as a port of a VB6 game by Tomáš Burian, rebuilt from his original source with his blessing. Much of the code was written with an AI coding assistant (Claude) under the developer's direction; the game design, level design, balance and playtesting are the developer's own work.
 ```
+
+**Changed 2026-12-19:** the last paragraph used to say the code was the
+developer's own work. It was not: much of it was written with Claude. The
+paragraph now says so, and the first one names where the art pipeline runs.
+Paste the whole block into Steamworks to replace the live text.
 
 **Changed 2026-11-14 (plan 33):** the old last-but-one sentence said "no data
 is sent anywhere", which stops being true with the anonymous statistics.
