@@ -9,6 +9,7 @@ import '../game/tyrian_game.dart';
 import '../input/gamepad_input.dart';
 import '../services/asset_library.dart';
 import '../systems/campaign.dart';
+import 'campaign_backdrop.dart';
 import 'campaign_result.dart';
 import 'ui_theme.dart';
 import '../l10n/l10n.dart';
@@ -181,8 +182,13 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
             colors: [Colors.black, _theme.surfaceDark],
           ),
         ),
-        child: SafeArea(
-          child: Column(
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: CampaignBackdrop(nodeIndex: _focus),
+            ),
+            SafeArea(
+              child: Column(
             children: [
               _buildHeader(state),
               Expanded(
@@ -213,6 +219,8 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
               _buildBriefing(state),
             ],
           ),
+            ),
+          ],
         ),
       ),
     );
@@ -345,7 +353,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
   }
 }
 
-/// Draws the route: the line between nodes, a marker per node, and a band
+/// Draws the route: the line between nodes, a marker per node, and a border
 /// wherever the art zone changes.
 class _RoutePainter extends CustomPainter {
   final UiTheme theme;
@@ -367,8 +375,8 @@ class _RoutePainter extends CustomPainter {
     }
   }
 
-  /// A faint stripe behind each run of nodes that shares a backdrop, so the
-  /// route reads as passing through places rather than along a ruler.
+  /// A hairline and a name where each art zone begins, so the route reads as
+  /// passing through places. The sky behind shows the place itself.
   void _paintZoneBands(Canvas canvas, Size size) {
     var start = 0;
     for (var i = 1; i <= kCampaignNodes.length; i++) {
@@ -377,17 +385,17 @@ class _RoutePainter extends CustomPainter {
       if (!ends) continue;
 
       final top = _nodeCenter(i - 1, size).dy - _nodeGap * 0.5;
-      final bottom = _nodeCenter(start, size).dy + _nodeGap * 0.5;
       final zone = kCampaignNodes[start].zone;
-      canvas.drawRect(
-        Rect.fromLTRB(0, top, size.width, bottom),
-        Paint()..color = theme.accent.withAlpha(zone.isEven ? 10 : 20),
+      canvas.drawLine(
+        Offset(0, top),
+        Offset(size.width, top),
+        Paint()..color = theme.accent.withAlpha(40),
       );
       final label = TextPainter(
         text: TextSpan(
           text: L10n.current.zoneLabel(zone + 1),
           style: TextStyle(
-            color: theme.accent.withAlpha(90),
+            color: theme.accent.withAlpha(150),
             fontSize: 10,
             letterSpacing: 3,
             fontWeight: FontWeight.bold,
@@ -428,6 +436,13 @@ class _RoutePainter extends CustomPainter {
     final open = state.isUnlocked(i);
     final focused = i == focus;
     final r = node.isBoss ? 26.0 : 19.0;
+
+    // The focused boss already fills the sky behind the route.
+    if (node.isBoss && !focused) _paintBossPortrait(canvas, size, c, open);
+
+    // The sky moves behind the route: give the number a solid ground.
+    canvas.drawCircle(
+        c, r, Paint()..color = theme.surfaceDark.withAlpha(220));
 
     final Color edge;
     if (done) {
@@ -487,6 +502,25 @@ class _RoutePainter extends CustomPainter {
           '${'★' * earned}${'·' * (total - earned)}',
           color: earned > 0 ? theme.upgrade : theme.textSecondary, size: 11);
     }
+  }
+
+  /// The boss beside its marker, on the side the route leaves free. Only a
+  /// silhouette until the node is open.
+  void _paintBossPortrait(Canvas canvas, Size size, Offset c, bool open) {
+    final sprite = AssetLibrary.instance.getSprite('rododendron');
+    if (sprite == null) return;
+    final side = c.dx < size.width / 2 ? 1.0 : -1.0;
+    final paint = Paint()..filterQuality = FilterQuality.medium;
+    if (!open) {
+      paint.colorFilter =
+          ColorFilter.mode(theme.accentDim, BlendMode.srcIn);
+    }
+    canvas.save();
+    canvas.translate(c.dx + side * 76, c.dy);
+    canvas.rotate(pi);
+    canvas.drawImageRect(sprite.image, sprite.src,
+        Rect.fromCenter(center: Offset.zero, width: 72, height: 72), paint);
+    canvas.restore();
   }
 
   void _text(Canvas canvas, Offset center, String s,
