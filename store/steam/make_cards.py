@@ -36,7 +36,7 @@ CARDS = [
 # The end card is not one of these: it is the only place the game's name
 # appears in the whole film, so it gets the wordmark lockup rather than a
 # line of copy. See end_card().
-END = ('07_coming_soon', 'KIRIAN', 'COMING SOON',
+END = ('07_available_now', 'KIRIAN', 'AVAILABLE NOW ON STEAM',
        'WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK')
 
 

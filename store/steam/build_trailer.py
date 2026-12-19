@@ -41,7 +41,7 @@ SHOTS = [
     (7, 10.0, 'Skin riff — one held moment, style cut every 6-8 frames', '05_skins.png', 4.5),
     (8, 4.0, 'Co-op — two ships, one screen', '06_coop.png', 0.5),
 ]
-STING = (9, 5.0, 'Sting — generated plate, logo, platforms', '07_coming_soon.png', 1.5)
+STING = (9, 5.0, 'Sting — generated plate, logo, platforms', '07_available_now.png', 1.5)
 
 
 def run(args):
@@ -91,7 +91,8 @@ def segment(tmp, idx, shot, seconds, desc, card, card_at, clip):
         inputs += ['-loop', '1', '-t', str(seconds), '-i', str(CARDS / card)]
         # Cards hold ~1.8 s and fade at both ends; a hard cut on type reads as
         # a glitch at 60 fps.
-        hold = 1.8
+        # The end card (the sting) stays up to the last frame instead.
+        hold = seconds - card_at if shot == STING[0] else 1.8
         a, b = card_at, card_at + hold
         overlays.append(
             f'[1:v]fps={FPS},setsar=1,format=rgba,'
