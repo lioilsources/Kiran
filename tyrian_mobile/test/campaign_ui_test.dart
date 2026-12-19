@@ -41,6 +41,27 @@ void main() {
       expect(find.text('LAUNCH'), findsOneWidget);
     });
 
+    testWidgets('fits a phone held sideways, as it is with a controller',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(844, 390));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      await tester.pumpWidget(host(CampaignMapScreen(
+        game: gameAt(CampaignState()),
+        onLaunch: (_) {},
+        onBack: () {},
+      )));
+
+      expect(tester.takeException(), isNull);
+      final launch = tester.getRect(find.text('LAUNCH'));
+      expect(launch.bottom, lessThanOrEqualTo(390));
+      // The route has to stay visible above the briefing.
+      final briefing =
+          tester.getRect(find.text('1. ${kCampaignNodes.first.caption}'));
+      debugPrint('briefing top ${briefing.top}, launch ${launch.bottom}');
+      expect(briefing.top, greaterThan(150));
+    });
+
     testWidgets('a locked node says so instead of offering a launch',
         (tester) async {
       await tester.binding.setSurfaceSize(const Size(400, 800));

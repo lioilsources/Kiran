@@ -49,6 +49,7 @@ import 'game/telemetry_probe.dart';
 import 'package:multipeer_coop/multipeer_coop.dart';
 
 import 'net/channel.dart';
+import 'input/pad_orientation.dart';
 import 'net/coop_host.dart';
 import 'net/coop_client.dart';
 import 'net/discovery.dart';
@@ -199,10 +200,8 @@ void main() async {
     } else {
       audioLog('${platform.osName} ${platform.osVersion} — backend: native');
     }
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
+    // Portrait until a controller is connected.
+    await PadOrientation.init();
   }
   // One audio session for the whole game, configured and activated once.
   // Every AudioPlayer is built with handleAudioSessionActivation:false, so
@@ -1290,7 +1289,7 @@ class _GameOverOverlayState extends State<_GameOverOverlay> {
   @override
   void initState() {
     super.initState();
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _pollTimer = Timer.periodic(
         const Duration(milliseconds: 16),
         (_) => _pollGamepad(),
@@ -1508,7 +1507,7 @@ class _PauseMenuState extends State<_PauseMenu> {
   @override
   void initState() {
     super.initState();
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _pollTimer = Timer.periodic(
           const Duration(milliseconds: 16), (_) => _pollGamepad());
     }

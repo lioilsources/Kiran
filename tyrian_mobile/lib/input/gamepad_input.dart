@@ -1,9 +1,9 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'dart:io';
 import 'package:flutter/services.dart';
 
+import '../game/platform_config.dart' as platform;
 import '../services/telemetry_service.dart';
 import 'last_input.dart';
+import 'pad_orientation.dart';
 
 /// Cross-platform gamepad abstraction using native MethodChannel.
 /// Polls controller state each frame via [poll()].
@@ -26,7 +26,7 @@ class GamepadInput {
 
   /// Poll native API for current controller states.
   Future<void> poll() async {
-    if (kIsWeb || (!Platform.isMacOS && !Platform.isWindows && !Platform.isLinux)) return;
+    if (!platform.padCapable) return;
     try {
       final result = await _channel.invokeMethod<List<dynamic>>('poll');
       if (result == null) {
@@ -39,6 +39,7 @@ class GamepadInput {
           controllers.add(GamepadState.fromMap(Map<String, dynamic>.from(raw)));
         }
       }
+      PadOrientation.note(isConnected);
       if (controllers.any((c) => c.touched)) {
         TelemetryService.instance.noteInput('pad');
         LastInput.use(InputDevice.pad);
