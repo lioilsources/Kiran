@@ -82,7 +82,7 @@ dependencies:
   ol1n_pass:
     git:
       url: https://github.com/lioilsources/Pass.git
-      ref: v0.2.0
+      ref: 800f2f04c52a6c24af671bb4e442b1a5e649bf34
       path: ol1n_pass
 
 dependency_overrides:

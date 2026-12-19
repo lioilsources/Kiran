@@ -656,8 +656,8 @@ packages:
     dependency: "direct main"
     description:
       path: ol1n_pass
-      ref: "v0.2.0"
-      resolved-ref: "372f5288132f94d5b88661daa100c3d794dee769"
+      ref: "800f2f04c52a6c24af671bb4e442b1a5e649bf34"
+      resolved-ref: "800f2f04c52a6c24af671bb4e442b1a5e649bf34"
       url: "https://github.com/lioilsources/Pass.git"
     source: git
     version: "0.2.0"
