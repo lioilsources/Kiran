@@ -1,5 +1,5 @@
 {
-  "_doc": "Trailer cards and voice-over per language. cards[i] = [main, accent|null] in the order of make_cards.CARDS; end = [line2, line3] under the KIRIAN wordmark; vo[i] = the spoken line for card i, vo[6] for the end card. voice = TTS voice (custom:ol1n-mikes is Olin's clone), engine = TTS engine, null = no TTS for that language (cards only).",
+  "_doc": "Trailer cards and voice-over per language. cards[i] = [main, accent|null] in the order of make_cards.CARDS; end = [line2, line3] under the KIRIAN wordmark; vo[i] = the spoken line for card i, vo[6] for the end card. tts_lang = the TTS service language code where the key is not one. voice = TTS voice (custom:ol1n-mikes is Olin's clone), engine = TTS engine, null = no TTS for that language (cards only).",
   "en": {
     "voice": "kokoro:am_michael", "engine": "kokoro",
     "cards": [["DIE. KEEP EVERYTHING.", null], ["PROGRESS IS PERMANENT", "ONLY YOUR HULL RESETS"], ["POWER IS FINITE", "EVERY LOADOUT IS A TRADE"], ["20 NODES. 4 BOSSES", "EACH BUILT ON THE LAST"], ["24 GAMES IN ONE", "ALL INCLUDED"], ["LOCAL TWO-PLAYER CO-OP", null]],
@@ -65,5 +65,17 @@
     "cards": [["死んでも、すべてを残せ。", null], ["進行は永遠に", "リセットされるのは機体だけ"], ["エネルギーは有限", "装備はすべてトレードオフ"], ["20のノード、4体のボス", "それぞれが前のボスの上に築かれる"], ["24のゲームがひとつに", "すべて収録"], ["ローカル2人協力プレイ", null]],
     "end": ["STEAMで配信中", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
     "vo": ["死んでも、すべてを残せ。", "進行は永遠に。リセットされるのは機体だけ。", "エネルギーは有限。装備はすべてトレードオフ。", "二十のノード。よんたいのボス。それぞれが前のボスの上に築かれる。", "二十四のゲームがひとつに。すべて収録。", "ローカル二人協力プレイ。", "キリアン。スチームで配信中。"]
+  },
+  "pt_BR": {
+    "voice": "kokoro:pm_alex", "engine": "kokoro", "tts_lang": "pt",
+    "cards": [["MORRA. GUARDE TUDO.", null], ["O PROGRESSO É PERMANENTE", "SÓ O CASCO É REINICIADO"], ["A ENERGIA É LIMITADA", "CADA EQUIPAMENTO É UMA ESCOLHA"], ["20 NÓS. 4 CHEFES", "CADA UM CONSTRUÍDO SOBRE O ANTERIOR"], ["24 JOGOS EM UM", "TUDO INCLUSO"], ["COOPERATIVO LOCAL PARA DOIS", null]],
+    "end": ["JÁ DISPONÍVEL NA STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
+    "vo": ["Morra. Guarde tudo.", "O progresso é permanente. Só o casco é reiniciado.", "A energia é limitada. Cada equipamento é uma escolha.", "Vinte nós. Quatro chefes, cada um construído sobre o anterior.", "Vinte e quatro jogos em um. Tudo incluso.", "Cooperativo local para dois jogadores.", "Kirian. Já disponível na Steam."]
+  },
+  "ko": {
+    "voice": "chatterbox:default", "engine": "chatterbox",
+    "cards": [["죽어도, 모든 것을 지켜라.", null], ["진행은 영구적이다", "초기화되는 건 기체뿐"], ["에너지는 유한하다", "모든 장비는 선택의 대가"], ["20개의 노드, 4명의 보스", "각 보스는 이전 보스 위에 세워진다"], ["24개의 게임을 하나로", "모두 포함"], ["로컬 2인 협동 플레이", null]],
+    "end": ["지금 STEAM에서 출시", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
+    "vo": ["죽어도, 모든 것을 지켜라.", "진행은 영구적이다. 초기화되는 건 기체뿐.", "에너지는 유한하다. 모든 장비는 선택의 대가.", "스무 개의 노드. 네 명의 보스, 각 보스는 이전 보스 위에 세워진다.", "스물네 개의 게임을 하나로. 모두 포함.", "로컬 이인 협동 플레이.", "키리안. 지금 스팀에서 출시."]
   }
 }

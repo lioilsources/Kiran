@@ -28,6 +28,7 @@ CYAN = (74, 222, 232)
 # Japanese has no glyphs in Helvetica Neue: Hiragino Sans, heaviest weights.
 JA_BLACK = '/System/Library/Fonts/ヒラギノ角ゴシック W9.ttc'
 JA_BOLD = '/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc'
+KO = '/System/Library/Fonts/AppleSDGothicNeo.ttc'
 MAX_W = 1700  # widest a line may run before it is set smaller
 I18N = ROOT / 'store/steam/trailer_i18n.json'
 
@@ -35,6 +36,9 @@ I18N = ROOT / 'store/steam/trailer_i18n.json'
 def font(size, black, lang=None):
     if lang == 'ja':
         return ImageFont.truetype(JA_BLACK if black else JA_BOLD, size)
+    if lang == 'ko':
+        # Apple SD Gothic Neo: index 6 Bold (its heaviest), 4 SemiBold.
+        return ImageFont.truetype(KO, size, index=6 if black else 4)
     return ImageFont.truetype(FONT, size, index=FACE_BLACK if black else FACE_BOLD)
 
 

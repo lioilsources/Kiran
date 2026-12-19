@@ -31,7 +31,7 @@ I18N = os.path.join(ROOT, 'store', 'steam', 'trailer_i18n.json')
 
 # Characters a second a normal read covers, per script; see
 # bin/tutorial_narrate.py for why a take far off this was not read.
-RATE = {'ja': 7.0}
+RATE = {'ja': 7.0, 'ko': 7.0}
 DEFAULT_RATE = 14.0
 SUSPECT = 2.5
 SEEDS = (7, 11, 23)
@@ -115,9 +115,9 @@ def main():
                 continue
             try:
                 for seed in (x + SHIFT for x in SEEDS):
-                    synth(base, text, lang, spec['voice'], spec['engine'], seed, out)
+                    synth(base, text, spec.get('tts_lang', lang), spec['voice'], spec['engine'], seed, out)
                     secs = seconds(out)
-                    if plausible(text, lang, secs):
+                    if plausible(text, spec.get('tts_lang', lang), secs):
                         break
                     print(f'{lang} {i}: seed {seed} gave {secs:.2f}s, retrying',
                           file=sys.stderr)

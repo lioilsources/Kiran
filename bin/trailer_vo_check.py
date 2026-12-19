@@ -42,7 +42,8 @@ def main():
             if not wav.exists():
                 continue
             heard = mlx_whisper.transcribe(
-                str(wav), path_or_hf_repo=MODEL, language=lang,
+                str(wav), path_or_hf_repo=MODEL,
+                language=data[lang].get('tts_lang', lang),
                 condition_on_previous_text=False)['text'].strip()
             score = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
             report[f'{lang}/{i:02d}'] = {'text': text, 'heard': heard,
