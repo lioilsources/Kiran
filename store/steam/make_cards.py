@@ -12,6 +12,8 @@ flatten the footage the card is supposed to be selling.
 Type matches the capsules (Helvetica Neue Condensed Black, cyan accent) so the
 trailer and the store page read as one thing.
 """
+import argparse
+import json
 import pathlib
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -23,6 +25,27 @@ W, H = 1920, 1080
 FONT = '/System/Library/Fonts/HelveticaNeue.ttc'
 FACE_BLACK, FACE_BOLD = 9, 4
 CYAN = (74, 222, 232)
+# Japanese has no glyphs in Helvetica Neue: Hiragino Sans, heaviest weights.
+JA_BLACK = '/System/Library/Fonts/ヒラギノ角ゴシック W9.ttc'
+JA_BOLD = '/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc'
+MAX_W = 1700  # widest a line may run before it is set smaller
+I18N = ROOT / 'store/steam/trailer_i18n.json'
+
+
+def font(size, black, lang=None):
+    if lang == 'ja':
+        return ImageFont.truetype(JA_BLACK if black else JA_BOLD, size)
+    return ImageFont.truetype(FONT, size, index=FACE_BLACK if black else FACE_BOLD)
+
+
+def fitted(text, size, black, lang):
+    """The font at `size`, or smaller until the line fits MAX_W."""
+    probe = ImageDraw.Draw(Image.new('L', (1, 1)))
+    while True:
+        f = font(size, black, lang)
+        if probe.textbbox((0, 0), text, font=f)[2] <= MAX_W or size <= 40:
+            return f, size
+        size -= 4
 
 # (slug, main line, accent line or None) — order matches trailer-script.md.
 CARDS = [
@@ -40,13 +63,10 @@ END = ('07_available_now', 'KIRIAN', 'AVAILABLE NOW ON STEAM',
        'WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK')
 
 
-def card(main, accent):
+def card(main, accent, lang=None):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    main_size = 132 if len(main) <= 22 else 108
-    accent_size = 52
-
-    f_main = ImageFont.truetype(FONT, main_size, index=FACE_BLACK)
-    f_acc = ImageFont.truetype(FONT, accent_size, index=FACE_BOLD)
+    f_main, main_size = fitted(main, 132 if len(main) <= 22 else 108, True, lang)
+    f_acc, accent_size = fitted(accent or '', 52, False, lang)
 
     measure = ImageDraw.Draw(im)
     mw = measure.textbbox((0, 0), main, font=f_main)[2]
@@ -78,13 +98,13 @@ def card(main, accent):
     return im
 
 
-def end_card(word, line2, line3):
+def end_card(word, line2, line3, lang=None):
     """Wordmark lockup for the last five seconds — the only time the game is
     named on screen, so it is set at the size the capsules use rather than as
     another line of body copy."""
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     f_word = ImageFont.truetype(FONT, 210, index=FACE_BLACK)
-    f_two = ImageFont.truetype(FONT, 66, index=FACE_BLACK)
+    f_two = fitted(line2, 66, True, lang)[0]
     f_three = ImageFont.truetype(FONT, 40, index=FACE_BOLD)
 
     measure = ImageDraw.Draw(im)
@@ -112,14 +132,25 @@ def end_card(word, line2, line3):
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    for i, (slug, m, a) in enumerate(CARDS, 1):
-        dest = OUT / f'{i:02d}_{slug}.png'
-        card(m, a).save(dest)
+    ap = argparse.ArgumentParser()
+    ap.add_argument('-lang', default=None,
+                    help='a language of trailer_i18n.json; output goes to '
+                         'run/trailer/<lang>/cards instead of the repo')
+    args = ap.parse_args()
+    cards, end, out = CARDS, END, OUT
+    if args.lang:
+        spec = json.load(open(I18N, encoding='utf-8'))[args.lang]
+        cards = [(slug, m, a) for (slug, _, _), (m, a) in zip(CARDS, spec['cards'])]
+        end = (END[0], END[1], spec['end'][0], spec['end'][1])
+        out = ROOT / 'run/trailer' / args.lang / 'cards'
+    out.mkdir(parents=True, exist_ok=True)
+    for i, (slug, m, a) in enumerate(cards, 1):
+        dest = out / f'{i:02d}_{slug}.png'
+        card(m, a, args.lang).save(dest)
         print(dest.name)
-    slug, w, l2, l3 = END
-    dest = OUT / f'{slug}.png'
-    end_card(w, l2, l3).save(dest)
+    slug, w, l2, l3 = end
+    dest = out / f'{slug}.png'
+    end_card(w, l2, l3, args.lang).save(dest)
     print(dest.name)
 
 

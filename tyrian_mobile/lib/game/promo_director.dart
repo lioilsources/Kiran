@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import '../entities/boss.dart';
+import '../entities/hostile.dart';
 import '../entities/vessel.dart';
 import '../input/pad_scheme.dart';
 import '../rendering/bg_zones.dart';
@@ -102,6 +103,7 @@ class PromoDirector {
   double _afterBoss = 0;
   final List<Map<String, dynamic>> _cuts = [];
   final List<Map<String, dynamic>> _sfx = [];
+  final List<List<int>> _crowd = [];
 
   Future<void> start() async {
     current = this;
@@ -256,14 +258,20 @@ class PromoDirector {
 
   /// `PROMO_GUN_LEVEL=n`: every gun brought up to level n (a boss take
   /// that should see the boss fall within the minute).
+  ///
+  /// `PROMO_DAMAGE=f`: every gun's damage scaled by f. At full strength the
+  /// autopilot clears each wave the moment it enters, and the footage shows
+  /// an empty field; weaker guns keep the hostiles on screen long enough to
+  /// be seen, and the kills still land.
   void _levelGuns(Vessel v) {
     const n = int.fromEnvironment('PROMO_GUN_LEVEL');
-    if (n <= 0) return;
+    final f = double.tryParse(const String.fromEnvironment('PROMO_DAMAGE')) ?? 1;
     for (final d in v.devices) {
       if (d.slot == WeaponSlot.generator) continue;
       while (d.level < n && d.level < Device.maxLevel) {
         d.upgrade();
       }
+      if (f != 1) d.damage = math.max(1, (d.damage * f).round());
     }
   }
 
@@ -280,6 +288,12 @@ class PromoDirector {
   }
 
   void _report() {
+    final b = _bossCentre();
+    if (b != null) {
+      // ignore: avoid_print
+      print('[PROMO] aim ship=${game.vessel.position.x.toStringAsFixed(0)} '
+          'boss=${b.toStringAsFixed(0)} w=${config.gameWidth}');
+    }
     for (final v in [game.vessel, if (game.vessel2 != null) game.vessel2!]) {
       // ignore: avoid_print
       print('[PROMO] P${v.playerIndex + 1} guns='
@@ -363,14 +377,35 @@ class PromoDirector {
     v.shield = v.shieldMax;
   }
 
+  /// The boss itself, not its escorts: a boss fleet also carries ordinary
+  /// hostiles, and steering under the first of those (often at the edge of
+  /// the field) left the guns firing past the boss.
   double? _bossCentre() {
+    Hostile? best;
     for (final f in game.activeFleets) {
       if (f.bossSpec == null) continue;
       for (final h in f.hostiles) {
-        if (h.hp > 0) return h.position.x + h.size.x / 2;
+        if (h.hp <= 0) continue;
+        if (h is Boss) return h.position.x + h.size.x / 2;
+        if (best == null || h.size.x * h.size.y > best.size.x * best.size.y) {
+          best = h;
+        }
       }
     }
-    return null;
+    return best == null ? null : best.position.x + best.size.x / 2;
+  }
+
+  /// Hostiles alive on the field, sampled twice a second into
+  /// events.json (`crowd`), so the cut can pick the busiest stretch of a
+  /// take instead of the empty seconds between waves.
+  int _crowdNow() {
+    var n = 0;
+    for (final f in game.activeFleets) {
+      for (final h in f.hostiles) {
+        if (h.hp > 0) n++;
+      }
+    }
+    return n;
   }
 
   /// `PROMO_BOSS_KILL=s`: seconds of boss fight before the autopilot's
@@ -411,6 +446,7 @@ class PromoDirector {
     try {
       await _shoot('${_root.path}/frame_${_frame.toString().padLeft(5, '0')}.png');
       _frame++;
+      if (_frame % 15 == 0) _crowd.add([_frame, _crowdNow()]);
       if (_frame % 60 == 0) _report();
       _sinceSwitch += step * 2;
       if (_loadouts.length > 1) {
@@ -504,6 +540,7 @@ class PromoDirector {
       'orientation': 'landscape',
       'cuts': _cuts,
       'sfx': _sfx,
+      'crowd': _crowd,
     }));
     await _rawSink?.close();
     // ignore: avoid_print

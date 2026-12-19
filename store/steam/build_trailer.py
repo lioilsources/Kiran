@@ -66,7 +66,19 @@ def slate(shot, seconds, text, dest):
     im.save(dest)
 
 
-def segment(tmp, idx, shot, seconds, desc, card, card_at, clip):
+# A card stays up long enough to be read: at least CARD_MIN seconds, and
+# with a voice-over until the line has been spoken plus a beat.
+CARD_MIN = 2.8
+VO_LEAD = 0.25   # the voice starts this long after the card
+VO_TAIL = 0.8
+
+
+def card_hold(vo_secs):
+    return max(CARD_MIN, VO_LEAD + vo_secs + VO_TAIL)
+
+
+def segment(tmp, idx, shot, seconds, desc, card, card_at, clip, hold=CARD_MIN,
+            cards=CARDS):
     """One shot, normalised to 1920x1080@60 so concat never re-encodes twice."""
     out = tmp / f'seg{idx:02d}.mp4'
     overlays, inputs = [], []
@@ -88,11 +100,11 @@ def segment(tmp, idx, shot, seconds, desc, card, card_at, clip):
         base = f'[0:v]fps={FPS},setsar=1[bg]'
 
     if card:
-        inputs += ['-loop', '1', '-t', str(seconds), '-i', str(CARDS / card)]
-        # Cards hold ~1.8 s and fade at both ends; a hard cut on type reads as
-        # a glitch at 60 fps.
-        # The end card (the sting) stays up to the last frame instead.
-        hold = seconds - card_at if shot == STING[0] else 1.8
+        inputs += ['-loop', '1', '-t', str(seconds), '-i', str(cards / card)]
+        # Cards fade at both ends; a hard cut on type reads as a glitch at
+        # 60 fps. The end card (the sting) stays up to the last frame.
+        if shot == STING[0]:
+            hold = seconds - card_at
         a, b = card_at, card_at + hold
         overlays.append(
             f'[1:v]fps={FPS},setsar=1,format=rgba,'
@@ -108,6 +120,13 @@ def segment(tmp, idx, shot, seconds, desc, card, card_at, clip):
     return out
 
 
+def seconds_of(path):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                          '-of', 'default=nw=1:nk=1', str(path)],
+                         capture_output=True, text=True).stdout.strip()
+    return float(out or 0)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('-clips', type=pathlib.Path, default=None,
@@ -119,6 +138,11 @@ def main():
                     help='used behind the end card when there is no sting clip')
     ap.add_argument('-music', type=pathlib.Path, default=None,
                     help="the game's own theme, laid under the cut and faded out")
+    ap.add_argument('-lang', default=None,
+                    help='cards from run/trailer/<lang>/cards (make_cards.py '
+                         '-lang) and voice-over from run/trailer/<lang>/vo '
+                         '(bin/trailer_voice.py); without it, the English '
+                         'cards in the repo and no voice')
     ap.add_argument('-out', type=pathlib.Path,
                     default=VIDEO / 'kirian_trailer.mp4')
     args = ap.parse_args()
@@ -126,6 +150,8 @@ def main():
     if not shutil.which('ffmpeg'):
         sys.exit('ffmpeg not found')
     VIDEO.mkdir(parents=True, exist_ok=True)
+    cards = ROOT / 'run/trailer' / args.lang / 'cards' if args.lang else CARDS
+    vo_dir = ROOT / 'run/trailer' / args.lang / 'vo' if args.lang else None
 
     def find(shot):
         if not args.clips:
@@ -133,41 +159,79 @@ def main():
         hits = sorted(args.clips.glob(f'{shot}.*'))
         return hits[0] if hits else None
 
+    # The plan: every shot that carries a card stretches to fit its line.
+    # Cards are numbered in film order, so the n-th card speaks vo/<n>.wav.
+    plan, vo_at, t, n = [], [], 0.0, 0
+    for shot, secs, desc, card, at in [*SHOTS, STING]:
+        hold = CARD_MIN
+        if card:
+            wav = vo_dir / f'{n:02d}.wav' if vo_dir else None
+            if wav and wav.exists():
+                hold = card_hold(seconds_of(wav))
+                vo_at.append((t + at + VO_LEAD, wav))
+            n += 1
+            tail = 1.2 if shot == STING[0] else 0.4
+            secs = max(secs, at + hold + tail)
+        plan.append((shot, secs, desc, card, at, hold))
+        t += secs
+    total = t
+
     tmp = pathlib.Path(tempfile.mkdtemp(prefix='kirian-trailer-'))
     try:
         segs, missing = [], []
-        for i, (shot, secs, desc, card, at) in enumerate(SHOTS, 1):
-            clip = find(shot)
+        for i, (shot, secs, desc, card, at, hold) in enumerate(plan, 1):
+            if shot == STING[0]:
+                clip = args.sting if args.sting.exists() else (
+                    args.sting_still if args.sting_still.exists() else None)
+            else:
+                clip = find(shot)
             if not clip:
                 missing.append(shot)
-            segs.append(segment(tmp, i, shot, secs, desc, card, at, clip))
-            print(f'shot {shot}: {"clip " + clip.name if clip else "SLATE"}', flush=True)
-
-        shot, secs, desc, card, at = STING
-        sting = args.sting if args.sting.exists() else (
-            args.sting_still if args.sting_still.exists() else None)
-        if not sting:
-            missing.append(shot)
-        segs.append(segment(tmp, 9, shot, secs, desc, card, at, sting))
-        print(f'shot {shot}: {"sting" if sting else "SLATE"}', flush=True)
+            segs.append(segment(tmp, i, shot, secs, desc, card, at, clip,
+                                hold, cards))
+            print(f'shot {shot}: {secs:.1f}s {clip.name if clip else "SLATE"}',
+                  flush=True)
 
         lst = tmp / 'concat.txt'
         lst.write_text(''.join(f"file '{s}'\n" for s in segs))
-        total = sum(s[1] for s in SHOTS) + STING[1]
-        if args.music:
-            silent = tmp / 'silent.mp4'
-            run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst),
-                 '-c', 'copy', str(silent)])
-            run(['ffmpeg', '-y', '-i', str(silent), '-i', str(args.music),
-                 '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-                 '-af', f'afade=t=in:d=0.3,afade=t=out:st={total - 2.5:.2f}:d=2.5',
-                 '-c:a', 'aac', '-b:a', '192k', '-t', f'{total:.2f}',
-                 str(args.out)])
-        else:
-            run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst),
-                 '-c', 'copy', str(args.out)])
+        silent = tmp / 'silent.mp4'
+        run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst),
+             '-c', 'copy', str(silent)])
 
-        print(f'\n{args.out.relative_to(ROOT)}  {total:.0f}s  {W}x{H}@{FPS}')
+        # Sound: the theme, ducked under the voice so every line is clear.
+        ins, chains, labels = ['-i', str(silent)], [], []
+        if args.music:
+            ins += ['-i', str(args.music)]
+            chains.append(f'[1:a]atrim=0:{total:.2f},afade=t=in:d=0.3,'
+                          f'afade=t=out:st={total - 2.5:.2f}:d=2.5,'
+                          f'aresample=48000[mus]')
+        for k, (at, wav) in enumerate(vo_at):
+            ins += ['-i', str(wav)]
+            idx = (2 if args.music else 1) + k
+            ms = int(at * 1000)
+            chains.append(f'[{idx}:a]aresample=48000,adelay={ms}|{ms},'
+                          f'apad=whole_dur={total:.2f}[v{k}]')
+            labels.append(f'[v{k}]')
+        if labels:
+            chains.append(f'{"".join(labels)}amix=inputs={len(labels)}:'
+                          f'normalize=0,volume=1.6,asplit=2[vo][key]')
+        if args.music and labels:
+            chains.append('[mus][key]sidechaincompress=threshold=0.03:ratio=8:'
+                          'attack=20:release=400[duck]')
+            chains.append('[duck][vo]amix=inputs=2:normalize=0[a]')
+        elif args.music:
+            chains.append('[mus]anull[a]')
+        elif labels:
+            chains.append('[vo]anull[a]')
+        if chains:
+            run(['ffmpeg', '-y', *ins, '-filter_complex', ';'.join(chains),
+                 '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac',
+                 '-b:a', '192k', '-t', f'{total:.2f}', str(args.out)])
+        else:
+            shutil.copy(silent, args.out)
+
+        print(f'\n{args.out}  {total:.0f}s  {W}x{H}@{FPS}  '
+              f'voice lines: {len(vo_at)}')
         if missing:
             print(f'slates still standing in for shots: '
                   f'{", ".join(str(m) for m in missing)}')
