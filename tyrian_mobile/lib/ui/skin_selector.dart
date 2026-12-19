@@ -11,6 +11,7 @@ import '../services/asset_library.dart';
 import '../services/sound_service.dart';
 import '../services/music_service.dart';
 import '../services/skin_registry.dart';
+import '../services/pass_access.dart';
 import '../services/skin_store_service.dart';
 import '../services/telemetry_service.dart';
 import '../game/challenge.dart';
@@ -610,6 +611,7 @@ class _SkinSelectorState extends State<SkinSelector> {
                     ),
                   ),
                 ),
+              const PassButton(),
               if (SkinStoreService.instance.supported)
                 TextButton(
                   onPressed: SkinStoreService.instance.restore,
@@ -1069,6 +1071,7 @@ class SkinShopSectionState extends State<SkinShopSection> {
           ],
         ),
         SkinsAllCredit(offer: store.skinsAllOffer),
+        const PassButton(),
         if (store.supported)
           TextButton(
             onPressed: store.restore,
