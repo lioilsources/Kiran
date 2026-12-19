@@ -2,7 +2,7 @@
 # promo_run.sh <name> <scenario> [--dart-define=... ...]
 # Films one promo take with the PromoDirector (lib/game/promo_director.dart)
 # on the macOS build and encodes it: run/promo/<name>.mp4 (1920x1080,
-# 30 fps, H.264). Frames stream as raw RGBA through a FIFO into ffmpeg
+# 30 fps, H.264; PORTRAIT=1: 1080x1920 for vertical video). Frames stream as raw RGBA through a FIFO into ffmpeg
 # (PROMO_RAW), so nothing large lands on disk. PROMO_MODE=debug|profile.
 set -u
 NAME=$1; SCEN=$2; shift 2
@@ -11,14 +11,16 @@ OUT=$ROOT/run/promo/$NAME
 MP4=$ROOT/run/promo/$NAME.mp4
 rm -rf "$OUT"; mkdir -p "$OUT"
 mkfifo "$OUT/frames.rgba"
-ffmpeg -v error -y -f rawvideo -pix_fmt rgba -s 1920x1080 -r 30 \
+SIZE=1920x1080; PORT=()
+if [ -n "${PORTRAIT:-}" ]; then SIZE=1080x1920; PORT=(--dart-define=PROMO_PORTRAIT=true); fi
+ffmpeg -v error -y -f rawvideo -pix_fmt rgba -s $SIZE -r 30 \
   -i "$OUT/frames.rgba" -c:v libx264 -crf 14 -preset medium -pix_fmt yuv420p \
   "$MP4" > "$OUT.ffmpeg.log" 2>&1 &
 FF=$!
 cd "$ROOT/tyrian_mobile" || exit 1
 timeout 2400 flutter run -d macos --"${PROMO_MODE:-profile}" -t test_driver/promo_app.dart \
   --dart-define=PROMO="$SCEN" --dart-define=PROMO_DIR="$OUT" --dart-define=PROMO_RAW=true \
-  --dart-define=MUTE=true --dart-define=STEAM_BUILD=true "$@" \
+  --dart-define=MUTE=true --dart-define=STEAM_BUILD=true ${PORT[@]+"${PORT[@]}"} "$@" \
   > "$OUT.log" 2>&1 < /dev/null
 rc=$?
 # Let ffmpeg drain; a take that never opened the FIFO leaves it blocked on

@@ -20,8 +20,12 @@ final String osVersion = kIsWeb ? '' : Platform.operatingSystemVersion;
 /// entitlement, so anything that needs an App Store identity stays off there.
 const bool steamBuild = bool.fromEnvironment('STEAM_BUILD');
 
+/// Promo footage for vertical video (`--dart-define=PROMO_PORTRAIT=true`):
+/// the desktop build films the field upright, as a phone shows it.
+const bool promoPortrait = bool.fromEnvironment('PROMO_PORTRAIT');
+
 /// Desktop always runs landscape; mobile always portrait.
-final bool isLandscape = isDesktop;
+final bool isLandscape = isDesktop && !promoPortrait;
 
 /// Camera angle in landscape. The camera shows the portrait field turned a
 /// quarter counter-clockwise, so game UP (the way the ship flies) renders as

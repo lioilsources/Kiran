@@ -1,6 +1,7 @@
 """Renders the trailer's title cards as 1920x1080 RGBA overlays.
 
     python3 store/steam/make_cards.py
+    python3 store/steam/make_cards.py -lang cs -portrait   # 1080x1920, cards_v
 
 Output: store/steam/cards/<nn>_<slug>.png
 
@@ -30,6 +31,11 @@ JA_BLACK = '/System/Library/Fonts/ヒラギノ角ゴシック W9.ttc'
 JA_BOLD = '/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc'
 KO = '/System/Library/Fonts/AppleSDGothicNeo.ttc'
 MAX_W = 1700  # widest a line may run before it is set smaller
+# Where a card's block centres, as a fraction of the height. Upright, a
+# little above the middle: TikTok and Shorts lay captions over the bottom.
+TOP_AT = 0.5
+# The end card's centre. Upright, above the ship of the art behind it.
+END_AT = 0.5
 I18N = ROOT / 'store/steam/trailer_i18n.json'
 
 
@@ -67,25 +73,42 @@ END = ('07_available_now', 'KIRIAN', 'AVAILABLE NOW ON STEAM',
        'WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK')
 
 
+def lines_of(text, size, black, lang):
+    """`text` as one line, or two when one would have to be set much smaller
+    (a vertical frame is narrow): [(line, font)], size."""
+    f, got = fitted(text, size, black, lang)
+    words = text.split(' ')
+    if got >= size * 0.8 or len(words) < 2:
+        return [(text, f)], got
+    # Break after a full stop if there is one, else where the halves balance.
+    stops = [k for k in range(1, len(words)) if words[k - 1][-1] in '.,!?']
+    best = stops[0] if stops else min(range(1, len(words)), key=lambda k: abs(
+        len(' '.join(words[:k])) - len(' '.join(words[k:]))))
+    parts = [' '.join(words[:best]), ' '.join(words[best:])]
+    got = min(fitted(p, size, black, lang)[1] for p in parts)
+    f = font(got, black, lang)
+    return [(p, f) for p in parts], got
+
+
 def card(main, accent, lang=None):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    f_main, main_size = fitted(main, 132 if len(main) <= 22 else 108, True, lang)
-    f_acc, accent_size = fitted(accent or '', 52, False, lang)
+    mains, main_size = lines_of(main, 132 if len(main) <= 22 else 108, True, lang)
+    accs, accent_size = lines_of(accent, 52, False, lang) if accent else ([], 0)
 
     measure = ImageDraw.Draw(im)
-    mw = measure.textbbox((0, 0), main, font=f_main)[2]
-    aw = measure.textbbox((0, 0), accent, font=f_acc)[2] if accent else 0
+    widest = max(measure.textbbox((0, 0), t, font=f)[2] for t, f in mains + accs)
 
-    block_h = main_size + (accent_size + 28 if accent else 0)
-    top = (H - block_h) // 2
+    main_lead, acc_lead = int(main_size * 1.08), int(accent_size * 1.25)
+    block_h = main_lead * len(mains) + (28 + acc_lead * len(accs) if accs else 0)
+    top = int(H * TOP_AT - block_h / 2)
 
     # Scrim: a soft dark band only as wide as it needs to be. Blurred edges so
     # it reads as shading rather than as a rectangle laid on the picture.
-    pad_x, pad_y = 90, 70
+    pad_x, pad_y = 90 if W > H else 60, 70
     band = Image.new('L', (W, H), 0)
     ImageDraw.Draw(band).rounded_rectangle(
-        (W / 2 - max(mw, aw) / 2 - pad_x, top - pad_y,
-         W / 2 + max(mw, aw) / 2 + pad_x, top + block_h + pad_y),
+        (max(0, W / 2 - widest / 2 - pad_x), top - pad_y,
+         min(W, W / 2 + widest / 2 + pad_x), top + block_h + pad_y),
         radius=40, fill=150)
     band = band.filter(ImageFilter.GaussianBlur(55))
     im.alpha_composite(Image.merge('RGBA', (
@@ -93,12 +116,16 @@ def card(main, accent, lang=None):
         Image.new('L', (W, H), 0), band)))
 
     d = ImageDraw.Draw(im)
-    d.text((W / 2 + 4, top + 4), main, font=f_main, anchor='ma', fill=(0, 0, 0, 190))
-    d.text((W / 2, top), main, font=f_main, anchor='ma', fill=(255, 255, 255, 255))
-    if accent:
-        ay = top + main_size + 28
-        d.text((W / 2 + 3, ay + 3), accent, font=f_acc, anchor='ma', fill=(0, 0, 0, 190))
-        d.text((W / 2, ay), accent, font=f_acc, anchor='ma', fill=CYAN + (255,))
+    y = top
+    for text, f in mains:
+        d.text((W / 2 + 4, y + 4), text, font=f, anchor='ma', fill=(0, 0, 0, 190))
+        d.text((W / 2, y), text, font=f, anchor='ma', fill=(255, 255, 255, 255))
+        y += main_lead
+    y += 28 - (main_lead - main_size)
+    for text, f in accs:
+        d.text((W / 2 + 3, y + 3), text, font=f, anchor='ma', fill=(0, 0, 0, 190))
+        d.text((W / 2, y), text, font=f, anchor='ma', fill=CYAN + (255,))
+        y += acc_lead
     return im
 
 
@@ -109,12 +136,12 @@ def end_card(word, line2, line3, lang=None):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     f_word = ImageFont.truetype(FONT, 210, index=FACE_BLACK)
     f_two = fitted(line2, 66, True, lang)[0]
-    f_three = ImageFont.truetype(FONT, 40, index=FACE_BOLD)
+    f_three = fitted(line3, 40, False, None)[0]
 
     measure = ImageDraw.Draw(im)
     widest = max(measure.textbbox((0, 0), t, font=f)[2]
                  for t, f in ((word, f_word), (line2, f_two), (line3, f_three)))
-    top = (H - (210 + 40 + 66 + 34 + 40)) // 2
+    top = int(H * END_AT - (210 + 40 + 66 + 34 + 40) / 2)
 
     band = Image.new('L', (W, H), 0)
     ImageDraw.Draw(band).rounded_rectangle(
@@ -140,13 +167,18 @@ def main():
     ap.add_argument('-lang', default=None,
                     help='a language of trailer_i18n.json; output goes to '
                          'run/trailer/<lang>/cards instead of the repo')
+    ap.add_argument('-portrait', action='store_true',
+                    help='1080x1920 for vertical video, into cards_v')
     args = ap.parse_args()
+    if args.portrait:
+        global W, H, MAX_W, TOP_AT, END_AT
+        W, H, MAX_W, TOP_AT, END_AT = 1080, 1920, 940, 0.42, 0.2
     cards, end, out = CARDS, END, OUT
     if args.lang:
         spec = json.load(open(I18N, encoding='utf-8'))[args.lang]
         cards = [(slug, m, a) for (slug, _, _), (m, a) in zip(CARDS, spec['cards'])]
         end = (END[0], END[1], spec['end'][0], spec['end'][1])
-        out = ROOT / 'run/trailer' / args.lang / 'cards'
+        out = ROOT / 'run/trailer' / args.lang / ('cards_v' if args.portrait else 'cards')
     out.mkdir(parents=True, exist_ok=True)
     for i, (slug, m, a) in enumerate(cards, 1):
         dest = out / f'{i:02d}_{slug}.png'

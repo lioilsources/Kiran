@@ -29,6 +29,9 @@ VIDEO = ROOT / 'store/steam/video'
 FONT = '/System/Library/Fonts/HelveticaNeue.ttc'
 
 W, H, FPS = 1920, 1080, 60
+# Where the ship stands in the library hero, as a fraction of its width:
+# the upright end card centres on it.
+HERO_SHIP_X = 0.72
 
 # (shot, seconds, description, card file or None, card start within the shot)
 SHOTS = [
@@ -79,16 +82,27 @@ def card_hold(vo_secs):
 
 def segment(tmp, idx, shot, seconds, desc, card, card_at, clip, hold=CARD_MIN,
             cards=CARDS):
-    """One shot, normalised to 1920x1080@60 so concat never re-encodes twice."""
+    """One shot, normalised to W x H @60 so concat never re-encodes twice."""
     out = tmp / f'seg{idx:02d}.mp4'
     overlays, inputs = [], []
 
     if clip and clip.suffix.lower() in ('.png', '.jpg'):
         # A still (the capsule art behind the end card): a slow pan across it.
         inputs += ['-loop', '1', '-t', str(seconds), '-i', str(clip)]
-        base = (f'[0:v]scale=-2:{H},crop={W}:{H}:'
-                f"x='(iw-{W})/2+(t-{seconds / 2:.2f})*30':y=0,"
-                f'fps={FPS},setsar=1[bg]')
+        if W > H:
+            base = (f'[0:v]scale=-2:{H},crop={W}:{H}:'
+                    f"x='(iw-{W})/2+(t-{seconds / 2:.2f})*30':y=0,"
+                    f'fps={FPS},setsar=1[bg]')
+        else:
+            # Upright: fill the frame; a wide still (the capsule art) centres
+            # on its burning ship and drifts, a tall one (the phone's Com
+            # Center) drifts down its centre.
+            base = (f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,'
+                    f'crop={W}:{H}:'
+                    f"x='max(0,min(iw-{W},iw*{HERO_SHIP_X}-{W / 2}))"
+                    f"+(t-{seconds / 2:.2f})*12*gt(iw,{W})':"
+                    f"y='(ih-{H})/2+(t-{seconds / 2:.2f})*12*gt(ih,{H})',"
+                    f'fps={FPS},setsar=1[bg]')
     elif clip:
         inputs += ['-t', str(seconds), '-i', str(clip)]
         base = (f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,'
@@ -145,12 +159,21 @@ def main():
                          'cards in the repo and no voice')
     ap.add_argument('-out', type=pathlib.Path,
                     default=VIDEO / 'kirian_trailer.mp4')
+    ap.add_argument('-portrait', action='store_true',
+                    help='1080x1920 for vertical video (TikTok, Shorts, '
+                         'Reels): cards from cards_v (make_cards.py '
+                         '-portrait), clips cut upright (trailer_cut.py '
+                         '-portrait)')
     args = ap.parse_args()
+    global W, H
+    if args.portrait:
+        W, H = 1080, 1920
 
     if not shutil.which('ffmpeg'):
         sys.exit('ffmpeg not found')
     VIDEO.mkdir(parents=True, exist_ok=True)
-    cards = ROOT / 'run/trailer' / args.lang / 'cards' if args.lang else CARDS
+    cards = (ROOT / 'run/trailer' / args.lang /
+             ('cards_v' if args.portrait else 'cards')) if args.lang else CARDS
     vo_dir = ROOT / 'run/trailer' / args.lang / 'vo' if args.lang else None
 
     def find(shot):

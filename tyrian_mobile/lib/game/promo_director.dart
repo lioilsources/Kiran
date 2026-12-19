@@ -21,6 +21,7 @@ import '../services/skin_registry.dart';
 import '../services/sound_service.dart';
 import '../systems/tutor.dart';
 import 'game_config.dart' as config;
+import 'platform_config.dart' as platform;
 import 'tyrian_game.dart';
 
 /// Films promo footage off real time (`--dart-define=PROMO=<scenario>`):
@@ -49,8 +50,9 @@ class PromoDirector {
   static bool get requested => scenario.isNotEmpty;
 
   /// Output frames are rendered at this multiple of the window's logical
-  /// size, so a 1280×720 window films 1920×1080.
-  static const double renderScale = 1.5;
+  /// size, so a 1280×720 window films 1920×1080 and a vertical 540×960 one
+  /// 1080×1920.
+  static const double renderScale = platform.promoPortrait ? 2.0 : 1.5;
 
   static const double step = 1 / 60;
 
@@ -294,8 +296,8 @@ class PromoDirector {
     final b = _bossCentre();
     if (b != null) {
       // ignore: avoid_print
-      print('[PROMO] aim ship=${game.vessel.position.x.toStringAsFixed(0)} '
-          'boss=${b.x.toStringAsFixed(0)} w=${config.gameWidth}');
+      print('[PROMO] aim ship=${game.vessel.position.x.toStringAsFixed(0)},${game.vessel.position.y.toStringAsFixed(0)} h=${game.vessel.heading.toStringAsFixed(2)} '
+          'boss=${b.x.toStringAsFixed(0)},${b.y.toStringAsFixed(0)} gh=${config.gameHeight.toStringAsFixed(0)} w=${config.gameWidth}');
     }
     for (final v in [game.vessel, if (game.vessel2 != null) game.vessel2!]) {
       // ignore: avoid_print
@@ -373,7 +375,11 @@ class PromoDirector {
       v.targetHeading = 0;
     } else {
       final bx = (boss.x + x) / 2;
-      final by = math.max(y, boss.y + h * 0.42);
+      // Upright, the phone's camera shows ~80 % of the field around the
+      // ship: closer in, so the boss stays in the frame with it.
+      final by = platform.isLandscape
+          ? math.max(y, boss.y + h * 0.42)
+          : boss.y + h * (0.32 + 0.04 * math.sin(t * 1.25 + who));
       v.adjustPosition(bx, by);
       v.targetHeading =
           ShipFrame.headingOf(boss.x - v.position.x, boss.y - v.position.y);
@@ -546,7 +552,7 @@ class PromoDirector {
       'width': (game.canvasSize.x * renderScale).round(),
       'height': (game.canvasSize.y * renderScale).round(),
       // Desktop films the field turned on its side (camera rotation).
-      'orientation': 'landscape',
+      'orientation': platform.isLandscape ? 'landscape' : 'portrait',
       'cuts': _cuts,
       'sfx': _sfx,
       'crowd': _crowd,

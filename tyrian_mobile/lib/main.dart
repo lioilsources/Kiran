@@ -173,10 +173,13 @@ void main() async {
     if (CaptureDirector.requested) {
       await windowManager.setSize(const Size(900, 900));
     }
-    // Promo films 16:9: 1280×720 logical, rendered at 1.5× to 1920×1080.
+    // Promo films 16:9: 1280×720 logical, rendered at 1.5× to 1920×1080;
+    // vertical takes 540×960 at 2× to 1080×1920, small enough for a laptop.
     if (PromoDirector.requested) {
       await windowManager.setTitleBarStyle(TitleBarStyle.hidden);
-      await windowManager.setSize(const Size(1280, 720));
+      await windowManager.setSize(platform.promoPortrait
+          ? const Size(540, 960)
+          : const Size(1280, 720));
       // A fixed spot, so a `ui` take can record the screen region.
       await windowManager.setPosition(const Offset(40, 40));
     }

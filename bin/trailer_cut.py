@@ -2,6 +2,7 @@
 """Cut the trailer's gameplay clips from the promo takes.
 
     python3 bin/trailer_cut.py            # run/promo/*.mp4 -> run/trailer-clips/
+    python3 bin/trailer_cut.py -portrait  # run/promo/*_v.mp4 -> run/trailer-clips-v/
 
 Each take's events.json logs how many hostiles were on the field twice a
 second (`crowd`, PromoDirector). A shot takes the busiest stretch of its take
@@ -12,6 +13,7 @@ trims them, and a card with a long voice-over line stretches its shot.
 Shot 5 (Com Center) is a still that is not filmed here; it is copied from
 store/steam/screenshots.
 """
+import argparse
 import json
 import pathlib
 import shutil
@@ -21,12 +23,14 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TAKES = ROOT / 'run/promo'
 OUT = ROOT / 'run/trailer-clips'
-SPARE = 4.0  # seconds beyond the shot's nominal length
+SPARE = 4.0
+SUF = ''  # '_v': the upright takes (PORTRAIT=1 bin/promo_takes.sh)
+PHONE_CC = ROOT / 'tyrian_mobile/marketing/play-assets/phone/kirian_comcenter.png'  # seconds beyond the shot's nominal length
 
 
 def crowd(take):
     """[(seconds, hostiles)] for a take."""
-    ev = json.loads((TAKES / f'{take}.events.json').read_text())
+    ev = json.loads((TAKES / f'{take}{SUF}.events.json').read_text())
     fps = ev.get('fps', 30)
     return [(f / fps, n) for f, n in ev.get('crowd', [])], ev
 
@@ -48,7 +52,7 @@ def busiest(take, length, lo=0.0, hi=None):
 
 def cut(take, start, length, dest):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{start:.2f}',
-                    '-t', f'{length:.2f}', '-i', str(TAKES / f'{take}.mp4'),
+                    '-t', f'{length:.2f}', '-i', str(TAKES / f'{take}{SUF}.mp4'),
                     '-an', '-c:v', 'libx264', '-crf', '14', '-preset', 'medium',
                     '-pix_fmt', 'yuv420p', str(dest)], check=True)
 
@@ -72,7 +76,24 @@ def skin_spans(take):
     return list(zip(starts, starts[1:] + [end]))
 
 
+def phone_still(dest):
+    """The phone's Com Center, with the dev build's LAN address and frame
+    counter taken out: neither belongs in a public video."""
+    from PIL import Image, ImageDraw, ImageFilter
+    im = Image.open(PHONE_CC).convert('RGB')
+    ImageDraw.Draw(im).rectangle((630, 262, 920, 326), fill=(0, 0, 0))
+    box = (860, 2378, 1175, 2432)
+    im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(14)), box[:2])
+    im.save(dest)
+
+
 def main():
+    global SUF, OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument('-portrait', action='store_true',
+                    help='cut the upright takes for vertical video')
+    if ap.parse_args().portrait:
+        SUF, OUT = '_v', ROOT / 'run/trailer-clips-v'
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = OUT / 'parts'
     tmp.mkdir(exist_ok=True)
@@ -111,7 +132,11 @@ def main():
     join(parts, OUT / '4.mp4')
 
     # 5  Com Center still.
-    shutil.copy(ROOT / 'store/steam/screenshots/04_comcenter_default.png', OUT / '5.png')
+    if SUF:
+        phone_still(OUT / '5.png')
+    else:
+        shutil.copy(ROOT / 'store/steam/screenshots/04_comcenter_default.png',
+                    OUT / '5.png')
 
     # 6  Bosses: one boss from its arrival to its fall, its look changing
     #    every few seconds (PROMO_SWITCH); the shot ends on the explosion,
