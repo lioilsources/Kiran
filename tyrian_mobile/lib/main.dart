@@ -26,6 +26,7 @@ import 'services/asset_library.dart';
 import 'services/audio_log.dart';
 import 'services/leaderboard_service.dart';
 import 'services/liveops_setup.dart';
+import 'services/pass_access.dart';
 import 'services/skin_store_service.dart';
 import 'services/sound_service.dart';
 import 'services/music_service.dart';
@@ -211,6 +212,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     SoundService.instance.loadSkin(AssetLibrary.instance.skinId);
     MusicService.instance.init();
     MusicService.instance.loadSkin(AssetLibrary.instance.skinId);
+    unawaited(PassAccess.init());
     SkinStoreService.instance.init();
   }
 
