@@ -5,6 +5,11 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      firebase:
+        description: Send the APK to the Firebase alfa testers
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -43,6 +48,7 @@ jobs:
           NEW="${BASE}+${{ github.run_number }}"
           sed -i -E "s/^version: .*/version: ${NEW}/" pubspec.yaml
           echo "Build version: ${NEW}"
+          echo "BUILD_VERSION=${NEW}" >> "$GITHUB_ENV"
 
       - name: Create keystore and key.properties
         env:
@@ -90,12 +96,13 @@ jobs:
           prerelease: true
 
       - name: Upload to Firebase App Distribution
-        # Tag builds only, so a manual run does not notify the Alfa testers.
-        if: startsWith(github.ref, 'refs/tags/')
+        # Tag builds, and manual runs that ask for it: a v* tag would also
+        # start the Steam deploy, which belongs to the 3.x line.
+        if: startsWith(github.ref, 'refs/tags/') || inputs.firebase
         uses: wzieba/Firebase-Distribution-Github-Action@v1
         with:
           appId: ${{ secrets.FIREBASE_ANDROID_APP_ID }}
           serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KEY }}
-          groups: Alfa
-          releaseNotes: "Kiran ${{ github.ref_name }} (build ${{ github.run_number }})"
+          groups: alfa
+          releaseNotes: "Kirian ${{ env.BUILD_VERSION }}"
           file: tyrian_mobile/build/app/outputs/flutter-apk/app-release.apk
