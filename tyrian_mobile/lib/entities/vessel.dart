@@ -669,6 +669,33 @@ class Vessel extends PositionComponent
     return fitted;
   }
 
+  /// The weapons owned for [slot], fitted and in the hangar, in shop order.
+  List<Device> ownedFor(WeaponSlot slot) {
+    final catalogue =
+        slot == WeaponSlot.frontGun ? DevType.frontWeapons : DevType.sideWeapons;
+    final fitted = getDevice(slot);
+    final owned = [
+      ?fitted,
+      for (final d in hangar)
+        if (d.slot == slot) d,
+    ];
+    int rank(Device d) => catalogue.indexWhere((t) => t.name == d.name);
+    return owned..sort((a, b) => rank(a).compareTo(rank(b)));
+  }
+
+  /// Fit the next ([dir] 1) or previous (-1) weapon owned for [slot], round
+  /// and round in shop order. Null, and nothing changes, when there is no
+  /// other one. Free: only weapons already paid for take part.
+  Device? cycleWeapon(WeaponSlot slot, [int dir = 1]) {
+    final owned = ownedFor(slot);
+    if (owned.isEmpty) return null;
+    final fitted = getDevice(slot);
+    if (owned.length == 1 && fitted != null) return null;
+    final at = fitted == null ? (dir > 0 ? -1 : 0) : owned.indexOf(fitted);
+    final type = DevType.byName(owned[(at + dir) % owned.length].name);
+    return type == null ? null : swapIn(type, slot);
+  }
+
   /// What the touch swap (plan 32 Q3) would fit into [slot]: of the weapons
   /// owned for it, fitted and in the hangar, ranked by DPS at their own
   /// level, the strongest — or the second strongest when the strongest is

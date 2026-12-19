@@ -63,6 +63,14 @@ class AssetLibrary {
 
   String get skinId => _skinId;
 
+  /// Pick the skin the first [loadAll] reads, so a launch decodes one atlas
+  /// instead of the default one and then the player's. Unknown or missing
+  /// ids keep the free default skin.
+  void startWith(String? skinId) {
+    if (_loaded || skinId == null || skinById(skinId) == null) return;
+    _skinId = skinId;
+  }
+
   /// Switch to a different skin. Clears all caches and reloads.
   /// Called right after a skin's assets have been swapped.
   ///

@@ -200,6 +200,14 @@ class TyrianGame extends FlameGame
   VoidCallback? onShowComCenter;
   VoidCallback? onSectorComplete;
   VoidCallback? onLoaded;
+
+  /// A real size arrived while no mission is running (see [hasSize]).
+  VoidCallback? onSized;
+
+  /// False on an iOS cold start until the first real layout. A mission must
+  /// not begin before: the play field is never re-laid mid-play.
+  bool get hasSize => size.x > 0 && size.y > 0;
+
   VoidCallback? onPauseToggle;
   VoidCallback? onSkinRequested;
   bool skinSelectorOpen = false;
@@ -339,6 +347,7 @@ class TyrianGame extends FlameGame
     if (state == GameState.playing || state == GameState.paused) return;
     _applyViewportLayout();
     if (!vessel.visible) vessel.resetPosition();
+    onSized?.call();
   }
 
   /// Re-fetch sprites on all entities after a skin change.

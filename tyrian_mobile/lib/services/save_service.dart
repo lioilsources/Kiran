@@ -64,6 +64,36 @@ class SaveService {
     return jsonDecode(jsonStr) as Map<String, dynamic>;
   }
 
+  /// Write a weapon switched in the pause menu into the save, so the next
+  /// launch flies with it. Only which owned weapon is fitted changes: the
+  /// credits, score and upgrades collected since the level began stay out,
+  /// because the level is played again from its start.
+  static Future<void> saveFitted(int slot, String name) async {
+    final prefs = await SharedPreferences.getInstance();
+    final jsonStr = prefs.getString(_keyGameState);
+    if (jsonStr == null) return;
+    final state = jsonDecode(jsonStr) as Map<String, dynamic>;
+    if (refit(state, slot, name)) {
+      await prefs.setString(_keyGameState, jsonEncode(state));
+    }
+  }
+
+  /// Move weapon [name] of [slot] from the saved hangar to the fitted ones.
+  /// False, and [state] untouched, when the save does not hold it there.
+  static bool refit(Map<String, dynamic> state, int slot, String name) {
+    final weapons = List<dynamic>.of((state['weapons'] as List?) ?? const []);
+    final hangar = List<dynamic>.of((state['hangar'] as List?) ?? const []);
+    final pick =
+        hangar.indexWhere((d) => d['slot'] == slot && d['name'] == name);
+    if (pick < 0) return false;
+    final fitted = hangar.removeAt(pick);
+    hangar.addAll(weapons.where((d) => d['slot'] == slot));
+    weapons.removeWhere((d) => d['slot'] == slot);
+    state['weapons'] = weapons..add(fitted);
+    state['hangar'] = hangar;
+    return true;
+  }
+
   /// Clear saved game state
   static Future<void> clearGameState() async {
     final prefs = await SharedPreferences.getInstance();
