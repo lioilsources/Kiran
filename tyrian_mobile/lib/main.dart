@@ -5,6 +5,7 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audio_session/audio_session.dart';
@@ -25,7 +26,7 @@ import 'services/asset_library.dart';
 import 'services/audio_log.dart';
 import 'services/comcenter_gate.dart';
 import 'services/leaderboard_service.dart';
-import 'services/review_prompt_service.dart';
+import 'services/liveops_setup.dart';
 import 'services/skin_store_service.dart';
 import 'services/sound_service.dart';
 import 'services/music_service.dart';
@@ -53,6 +54,8 @@ void main() async {
   // Anonymous statistics (Prompts/33). Not awaited: the game never waits on
   // it, and a build without TELEMETRY_KEY does nothing at all.
   unawaited(TelemetryService.instance.init(launchedAt: launchedAt));
+  // Rating prompt rules (ol1n_liveops). Not awaited either.
+  unawaited(initLiveOps());
 
   if (platform.isDesktop) {
     // Route just_audio through media_kit (libmpv) on Linux and Windows.
@@ -249,6 +252,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       // anymore. The overlay stays up; the player opens the board from its
       // button if one is available.
       AchievementService.instance.onGameOver();
+      if (_game.coopRole != CoopRole.client) liveOpsRunLost();
       await LeaderboardService.instance.submitScore(_game.vessel.score);
       await LeaderboardService.instance
           .submitDepth(AchievementService.instance.maxSectorLevel);
@@ -271,10 +275,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             LeaderboardService.instance.submitScore(_game.vessel.score);
             LeaderboardService.instance
                 .submitDepth(AchievementService.instance.maxSectorLevel);
-            ReviewPromptService.instance.maybeRequest(
-              clearedLevel: clearedLevel,
-              nextLevel: Sector.levelForIndex(_game.currentSectorIndex),
-            );
+            // A whole level cleared (part III's mini-boss): the core action
+            // and the happy moment; ol1n_liveops decides on the rating sheet.
+            if (Sector.levelForIndex(_game.currentSectorIndex) > clearedLevel) {
+              liveOpsLevelCleared();
+            }
           } else {
             // P2: show waiting overlay while host shops
             setState(() => _clientWaiting = true);
@@ -1006,6 +1011,10 @@ class _PauseMenuState extends State<_PauseMenu> {
           (TelemetryService.instance.enabled ? context.l10n.statsOn : context.l10n.statsOff,
               () => setState(() => TelemetryService.instance
                   .setEnabled(!TelemetryService.instance.enabled))),
+        // Store page, never the native sheet (store rules forbid a button
+        // that calls it). Desktop has no store listing to rate.
+        if (!platform.isDesktop)
+          (context.l10n.rateApp, Ol1nLiveOps.review.openStorePage),
         if (widget.onQuit != null) (context.l10n.quitToDesktop, () => widget.onQuit!()),
       ];
 

@@ -84,6 +84,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsOff => 'STATS : NON';
 
   @override
+  String get rateApp => 'NOTER L\'APPLI';
+
+  @override
   String get quitToDesktop => 'QUITTER LE JEU';
 
   @override

@@ -83,6 +83,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statsOff => 'İSTATİSTİK: KAPALI';
 
   @override
+  String get rateApp => 'UYGULAMAYI DEĞERLENDİR';
+
+  @override
   String get quitToDesktop => 'MASAÜSTÜNE ÇIK';
 
   @override

@@ -83,6 +83,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get statsOff => 'STATISTIKY: VYP';
 
   @override
+  String get rateApp => 'OHODNOTIT APPKU';
+
+  @override
   String get quitToDesktop => 'UKONČIT NA PLOCHU';
 
   @override

@@ -82,6 +82,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get statsOff => '統計: オフ';
 
   @override
+  String get rateApp => 'アプリを評価';
+
+  @override
   String get quitToDesktop => 'デスクトップに戻る';
 
   @override

@@ -84,6 +84,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statsOff => 'STATISTIK: AUS';
 
   @override
+  String get rateApp => 'APP BEWERTEN';
+
+  @override
   String get quitToDesktop => 'ZUM DESKTOP';
 
   @override
