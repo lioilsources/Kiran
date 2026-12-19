@@ -32,6 +32,8 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Pinned like ci.yml: 3.50 needs Gradle 9.3.1, this line has 8.14.
+          flutter-version: '3.41.x'
           channel: stable
           cache: true
 
