@@ -115,7 +115,7 @@ class Hostile extends PositionComponent with HasGameReference<TyrianGame> {
 
   Sprite? _sprite;
   Sprite? get sprite => _sprite;
-  String get spriteName => _spriteNameForType(hostType);
+  String get spriteName => spriteNameFor(hostType);
 
   Hostile({
     required this.caption,
@@ -168,7 +168,8 @@ class Hostile extends PositionComponent with HasGameReference<TyrianGame> {
   /// [_refreshSprite] set them, so every frame must share one source size.
   void setFrame(Sprite frame) => _sprite = frame;
 
-  static String _spriteNameForType(HostType type) {
+  /// Atlas name of [type]'s sprite.
+  static String spriteNameFor(HostType type) {
     switch (type) {
       case HostType.falcon1: return 'falcon1';
       case HostType.falcon2: return 'falcon2';

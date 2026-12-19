@@ -522,7 +522,9 @@ class BossPart extends Hostile {
   }
 
   /// Where this piece sits, as a fraction of the core's own size.
-  Vector2 get _offsetFraction {
+  Vector2 get _offsetFraction => offsetFor(kind);
+
+  static Vector2 offsetFor(PartKind kind) {
     switch (kind) {
       case PartKind.turret:
         return Vector2(-0.42, -0.05);
@@ -538,7 +540,9 @@ class BossPart extends Hostile {
   /// Per-skin art lands one piece at a time, so every kind falls back to an
   /// elite fighter until its own sprite ships.
   @override
-  String get spriteName {
+  String get spriteName => spriteNameFor(kind);
+
+  static String spriteNameFor(PartKind kind) {
     const names = {
       PartKind.turret: 'boss_turret',
       PartKind.shieldPod: 'boss_shield',
