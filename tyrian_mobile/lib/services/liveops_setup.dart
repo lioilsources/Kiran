@@ -2,10 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'telemetry_dictionary.dart';
 import 'telemetry_service.dart';
 
-/// The game's core action and its happy moment: a whole level cleared.
+/// The game's core action, a run that ended: a level cleared or a death. Only
+/// the cleared level is also the happy moment.
 const kLiveOpsRunFinished = 'run_finished';
 
 /// Kirian's App Store id (`apple_id` in StoreMetrics apps.yaml).
@@ -79,6 +79,9 @@ Future<void> initLiveOps() async {
     ));
   } catch (_) {}
 }
+
+/// The ship went down: the run counts, but a loss is no moment to ask.
+void liveOpsRunLost() => Ol1nLiveOps.coreAction(kLiveOpsRunFinished);
 
 /// A level was cleared: count it, then let the package decide whether the
 /// native rating sheet shows (it waits 1.5 s, past the clear animation).

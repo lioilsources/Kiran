@@ -238,7 +238,7 @@ The app goes to the background or closes.
 
 ### `core_action`
 
-A whole level was cleared. Shared event of all ol1n apps (`ol1n_liveops`).
+A run ended: a whole level cleared, or a death. Shared event of all ol1n apps (`ol1n_liveops`).
 
 | Property | Type | Values |
 |---|---|---|

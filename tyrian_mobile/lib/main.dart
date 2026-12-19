@@ -252,6 +252,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       // anymore. The overlay stays up; the player opens the board from its
       // button if one is available.
       AchievementService.instance.onGameOver();
+      if (_game.coopRole != CoopRole.client) liveOpsRunLost();
       await LeaderboardService.instance.submitScore(_game.vessel.score);
       await LeaderboardService.instance
           .submitDepth(AchievementService.instance.maxSectorLevel);
