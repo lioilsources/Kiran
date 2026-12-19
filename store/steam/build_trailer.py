@@ -37,7 +37,7 @@ SHOTS = [
     (3, 10.0, 'Hull explodes, back to Sector 1, same upgraded loadout', '02_progress_permanent.png', 5.0),
     (4, 12.0, 'Elemental montage — water, ice, flame, lightning, plasma', None, 0),
     (5, 10.0, 'Com Center — gun goes up a tier, generator bar drops', '03_power_is_finite.png', 4.0),
-    (6, 12.0, 'Bosses — living bosses across skins, one falls in bullet time', '04_campaign.png', 1.0),
+    (6, 16.5, 'Bosses — one long fight across three skins, ends on its fall', '04_campaign.png', 1.0),
     (7, 10.0, 'Skin riff — one held moment, style cut every 6-8 frames', '05_skins.png', 4.5),
     (8, 4.0, 'Co-op — two ships, one screen', '06_coop.png', 0.5),
 ]
@@ -201,7 +201,8 @@ def main():
         # Sound: the theme, ducked under the voice so every line is clear.
         ins, chains, labels = ['-i', str(silent)], [], []
         if args.music:
-            ins += ['-i', str(args.music)]
+            # The theme loops in the game too; the trailer outlasts one pass.
+            ins += ['-stream_loop', '-1', '-i', str(args.music)]
             chains.append(f'[1:a]atrim=0:{total:.2f},afade=t=in:d=0.3,'
                           f'afade=t=out:st={total - 2.5:.2f}:d=2.5,'
                           f'aresample=48000[mus]')

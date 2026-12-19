@@ -4,8 +4,11 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flame/components.dart' show Vector2;
+
 import '../entities/boss.dart';
 import '../entities/hostile.dart';
+import '../entities/ship_frame.dart';
 import '../entities/vessel.dart';
 import '../input/pad_scheme.dart';
 import '../rendering/bg_zones.dart';
@@ -292,7 +295,7 @@ class PromoDirector {
     if (b != null) {
       // ignore: avoid_print
       print('[PROMO] aim ship=${game.vessel.position.x.toStringAsFixed(0)} '
-          'boss=${b.toStringAsFixed(0)} w=${config.gameWidth}');
+          'boss=${b.x.toStringAsFixed(0)} w=${config.gameWidth}');
     }
     for (final v in [game.vessel, if (game.vessel2 != null) game.vessel2!]) {
       // ignore: avoid_print
@@ -361,14 +364,20 @@ class PromoDirector {
         w * (coop ? 0.16 : 0.28) * math.sin(t * 0.85) +
         w * 0.06 * math.sin(t * 2.3);
     final y = h * 0.74 + h * 0.07 * math.sin(t * 1.25 + who);
-    // With a boss up, stay under it so the guns land: the take is about
-    // the boss going down, not the weave.
+    // With a boss up, hold off at a distance and turn the nose onto it, as
+    // a player does in the duel: the ship weaves, the guns stay on the boss.
+    // Too close and the boss rams the ship, which no amount of hull refills.
     final boss = _bossCentre();
-    final bx = boss == null
-        ? x
-        : boss + w * (coop ? (who == 0 ? -0.05 : 0.05) : 0) +
-            w * 0.04 * math.sin(t * 1.9);
-    v.adjustPosition(bx, y);
+    if (boss == null) {
+      v.adjustPosition(x, y);
+      v.targetHeading = 0;
+    } else {
+      final bx = (boss.x + x) / 2;
+      final by = math.max(y, boss.y + h * 0.42);
+      v.adjustPosition(bx, by);
+      v.targetHeading =
+          ShipFrame.headingOf(boss.x - v.position.x, boss.y - v.position.y);
+    }
     v.fire = true;
     v.visible = true;
     // A full generator: the guns fire at their rate, not the reactor's.
@@ -380,19 +389,19 @@ class PromoDirector {
   /// The boss itself, not its escorts: a boss fleet also carries ordinary
   /// hostiles, and steering under the first of those (often at the edge of
   /// the field) left the guns firing past the boss.
-  double? _bossCentre() {
+  Vector2? _bossCentre() {
     Hostile? best;
     for (final f in game.activeFleets) {
       if (f.bossSpec == null) continue;
       for (final h in f.hostiles) {
         if (h.hp <= 0) continue;
-        if (h is Boss) return h.position.x + h.size.x / 2;
+        if (h is Boss) return h.hostCenter;
         if (best == null || h.size.x * h.size.y > best.size.x * best.size.y) {
           best = h;
         }
       }
     }
-    return best == null ? null : best.position.x + best.size.x / 2;
+    return best?.hostCenter;
   }
 
   /// Hostiles alive on the field, sampled twice a second into

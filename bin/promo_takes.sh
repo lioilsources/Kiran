@@ -17,7 +17,7 @@ WANT="$*"
 FIELD="--dart-define=PROMO_LEVEL=9 --dart-define=PROMO_DAMAGE=0.4"
 want escalate && $R escalate skins $FIELD --dart-define=PROMO_SKINS=default,geometry_wars,galaga,rtype --dart-define=PROMO_SWITCH=15 --dart-define=PROMO_SECONDS=60
 want elements && $R elements skins $FIELD --dart-define=PROMO_SKINS=default --dart-define=PROMO_SWITCH=999 --dart-define=PROMO_SECONDS=60 --dart-define=PROMO_GUN_EVERY=11 "--dart-define=PROMO_GUNS=Bubble Gun,Small Bubble;Vulcan Cannon,Small Vulcan;Blaster,Star Gun;Laser,Small Laser;Star Gun,Small Laser"
-want boss_skins && $R boss_skins boss --dart-define=PROMO_SKINS=abadox,fantasy_zone,galaga,default --dart-define=PROMO_SWITCH=3.5 --dart-define=PROMO_SECONDS=60 --dart-define=PROMO_BOSS_KILL=13
+want boss_skins && $R boss_skins boss --dart-define=PROMO_SKINS=galaga,abadox,default --dart-define=PROMO_SWITCH=6 --dart-define=PROMO_SECONDS=60 --dart-define=PROMO_BOSS_KILL=16
 want boss_default && $R boss_default boss --dart-define=PROMO_SKINS=default --dart-define=PROMO_SWITCH=999 --dart-define=PROMO_SECONDS=60 --dart-define=PROMO_BOSS_KILL=12
 want riff && $R riff skins $FIELD --dart-define=PROMO_SWITCH=0.27 --dart-define=PROMO_SECONDS=45
 want coop && $R coop coop-boss --dart-define=PROMO_SKINS=rtype --dart-define=PROMO_SWITCH=999 --dart-define=PROMO_SECONDS=50 --dart-define=PROMO_BOSS_KILL=10

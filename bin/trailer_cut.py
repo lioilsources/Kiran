@@ -113,11 +113,17 @@ def main():
     # 5  Com Center still.
     shutil.copy(ROOT / 'store/steam/screenshots/04_comcenter_default.png', OUT / '5.png')
 
-    # 6  Bosses: from the boss arriving to its fall (PROMO_BOSS_KILL),
-    #    across skins.
+    # 6  Bosses: one boss from its arrival to its fall, its look changing
+    #    every few seconds (PROMO_SWITCH); the shot ends on the explosion,
+    #    before the next skin would bring in what reads as a new boss.
     pts, ev = crowd('boss_skins')
-    arrive = next((t for t, n in pts if n >= 3), 0.0)
-    cut('boss_skins', max(0.0, arrive - 1.0), 12 + SPARE, OUT / '6.mp4')
+    fps = ev.get('fps', 30)
+    arrive = ev['cuts'][1]['frame'] / fps if len(ev['cuts']) > 1 else 0.0
+    fall = next((s['f'] / fps for s in ev['sfx'] if s['s'] == 'explosionLarge'),
+                arrive + 16)
+    shot = 16.5  # build_trailer.py SHOTS[5]: end on the fall + 1.5 s
+    start = max(0.0, arrive - 0.5, fall + 1.5 - shot)
+    cut('boss_skins', start, fall + 1.5 - start, OUT / '6.mp4')
 
     # 7  Skin riff: the busiest stretch, the skins change under it.
     cut('riff', busiest('riff', 10 + SPARE), 10 + SPARE, OUT / '7.mp4')
