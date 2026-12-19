@@ -83,6 +83,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get statsOff => 'สถิติ: ปิด';
 
   @override
+  String get rateApp => 'ให้คะแนนแอป';
+
+  @override
   String get quitToDesktop => 'ออกสู่เดสก์ท็อป';
 
   @override

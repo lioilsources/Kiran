@@ -52,7 +52,11 @@ dependencies:
   window_manager: ^0.4.3
   games_services: ^4.1.1
   in_app_purchase: ^3.2.0
-  in_app_review: ^2.0.12
+  # Rating prompt rules shared by all ol1n apps (brings in_app_review).
+  ol1n_liveops:
+    git:
+      url: https://github.com/lioilsources/ol1n_liveops.git
+      ref: v0.1.0
   # Vendored copy of 2.1.0 with a two-line seek fix for sub-second clips —
   # see packages/just_audio_media_kit/VENDORED.md.
   just_audio_media_kit:

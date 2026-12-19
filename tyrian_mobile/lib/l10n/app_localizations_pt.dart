@@ -84,6 +84,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get statsOff => 'ESTATÍSTICAS: DESLIGADAS';
 
   @override
+  String get rateApp => 'AVALIAR O APP';
+
+  @override
   String get quitToDesktop => 'SAIR PARA A ÁREA DE TRABALHO';
 
   @override

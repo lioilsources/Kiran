@@ -83,6 +83,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get statsOff => 'СТАТИСТИКА: ВЫКЛ';
 
   @override
+  String get rateApp => 'ОЦЕНИТЬ';
+
+  @override
   String get quitToDesktop => 'ВЫЙТИ ИЗ ИГРЫ';
 
   @override

@@ -236,6 +236,27 @@ The app goes to the background or closes.
 | `sectors` | int | sectors started this session |
 | `deaths` | int | deaths this session |
 
+### `core_action`
+
+A whole level was cleared. Shared event of all ol1n apps (`ol1n_liveops`).
+
+| Property | Type | Values |
+|---|---|---|
+| `action` | enum | `run_finished` |
+
+### `review_requested`
+
+The game asked the system for its native rating sheet. Whether the sheet
+showed, and what the player did with it, is not known.
+
+| Property | Type | Values |
+|---|---|---|
+| `moment` | enum | `run_finished` |
+
+### `store_review_link`
+
+The "Rate the app" row in the pause menu was tapped. No properties of its own.
+
 ## Reading the data (T5)
 
 The first-session funnel in the plan names a `run_start` step; there is no

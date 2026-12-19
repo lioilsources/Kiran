@@ -83,6 +83,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get statsOff => 'STATISTIK: MATI';
 
   @override
+  String get rateApp => 'BERI NILAI';
+
+  @override
   String get quitToDesktop => 'KELUAR KE DESKTOP';
 
   @override

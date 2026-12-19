@@ -84,6 +84,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statsOff => 'ESTADÍSTICAS: NO';
 
   @override
+  String get rateApp => 'VALORAR LA APP';
+
+  @override
   String get quitToDesktop => 'SALIR AL ESCRITORIO';
 
   @override

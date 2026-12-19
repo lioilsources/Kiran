@@ -83,6 +83,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get statsOff => 'THỐNG KÊ: TẮT';
 
   @override
+  String get rateApp => 'ĐÁNH GIÁ ỨNG DỤNG';
+
+  @override
   String get quitToDesktop => 'THOÁT RA DESKTOP';
 
   @override

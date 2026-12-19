@@ -38,6 +38,8 @@
   "statsOn": "USAGE STATS: ON",
   "@statsOn": {"description": "Pause-menu toggle for the anonymous gameplay statistics (docs/telemetry.md). Same ON/OFF wording as SOUND and MUSIC."},
   "statsOff": "USAGE STATS: OFF",
+  "rateApp": "RATE THE APP",
+  "@rateApp": {"description": "Pause-menu row (mobile only) that opens the store page to rate the game. Never the native rating sheet."},
   "quitToDesktop": "QUIT TO DESKTOP",
   "selectSkin": "SELECT SKIN",
   "quit": "QUIT",

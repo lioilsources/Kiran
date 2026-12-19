@@ -82,6 +82,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get statsOff => '통계: 끔';
 
   @override
+  String get rateApp => '앱 평가하기';
+
+  @override
   String get quitToDesktop => '데스크톱으로 나가기';
 
   @override

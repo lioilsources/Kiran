@@ -91,8 +91,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -100,9 +99,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -262,6 +259,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'USAGE STATS: OFF'**
   String get statsOff;
+
+  /// Pause-menu row (mobile only) that opens the store page to rate the game. Never the native rating sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'RATE THE APP'**
+  String get rateApp;
 
   /// No description provided for @quitToDesktop.
   ///
@@ -592,6 +595,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hold two fingers to fire your second weapons'**
   String get swapHint;
+
   /// Pickup note: a weapon slot went up a level. slot = the slot name (Front/Left/Right), lv = the level ("Lv.3")
   ///
   /// In en, this message translates to:
@@ -627,10 +631,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'LEVEL {level}'**
   String nodeLevel(int level);
+
   /// Tutor: First time the player collects a weapon pickup
   ///
   /// In en, this message translates to:
-  /// **'Weapon pickups raise a gun's level: more damage, faster fire'**
+  /// **'Weapon pickups raise a gun\'s level: more damage, faster fire'**
   String get tutPickupWeapon;
 
   /// Tutor: First repair pickup. HP = hull points, keep 'HP'

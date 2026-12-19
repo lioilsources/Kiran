@@ -82,6 +82,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsOff => '統計:關';
 
   @override
+  String get rateApp => '为应用评分';
+
+  @override
   String get quitToDesktop => '返回桌面';
 
   @override
@@ -431,6 +434,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get statsOff => '統計:關';
+
+  @override
+  String get rateApp => '為 App 評分';
 
   @override
   String get quitToDesktop => '返回桌面';

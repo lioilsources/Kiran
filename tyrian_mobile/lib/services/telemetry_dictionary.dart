@@ -216,6 +216,15 @@ abstract final class TelemetryDictionary {
       'sectors': _count,
       'deaths': _count,
     },
+    // ol1n_liveops (liveops_setup.dart): the same names as
+    // TelemetryDictionary.liveOps in ol1n_telemetry.
+    'core_action': {
+      'action': const EnumProp({'run_finished'}),
+    },
+    'review_requested': {
+      'moment': const EnumProp({'run_finished'}),
+    },
+    'store_review_link': {},
   };
 
   /// True when [props] are exactly the event's own plus the common ones, and
