@@ -11,6 +11,7 @@ import '../services/asset_library.dart';
 import '../services/sound_service.dart';
 import '../services/music_service.dart';
 import '../services/skin_registry.dart';
+import '../services/pass_access.dart';
 import '../services/skin_store_service.dart';
 import '../services/telemetry_service.dart';
 import '../game/challenge.dart';
@@ -95,7 +96,7 @@ class _SkinSelectorState extends State<SkinSelector> {
     super.initState();
     _loadState();
     SkinStoreService.instance.addListener(_onStoreChanged);
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _pollTimer = Timer.periodic(
         const Duration(milliseconds: 16),
         (_) => _pollGamepad(),
@@ -393,238 +394,272 @@ class _SkinSelectorState extends State<SkinSelector> {
           ),
         ),
         child: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 24),
-              Text(
-                context.l10n.selectSkin,
-                style: const TextStyle(
-                  color: Colors.cyanAccent,
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 4,
-                ),
-              ),
-              const SizedBox(height: 20),
-              Expanded(
-                child: _loading
-                    ? const Center(
-                        child: CircularProgressIndicator(color: Colors.cyanAccent),
-                      )
-                    : Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: GridView.count(
-                          controller: _gridScroll,
-                          crossAxisCount: platform.isLandscape ? 4 : 2,
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                          childAspectRatio: platform.isLandscape ? 1.0 : 0.85,
-                          children: List.generate(_skins.length, (i) => _buildSkinCard(i)),
-                        ),
-                      ),
-              ),
-              SkinsAllCredit(offer: SkinStoreService.instance.skinsAllOffer),
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: InkWell(
-                  onTap: () => _stepChallenge(1),
-                  onLongPress: _unlockLord,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 8),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: _focusIndex == _challengeIndex
-                            ? Colors.cyanAccent
-                            : Colors.cyanAccent.withAlpha(110),
-                        width: _focusIndex == _challengeIndex ? 2 : 1,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          context.l10n.difficulty,
-                          style: TextStyle(
-                            color: Colors.cyanAccent.withAlpha(140),
-                            fontSize: 11,
-                            letterSpacing: 3,
-                            fontWeight: FontWeight.bold,
+          // A phone held sideways is too short for the grid and the footer
+          // stacked: the footer moves to a column on the right.
+          child: LayoutBuilder(builder: (context, box) {
+            final side = platform.isLandscape && box.maxHeight < 560;
+            final title = Text(
+                  context.l10n.selectSkin,
+                  style: const TextStyle(
+                    color: Colors.cyanAccent,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 4,
+                  ),
+                );
+            final grid = Expanded(
+                  child: _loading
+                      ? const Center(
+                          child: CircularProgressIndicator(color: Colors.cyanAccent),
+                        )
+                      : Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: GridView.count(
+                            controller: _gridScroll,
+                            crossAxisCount: platform.isLandscape ? 4 : 2,
+                            mainAxisSpacing: 12,
+                            crossAxisSpacing: 12,
+                            childAspectRatio: platform.isLandscape ? 1.0 : 0.85,
+                            children: List.generate(_skins.length, (i) => _buildSkinCard(i)),
                           ),
                         ),
-                        const SizedBox(width: 14),
-                        Text(
-                          '‹ ${Challenge.selected.localizedLabel(context.l10n)} ›',
+                );
+            final footer = <Widget>[
+                SkinsAllCredit(offer: SkinStoreService.instance.skinsAllOffer),
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: InkWell(
+                    onTap: () => _stepChallenge(1),
+                    onLongPress: _unlockLord,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 8),
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: _focusIndex == _challengeIndex
+                              ? Colors.cyanAccent
+                              : Colors.cyanAccent.withAlpha(110),
+                          width: _focusIndex == _challengeIndex ? 2 : 1,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            context.l10n.difficulty,
+                            style: TextStyle(
+                              color: Colors.cyanAccent.withAlpha(140),
+                              fontSize: 11,
+                              letterSpacing: 3,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Text(
+                            '‹ ${Challenge.selected.localizedLabel(context.l10n)} ›',
+                            style: TextStyle(
+                              color: Challenge.selected.isHidden
+                                  ? Colors.purpleAccent
+                                  : (_focusIndex == _challengeIndex
+                                      ? Colors.cyanAccent
+                                      : Colors.cyanAccent.withAlpha(200)),
+                              fontSize: 14,
+                              letterSpacing: 4,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: InkWell(
+                    onTap: () => _stepLanguage(1),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 8),
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: _focusIndex == _languageIndex
+                              ? Colors.cyanAccent
+                              : Colors.cyanAccent.withAlpha(110),
+                          width: _focusIndex == _languageIndex ? 2 : 1,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            context.l10n.language,
+                            style: TextStyle(
+                              color: Colors.cyanAccent.withAlpha(140),
+                              fontSize: 11,
+                              letterSpacing: 3,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Text(
+                            '‹ ${_languageLabel(context)} ›',
+                            style: TextStyle(
+                              color: _focusIndex == _languageIndex
+                                  ? Colors.cyanAccent
+                                  : Colors.cyanAccent.withAlpha(200),
+                              fontSize: 14,
+                              letterSpacing: 2,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                if (_hasCampaign)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: InkWell(
+                      onTap: () => widget.onCampaign!(),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 40, vertical: 8),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: _focusIndex == _campaignIndex
+                                ? Colors.cyanAccent
+                                : Colors.cyanAccent.withAlpha(110),
+                            width: _focusIndex == _campaignIndex ? 2 : 1,
+                          ),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          context.l10n.campaign,
                           style: TextStyle(
-                            color: Challenge.selected.isHidden
-                                ? Colors.purpleAccent
-                                : (_focusIndex == _challengeIndex
-                                    ? Colors.cyanAccent
-                                    : Colors.cyanAccent.withAlpha(200)),
+                            color: _focusIndex == _campaignIndex
+                                ? Colors.cyanAccent
+                                : Colors.cyanAccent.withAlpha(200),
                             fontSize: 14,
                             letterSpacing: 4,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: InkWell(
-                  onTap: () => _stepLanguage(1),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 8),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: _focusIndex == _languageIndex
-                            ? Colors.cyanAccent
-                            : Colors.cyanAccent.withAlpha(110),
-                        width: _focusIndex == _languageIndex ? 2 : 1,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          context.l10n.language,
-                          style: TextStyle(
-                            color: Colors.cyanAccent.withAlpha(140),
-                            fontSize: 11,
-                            letterSpacing: 3,
-                            fontWeight: FontWeight.bold,
+                if (_hasArena)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: InkWell(
+                      onTap: () => widget.onArena!(),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 40, vertical: 8),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: _focusIndex == _arenaIndex
+                                ? const Color(0xFFFFB84D)
+                                : const Color(0xFFFFB84D).withAlpha(110),
+                            width: _focusIndex == _arenaIndex ? 2 : 1,
                           ),
+                          borderRadius: BorderRadius.circular(4),
                         ),
-                        const SizedBox(width: 14),
-                        Text(
-                          '‹ ${_languageLabel(context)} ›',
+                        child: Text(
+                          context.l10n.arena,
                           style: TextStyle(
-                            color: _focusIndex == _languageIndex
-                                ? Colors.cyanAccent
-                                : Colors.cyanAccent.withAlpha(200),
+                            color: _focusIndex == _arenaIndex
+                                ? const Color(0xFFFFB84D)
+                                : const Color(0xFFFFB84D).withAlpha(200),
                             fontSize: 14,
-                            letterSpacing: 2,
+                            letterSpacing: 4,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              if (_hasCampaign)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: InkWell(
-                    onTap: () => widget.onCampaign!(),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 40, vertical: 8),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: _focusIndex == _campaignIndex
-                              ? Colors.cyanAccent
-                              : Colors.cyanAccent.withAlpha(110),
-                          width: _focusIndex == _campaignIndex ? 2 : 1,
-                        ),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(
-                        context.l10n.campaign,
-                        style: TextStyle(
-                          color: _focusIndex == _campaignIndex
-                              ? Colors.cyanAccent
-                              : Colors.cyanAccent.withAlpha(200),
-                          fontSize: 14,
-                          letterSpacing: 4,
-                          fontWeight: FontWeight.bold,
-                        ),
                       ),
                     ),
                   ),
-                ),
-              if (_hasArena)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: InkWell(
-                    onTap: () => widget.onArena!(),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 40, vertical: 8),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: _focusIndex == _arenaIndex
-                              ? const Color(0xFFFFB84D)
-                              : const Color(0xFFFFB84D).withAlpha(110),
-                          width: _focusIndex == _arenaIndex ? 2 : 1,
+                if (_hasQuit)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: InkWell(
+                      onTap: _quit,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 40, vertical: 8),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: _focusIndex == _quitIndex
+                                ? Colors.cyanAccent
+                                : Colors.white24,
+                            width: _focusIndex == _quitIndex ? 2 : 1,
+                          ),
+                          borderRadius: BorderRadius.circular(4),
                         ),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(
-                        context.l10n.arena,
-                        style: TextStyle(
-                          color: _focusIndex == _arenaIndex
-                              ? const Color(0xFFFFB84D)
-                              : const Color(0xFFFFB84D).withAlpha(200),
-                          fontSize: 14,
-                          letterSpacing: 4,
-                          fontWeight: FontWeight.bold,
+                        child: Text(
+                          context.l10n.quit,
+                          style: TextStyle(
+                            color: _focusIndex == _quitIndex
+                                ? Colors.cyanAccent
+                                : Colors.white54,
+                            fontSize: 14,
+                            letterSpacing: 4,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              if (_hasQuit)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: InkWell(
-                    onTap: _quit,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 40, vertical: 8),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: _focusIndex == _quitIndex
-                              ? Colors.cyanAccent
-                              : Colors.white24,
-                          width: _focusIndex == _quitIndex ? 2 : 1,
-                        ),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(
-                        context.l10n.quit,
-                        style: TextStyle(
-                          color: _focusIndex == _quitIndex
-                              ? Colors.cyanAccent
-                              : Colors.white54,
-                          fontSize: 14,
-                          letterSpacing: 4,
-                          fontWeight: FontWeight.bold,
-                        ),
+                const PassButton(),
+                if (SkinStoreService.instance.supported)
+                  TextButton(
+                    onPressed: SkinStoreService.instance.restore,
+                    child: Text(
+                      context.l10n.restorePurchases,
+                      style: const TextStyle(
+                        color: Colors.white38,
+                        fontSize: 12,
+                        letterSpacing: 2,
                       ),
                     ),
                   ),
-                ),
-              if (SkinStoreService.instance.supported)
-                TextButton(
-                  onPressed: SkinStoreService.instance.restore,
-                  child: Text(
-                    context.l10n.restorePurchases,
-                    style: const TextStyle(
-                      color: Colors.white38,
-                      fontSize: 12,
-                      letterSpacing: 2,
+            ];
+            if (side) {
+              return Row(
+                children: [
+                  Expanded(
+                    child: Column(children: [
+                      const SizedBox(height: 8),
+                      title,
+                      const SizedBox(height: 8),
+                      grid,
+                    ]),
+                  ),
+                  SizedBox(
+                    width: 320,
+                    child: Center(
+                      child: SingleChildScrollView(
+                        child: Column(
+                            mainAxisSize: MainAxisSize.min, children: footer),
+                      ),
                     ),
                   ),
-                ),
-              const SizedBox(height: 20),
-            ],
-          ),
+                ],
+              );
+            }
+            return Column(
+              children: [
+                const SizedBox(height: 24),
+                title,
+                const SizedBox(height: 20),
+                grid,
+                ...footer,
+                const SizedBox(height: 20),
+              ],
+            );
+          }),
         ),
       ),
     );
@@ -1069,6 +1104,7 @@ class SkinShopSectionState extends State<SkinShopSection> {
           ],
         ),
         SkinsAllCredit(offer: store.skinsAllOffer),
+        const PassButton(),
         if (store.supported)
           TextButton(
             onPressed: store.restore,

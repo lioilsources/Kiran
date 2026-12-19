@@ -227,7 +227,7 @@ class _CampaignResultCardState extends State<CampaignResultCard> {
   void initState() {
     super.initState();
     _theme = UiTheme.forSkin(AssetLibrary.instance.skinId);
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _pollTimer = Timer.periodic(
           const Duration(milliseconds: 16), (_) => _pollGamepad());
     }

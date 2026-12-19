@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' show min;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -99,7 +100,7 @@ class _ArenaPanelState extends State<ArenaPanel> {
   @override
   void initState() {
     super.initState();
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _poll = Timer.periodic(const Duration(milliseconds: 16), (_) => _pollPad());
     }
     _i = _rows.indexOf(_Row.fight);
@@ -112,7 +113,13 @@ class _ArenaPanelState extends State<ArenaPanel> {
     super.dispose();
   }
 
-  void _move(int d) => setState(() => _i = (_i + d).clamp(0, _rows.length - 1));
+  final Map<_Row, GlobalKey> _rowKeys = {};
+
+  void _move(int d) {
+    setState(() => _i = (_i + d).clamp(0, _rows.length - 1));
+    final row = _rowKeys[_rows[_i]]?.currentContext;
+    if (row != null) Scrollable.ensureVisible(row, alignment: 0.5);
+  }
 
   void _turn(int dir) {
     setState(() {
@@ -259,9 +266,9 @@ class _ArenaPanelState extends State<ArenaPanel> {
         child: Container(
           color: Colors.black.withValues(alpha: 0.72),
           alignment: Alignment.center,
-          child: Container(
+          child: SafeArea(child: LayoutBuilder(builder: (context, box) => Container(
             constraints: const BoxConstraints(maxWidth: 980, maxHeight: 640),
-            padding: const EdgeInsets.all(24),
+            padding: EdgeInsets.all(box.maxHeight < 500 ? 12 : 24),
             decoration: BoxDecoration(
               color: const Color(0xF20A0A1E),
               border: Border.all(color: Colors.cyanAccent.withAlpha(120)),
@@ -271,8 +278,9 @@ class _ArenaPanelState extends State<ArenaPanel> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
-                  width: 420,
-                  child: Column(
+                  width: min(420, box.maxWidth * 0.55),
+                  // A phone held sideways is shorter than the list.
+                  child: SingleChildScrollView(child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -289,13 +297,13 @@ class _ArenaPanelState extends State<ArenaPanel> {
                       for (var i = 0; i < rows.length; i++)
                         _row(context, rows[i], i == _i, drill),
                     ],
-                  ),
+                  )),
                 ),
                 const SizedBox(width: 28),
                 Expanded(child: _scoreboard(context)),
               ],
             ),
-          ),
+          ))),
         ),
       ),
     );
@@ -349,6 +357,7 @@ class _ArenaPanelState extends State<ArenaPanel> {
         _confirm();
       },
       child: Container(
+        key: _rowKeys.putIfAbsent(r, GlobalKey.new),
         margin: const EdgeInsets.symmetric(vertical: 3),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(

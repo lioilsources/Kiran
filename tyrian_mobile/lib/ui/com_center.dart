@@ -32,7 +32,7 @@ import '../l10n/l10n.dart';
 /// on touch screens only, and only once some slot has two weapons to swap
 /// between.
 bool swapHintVisible(Vessel v, {bool? touch}) =>
-    (touch ?? !platform.isDesktop) && _hasAlternate(v);
+    (touch ?? !(platform.isDesktop || LastInput.pad)) && _hasAlternate(v);
 
 /// The same hint for the mouse and keys (Prompts/36 §3.1): the classic
 /// scheme on desktop holds the second set on the right button or Shift.
@@ -145,6 +145,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   bool get _twoColumn =>
       platform.isDesktop && MediaQuery.sizeOf(context).width >= 900;
 
+  /// The pad cursor and button hints show on desktop, and on a phone once
+  /// a controller is the thing in the player's hands.
+  bool get _padUi => platform.isDesktop || LastInput.pad;
+
   // Pilot name field (persistent controller so the cursor doesn't reset)
   late final TextEditingController _pilotController;
 
@@ -191,7 +195,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         setState(() => _bgPhase = newPhase);
       }
     });
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _pollTimer = Timer.periodic(
         const Duration(milliseconds: 16),
         (_) => _pollGamepad(),
@@ -265,7 +269,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   ];
 
   bool _cellFocused(WeaponSlot slot, _Cell cell) {
-    if (!platform.isDesktop || _inSkins) return false;
+    if (!_padUi || _inSkins) return false;
     if (_cursor.region != LoadoutRegion.loadout) return false;
     if (_rows[_cursor.row] != slot) return false;
     final cells = _cells(slot);
@@ -280,7 +284,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   }
 
   bool _bottomFocused(String action) {
-    if (!platform.isDesktop || _inSkins) return false;
+    if (!_padUi || _inSkins) return false;
     if (_cursor.region != LoadoutRegion.bottomBar) return false;
     final actions = _bottomActions;
     return actions[_cursor.bottomIndex.clamp(0, actions.length - 1)] == action;
@@ -1478,7 +1482,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   static const double _buttonWidth = 60;
 
-  String? _padHint(String button) => platform.isDesktop ? ' [$button]' : null;
+  String? _padHint(String button) => _padUi ? ' [$button]' : null;
 
   Widget _buildRowButtons(WeaponSlot slot, Device? fitted, DevType? pending) {
     final List<Widget> buttons = [];
@@ -1819,12 +1823,16 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (platform.isDesktop)
+          if (platform.padCapable)
             // What the player holds now (Prompts/36 §3.7): the pad's
             // buttons or the keys, switching the moment the other is used.
+            // A phone shows it only once a controller is in use.
             ValueListenableBuilder<InputDevice>(
               valueListenable: LastInput.device,
-              builder: (context, device, _) => Padding(
+              builder: (context, device, _) => !platform.isDesktop &&
+                      device != InputDevice.pad
+                  ? const SizedBox.shrink()
+                  : Padding(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Text(
                   device == InputDevice.pad

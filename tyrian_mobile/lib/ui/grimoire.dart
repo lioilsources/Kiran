@@ -65,7 +65,7 @@ class _GrimoireOverlayState extends State<GrimoireOverlay> {
   @override
   void initState() {
     super.initState();
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _poll = Timer.periodic(const Duration(milliseconds: 16), (_) => _pollPad());
     }
   }
@@ -108,7 +108,7 @@ class _GrimoireOverlayState extends State<GrimoireOverlay> {
           child: Container(
             color: Colors.black.withValues(alpha: 0.82),
             padding: const EdgeInsets.fromLTRB(28, 22, 28, 22),
-            child: Column(
+            child: SafeArea(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(l.grimoire,
@@ -131,7 +131,7 @@ class _GrimoireOverlayState extends State<GrimoireOverlay> {
                   ),
                 ),
               ],
-            ),
+            )),
           ),
         ),
       ),
@@ -175,23 +175,20 @@ class _GrimoireOverlayState extends State<GrimoireOverlay> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(children: [
+                              Wrap(spacing: 8, children: [
                                 Text(s.name,
                                     style: TextStyle(
                                         color: col,
                                         fontSize: 13,
                                         fontWeight: FontWeight.w800,
                                         letterSpacing: 1.5)),
-                                const SizedBox(width: 8),
                                 Text(l.sigilCost(s.cost),
                                     style: const TextStyle(
                                         color: Color(0xFFB98CFF), fontSize: 11)),
-                                if (s.phase != null) ...[
-                                  const SizedBox(width: 6),
+                                if (s.phase != null)
                                   Text(l.sigilUntouchable,
                                       style: const TextStyle(
                                           color: Color(0xFF7CF0FF), fontSize: 11)),
-                                ],
                               ]),
                               Text(sigilDescription(s.kind, l),
                                   style: const TextStyle(

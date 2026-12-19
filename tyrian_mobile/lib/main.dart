@@ -41,6 +41,7 @@ import 'services/asset_library.dart';
 import 'services/audio_log.dart';
 import 'services/comcenter_gate.dart';
 import 'services/leaderboard_service.dart';
+import 'services/pass_access.dart';
 import 'services/skin_store_service.dart';
 import 'services/sound_service.dart';
 import 'services/music_service.dart';
@@ -49,6 +50,7 @@ import 'game/telemetry_probe.dart';
 import 'package:multipeer_coop/multipeer_coop.dart';
 
 import 'net/channel.dart';
+import 'input/pad_orientation.dart';
 import 'net/coop_host.dart';
 import 'net/coop_client.dart';
 import 'net/discovery.dart';
@@ -211,10 +213,8 @@ void main() async {
     } else {
       audioLog('${platform.osName} ${platform.osVersion} — backend: native');
     }
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
+    // Portrait until a controller is connected.
+    await PadOrientation.init();
   }
   // One audio session for the whole game, configured and activated once.
   // Every AudioPlayer is built with handleAudioSessionActivation:false, so
@@ -326,6 +326,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     SoundService.instance.loadSkin('default');
     MusicService.instance.init();
     MusicService.instance.loadSkin('default');
+    unawaited(PassAccess.init());
     SkinStoreService.instance.init();
   }
 
@@ -1330,7 +1331,7 @@ class _GameOverOverlayState extends State<_GameOverOverlay> {
   @override
   void initState() {
     super.initState();
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _pollTimer = Timer.periodic(
         const Duration(milliseconds: 16),
         (_) => _pollGamepad(),
@@ -1513,7 +1514,7 @@ class _PauseMenuState extends State<_PauseMenu> {
           (TelemetryService.instance.enabled ? context.l10n.statsOn : context.l10n.statsOff,
               () => setState(() => TelemetryService.instance
                   .setEnabled(!TelemetryService.instance.enabled))),
-        if (platform.isDesktop)
+        if (platform.fullControls)
           (
             PadSettings.scheme == PadScheme.sigil
                 ? context.l10n.padSchemeSigil
@@ -1523,7 +1524,7 @@ class _PauseMenuState extends State<_PauseMenu> {
                     ? PadScheme.classic
                     : PadScheme.sigil)),
           ),
-        if (platform.isDesktop && PadSettings.scheme == PadScheme.sigil)
+        if (platform.fullControls && PadSettings.scheme == PadScheme.sigil)
           (
             PadSettings.southpaw
                 ? context.l10n.padSouthpawOn
@@ -1531,7 +1532,7 @@ class _PauseMenuState extends State<_PauseMenu> {
             () => setState(() => PadSettings.setSouthpaw(!PadSettings.southpaw)),
           ),
         // The boss duel's close-up (Prompts/30 §8.5): first time, always, never.
-        if (platform.isDesktop)
+        if (platform.fullControls)
           (
             switch (DuelDirector.cutInMode) {
               CutInMode.firstTime => context.l10n.duelCutInFirst,
@@ -1548,7 +1549,7 @@ class _PauseMenuState extends State<_PauseMenu> {
   @override
   void initState() {
     super.initState();
-    if (platform.isDesktop) {
+    if (platform.padCapable) {
       _pollTimer = Timer.periodic(
           const Duration(milliseconds: 16), (_) => _pollGamepad());
     }
@@ -1610,41 +1611,47 @@ class _PauseMenuState extends State<_PauseMenu> {
           color: Colors.black54,
           alignment: Alignment.center,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 32),
+            padding: EdgeInsets.symmetric(
+                horizontal: 48,
+                vertical: MediaQuery.sizeOf(context).height < 500 ? 12 : 32),
             decoration: BoxDecoration(
               color: const Color(0xEE0a0a1e),
               border: Border.all(color: Colors.cyanAccent.withAlpha(120)),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(context.l10n.paused,
-                    style: const TextStyle(
-                      color: Colors.cyanAccent,
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 6,
-                    )),
-                const SizedBox(height: 24),
-                for (int i = 0; i < items.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: InkWell(
-                      onTap: items[i].$2,
-                      child: Text(
-                        items[i].$1,
-                        style: TextStyle(
-                          color: i == _index ? Colors.cyanAccent : Colors.white70,
-                          fontSize: 18,
-                          fontWeight:
-                              i == _index ? FontWeight.bold : FontWeight.normal,
-                          letterSpacing: 3,
+            // A phone held sideways is shorter than the list.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(context.l10n.paused,
+                      style: const TextStyle(
+                        color: Colors.cyanAccent,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 6,
+                      )),
+                  const SizedBox(height: 24),
+                  for (int i = 0; i < items.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: InkWell(
+                        onTap: items[i].$2,
+                        child: Text(
+                          items[i].$1,
+                          style: TextStyle(
+                            color: i == _index ? Colors.cyanAccent : Colors.white70,
+                            fontSize: 18,
+                            fontWeight:
+                                i == _index ? FontWeight.bold : FontWeight.normal,
+                            letterSpacing: 3,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

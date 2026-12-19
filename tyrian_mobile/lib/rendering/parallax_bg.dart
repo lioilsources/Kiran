@@ -57,7 +57,8 @@ class ParallaxBackground extends Component
     for (int i = 0; i < _layers.length; i++) {
       _offsets[i] += _speeds[min(i, _speeds.length - 1)] * scaledDt;
       final imgH = _layers[i].height * _layerScale(_layers[i]);
-      if (_offsets[i] >= imgH) _offsets[i] -= imgH;
+      // Tiles alternate with their mirror image: the pattern repeats in two.
+      if (_offsets[i] >= 2 * imgH) _offsets[i] -= 2 * imgH;
     }
   }
 
@@ -77,9 +78,15 @@ class ParallaxBackground extends Component
           config.bankParallaxShift *
           (_speeds[min(i, _speeds.length - 1)] / _speeds.last);
 
-      // Two copies for seamless vertical tiling
-      _drawLayer(canvas, img, scale, offset - imgH, xShift);
-      _drawLayer(canvas, img, scale, offset, xShift);
+      // As many tiles as the field is long — a phone's is longer than one
+      // tile — every other one mirrored, so the art meets without a seam.
+      // In landscape a seam is an upright line across the whole screen.
+      for (var row = (-offset / imgH).floor();
+          offset + row * imgH < config.gameHeight;
+          row++) {
+        _drawLayer(canvas, img, scale, offset + row * imgH, xShift,
+            mirrored: row.isOdd);
+      }
     }
   }
 
@@ -108,7 +115,7 @@ class ParallaxBackground extends Component
       final tileW = img.width * scale;
       final imgH = img.height * scale;
       // The scroll keeps its pace in screen pixels.
-      final offset = _offsets[i] * enlarge % imgH;
+      final offset = _offsets[i] * enlarge % (2 * imgH);
       final x0 = w / 2 - tileW / 2;
       final cols = ((r - w / 2) / tileW).ceil() + 1;
       final rowFrom = ((h / 2 - r - offset) / imgH).floor();
@@ -118,13 +125,9 @@ class ParallaxBackground extends Component
         for (var row = rowFrom; row <= rowTo; row++) {
           final y = offset + row * imgH;
           canvas.save();
-          if (c.isOdd) {
-            canvas.translate(x + tileW, y);
-            canvas.scale(-scale, scale);
-          } else {
-            canvas.translate(x, y);
-            canvas.scale(scale);
-          }
+          canvas.translate(
+              c.isOdd ? x + tileW : x, row.isOdd ? y + imgH : y);
+          canvas.scale(c.isOdd ? -scale : scale, row.isOdd ? -scale : scale);
           canvas.drawImage(img, ui.Offset.zero, _bgPaint);
           canvas.restore();
         }
@@ -134,10 +137,11 @@ class ParallaxBackground extends Component
   }
 
   void _drawLayer(
-      ui.Canvas canvas, ui.Image img, double scale, double y, double xShift) {
+      ui.Canvas canvas, ui.Image img, double scale, double y, double xShift,
+      {required bool mirrored}) {
     canvas.save();
-    canvas.translate(-_pad + xShift, y);
-    canvas.scale(scale);
+    canvas.translate(-_pad + xShift, mirrored ? y + img.height * scale : y);
+    canvas.scale(scale, mirrored ? -scale : scale);
     canvas.drawImage(img, ui.Offset.zero, _bgPaint);
     canvas.restore();
   }

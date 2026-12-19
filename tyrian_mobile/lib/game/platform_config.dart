@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'dart:io';
 import 'dart:math' show pi;
 
@@ -24,8 +24,30 @@ const bool steamBuild = bool.fromEnvironment('STEAM_BUILD');
 /// the desktop build films the field upright, as a phone shows it.
 const bool promoPortrait = bool.fromEnvironment('PROMO_PORTRAIT');
 
-/// Desktop always runs landscape; mobile always portrait.
-final bool isLandscape = isDesktop && !promoPortrait;
+/// A phone or tablet (not the web build).
+bool get isMobile => mobileOverride ?? (isIOS || isAndroid);
+
+/// Lets a test on a desktop machine stand in for a phone.
+@visibleForTesting
+bool? mobileOverride;
+
+/// Reads game controllers: desktop, and phones and tablets — Backbone,
+/// Kishi and Bluetooth pads, through the same `com.tyrian/gamepad` channel.
+bool get padCapable => isDesktop || isMobile;
+
+/// Phones and tablets play portrait, and landscape while a controller is
+/// connected (PadOrientation).
+bool mobileLandscape = false;
+
+/// Desktop runs landscape (upright only for vertical promo footage); mobile
+/// by [mobileLandscape].
+bool get isLandscape =>
+    isMobile ? mobileLandscape : isDesktop && !promoPortrait;
+
+/// The full controls are at hand: a desktop, or a phone with a controller.
+/// Sigils, the boss duel and the arena need them. Upright promo footage
+/// films what a phone without a controller shows, so they stay off there.
+bool get fullControls => isLandscape;
 
 /// Camera angle in landscape. The camera shows the portrait field turned a
 /// quarter counter-clockwise, so game UP (the way the ship flies) renders as

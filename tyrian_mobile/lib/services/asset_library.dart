@@ -218,11 +218,7 @@ class AssetLibrary {
     final next = <ui.Image>[];
     final keys = <String>[];
     for (int i = 0; i < 4; i++) {
-      for (final key in [
-        'skins/$_skinId/backgrounds/layer_${i}_z$zone.webp',
-        'skins/$_skinId/backgrounds/layer_$i.webp',
-        'skins/$_skinId/backgrounds/layer_$i.png',
-      ]) {
+      for (final key in _layerKeys(i, zone)) {
         final img = await _tryLoadImage(key);
         if (img != null) {
           next.add(img);
@@ -254,6 +250,36 @@ class AssetLibrary {
     for (final k in stale) {
       Flame.images.clear(k);
     }
+  }
+
+  /// Where layer [i] of art [zone] may live, best first.
+  List<String> _layerKeys(int i, int zone) => [
+        'skins/$_skinId/backgrounds/layer_${i}_z$zone.webp',
+        'skins/$_skinId/backgrounds/layer_$i.webp',
+        'skins/$_skinId/backgrounds/layer_$i.png',
+      ];
+
+  /// A private copy of art [zone]'s layers for a menu that shows a zone the
+  /// game is not in. Outside Flame's cache and [bgLayers], so browsing zones
+  /// never touches what the flight draws. The caller disposes the images.
+  Future<List<ui.Image>> decodeZoneLayers(int zone) async {
+    final layers = <ui.Image>[];
+    for (int i = 0; i < 4; i++) {
+      for (final key in _layerKeys(i, zone)) {
+        if (!await _assetExists(key)) continue;
+        try {
+          final data = await rootBundle.load('assets/$key');
+          final codec =
+              await ui.instantiateImageCodec(data.buffer.asUint8List());
+          layers.add((await codec.getNextFrame()).image);
+          codec.dispose();
+          break;
+        } catch (e) {
+          print('Zone layer decode failed [$key]: $e');
+        }
+      }
+    }
+    return layers;
   }
 
   Future<void> _loadIcons() async {
