@@ -38,6 +38,10 @@ bool mobileLandscape = false;
 /// Desktop always runs landscape; mobile by [mobileLandscape].
 bool get isLandscape => isMobile ? mobileLandscape : isDesktop;
 
+/// The full controls are at hand: a desktop, or a phone with a controller.
+/// Sigils, the boss duel and the arena need them.
+bool get fullControls => isLandscape;
+
 /// Camera angle in landscape. The camera shows the portrait field turned a
 /// quarter counter-clockwise, so game UP (the way the ship flies) renders as
 /// screen LEFT: the ship sits on the right and flies right to left, enemies

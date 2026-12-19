@@ -45,8 +45,17 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
   double get _w => platform.isLandscape ? config.gameHeight : config.gameWidth;
   double get _h => platform.isLandscape ? config.gameWidth : config.gameHeight;
 
-  /// Pad centre: bottom right, clear of the OSD strip.
-  Offset get centre => Offset(_w - radius - 26, _h - radius - 78);
+  /// Pad centre: bottom right, clear of the OSD strip. The strip is sized in
+  /// screen pixels, which on a phone are fewer to the field.
+  Offset get centre {
+    final clear = platform.isMobile
+        ? _osdPixels * _h / game.canvasSize.y
+        : 78.0;
+    return Offset(_w - radius - 26, _h - radius - clear);
+  }
+
+  /// Height of a phone's OSD strip under the pad, home indicator included.
+  static const double _osdPixels = 110;
 
   @override
   void render(Canvas canvas) {

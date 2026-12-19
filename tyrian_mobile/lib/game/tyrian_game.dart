@@ -774,6 +774,7 @@ class TyrianGame extends FlameGame
 
     isLoaded = true;
     PadOrientation.onTurn = onPadTurn;
+    PadOrientation.holds = holdsPadTurn;
     onLoaded?.call();
   }
 
@@ -859,13 +860,13 @@ class TyrianGame extends FlameGame
 
   /// Sigils exist on this machine with this pad scheme — the arena is offered.
   bool get sigilsAvailable =>
-      platform.isDesktop && PadSettings.scheme == PadScheme.sigil;
+      platform.fullControls && PadSettings.scheme == PadScheme.sigil;
 
-  /// Right-stick combat is on (Prompts/28): desktop, the sigil scheme, and
+  /// Right-stick combat is on (Prompts/28): full controls, the sigil scheme, and
   /// this machine runs the game — solo or co-op host. The host's sigils
   /// travel to the client as looks only (SigilSnap); a client draws none.
   bool get sigilsEnabled =>
-      platform.isDesktop &&
+      platform.fullControls &&
       PadSettings.scheme == PadScheme.sigil &&
       coopRole != CoopRole.client;
 
@@ -874,12 +875,12 @@ class TyrianGame extends FlameGame
   /// The doors into a duel and the phase it is in.
   late final DuelDirector duel = DuelDirector(this);
 
-  /// The one gate of the duel: a desktop game nobody else is watching over
+  /// The one gate of the duel: a game with full controls that nobody else is watching over
   /// the network. A co-op client may be a phone held upright or an older
   /// build, and the snapshot carries no heading, so co-op keeps the flight's
   /// boss. Both pad schemes and the keyboard duel.
   bool get duelEnabled =>
-      platform.isDesktop && coopRole != CoopRole.client && !isCoop;
+      platform.fullControls && coopRole != CoopRole.client && !isCoop;
 
   final DuelStick duelStick = DuelStick();
 
@@ -899,6 +900,19 @@ class TyrianGame extends FlameGame
     if (state == GameState.playing || state == GameState.paused) return;
     _applyViewportLayout();
     if (!vessel.visible) vessel.resetPosition();
+  }
+
+  bool _padLost = false;
+
+  /// A duel is laid out for landscape: when the controller goes mid-duel the
+  /// game pauses once and turns only after the duel. The finger flies until
+  /// then.
+  bool holdsPadTurn() {
+    final flying = state == GameState.playing || state == GameState.paused;
+    if (!duel.active || !flying) return false;
+    if (!_padLost && state == GameState.playing) togglePause();
+    _padLost = true;
+    return true;
   }
 
   /// A controller came or went on a phone: turn the camera with the screen.
@@ -1686,15 +1700,17 @@ class TyrianGame extends FlameGame
     showMessage('${front?.displayName.toUpperCase() ?? ''}  DPS $dps');
   }
 
-  /// The touch flies the ship while playing — but not a duel's, which aims
-  /// instead (a co-op client's still flies).
+  /// The touch flies the ship while playing — but not a desktop duel's (a
+  /// co-op client's still flies). A phone that lost its controller mid-duel
+  /// has only the finger.
   @override
   bool get touchFlies =>
       state == GameState.playing &&
-      !(duel.controls && coopRole != CoopRole.client);
+      (coopRole == CoopRole.client ||
+          !(platform.isMobile ? duel.inputLocked : duel.controls));
 
   /// The second set: solo and host only — a co-op client sends position and
-  /// fire, nothing else — and never in a duel, whose touch aims instead.
+  /// fire, nothing else — and never in a duel.
   @override
   bool get touchSwaps =>
       touchFlies && coopRole != CoopRole.client && !duel.controls;
@@ -2018,11 +2034,7 @@ class TyrianGame extends FlameGame
       } else if (_mouseSteers) {
         _followMouse(dt, SteerFreedom.full);
       }
-      final held = keyboardInput.fire || _mouseFire;
-      // On a phone the finger owns the fire: write it only while a key
-      // holds it or the frame the pad let go of it.
-      if (platform.isDesktop || held || _padFlew) vessel.fire = held;
-      _padFlew = false;
+      _setFire(keyboardInput.fire || _mouseFire);
     }
 
     // ── Gamepad P2 (local co-op) ──
@@ -2034,6 +2046,15 @@ class TyrianGame extends FlameGame
       vessel2!.fire = gp2.fire;
       vessel2!.fireRateMult = gp2.fireRate;
     }
+  }
+
+  /// On a phone the finger owns the fire: the pad and the keys write it only
+  /// while they hold it, and on the frame they let go.
+  void _setFire(bool held) {
+    if (!platform.isMobile || held || _padFlew) {
+      vessel.fire = held;
+    }
+    _padFlew = held;
   }
 
   final KeyboardSigils _keySigils = KeyboardSigils();
@@ -2169,7 +2190,7 @@ class TyrianGame extends FlameGame
     }
 
     final trigger = sigils ? f.fire : gp.fire;
-    vessel.fire = trigger || aimFire || kb.fire || _mouseFire;
+    _setFire(trigger || aimFire || kb.fire || _mouseFire);
     vessel.fireRateMult = trigger ? (sigils ? f.fireRate : gp.fireRate) : 1.0;
   }
 
@@ -2242,7 +2263,7 @@ class TyrianGame extends FlameGame
           if (mx != 0 || my != 0) _applyMovement(vessel, mx, my, speed, dt);
       }
     }
-    vessel.fire = f.fire || keyboardInput.fire || _mouseFire;
+    _setFire(f.fire || keyboardInput.fire || _mouseFire);
     vessel.fireRateMult = f.fire ? f.fireRate : 1.0;
   }
 

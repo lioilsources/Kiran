@@ -1472,7 +1472,7 @@ class _PauseMenuState extends State<_PauseMenu> {
           (TelemetryService.instance.enabled ? context.l10n.statsOn : context.l10n.statsOff,
               () => setState(() => TelemetryService.instance
                   .setEnabled(!TelemetryService.instance.enabled))),
-        if (platform.isDesktop)
+        if (platform.fullControls)
           (
             PadSettings.scheme == PadScheme.sigil
                 ? context.l10n.padSchemeSigil
@@ -1482,7 +1482,7 @@ class _PauseMenuState extends State<_PauseMenu> {
                     ? PadScheme.classic
                     : PadScheme.sigil)),
           ),
-        if (platform.isDesktop && PadSettings.scheme == PadScheme.sigil)
+        if (platform.fullControls && PadSettings.scheme == PadScheme.sigil)
           (
             PadSettings.southpaw
                 ? context.l10n.padSouthpawOn
@@ -1490,7 +1490,7 @@ class _PauseMenuState extends State<_PauseMenu> {
             () => setState(() => PadSettings.setSouthpaw(!PadSettings.southpaw)),
           ),
         // The boss duel's close-up (Prompts/30 §8.5): first time, always, never.
-        if (platform.isDesktop)
+        if (platform.fullControls)
           (
             switch (DuelDirector.cutInMode) {
               CutInMode.firstTime => context.l10n.duelCutInFirst,
@@ -1569,41 +1569,47 @@ class _PauseMenuState extends State<_PauseMenu> {
           color: Colors.black54,
           alignment: Alignment.center,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 32),
+            padding: EdgeInsets.symmetric(
+                horizontal: 48,
+                vertical: MediaQuery.sizeOf(context).height < 500 ? 12 : 32),
             decoration: BoxDecoration(
               color: const Color(0xEE0a0a1e),
               border: Border.all(color: Colors.cyanAccent.withAlpha(120)),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(context.l10n.paused,
-                    style: const TextStyle(
-                      color: Colors.cyanAccent,
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 6,
-                    )),
-                const SizedBox(height: 24),
-                for (int i = 0; i < items.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: InkWell(
-                      onTap: items[i].$2,
-                      child: Text(
-                        items[i].$1,
-                        style: TextStyle(
-                          color: i == _index ? Colors.cyanAccent : Colors.white70,
-                          fontSize: 18,
-                          fontWeight:
-                              i == _index ? FontWeight.bold : FontWeight.normal,
-                          letterSpacing: 3,
+            // A phone held sideways is shorter than the list.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(context.l10n.paused,
+                      style: const TextStyle(
+                        color: Colors.cyanAccent,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 6,
+                      )),
+                  const SizedBox(height: 24),
+                  for (int i = 0; i < items.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: InkWell(
+                        onTap: items[i].$2,
+                        child: Text(
+                          items[i].$1,
+                          style: TextStyle(
+                            color: i == _index ? Colors.cyanAccent : Colors.white70,
+                            fontSize: 18,
+                            fontWeight:
+                                i == _index ? FontWeight.bold : FontWeight.normal,
+                            letterSpacing: 3,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
