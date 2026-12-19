@@ -1,10 +1,8 @@
 import 'dart:async';
-import 'dart:io' show exit;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:window_manager/window_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/asset_library.dart';
@@ -13,7 +11,6 @@ import '../services/music_service.dart';
 import '../services/skin_registry.dart';
 import '../services/skin_store_service.dart';
 import '../services/telemetry_service.dart';
-import '../game/telemetry_probe.dart';
 import '../game/platform_config.dart' as platform;
 import '../input/gamepad_input.dart';
 import '../l10n/l10n.dart';
@@ -23,13 +20,7 @@ class SkinSelector extends StatefulWidget {
   final VoidCallback onPlay;
   final VoidCallback? onDiscard;
 
-  /// Show a QUIT entry under the grid. Only the desktop main menu sets this:
-  /// phones have a home button, and the pause-time selector must not offer a
-  /// second, confusing exit.
-  final bool showQuit;
-
-  const SkinSelector(
-      {super.key, required this.onPlay, this.onDiscard, this.showQuit = false});
+  const SkinSelector({super.key, required this.onPlay, this.onDiscard});
 
   @override
   State<SkinSelector> createState() => _SkinSelectorState();
@@ -154,39 +145,14 @@ class _SkinSelectorState extends State<SkinSelector> {
         'where': widget.onDiscard == null ? 'menu' : 'pause',
       });
 
-  bool get _hasQuit => widget.showQuit && platform.isDesktop;
-
-  /// Pseudo focus index for the QUIT entry, one past the skin grid.
-  int get _quitIndex => _skins.length;
-
-  Future<void> _quit() async {
-    await TelemetryProbe.quit('menu');
-    await windowManager.destroy();
-    exit(0);
-  }
-
   void _moveFocus(int dx, int dy) {
     if (_loading) return;
     final cols = platform.isLandscape ? 4 : 2;
     final count = _skins.length;
 
-    // QUIT sits below the grid: down from the last row lands on it, up from it
-    // returns to the last row. Left/right on it stay put.
-    if (_focusIndex == _quitIndex) {
-      if (dy < 0) {
-        setState(() => _focusIndex = count - 1);
-        _scrollToFocus();
-      }
-      return;
-    }
-
     int row = _focusIndex ~/ cols;
     int col = _focusIndex % cols;
     final maxRow = (count - 1) ~/ cols;
-    if (_hasQuit && dy > 0 && row == maxRow) {
-      setState(() => _focusIndex = _quitIndex);
-      return;
-    }
     col += dx;
     row += dy;
     col = col.clamp(0, cols - 1);
@@ -203,7 +169,6 @@ class _SkinSelectorState extends State<SkinSelector> {
   void _scrollToFocus() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      if (_focusIndex >= _skins.length) return; // QUIT entry has no card
       final ctx = _cardKeys[_skins[_focusIndex].id]?.currentContext;
       if (ctx == null) return;
       Scrollable.ensureVisible(ctx,
@@ -233,11 +198,7 @@ class _SkinSelectorState extends State<SkinSelector> {
     if (up && !_prevUp) _moveFocus(0, -1);
     if (down && !_prevDown) _moveFocus(0, 1);
     if (confirm && !_prevConfirm) {
-      if (_focusIndex == _quitIndex) {
-        _quit();
-      } else {
-        _selectAndPlay(_skins[_focusIndex].id);
-      }
+      _selectAndPlay(_skins[_focusIndex].id);
     }
     if (discard && !_prevDiscard) widget.onDiscard?.call();
 
@@ -270,15 +231,7 @@ class _SkinSelectorState extends State<SkinSelector> {
       return KeyEventResult.handled;
     }
     if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.space) {
-      if (_focusIndex == _quitIndex) {
-        _quit();
-      } else {
-        _selectAndPlay(_skins[_focusIndex].id);
-      }
-      return KeyEventResult.handled;
-    }
-    if (key == LogicalKeyboardKey.escape && _hasQuit) {
-      _quit();
+      _selectAndPlay(_skins[_focusIndex].id);
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -328,37 +281,6 @@ class _SkinSelectorState extends State<SkinSelector> {
                         ),
                       ),
               ),
-              if (_hasQuit)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: InkWell(
-                    onTap: _quit,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 40, vertical: 8),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: _focusIndex == _quitIndex
-                              ? Colors.cyanAccent
-                              : Colors.white24,
-                          width: _focusIndex == _quitIndex ? 2 : 1,
-                        ),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(
-                        context.l10n.quit,
-                        style: TextStyle(
-                          color: _focusIndex == _quitIndex
-                              ? Colors.cyanAccent
-                              : Colors.white54,
-                          fontSize: 14,
-                          letterSpacing: 4,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
               if (SkinStoreService.instance.supported)
                 TextButton(
                   onPressed: SkinStoreService.instance.restore,

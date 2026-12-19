@@ -141,7 +141,8 @@ without any id.
 
 ### `menu_ready`
 
-The main menu is usable (game loaded, save restored). Once per launch.
+The game is loaded and the save restored; the mission starts right after.
+Up to 2.10.x this was the main menu becoming usable. Once per launch.
 
 | Property | Type | Values |
 |---|---|---|
@@ -157,7 +158,7 @@ A skin card was chosen in the skin grid.
 | `owned` | bool | already owned |
 | `result` | enum | `play` (owned: loads and plays), `purchase` (not owned: store sheet) |
 | `load_ms` | int | milliseconds to load the skin's art, sound and music; `0` for `purchase` |
-| `where` | enum | `menu` (main menu), `pause` (pause-time selector) |
+| `where` | enum | `menu` (the main menu of older versions), `pause` (pause-time selector) |
 
 ### `purchase`
 
@@ -174,7 +175,7 @@ The ComCenter appeared.
 
 | Property | Type | Values |
 |---|---|---|
-| `reason` | enum | `first` (from the main menu), `sector` (after a cleared sector), `death` (after a death), `resume` (back from the background) |
+| `reason` | enum | `first` (from the main menu of older versions), `sector` (after a cleared sector), `death` (after a death), `resume` (back from the background) |
 | `credits_band` | band | `0`, `1-999`, `1k-10k`, `10k-100k`, `100k-1m`, `1m+` |
 | `index` | int | sector index |
 | `buys_avail` | int | unlocked, unowned weapons the pilot can afford |

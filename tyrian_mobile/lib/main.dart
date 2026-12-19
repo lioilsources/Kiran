@@ -5,7 +5,6 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:audio_session/audio_session.dart';
@@ -20,11 +19,11 @@ import 'input/gamepad_input.dart';
 import 'ui/com_center.dart';
 import 'ui/format.dart';
 import 'ui/osd_panel.dart';
+import 'ui/pause_menu.dart';
 import 'ui/skin_selector.dart';
 import 'services/achievement_service.dart';
 import 'services/asset_library.dart';
 import 'services/audio_log.dart';
-import 'services/comcenter_gate.dart';
 import 'services/leaderboard_service.dart';
 import 'services/liveops_setup.dart';
 import 'services/skin_store_service.dart';
@@ -125,6 +124,14 @@ void main() async {
 
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
+  // Plan 35: no skin menu at launch, the game opens in the skin last played.
+  // Only read here: SkinStoreService takes a stored selection as the mark of
+  // an install from before skins were sold.
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    AssetLibrary.instance.startWith(prefs.getString('selected_skin'));
+  } catch (_) {}
+
   runApp(const TyrianApp());
 }
 
@@ -162,17 +169,15 @@ class GameScreen extends StatefulWidget {
   State<GameScreen> createState() => _GameScreenState();
 }
 
-enum _ScreenState { mainMenu, game }
-
 class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   late TyrianGame _game;
-  _ScreenState _screen = _ScreenState.mainMenu;
 
-  /// True once a run exists that must not be wiped by pressing PLAY — either
-  /// resumed from disk at startup or started in this session. The roguelike
-  /// loop keeps weapons, credits and cumulative score across deaths, so the
-  /// only thing that may reset them is an explicit fresh start.
-  bool _runInProgress = false;
+  /// The launch went into its first mission (plan 35). Until then only the
+  /// starfield shows.
+  bool _started = false;
+
+  /// The game is loaded and the save restored.
+  bool _ready = false;
   bool _showComCenter = false;
 
   // Pause skin selector
@@ -203,9 +208,9 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         .init()
         .then((_) => AchievementService.instance.init());
     SoundService.instance.init();
-    SoundService.instance.loadSkin('default');
+    SoundService.instance.loadSkin(AssetLibrary.instance.skinId);
     MusicService.instance.init();
-    MusicService.instance.loadSkin('default');
+    MusicService.instance.loadSkin(AssetLibrary.instance.skinId);
     SkinStoreService.instance.init();
   }
 
@@ -217,11 +222,15 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       if (!resumed) {
         _game.vessel.newGame();
       }
-      _runInProgress = resumed;
-      await ComCenterGate.load(hasSave: resumed);
       if (mounted) setState(() {});
       TelemetryService.instance.menuReady();
+      _ready = true;
+      _startAtLaunch();
     };
+
+    // Called during layout, so the mission starts after the frame.
+    _game.onSized = () =>
+        WidgetsBinding.instance.addPostFrameCallback((_) => _startAtLaunch());
 
     _game.onShowComCenter = () {
       setState(() => _showComCenter = true);
@@ -307,7 +316,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       if (mounted) {
         // Client in waiting state → return to menu
         if (_clientWaiting || _game.state == GameState.comCenter) {
-          _returnToMainMenu();
+          _returnToSolo();
         }
         // If playing, just show message (already done in setupCoopClient)
       }
@@ -333,7 +342,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   /// What the player was looking at, for the statistics' session_pause.
   String _telemetryScreen() {
-    if (_screen == _ScreenState.mainMenu) return 'menu';
+    if (!_started) return 'menu';
     if (_showComCenter) return 'comcenter';
     return switch (_game.state) {
       GameState.playing => 'game',
@@ -362,6 +371,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       case AppLifecycleState.resumed:
         _telemetryScreenBefore = null;
         TelemetryService.instance.appResumed();
+        _startAtLaunch();
       case AppLifecycleState.detached:
         break;
     }
@@ -450,34 +460,20 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     );
   }
 
-  /// PLAY: single-player, no sockets. Hosting used to start unconditionally
-  /// here, which meant every solo launch bound a TCP listener and broadcast on
-  /// the LAN — and on Windows popped a firewall prompt hidden behind the
-  /// fullscreen window (Steam plan, Fix 7). Hosting is opt-in via the HOST
-  /// button in ComCenter, which calls [_startHosting].
-  Future<void> _startAsAutoHost() async {
-    // Only a pilot with nothing to lose gets a clean slate. Resetting a run
-    // that already exists would wipe the weapons, credits and cumulative
-    // score the roguelike loop is built on — and cumulative score is what
-    // unlocks the higher weapon tiers.
-    if (!_runInProgress) _game.resetForNewGame();
-    _runInProgress = true;
-
-    // Plan 32 Q1: until the ComCenter has been seen once there is nothing to
-    // buy in it, so the tap on a skin is the START press.
-    if (ComCenterGate.skipComCenter) {
-      if (mounted) setState(() => _screen = _ScreenState.game);
-      await _onComCenterStart();
-      return;
-    }
-
-    TelemetryService.instance.comCenterReason = 'first';
-    if (mounted) {
-      setState(() {
-        _screen = _ScreenState.game;
-        _showComCenter = true;
-      });
-    }
+  /// Plan 35: the launch goes straight into the level the pilot left off at,
+  /// or the first one, with the last skin and loadout. Skins and weapons are
+  /// changed from the pause menu, everything else in the ComCenter after a
+  /// level. Single-player, no sockets: hosting is opt-in via the HOST button
+  /// in ComCenter, which calls [_startHosting].
+  ///
+  /// Waits for the save, for a real layout (iOS starts at 0×0) and for the
+  /// foreground, so no mission runs behind a system sheet.
+  void _startAtLaunch() {
+    if (_started || !mounted || !_ready || !_game.hasSize) return;
+    final life = WidgetsBinding.instance.lifecycleState;
+    if (life != null && life != AppLifecycleState.resumed) return;
+    _started = true;
+    unawaited(_onComCenterStart());
   }
 
   /// Start hosting a co-op game on demand (ComCenter HOST button).
@@ -509,8 +505,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     final client = CoopClient();
     final ok = await client.connect(ip, port, _game.vessel.pilotName);
     if (!ok) {
-      // Connection failed → fall back to auto-host
-      if (mounted) await _startAsAutoHost();
+      // Connection failed: back to the pilot's own run.
+      if (mounted) _returnToSolo();
       return;
     }
 
@@ -518,7 +514,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
     if (mounted) {
       setState(() {
-        _screen = _ScreenState.game;
+        _showComCenter = false;
         _clientWaiting = true;
       });
     }
@@ -546,7 +542,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     }
   }
 
-  void _returnToMainMenu() async {
+  void _returnToSolo() async {
     TelemetryProbe.sectorEnd(_game, 'menu');
     TelemetryService.instance.comCenterExit = 'menu';
     _disposeAutoHost();
@@ -555,8 +551,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     // when a co-op peer drops — must not discard it. Reload the pilot's own
     // save over whatever co-op mirrored into the vessel; only a pilot with no
     // save at all gets a fresh codename and a stock loadout.
-    _runInProgress = await _game.loadProgress();
-    if (!_runInProgress) {
+    if (!await _game.loadProgress()) {
       _game.vessel.newGame();
       _game.currentSectorIndex = 0;
       _game.requestZoneBackgrounds(0);
@@ -565,8 +560,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     _game.state = GameState.comCenter;
     if (mounted) {
       setState(() {
-        _screen = _ScreenState.mainMenu;
-        _showComCenter = false;
+        _showComCenter = true;
         _clientWaiting = false;
       });
     }
@@ -618,20 +612,12 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           // Game canvas (always renders — starfield visible behind menus)
           GameWidget(game: _game),
 
-          // Main menu with skin selector
-          if (_game.isLoaded && _screen == _ScreenState.mainMenu)
-            SkinSelector(
-                showQuit: true,
-                onPlay: () {
-                  _game.refreshSprites();
-                  _startAsAutoHost();
-                }),
-
           // Game screen overlays
-          if (_game.isLoaded && _screen == _ScreenState.game) ...[
+          if (_started) ...[
             // Dimming overlay when paused
             if (_game.state == GameState.paused && !_showPauseSkinSelector)
-              _PauseMenu(
+              PauseMenu(
+                game: _game,
                 onResume: () {
                   if (_game.state == GameState.paused) _game.togglePause();
                   setState(() {});
@@ -709,7 +695,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           ],
 
           // FPS overlay (visible during gameplay)
-          if (_game.isLoaded && _screen == _ScreenState.game)
+          if (_started)
             _FpsOverlay(game: _game),
         ],
       ),
@@ -969,156 +955,6 @@ class _GameOverOverlayState extends State<_GameOverOverlay> {
                 child: Text(context.l10n.redeploy),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Pause overlay: Resume / Skins / sound toggles / Quit, navigable by pad and
-/// keyboard, tappable on touch. Replaces the bare dim Container — a pad-only
-/// player previously had nothing to interact with while paused (Steam Fix 6);
-/// the OSD strip stays for touch muscle memory.
-class _PauseMenu extends StatefulWidget {
-  final VoidCallback onResume;
-  final VoidCallback onSkins;
-  final Future<void> Function()? onQuit;
-
-  const _PauseMenu({required this.onResume, required this.onSkins, this.onQuit});
-
-  @override
-  State<_PauseMenu> createState() => _PauseMenuState();
-}
-
-class _PauseMenuState extends State<_PauseMenu> {
-  final _focusNode = FocusNode();
-  final GamepadInput _gamepad = GamepadInput();
-  Timer? _pollTimer;
-  int _index = 0;
-  bool _prevUp = false, _prevDown = false, _prevConfirm = false, _prevBack = false;
-
-  List<(String, VoidCallback)> get _items => [
-        (context.l10n.resume, widget.onResume),
-        (context.l10n.skins, widget.onSkins),
-        (SoundService.instance.muted ? context.l10n.soundOff : context.l10n.soundOn,
-            () => setState(SoundService.instance.toggleMute)),
-        (MusicService.instance.muted ? context.l10n.musicOff : context.l10n.musicOn,
-            () => setState(MusicService.instance.toggleMute)),
-        // Anonymous statistics (Prompts/33): off takes effect at once. Only
-        // a build that can send anything (key and host set) shows it.
-        if (TelemetryService.instance.active)
-          (TelemetryService.instance.enabled ? context.l10n.statsOn : context.l10n.statsOff,
-              () => setState(() => TelemetryService.instance
-                  .setEnabled(!TelemetryService.instance.enabled))),
-        // Store page, never the native sheet (store rules forbid a button
-        // that calls it). Desktop has no store listing to rate.
-        if (!platform.isDesktop)
-          (context.l10n.rateApp, Ol1nLiveOps.review.openStorePage),
-        if (widget.onQuit != null) (context.l10n.quitToDesktop, () => widget.onQuit!()),
-      ];
-
-  @override
-  void initState() {
-    super.initState();
-    if (platform.isDesktop) {
-      _pollTimer = Timer.periodic(
-          const Duration(milliseconds: 16), (_) => _pollGamepad());
-    }
-  }
-
-  @override
-  void dispose() {
-    _pollTimer?.cancel();
-    _focusNode.dispose();
-    super.dispose();
-  }
-
-  void _pollGamepad() async {
-    await _gamepad.poll();
-    if (!mounted) return;
-    final gp = _gamepad.primary;
-    final up = gp.dpadUp || GamepadInput.deadzone(gp.leftStickY) < -0.5;
-    final down = gp.dpadDown || GamepadInput.deadzone(gp.leftStickY) > 0.5;
-    final confirm = gp.buttonB;
-    final back = gp.buttonA || gp.back;
-    if (up && !_prevUp) setState(() => _index = (_index - 1).clamp(0, _items.length - 1));
-    if (down && !_prevDown) setState(() => _index = (_index + 1).clamp(0, _items.length - 1));
-    if (confirm && !_prevConfirm) _items[_index].$2();
-    if (back && !_prevBack) widget.onResume();
-    _prevUp = up;
-    _prevDown = down;
-    _prevConfirm = confirm;
-    _prevBack = back;
-  }
-
-  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent) return KeyEventResult.ignored;
-    final k = event.logicalKey;
-    if (k == LogicalKeyboardKey.arrowUp) {
-      setState(() => _index = (_index - 1).clamp(0, _items.length - 1));
-      return KeyEventResult.handled;
-    }
-    if (k == LogicalKeyboardKey.arrowDown) {
-      setState(() => _index = (_index + 1).clamp(0, _items.length - 1));
-      return KeyEventResult.handled;
-    }
-    if (k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.space) {
-      _items[_index].$2();
-      return KeyEventResult.handled;
-    }
-    // Escape reaches TyrianGame's own handler, which resumes — don't eat it.
-    return KeyEventResult.ignored;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final items = _items;
-    return Positioned.fill(
-      child: Focus(
-        focusNode: _focusNode,
-        autofocus: true,
-        onKeyEvent: _onKey,
-        child: Container(
-          color: Colors.black54,
-          alignment: Alignment.center,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 32),
-            decoration: BoxDecoration(
-              color: const Color(0xEE0a0a1e),
-              border: Border.all(color: Colors.cyanAccent.withAlpha(120)),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(context.l10n.paused,
-                    style: const TextStyle(
-                      color: Colors.cyanAccent,
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 6,
-                    )),
-                const SizedBox(height: 24),
-                for (int i = 0; i < items.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: InkWell(
-                      onTap: items[i].$2,
-                      child: Text(
-                        items[i].$1,
-                        style: TextStyle(
-                          color: i == _index ? Colors.cyanAccent : Colors.white70,
-                          fontSize: 18,
-                          fontWeight:
-                              i == _index ? FontWeight.bold : FontWeight.normal,
-                          letterSpacing: 3,
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
           ),
         ),
       ),
