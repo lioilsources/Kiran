@@ -101,7 +101,13 @@ class Tutor {
   double _flown = 0;
   double? _lastX, _lastY;
 
-  void _say(String text) => game.showMessage(text, fontSize: 14);
+  /// Promo footage films a pilot who needs no coaching (PromoDirector).
+  static bool silent = false;
+
+  void _say(String text) {
+    if (silent) return;
+    game.showMessage(text, fontSize: 14);
+  }
 
   /// Show [text] once per player, under [id]. Returns whether it showed.
   bool _once(String id, String text, {double delay = 0}) {
