@@ -523,9 +523,16 @@ class PromoDirector {
     v.visible = true;
     // A full generator: the guns fire at their rate, not the reactor's.
     v.genValue = v.genMax;
-    v.hp = v.hpMax;
-    v.shield = v.shieldMax;
+    // `PROMO_HURT`: hits wear the shield and hull down (the mods that answer
+    // a hit — NOVA, TIMEWARP, GHOST, REFLECT — need that), and both refill
+    // only when the hull runs low.
+    if (!_hurt || v.hp < v.hpMax * 0.3) {
+      v.hp = v.hpMax;
+      v.shield = v.shieldMax;
+    }
   }
+
+  static const bool _hurt = bool.fromEnvironment('PROMO_HURT');
 
   /// Where the autopilot wants [v] now (see [_fly]), boss or not.
   (double, double) _weave(Vessel v, int who) {

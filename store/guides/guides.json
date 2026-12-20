@@ -1123,7 +1123,7 @@
       "tagline": "WHAT EACH SHOT DOES",
       "tag": "MOD",
       "layer": "RARE AND MYTHIC MODS DROP FROM BOSSES",
-      "next": null,
+      "next": "MODS: POWER & HULL",
       "music": "tyrian_mobile/assets/skins/nex_machina/music/theme_3.ogg",
       "take": {
         "scenario": "boss",
@@ -1323,11 +1323,260 @@
       "outro": [
         [
           "jax",
-          "That's the Field Guide for now. Go try them all."
+          "Next: power and hull mods."
         ],
         [
           "mira",
           "Kirian, on Steam. Go break a boss."
+        ]
+      ]
+    },
+    "mods_power": {
+      "n": 7,
+      "title": "MODS: POWER & HULL",
+      "tagline": "FUEL THE GUNS, SURVIVE THE STORM",
+      "tag": "MOD",
+      "layer": "GENERATOR AND HULL RACKS: ONE SOCKET EACH ON THE FALCON",
+      "next": null,
+      "music": "tyrian_mobile/assets/skins/axelay/music/theme_2.ogg",
+      "take": {
+        "scenario": "boss",
+        "defines": {
+          "PROMO_SKINS": "axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars,rtype,galaga,nex_machina,lords_of_thunder,ikaruga",
+          "PROMO_SWITCH": "3",
+          "PROMO_SECONDS": "90",
+          "PROMO_BOSS_KILL": "999",
+          "PROMO_DAMAGE": "0.5",
+          "PROMO_GUN_LEVEL": "6",
+          "PROMO_HURT": "true",
+          "PROMO_MODS": "gen:reactor|Laser,Small Laser;gen:surge|Vulcan Cannon,Small Vulcan;gen:siphon;gen:flux|Blaster,Star Gun;hull:magnet_plus;hull:mirror;hull:ghost;hull:nova|Vulcan Cannon,Small Vulcan;hull:satellite;hull:timewarp;hull:gambler|Blaster,Star Gun;hull:glass|Vulcan Cannon,Small Vulcan",
+          "PROMO_MOD_EVERY": "6"
+        }
+      },
+      "intro": [
+        [
+          "jax",
+          "Field Guide, episode seven. Power and hull."
+        ],
+        [
+          "mira",
+          "The quiet mods. Until you get hit. So today, we're letting the boss hit us."
+        ]
+      ],
+      "items": [
+        {
+          "key": "reactor",
+          "name": "REACTOR",
+          "how": "GENERATOR  ·  MYTHIC",
+          "what": "2.2x power; oversized guns fire anyway",
+          "seg": "gen:reactor|Laser,Small Laser",
+          "lines": [
+            [
+              "jax",
+              "Reactor, the mythic generator."
+            ],
+            [
+              "mira",
+              "More than double the power, and guns too big for it still fire."
+            ]
+          ]
+        },
+        {
+          "key": "surge",
+          "name": "SURGE",
+          "how": "GENERATOR  ·  RARE",
+          "what": "Full for a second: next shots hit double",
+          "seg": "gen:surge|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "Surge."
+            ],
+            [
+              "mira",
+              "Keep the generator full for a second, and every gun's next shot hits double."
+            ]
+          ]
+        },
+        {
+          "key": "siphon",
+          "name": "SIPHON",
+          "how": "GENERATOR  ·  RARE",
+          "what": "Every kill refills the generator",
+          "seg": "gen:siphon",
+          "lines": [
+            [
+              "jax",
+              "Siphon."
+            ],
+            [
+              "mira",
+              "Every kill tops your generator up. Keep killing, keep firing."
+            ]
+          ]
+        },
+        {
+          "key": "flux",
+          "name": "FLUX",
+          "how": "GENERATOR  ·  MYTHIC",
+          "what": "All guns cost 40 % less power",
+          "seg": "gen:flux|Blaster,Star Gun",
+          "lines": [
+            [
+              "jax",
+              "Flux. Mythic, and here's why."
+            ],
+            [
+              "mira",
+              "Every gun costs forty percent less power. The only mod that cuts the price."
+            ]
+          ]
+        },
+        {
+          "key": "magnet_plus",
+          "name": "MAGNET+",
+          "how": "HULL  ·  RARE",
+          "what": "Every pickup flies to you",
+          "seg": "hull:magnet_plus",
+          "lines": [
+            [
+              "jax",
+              "Magnet plus."
+            ],
+            [
+              "mira",
+              "Every pickup on the screen comes to you. No detours."
+            ]
+          ]
+        },
+        {
+          "key": "mirror",
+          "name": "MIRROR",
+          "how": "HULL  ·  MYTHIC",
+          "what": "60 % of shots bounce back, guided",
+          "seg": "hull:mirror",
+          "lines": [
+            [
+              "jax",
+              "Mirror!"
+            ],
+            [
+              "mira",
+              "Six shots in ten bounce right back, and they hunt."
+            ]
+          ]
+        },
+        {
+          "key": "ghost",
+          "name": "GHOST",
+          "how": "HULL  ·  RARE",
+          "what": "Untouchable for 1.5 s after a hit",
+          "seg": "hull:ghost",
+          "lines": [
+            [
+              "jax",
+              "Ghost."
+            ],
+            [
+              "mira",
+              "Take a hit, and you're untouchable for a second and a half."
+            ]
+          ]
+        },
+        {
+          "key": "nova",
+          "name": "NOVA",
+          "how": "HULL  ·  MYTHIC",
+          "what": "Shield breaks: the screen explodes",
+          "seg": "hull:nova|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "Nova. Watch the shield."
+            ],
+            [
+              "mira",
+              "When it breaks, everything on screen gets hit. Bosses too."
+            ]
+          ]
+        },
+        {
+          "key": "satellite",
+          "name": "SATELLITE",
+          "how": "HULL  ·  MYTHIC",
+          "what": "A drone fires a copy of your front gun",
+          "seg": "hull:satellite",
+          "lines": [
+            [
+              "jax",
+              "Satellite."
+            ],
+            [
+              "mira",
+              "A little drone rides along, firing a copy of your front gun."
+            ]
+          ]
+        },
+        {
+          "key": "timewarp",
+          "name": "TIMEWARP",
+          "how": "HULL  ·  MYTHIC",
+          "what": "Hit: enemies slow down for a moment",
+          "seg": "hull:timewarp",
+          "lines": [
+            [
+              "jax",
+              "Timewarp!"
+            ],
+            [
+              "mira",
+              "Get hit, and the enemies crawl while you don't."
+            ]
+          ]
+        },
+        {
+          "key": "gambler",
+          "name": "GAMBLER",
+          "how": "HULL  ·  MYTHIC",
+          "what": "Every shot is a random gun",
+          "seg": "hull:gambler|Blaster,Star Gun",
+          "lines": [
+            [
+              "jax",
+              "Gambler."
+            ],
+            [
+              "mira",
+              "Every single shot is a random gun. Pure chaos."
+            ]
+          ]
+        },
+        {
+          "key": "glass",
+          "name": "GLASS",
+          "how": "HULL  ·  CURSE",
+          "what": "Double damage, half the hull",
+          "seg": "hull:glass|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "And Glass. A curse."
+            ],
+            [
+              "mira",
+              "Double damage, half the hull. Feeling lucky?"
+            ]
+          ]
+        }
+      ],
+      "outro": [
+        [
+          "jax",
+          "That's the whole Field Guide. Seven episodes."
+        ],
+        [
+          "mira",
+          "Kirian is on Steam. Die, keep everything, and go try them all."
         ]
       ]
     }
