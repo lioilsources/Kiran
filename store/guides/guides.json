@@ -1123,7 +1123,7 @@
       "tagline": "WHAT EACH SHOT DOES",
       "tag": "MOD",
       "layer": "RARE AND MYTHIC MODS DROP FROM BOSSES",
-      "next": "MODS: POWER & HULL",
+      "next": null,
       "music": "tyrian_mobile/assets/skins/nex_machina/music/theme_3.ogg",
       "take": {
         "scenario": "boss",
@@ -1323,7 +1323,7 @@
       "outro": [
         [
           "jax",
-          "Next: power and hull mods."
+          "That's the Field Guide for now. Go try them all."
         ],
         [
           "mira",
