@@ -1,0 +1,27 @@
+Zręcznościowa kosmiczna strzelanka z trwałymi ulepszeniami. Śmierć kosztuje kadłub, nigdy postęp: zachowaj broń, kredyty i punkty, wróć do sektora 1 i leć dalej. 24 skórki zmieniają całą grę: statki, wrogów, tła, interfejs i dźwięk. Wszystkie w cenie.
+===
+[h2]Śmierć to potknięcie, nie koniec[/h2]
+Poprowadź samotny statek bojowy przez niekończący się korytarz wrogów, sektor po sektorze, każdy po sześćdziesiąt sekund. Utrata statku niczego nie kończy. Zachowujesz każdą broń, każdy kredyt i każdy zdobyty punkt, po czym wracasz do sektora 1, by dotrzeć dalej niż ostatnio. Postęp jest trwały. Resetuje się tylko kadłub.
+
+[h2]Dwa sposoby gry[/h2]
+[b]Lot bez końca.[/b] Osiemnaście ręcznie zaprojektowanych sektorów w sześciu strefach, każdy to zwarte sześćdziesiąt sekund z własnymi formacjami i rytmem. Dalej stery przejmuje generator i już się nie zatrzymuje: trudność rośnie bez limitu, a na co piątym poziomie czeka boss.
+
+[b]Kampania.[/b] Dwadzieścia węzłów, czterech bossów, własny postęp od zera i osobny zapis. Każdy węzeł ma zadanie obowiązkowe i kilka dodatkowych: przeleć bez trafienia, utrzymaj wyposażenie, zmieść się w czasie. Bossowie są budowani, nie losowani: każdy dokłada kolejną część do tego samego rdzenia, więc ostatni to pierwszy razy cztery.
+
+[h2]Zniszczenie żywiołów[/h2]
+Wrogowie giną tak, jak nakazuje broń, która ich trafiła. Działa bąbelkowe rozpryskują ich w wodę. Armaty roztrzaskują ich w lód, który spada ciężko i zimno. Działa gwiezdne zostawiają ich w płomieniach i unoszącym się żarze. Lasery wyładowują się w migotaniu błyskawic. Blastery zapadają ich w purpurową nową z plazmy. Każde zestrzelenie odczytasz od razu.
+
+[h2]Zbuduj swój statek[/h2]
+Między sektorami Com Center należy do ciebie: działa przednie i boczne, generatory, kadłub i osłony, a wszystko z ulepszeniami do dwudziestu pięciu poziomów. Energia jest ograniczona. Cięższe działo wyczerpie generator, który za nim nie nadąża, więc każdy zestaw to kompromis, a nie lista zakupów.
+
+[h2]Dwadzieścia cztery gry w jednej[/h2]
+Każda skórka zmienia wszystko: statki, wrogów, tła, interfejs, dźwięki i muzykę. Monochromatyczni najeźdźcy, wektorowa siatka, neonowa krata, chromowana flota, walka w sepii, pikselowe pustkowia. W wersji mobilnej większość z nich jest płatna. Tutaj wszystkie są w zestawie: jedna cena, bez zakupów w grze, bez reklam, bez subskrypcji, nic do odblokowania za pieniądze.
+
+[h2]Lokalna kooperacja[/h2]
+Dwoje graczy w sieci lokalnej z automatycznym wykrywaniem. Bez kont, bez serwerów, bez internetu. Jeden komputer hostuje, drugi dołącza i lecicie razem przez ten sam sektor.
+
+[h2]Dopracowane w odczuciu[/h2]
+Shadery GPU odpowiadają za bloom, linie skanowania, winietę i aberrację chromatyczną. Wrogowie rozpadają się na odłamki wycięte z własnych sprite'ów i poruszane fizyką. Na PC akcja biegnie w bok na poziomym ekranie; trybu pionowego (tate) nie ma. Graj na kontrolerze lub klawiaturze, w oknie lub na pełnym ekranie, na Windowsie, macOS, Linuksie lub Steam Decku.
+
+[hr][/hr]
+Kirian to remake gry napisanej przez przyjaciela twórcy, zbudowany na nowo z oryginalnego kodu źródłowego i z jego błogosławieństwem.

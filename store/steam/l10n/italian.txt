@@ -1,0 +1,27 @@
+Sparatutto spaziale arcade con potenziamenti permanenti. Morire ti costa lo scafo, mai i progressi: tieni armi, crediti e punti, torna al settore 1 e spingiti oltre. 24 skin trasformano tutto il gioco: navi, nemici, sfondi, interfaccia, audio. Tutte incluse.
+===
+[h2]La morte è un intoppo, non la fine[/h2]
+Pilota una cannoniera solitaria in un corridoio infinito di nemici, un settore da sessanta secondi alla volta. Perdere la nave non chiude la partita. Conservi ogni arma, ogni credito e ogni punto guadagnato, e torni al settore 1 per spingerti più a fondo dell'ultima volta. I progressi sono permanenti. Si azzera solo lo scafo.
+
+[h2]Due modi di volare[/h2]
+[b]Volo infinito.[/b] Diciotto settori creati a mano in sei zone, ognuno con sessanta secondi serrati, formazioni proprie e un proprio ritmo. Poi subentra un generatore che non si ferma mai: la difficoltà sale senza tetto e un boss ti aspetta ogni cinque livelli.
+
+[b]Campagna.[/b] Venti nodi, quattro boss, una progressione a sé che parte da zero e un salvataggio separato. Ogni nodo assegna un compito obbligatorio e altri facoltativi: uscirne senza un graffio, mantenere un equipaggiamento, finire entro il tempo. I boss sono costruiti, non sorteggiati: ognuno aggiunge un pezzo allo stesso nucleo, così l'ultimo vale quattro volte il primo.
+
+[h2]Distruzione elementale[/h2]
+I nemici muoiono secondo l'arma che li ha abbattuti. I cannoni a bolle li fanno esplodere in acqua. I cannoni li frantumano in ghiaccio che cade pesante e freddo. I cannoni stellari li lasciano bruciare tra fiamme che salgono e braci alla deriva. I laser si scaricano in un guizzo di fulmini. I blaster li fanno implodere in una nova di plasma magenta. Ogni abbattimento si legge a colpo d'occhio.
+
+[h2]Costruisci la tua nave[/h2]
+Tra un settore e l'altro il Com Center è tuo: cannoni frontali e laterali, generatori, scafo e scudi, tutti potenziabili fino a venticinque livelli. L'energia è limitata. Un cannone più pesante prosciuga un generatore che non gli sta dietro, quindi ogni equipaggiamento è un compromesso, non una lista della spesa.
+
+[h2]Ventiquattro giochi in uno[/h2]
+Ogni skin trasforma tutto: navi, nemici, sfondi, interfaccia, suoni e musica. Invasori monocromatici, wireframe vettoriale, griglia al neon, flotta cromata, duello aereo color seppia, terre desolate in pixel. Su mobile la maggior parte è a pagamento. Qui ci sono tutte: un solo prezzo, niente acquisti in-app, niente pubblicità, niente abbonamenti, nulla da sbloccare con i soldi.
+
+[h2]Co-op locale[/h2]
+Due giocatori sulla rete locale, con rilevamento automatico. Niente account, niente server, niente internet. Una macchina ospita, l'altra si unisce, e volate insieme nello stesso settore.
+
+[h2]Curato nelle sensazioni[/h2]
+Gli shader GPU gestiscono bloom, scanline, vignettatura e aberrazione cromatica. I nemici si frantumano in schegge guidate dalla fisica e ritagliate dai loro stessi sprite. Su PC l'azione scorre di lato su uno schermo orizzontale; non c'è una modalità verticale (tate). Gioca con controller o tastiera, in finestra o a schermo intero, su Windows, macOS, Linux o Steam Deck.
+
+[hr][/hr]
+Kirian è il remake di un gioco scritto da un amico dello sviluppatore, ricostruito dal codice sorgente originale con la sua benedizione.

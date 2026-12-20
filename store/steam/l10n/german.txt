@@ -1,0 +1,27 @@
+Arcade-Weltraumshooter mit dauerhaften Upgrades. Der Tod kostet dich den Rumpf, nie den Fortschritt: Behalte jede Waffe, jeden Credit, jeden Punkt, kehr zu Sektor 1 zurück und stoß tiefer vor. 24 Skins verwandeln das ganze Spiel: Schiffe, Gegner, Hintergründe, Interface, Sound. Alle inklusive.
+===
+[h2]Der Tod ist ein Rückschlag, nicht das Ende[/h2]
+Flieg ein einsames Kampfschiff durch einen endlosen Korridor voller Feinde, Sektor für Sektor, jeder sechzig Sekunden lang. Wer sein Schiff verliert, verliert nicht alles: Du behältst jede Waffe, jeden Credit und jeden verdienten Punkt, kehrst zu Sektor 1 zurück und stößt tiefer vor als beim letzten Mal. Der Fortschritt ist dauerhaft. Nur dein Rumpf wird zurückgesetzt.
+
+[h2]Zwei Arten zu fliegen[/h2]
+[b]Endlosflug.[/b] Achtzehn von Hand gestaltete Sektoren in sechs Zonen, jeder davon dichte sechzig Sekunden mit eigenen Formationen und eigenem Rhythmus. Danach übernimmt ein Generator und hört nie wieder auf: Die Schwierigkeit steigt ohne Obergrenze, und auf jedem fünften Level wartet ein Boss.
+
+[b]Kampagne.[/b] Zwanzig Knoten, vier Bosse, eigener Fortschritt von null an und ein eigener Spielstand. Jeder Knoten stellt dir eine Pflichtaufgabe und dazu freiwillige: ohne Treffer durchkommen, eine Ausrüstung beibehalten, unter der Zeit bleiben. Die Bosse werden gebaut, nicht ausgewürfelt: Jeder setzt ein weiteres Teil auf denselben Kern, sodass der letzte das Vierfache des ersten ist.
+
+[h2]Zerstörung nach Element[/h2]
+Gegner sterben so, wie es die Waffe vorgibt, die sie erwischt hat. Blasenkanonen lassen sie zu Wasser zerplatzen. Kanonen zersplittern sie zu Eis, das schwer und kalt fällt. Sternkanonen lassen sie brennen, mit steigender Flamme und treibender Glut. Laser entladen sich in flackernden Blitzen. Blaster lassen sie zu einer magentafarbenen Plasmanova implodieren. Jeden Abschuss erkennst du auf einen Blick.
+
+[h2]Bau dein Kampfschiff[/h2]
+Zwischen den Sektoren gehört das Com Center dir: Frontkanonen, Seitenkanonen, Generatoren, Rumpf und Schilde, alles in fünfundzwanzig Stufen aufrüstbar. Energie ist begrenzt. Eine schwerere Kanone saugt einen Generator leer, der nicht mithalten kann. Jede Ausrüstung ist also ein Abwägen, keine Einkaufsliste.
+
+[h2]Vierundzwanzig Spiele in einem[/h2]
+Jeder Skin verwandelt alles: Schiffe, Gegner, Hintergründe, Interface, Sound und Musik. Schwarz-weiße Invasoren, Vektor-Drahtgitter, Neonraster, Chromflotte, Luftkampf in Sepia, Pixel-Ödland. Auf Mobilgeräten kosten die meisten davon extra. Hier sind alle dabei: ein Preis, keine In-App-Käufe, keine Werbung, keine Abos, nichts, was man mit Geld freischaltet.
+
+[h2]Lokaler Koop[/h2]
+Zwei Spieler im lokalen Netzwerk, die sich automatisch finden. Keine Konten, keine Server, kein Internet. Ein Rechner hostet, der andere tritt bei, und ihr fliegt denselben Sektor gemeinsam.
+
+[h2]Auf Spielgefühl getrimmt[/h2]
+GPU-Shader sorgen für Bloom, Scanlines, Vignette und chromatische Aberration. Gegner zerspringen in physikalisch berechnete Splitter, die aus ihren eigenen Sprites geschnitten sind. Auf dem PC läuft die Action seitwärts über einen Bildschirm im Querformat; einen vertikalen Modus (Tate) gibt es nicht. Spiel mit Controller oder Tastatur, im Fenster oder im Vollbild, auf Windows, macOS, Linux oder Steam Deck.
+
+[hr][/hr]
+Kirian ist ein Remake eines Spiels, das ein Freund des Entwicklers geschrieben hat, mit seinem Segen aus dem ursprünglichen Quellcode neu aufgebaut.
