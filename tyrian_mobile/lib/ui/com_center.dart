@@ -1505,7 +1505,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
           color: affordable ? _theme.success : _theme.danger,
           onTap: affordable ? () => _buy(pending, slot) : null,
           focused: _cellFocused(slot, const _ActionCell()),
-          hint: _padHint('B'),
+          hint: _padHint('A'),
         ),
       );
     } else if (fitted != null) {
@@ -1536,7 +1536,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       color: _theme.upgrade,
       onTap: atMax || !affordable ? null : () => _upgradeSlot(slot),
       focused: _cellFocused(slot, const _ActionCell()),
-      hint: atMax ? null : _padHint('B'),
+      hint: atMax ? null : _padHint('A'),
     );
   }
 
