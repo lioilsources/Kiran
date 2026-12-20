@@ -6,6 +6,7 @@ import '../../services/asset_library.dart';
 import '../../systems/dev_type.dart';
 import '../../systems/device.dart';
 import '../../systems/dps_preview.dart';
+import '../../systems/mods/hull_spec.dart';
 import '../../systems/mods/mod_rack.dart';
 import '../../systems/mods/mod_spec.dart';
 import '../format.dart';
@@ -29,14 +30,9 @@ class GunDetail extends CcDetail {
   const GunDetail(this.slot, [this.type]);
 }
 
-class ModDetail extends CcDetail {
-  final ModInstance mod;
-  const ModDetail(this.mod);
-}
-
-class RackDetail extends CcDetail {
-  final RackKind rack;
-  const RackDetail(this.rack);
+/// The selected socket or ship and what the vault's cursor stands on.
+class HangarDetail extends CcDetail {
+  const HangarDetail();
 }
 
 /// The description beside the ship, with the actions a mouse needs under it.
@@ -46,6 +42,10 @@ class DetailPanel extends StatelessWidget {
   final HangarController c;
   final CcStyle s;
   final void Function(ModInstance, RackKind) onFit;
+  final ValueChanged<HullSpec> onFly;
+
+  /// A pad drives the hangar: name the buttons.
+  final bool pad;
 
   const DetailPanel({
     super.key,
@@ -54,6 +54,8 @@ class DetailPanel extends StatelessWidget {
     required this.c,
     required this.s,
     required this.onFit,
+    required this.onFly,
+    required this.pad,
   });
 
   Vessel get v => host.vessel;
@@ -64,8 +66,7 @@ class DetailPanel extends StatelessWidget {
     final (text, actions) = switch (detail) {
       GunDetail(slot: WeaponSlot.generator) => (_generator(l), <Widget>[]),
       GunDetail(:final slot, :final type) => (_gun(l, slot, type), <Widget>[]),
-      ModDetail(:final mod) => (_mod(l, mod), _modActions(l, mod)),
-      RackDetail(:final rack) => (_rack(l, rack), <Widget>[]),
+      HangarDetail() => _hangar(l),
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -94,6 +95,58 @@ class DetailPanel extends StatelessWidget {
       ],
     );
   }
+
+  (List<Widget>, List<Widget>) _hangar(AppLocalizations l) {
+    final r = c.spot?.rack;
+    final socket = r == null ? const <Widget>[] : _rack(l, r);
+    return switch (c.current) {
+      HullItem(:final hull) => (_hull(l, hull), _hullActions(l, hull)),
+      ModItem(:final mod) => (
+        [
+          ..._mod(l, mod, r),
+          if (socket.isNotEmpty) const SizedBox(height: 10),
+          ...socket,
+        ],
+        _modActions(l, mod),
+      ),
+      ForgeItem() => (
+        [
+          s.txt(
+            '${l.modForge} ${c.forgeSet.length}/3',
+            size: CcStyle.title,
+            bold: true,
+            color: s.theme.upgrade,
+          ),
+          s.txt(l.forgeHint, lines: 3, color: Colors.white70),
+          for (final i in c.forgeSet)
+            s.txt(i.spec!.name, color: ModText.colorOf(i.spec!)),
+          const SizedBox(height: 10),
+          ...socket,
+        ],
+        const [],
+      ),
+    };
+  }
+
+  List<Widget> _hull(AppLocalizations l, HullSpec h) => [
+    s.txt(h.name, size: CcStyle.title, bold: true, color: s.accent),
+    s.txt(ModText.perk(h.perk, l), lines: 3),
+    if (!c.isUnlocked(h))
+      s.txt(ModText.hullUnlock(h.id, l), lines: 3, color: s.theme.danger),
+    const SizedBox(height: 4),
+    for (final r in RackKind.values)
+      s.txt('${rackLabel(r, l).toUpperCase()} ${h.socketsFor(r)}'),
+  ];
+
+  List<Widget> _hullActions(AppLocalizations l, HullSpec h) => [
+    if (h.id != v.hull.id)
+      s.action(
+        l.modFit,
+        color: s.theme.success,
+        onTap: c.isUnlocked(h) ? () => onFly(h) : null,
+        padKey: pad && c.isUnlocked(h) ? 'A' : null,
+      ),
+  ];
 
   List<Widget> _generator(AppLocalizations l) {
     final d = v.getDevice(WeaponSlot.generator);
@@ -210,7 +263,7 @@ class DetailPanel extends StatelessWidget {
     ];
   }
 
-  List<Widget> _mod(AppLocalizations l, ModInstance i) {
+  List<Widget> _mod(AppLocalizations l, ModInstance i, RackKind? r) {
     final spec = i.spec!;
     final color = ModText.colorOf(spec);
     final rarity = ModText.rarity(spec.rarity, l);
@@ -223,28 +276,33 @@ class DetailPanel extends StatelessWidget {
       if (spec.families case final f?)
         s.txt(
           l.modNeeds(ModText.families(f)),
-          color: s.theme.upgrade,
+          color: r == null || c.worksHere(i, r)
+              ? s.theme.upgrade
+              : s.theme.danger,
           lines: 3,
         ),
+      if (r != null)
+        if (c.refusal(i, r) case final why?)
+          s.txt(refusalText(why, l), color: s.theme.danger, lines: 2),
     ];
   }
 
   List<Widget> _modActions(AppLocalizations l, ModInstance i) => [
     for (final r in RackKind.values)
-      if (i.spec!.fitsRack(r))
+      if (i.spec!.fitsRack(r) && (c.spot?.rack ?? r) == r)
         s.action(
           l.modFit,
           sub: rackLabel(r, l).toUpperCase(),
           color: s.theme.success,
-          onTap: v.racks[r]!.refusal(i.spec!) == null
-              ? () => onFit(i, r)
-              : null,
+          onTap: c.refusal(i, r) == null ? () => onFit(i, r) : null,
+          padKey: pad && c.refusal(i, r) == null ? 'A' : null,
         ),
     s.action(
       l.modForge,
       sub: '${c.forgeSet.length}/3',
       color: s.theme.upgrade,
-      onTap: () => c.toggleForge(i),
+      onTap: () => c.markForForge(i),
+      padKey: pad ? 'Y' : null,
     ),
   ];
 
@@ -274,6 +332,7 @@ class DetailPanel extends StatelessWidget {
                 l.modUnfit,
                 color: s.theme.danger,
                 onTap: () => c.unfit(i),
+                padKey: pad && c.inSpot == i ? 'X' : null,
               ),
             ),
           ],

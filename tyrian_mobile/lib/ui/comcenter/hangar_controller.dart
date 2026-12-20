@@ -7,6 +7,26 @@ import '../../systems/mods/mod_rack.dart';
 import '../../systems/mods/mod_spec.dart';
 import '../../systems/mods/mods_state.dart';
 import '../../systems/weapon_family.dart';
+import 'ship_spots.dart';
+
+/// One cell of the vault under the right cursor.
+sealed class VaultItem {
+  const VaultItem();
+}
+
+class ModItem extends VaultItem {
+  final ModInstance mod;
+  const ModItem(this.mod);
+}
+
+class HullItem extends VaultItem {
+  final HullSpec hull;
+  const HullItem(this.hull);
+}
+
+class ForgeItem extends VaultItem {
+  const ForgeItem();
+}
 
 /// The HANGAR's rules and selection, without widgets: fit, unfit, switch the
 /// hull, forge. Both the phone's column and the wide layout act through it,
@@ -31,6 +51,8 @@ class HangarController extends ChangeNotifier {
   RackKind? _filter;
   set filter(RackKind? r) {
     _filter = r;
+    _item = 0;
+    if (spot != null && (showsHulls || spot!.rack != r)) spot = null;
     notifyListeners();
   }
 
@@ -44,12 +66,111 @@ class HangarController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ── The two cursors of the canvas layouts ──
+
+  /// The left cursor: the socket or the ship being changed. Null on the
+  /// phone's column and while the player is elsewhere.
+  HangarSpot? spot;
+  HangarSpot _lastSpot = const HangarSpot(RackKind.front, 0);
+
+  /// Where things stand on screen; the layout writes it when it draws.
+  ShipSpots? spots;
+
+  /// The right cursor: an index into [items].
+  int get item => _item.clamp(0, items.length - 1);
+  int _item = 0;
+
+  bool get showsHulls => spot != null && spot!.rack == null;
+
+  /// What the vault offers now: hulls for the ship, else mods and the forge.
+  List<VaultItem> get items => showsHulls
+      ? [for (final h in kHulls) HullItem(h)]
+      : [for (final i in shown) ModItem(i), const ForgeItem()];
+
+  VaultItem get current => items[item];
+
+  void select(HangarSpot s) {
+    spot = _lastSpot = s;
+    _filter = s.rack;
+    _item = 0;
+    _lookAtFlown();
+    if (showsHulls) _item = _browse;
+    notifyListeners();
+  }
+
+  /// The pad came in: back to where it last stood.
+  void enter() {
+    if (spot != null) return;
+    final racks = vessel.racks;
+    final known =
+        _lastSpot.rack == null ||
+        _lastSpot.index < racks[_lastSpot.rack]!.sockets;
+    select(known ? _lastSpot : const HangarSpot(RackKind.front, 0));
+  }
+
+  /// The player went elsewhere: the vault shows everything again.
+  void leave() {
+    spot = null;
+    _filter = null;
+    _item = 0;
+    _lookAtFlown();
+    notifyListeners();
+  }
+
+  /// Step the left cursor; false at the edge of the hangar.
+  bool moveSpot(int dx, int dy) {
+    final from = spot;
+    if (from == null) {
+      enter();
+      return true;
+    }
+    final to = spots?.next(from, dx, dy);
+    if (to == null) return false;
+    select(to);
+    return true;
+  }
+
+  void moveItem(int delta) => pointItem(item + delta);
+
+  void pointItem(int i) {
+    _item = i.clamp(0, items.length - 1);
+    if (current case HullItem(:final hull)) _browse = kHulls.indexOf(hull);
+    notifyListeners();
+  }
+
+  void _lookAtFlown() =>
+      _browse = kHulls.indexWhere((h) => h.id == vessel.hull.id);
+
+  /// The mod in the selected socket.
+  ModInstance? get inSpot {
+    final s = spot;
+    if (s?.rack == null) return null;
+    final fitted = vessel.racks[s!.rack]!.fitted;
+    return s.index < fitted.length ? fitted[s.index] : null;
+  }
+
+  /// Why [i] cannot go into [r]; a mod in the selected socket makes way.
+  FitRefusal? refusal(ModInstance i, RackKind r) {
+    final rack = vessel.racks[r]!;
+    final old = spot?.rack == r ? inSpot : null;
+    if (old == null) return rack.refusal(i.spec!);
+    final at = rack.fitted.indexOf(old);
+    rack.fitted.removeAt(at);
+    final why = rack.refusal(i.spec!);
+    rack.fitted.insert(at, old);
+    return why;
+  }
+
   /// Look at the next hull and, when it is unlocked, fly it. Returns how many
   /// mods went back to the vault because the new racks are smaller.
   int browseHull(int delta) {
     _browse = (_browse + delta) % kHulls.length;
     if (_browse < 0) _browse += kHulls.length;
-    final h = browsed;
+    return fly(browsed);
+  }
+
+  /// Fly [h] if it is unlocked; returns how many mods no longer fitted.
+  int fly(HullSpec h) {
     if (!isUnlocked(h) || h.id == vessel.hull.id) {
       notifyListeners();
       return 0;
@@ -70,10 +191,25 @@ class HangarController extends ChangeNotifier {
   FitRefusal? fit(ModInstance i, RackKind r) {
     // A card left on screen after its mod was fitted or forged away.
     if (!_state.vault.contains(i)) return FitRefusal.duplicate;
-    final why = vessel.fitMod(i, r);
+    final why = refusal(i, r);
     if (why != null) return why;
+    final old = spot?.rack == r ? inSpot : null;
+    if (old != null && vessel.unfitMod(old)) _state.vault.add(old);
+    vessel.fitMod(i, r);
+    final fitted = vessel.racks[r]!.fitted;
+    if (old != null) {
+      // Into the socket the old one left, not at the end of the row.
+      fitted
+        ..remove(i)
+        ..insert(spot!.index, i);
+    } else if (spot?.rack == r) {
+      spot = _lastSpot = HangarSpot(r, fitted.indexOf(i));
+    }
     _state.vault.remove(i);
     forgeSet.remove(i);
+    // The row got shorter: stay on a mod, not on the forge behind them.
+    final left = shown.length;
+    if (_item >= left && left > 0) _item = left - 1;
     _shipChanged();
     return null;
   }
@@ -98,9 +234,25 @@ class HangarController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The wide layout's mark: three of one rarity forge, so a mod of another
+  /// rarity starts a new set.
+  void markForForge(ModInstance i) {
+    if (forgeSet.any((x) => x.spec?.rarity != i.spec?.rarity)) forgeSet.clear();
+    toggleForge(i);
+  }
+
   /// Unfitted mods that [filter] lets through: rarest first, then catalogue
-  /// order.
-  List<ModInstance> get shown => vaultFor(_filter);
+  /// order. With a socket selected, those it refuses come last.
+  List<ModInstance> get shown {
+    final all = vaultFor(_filter);
+    final r = spot?.rack;
+    if (r == null) return all;
+    return [
+      for (final ok in [true, false])
+        for (final i in all)
+          if ((refusal(i, r) == null) == ok) i,
+    ];
+  }
 
   List<ModInstance> vaultFor(RackKind? r) =>
       [
