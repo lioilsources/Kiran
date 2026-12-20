@@ -1020,5 +1020,29 @@
   "webDemoGetApp": "GET THE APP",
   "@webDemoGetApp": {"description": "Browser demo end: button opening the store for the visitor's device"},
   "webDemoReplay": "PLAY AGAIN",
-  "@webDemoReplay": {"description": "Browser demo end: button restarting the demo from the first sector"}
+  "@webDemoReplay": {"description": "Browser demo end: button restarting the demo from the first sector"},
+  "hintWeapon": "Weapon",
+  "@hintWeapon": {
+    "description": "ComCenter footer: what a pad button or key does (Prompts/38). One short word"
+  },
+  "hintAction": "Action",
+  "@hintAction": {
+    "description": "ComCenter footer: what a pad button or key does (Prompts/38). One short word"
+  },
+  "hintConfirm": "Confirm",
+  "@hintConfirm": {
+    "description": "ComCenter footer: what a pad button or key does (Prompts/38). One short word"
+  },
+  "hintHold": "hold",
+  "@hintHold": {
+    "description": "ComCenter footer: what a pad button or key does (Prompts/38). One short word"
+  },
+  "hintArea": "Section",
+  "@hintArea": {
+    "description": "ComCenter footer: what a pad button or key does (Prompts/38). One short word"
+  },
+  "hintScroll": "Scroll",
+  "@hintScroll": {
+    "description": "ComCenter footer: what a pad button or key does (Prompts/38). One short word"
+  }
 }

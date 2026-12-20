@@ -357,5 +357,11 @@
   "grimoireHintKeys": "ఆకారాలను నంప్యాడ్‌పై లేదా U I O / J K L / M , . పై టైప్ చేయండి. ARMS కోసం Shift, WING కోసం Ctrl, MEGA BLAST కోసం రెండూ నొక్కండి.",
   "hintHopKeys": "నంప్యాడ్‌లో ఒక కీ నొక్కండి: ఆ వైపుకు దూకుతారు",
   "hintLoopKeys": "నంప్యాడ్‌పై ఒక వృత్తం టైప్ చేయండి: గుళ్ల పైనుంచి ఎగురుతారు",
-  "hintStreamKeys": "E నొక్కండి: రెండు లేదా మూడు ధారలు. Q తగ్గిస్తుంది"
+  "hintStreamKeys": "E నొక్కండి: రెండు లేదా మూడు ధారలు. Q తగ్గిస్తుంది",
+  "hintWeapon": "ఆయుధం",
+  "hintAction": "చర్య",
+  "hintConfirm": "నిర్ధారించు",
+  "hintHold": "నొక్కి ఉంచు",
+  "hintArea": "విభాగం",
+  "hintScroll": "స్క్రోల్"
 }

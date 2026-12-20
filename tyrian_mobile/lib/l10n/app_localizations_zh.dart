@@ -1280,6 +1280,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => '武器';
+
+  @override
+  String get hintAction => '操作';
+
+  @override
+  String get hintConfirm => '确认';
+
+  @override
+  String get hintHold => '按住';
+
+  @override
+  String get hintArea => '区域';
+
+  @override
+  String get hintScroll => '滚动';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2545,4 +2563,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hintStreamKeys => '按 E：兩道或三道彈流。Q 減少';
+
+  @override
+  String get hintWeapon => '武器';
+
+  @override
+  String get hintAction => '操作';
+
+  @override
+  String get hintConfirm => '確認';
+
+  @override
+  String get hintHold => '按住';
+
+  @override
+  String get hintArea => '區域';
+
+  @override
+  String get hintScroll => '捲動';
 }

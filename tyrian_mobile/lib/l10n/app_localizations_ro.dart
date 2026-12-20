@@ -1337,4 +1337,22 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Armă';
+
+  @override
+  String get hintAction => 'Acțiune';
+
+  @override
+  String get hintConfirm => 'Confirmă';
+
+  @override
+  String get hintHold => 'ține apăsat';
+
+  @override
+  String get hintArea => 'Secțiune';
+
+  @override
+  String get hintScroll => 'Derulează';
 }

@@ -1327,4 +1327,22 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Fegyver';
+
+  @override
+  String get hintAction => 'Művelet';
+
+  @override
+  String get hintConfirm => 'Megerősítés';
+
+  @override
+  String get hintHold => 'tartsd nyomva';
+
+  @override
+  String get hintArea => 'Szakasz';
+
+  @override
+  String get hintScroll => 'Görgetés';
 }

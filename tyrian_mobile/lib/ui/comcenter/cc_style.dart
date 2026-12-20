@@ -55,14 +55,58 @@ class CcStyle {
     bold: true,
   );
 
+  /// The two cursors: white for the left stick, the accent for the right.
+  /// [letter] names the stick, once a pad holds them.
+  Widget cursor(
+    Widget child, {
+    bool left = false,
+    bool right = false,
+    bool letter = false,
+  }) {
+    if (!left && !right) return child;
+    final c = left ? Colors.white : accent;
+    return Stack(
+      clipBehavior: Clip.none,
+      fit: StackFit.passthrough,
+      children: [
+        child,
+        Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(color: c, width: 3),
+                borderRadius: radius,
+              ),
+            ),
+          ),
+        ),
+        if (letter)
+          Positioned(
+            top: -8,
+            left: -7,
+            child: IgnorePointer(
+              child: Container(
+                width: 20,
+                height: 20,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+                child: txt(left ? 'L' : 'R', color: Colors.black, bold: true),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
   Widget panel(
     Widget child, {
+    bool active = false,
     EdgeInsets pad = const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
   }) => Container(
     padding: pad,
     decoration: BoxDecoration(
       color: theme.surfaceDark.withAlpha(205),
-      border: Border.all(color: theme.accent.withAlpha(70)),
+      border: Border.all(color: active ? accent : theme.accent.withAlpha(70)),
       borderRadius: radius,
     ),
     child: child,
@@ -83,6 +127,15 @@ class CcStyle {
     borderRadius: radius,
   );
 
+  /// How far a held button is: the control fills from the left.
+  BoxDecoration holdFill(Color color, double progress) => BoxDecoration(
+    borderRadius: radius,
+    gradient: LinearGradient(
+      colors: [color.withAlpha(150), color.withAlpha(0)],
+      stops: [progress, progress],
+    ),
+  );
+
   /// A pad button's name on the control it presses.
   Widget keyCap(String k, Color color) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 5),
@@ -100,8 +153,8 @@ class CcStyle {
     String? sub,
     required Color color,
     required VoidCallback? onTap,
-    bool focused = false,
     String? padKey,
+    double progress = 0,
   }) {
     final c = onTap == null ? color.withAlpha(110) : color;
     return GestureDetector(
@@ -112,9 +165,9 @@ class CcStyle {
         padding: const EdgeInsets.symmetric(horizontal: 2),
         decoration: frame(
           color.withAlpha(onTap == null ? 60 : 170),
-          fill: color.withAlpha(onTap == null ? 15 : (focused ? 90 : 40)),
-          focused: focused,
+          fill: color.withAlpha(onTap == null ? 15 : 40),
         ),
+        foregroundDecoration: progress == 0 ? null : holdFill(color, progress),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -125,7 +178,9 @@ class CcStyle {
                   keyCap(padKey, c),
                   const SizedBox(width: 5),
                 ],
-                Flexible(child: txt(label, color: c, size: button, bold: true)),
+                Flexible(
+                  child: txt(label, color: c, size: button, bold: true),
+                ),
               ],
             ),
             if (sub != null) txt(sub, color: onTap == null ? c : Colors.white),

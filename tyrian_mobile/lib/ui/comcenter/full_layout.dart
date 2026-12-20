@@ -3,12 +3,16 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import 'canvas.dart';
 import 'cc_style.dart';
+import 'zone_cursor.dart';
 
 /// Where everything stands on the wide screen (Prompts/38 §3.2, variant B):
 /// the ship and its guns on 80 % of the width, the skins on the rest, and the
 /// description beside the ship.
 class FullLayout extends StatelessWidget {
   final CcStyle s;
+
+  /// The zone the pad's cursor is in.
+  final CcZone? zone;
   final Widget header, stats, hangar, detail, vault, skins, bottom;
 
   /// Gets the width of an action button and whether chips carry icons.
@@ -20,6 +24,7 @@ class FullLayout extends StatelessWidget {
   const FullLayout({
     super.key,
     required this.s,
+    this.zone,
     required this.header,
     required this.stats,
     required this.loadout,
@@ -68,6 +73,7 @@ class FullLayout extends StatelessWidget {
                               Expanded(child: skins),
                             ],
                           ),
+                          active: zone == CcZone.skins,
                         ),
                       ),
                     ],
@@ -96,7 +102,12 @@ class FullLayout extends StatelessWidget {
           children: [
             SizedBox(width: narrow ? 224 : 252, child: s.panel(stats)),
             const SizedBox(width: _g),
-            Expanded(child: s.panel(loadout(narrow ? 100 : 106, !narrow))),
+            Expanded(
+              child: s.panel(
+                loadout(narrow ? 100 : 106, !narrow),
+                active: zone == CcZone.loadout,
+              ),
+            ),
           ],
         ),
       ),

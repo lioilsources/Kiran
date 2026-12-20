@@ -1335,6 +1335,24 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Arma';
+
+  @override
+  String get hintAction => 'Ação';
+
+  @override
+  String get hintConfirm => 'Confirmar';
+
+  @override
+  String get hintHold => 'segurar';
+
+  @override
+  String get hintArea => 'Seção';
+
+  @override
+  String get hintScroll => 'Rolar';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -2651,4 +2669,22 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get hintStreamKeys => 'Prime E: dois ou três fluxos. Q recua um';
+
+  @override
+  String get hintWeapon => 'Arma';
+
+  @override
+  String get hintAction => 'Ação';
+
+  @override
+  String get hintConfirm => 'Confirmar';
+
+  @override
+  String get hintHold => 'manter';
+
+  @override
+  String get hintArea => 'Secção';
+
+  @override
+  String get hintScroll => 'Deslocar';
 }

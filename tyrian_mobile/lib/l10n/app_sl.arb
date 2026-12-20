@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Vtipkaj oblike na številčni tipkovnici ali na U I O / J K L / M , . Drži Shift za ARMS, Ctrl za WING, oba za MEGA BLAST.",
   "hintHopKeys": "Pritisni eno številčno tipko: skočiš v tisto smer",
   "hintLoopKeys": "Vtipkaj krog na številčni tipkovnici: preletiš izstrelke",
-  "hintStreamKeys": "Pritisni E: dva ali trije curki. Q vrne nazaj"
+  "hintStreamKeys": "Pritisni E: dva ali trije curki. Q vrne nazaj",
+  "hintWeapon": "Orožje",
+  "hintAction": "Dejanje",
+  "hintConfirm": "Potrdi",
+  "hintHold": "drži",
+  "hintArea": "Razdelek",
+  "hintScroll": "Pomik"
 }

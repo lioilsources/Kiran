@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Teclea las formas en el teclado numérico o en U I O / J K L / M , . Mantén Mayús para ARMS, Ctrl para WING, ambas para MEGA BLAST.",
   "hintHopKeys": "Pulsa una tecla del teclado numérico: saltas hacia ese lado",
   "hintLoopKeys": "Teclea un círculo en el teclado numérico: vuelas sobre los disparos",
-  "hintStreamKeys": "Pulsa E: dos o tres chorros. Q baja uno"
+  "hintStreamKeys": "Pulsa E: dos o tres chorros. Q baja uno",
+  "hintWeapon": "Arma",
+  "hintAction": "Acción",
+  "hintConfirm": "Confirmar",
+  "hintHold": "mantener",
+  "hintArea": "Sección",
+  "hintScroll": "Desplazar"
 }

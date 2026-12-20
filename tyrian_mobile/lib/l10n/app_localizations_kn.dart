@@ -1321,4 +1321,22 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'ಆಯುಧ';
+
+  @override
+  String get hintAction => 'ಕ್ರಿಯೆ';
+
+  @override
+  String get hintConfirm => 'ದೃಢೀಕರಿಸಿ';
+
+  @override
+  String get hintHold => 'ಒತ್ತಿ ಹಿಡಿಯಿರಿ';
+
+  @override
+  String get hintArea => 'ವಿಭಾಗ';
+
+  @override
+  String get hintScroll => 'ಸ್ಕ್ರಾಲ್';
 }

@@ -1284,4 +1284,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => '무기';
+
+  @override
+  String get hintAction => '동작';
+
+  @override
+  String get hintConfirm => '확인';
+
+  @override
+  String get hintHold => '길게 누르기';
+
+  @override
+  String get hintArea => '구역';
+
+  @override
+  String get hintScroll => '스크롤';
 }

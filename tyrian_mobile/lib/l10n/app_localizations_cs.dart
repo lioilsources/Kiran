@@ -1317,4 +1317,22 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'HRÁT ZNOVU';
+
+  @override
+  String get hintWeapon => 'Zbraň';
+
+  @override
+  String get hintAction => 'Akce';
+
+  @override
+  String get hintConfirm => 'Potvrdit';
+
+  @override
+  String get hintHold => 'podržet';
+
+  @override
+  String get hintArea => 'Oblast';
+
+  @override
+  String get hintScroll => 'Posun';
 }

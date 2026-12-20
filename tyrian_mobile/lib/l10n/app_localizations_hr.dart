@@ -1321,4 +1321,22 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Oružje';
+
+  @override
+  String get hintAction => 'Radnja';
+
+  @override
+  String get hintConfirm => 'Potvrdi';
+
+  @override
+  String get hintHold => 'drži';
+
+  @override
+  String get hintArea => 'Odjeljak';
+
+  @override
+  String get hintScroll => 'Pomakni';
 }

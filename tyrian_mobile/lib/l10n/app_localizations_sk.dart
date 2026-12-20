@@ -1324,4 +1324,22 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Zbraň';
+
+  @override
+  String get hintAction => 'Akcia';
+
+  @override
+  String get hintConfirm => 'Potvrdiť';
+
+  @override
+  String get hintHold => 'podržať';
+
+  @override
+  String get hintArea => 'Oblasť';
+
+  @override
+  String get hintScroll => 'Posun';
 }

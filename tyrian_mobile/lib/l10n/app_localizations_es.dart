@@ -1335,4 +1335,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Arma';
+
+  @override
+  String get hintAction => 'Acción';
+
+  @override
+  String get hintConfirm => 'Confirmar';
+
+  @override
+  String get hintHold => 'mantener';
+
+  @override
+  String get hintArea => 'Sección';
+
+  @override
+  String get hintScroll => 'Desplazar';
 }

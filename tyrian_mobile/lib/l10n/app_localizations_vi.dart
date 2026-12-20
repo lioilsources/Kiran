@@ -1305,4 +1305,22 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Vũ khí';
+
+  @override
+  String get hintAction => 'Hành động';
+
+  @override
+  String get hintConfirm => 'Xác nhận';
+
+  @override
+  String get hintHold => 'giữ';
+
+  @override
+  String get hintArea => 'Khu vực';
+
+  @override
+  String get hintScroll => 'Cuộn';
 }

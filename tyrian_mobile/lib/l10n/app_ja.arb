@@ -357,5 +357,11 @@
   "grimoireHintKeys": "テンキーか U I O / J K L / M , . で形を入力。ShiftでARMS、CtrlでWING、両方でMEGA BLAST。",
   "hintHopKeys": "テンキーを1つ押す: その方向へホップ",
   "hintLoopKeys": "テンキーで円を入力: 弾の上を飛び越える",
-  "hintStreamKeys": "Eを押す: 弾が2本か3本に。Qで戻す"
+  "hintStreamKeys": "Eを押す: 弾が2本か3本に。Qで戻す",
+  "hintWeapon": "武器",
+  "hintAction": "操作",
+  "hintConfirm": "決定",
+  "hintHold": "長押し",
+  "hintArea": "エリア",
+  "hintScroll": "スクロール"
 }

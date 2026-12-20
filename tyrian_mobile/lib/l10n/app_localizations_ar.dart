@@ -1321,4 +1321,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'السلاح';
+
+  @override
+  String get hintAction => 'الإجراء';
+
+  @override
+  String get hintConfirm => 'تأكيد';
+
+  @override
+  String get hintHold => 'اضغط مطولًا';
+
+  @override
+  String get hintArea => 'القسم';
+
+  @override
+  String get hintScroll => 'تمرير';
 }

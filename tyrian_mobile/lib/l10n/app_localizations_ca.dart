@@ -1332,4 +1332,22 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Arma';
+
+  @override
+  String get hintAction => 'Acció';
+
+  @override
+  String get hintConfirm => 'Confirma';
+
+  @override
+  String get hintHold => 'mantén';
+
+  @override
+  String get hintArea => 'Secció';
+
+  @override
+  String get hintScroll => 'Desplaça';
 }

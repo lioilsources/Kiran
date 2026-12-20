@@ -357,5 +357,11 @@
   "grimoireHintKeys": "आकार न्यूमपॅडवर किंवा U I O / J K L / M , . वर टाइप करा. ARMS साठी Shift, WING साठी Ctrl, MEGA BLAST साठी दोन्ही दाबा.",
   "hintHopKeys": "न्यूमपॅडची एक कळ दाबा: तुम्ही त्या दिशेला उडी मारता",
   "hintLoopKeys": "न्यूमपॅडवर वर्तुळ टाइप करा: तुम्ही गोळ्यांवरून उडता",
-  "hintStreamKeys": "E दाबा: दोन किंवा तीन धारा. Q कमी करते"
+  "hintStreamKeys": "E दाबा: दोन किंवा तीन धारा. Q कमी करते",
+  "hintWeapon": "शस्त्र",
+  "hintAction": "क्रिया",
+  "hintConfirm": "पुष्टी",
+  "hintHold": "दाबून ठेवा",
+  "hintArea": "विभाग",
+  "hintScroll": "स्क्रोल"
 }

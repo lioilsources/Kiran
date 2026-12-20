@@ -1308,4 +1308,22 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'હથિયાર';
+
+  @override
+  String get hintAction => 'ક્રિયા';
+
+  @override
+  String get hintConfirm => 'પુષ્ટિ';
+
+  @override
+  String get hintHold => 'દબાવી રાખો';
+
+  @override
+  String get hintArea => 'વિભાગ';
+
+  @override
+  String get hintScroll => 'સ્ક્રોલ';
 }

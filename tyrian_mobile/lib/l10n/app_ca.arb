@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Escriu les formes al teclat numèric o a U I O / J K L / M , . Mantén Maj per a ARMS, Ctrl per a WING, totes dues per a MEGA BLAST.",
   "hintHopKeys": "Prem una tecla del teclat numèric: saltes cap a aquell costat",
   "hintLoopKeys": "Escriu un cercle al teclat numèric: voles per sobre dels trets",
-  "hintStreamKeys": "Prem E: dos o tres raigs. Q en treu un"
+  "hintStreamKeys": "Prem E: dos o tres raigs. Q en treu un",
+  "hintWeapon": "Arma",
+  "hintAction": "Acció",
+  "hintConfirm": "Confirma",
+  "hintHold": "mantén",
+  "hintArea": "Secció",
+  "hintScroll": "Desplaça"
 }

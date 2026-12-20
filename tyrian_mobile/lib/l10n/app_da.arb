@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Skriv formerne på det numeriske tastatur eller på U I O / J K L / M , . Hold Shift for ARMS, Ctrl for WING, begge for MEGA BLAST.",
   "hintHopKeys": "Tryk på én taltast: du hopper den vej",
   "hintLoopKeys": "Skriv en cirkel på taltastaturet: du flyver over skuddene",
-  "hintStreamKeys": "Tryk E: to eller tre stråler. Q går tilbage"
+  "hintStreamKeys": "Tryk E: to eller tre stråler. Q går tilbage",
+  "hintWeapon": "Våben",
+  "hintAction": "Handling",
+  "hintConfirm": "Bekræft",
+  "hintHold": "hold nede",
+  "hintArea": "Sektion",
+  "hintScroll": "Rul"
 }

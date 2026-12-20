@@ -1321,4 +1321,22 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Våpen';
+
+  @override
+  String get hintAction => 'Handling';
+
+  @override
+  String get hintConfirm => 'Bekreft';
+
+  @override
+  String get hintHold => 'hold inne';
+
+  @override
+  String get hintArea => 'Seksjon';
+
+  @override
+  String get hintScroll => 'Rull';
 }

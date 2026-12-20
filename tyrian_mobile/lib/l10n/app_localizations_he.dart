@@ -1304,4 +1304,22 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'נשק';
+
+  @override
+  String get hintAction => 'פעולה';
+
+  @override
+  String get hintConfirm => 'אישור';
+
+  @override
+  String get hintHold => 'החזקה';
+
+  @override
+  String get hintArea => 'אזור';
+
+  @override
+  String get hintScroll => 'גלילה';
 }

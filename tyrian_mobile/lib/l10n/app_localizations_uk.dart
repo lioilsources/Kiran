@@ -1331,4 +1331,22 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Зброя';
+
+  @override
+  String get hintAction => 'Дія';
+
+  @override
+  String get hintConfirm => 'Підтвердити';
+
+  @override
+  String get hintHold => 'утримувати';
+
+  @override
+  String get hintArea => 'Розділ';
+
+  @override
+  String get hintScroll => 'Прокрутка';
 }

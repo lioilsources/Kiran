@@ -1293,4 +1293,22 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'อาวุธ';
+
+  @override
+  String get hintAction => 'การกระทำ';
+
+  @override
+  String get hintConfirm => 'ยืนยัน';
+
+  @override
+  String get hintHold => 'กดค้าง';
+
+  @override
+  String get hintArea => 'ส่วน';
+
+  @override
+  String get hintScroll => 'เลื่อน';
 }

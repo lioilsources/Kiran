@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Skriv formerna på det numeriska tangentbordet eller på U I O / J K L / M , . Håll Shift för ARMS, Ctrl för WING, båda för MEGA BLAST.",
   "hintHopKeys": "Tryck på en siffertangent: du hoppar åt det hållet",
   "hintLoopKeys": "Skriv en cirkel på siffertangenterna: du flyger över skotten",
-  "hintStreamKeys": "Tryck E: två eller tre strålar. Q backar ett steg"
+  "hintStreamKeys": "Tryck E: två eller tre strålar. Q backar ett steg",
+  "hintWeapon": "Vapen",
+  "hintAction": "Åtgärd",
+  "hintConfirm": "Bekräfta",
+  "hintHold": "håll in",
+  "hintArea": "Sektion",
+  "hintScroll": "Rulla"
 }

@@ -1325,4 +1325,22 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Senjata';
+
+  @override
+  String get hintAction => 'Tindakan';
+
+  @override
+  String get hintConfirm => 'Sahkan';
+
+  @override
+  String get hintHold => 'tahan';
+
+  @override
+  String get hintArea => 'Bahagian';
+
+  @override
+  String get hintScroll => 'Tatal';
 }

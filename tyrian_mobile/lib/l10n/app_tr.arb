@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Şekilleri sayısal tuş takımında ya da U I O / J K L / M , . tuşlarında yaz. ARMS için Shift, WING için Ctrl, MEGA BLAST için ikisini birden tut.",
   "hintHopKeys": "Sayısal tuşlardan birine dokun: o yöne zıplarsın",
   "hintLoopKeys": "Sayısal tuşlarda bir daire yaz: mermilerin üstünden uçarsın",
-  "hintStreamKeys": "E'ye bas: iki ya da üç akış. Q geri alır"
+  "hintStreamKeys": "E'ye bas: iki ya da üç akış. Q geri alır",
+  "hintWeapon": "Silah",
+  "hintAction": "Eylem",
+  "hintConfirm": "Onayla",
+  "hintHold": "basılı tut",
+  "hintArea": "Bölüm",
+  "hintScroll": "Kaydır"
 }

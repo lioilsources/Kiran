@@ -1302,4 +1302,22 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'ଅସ୍ତ୍ର';
+
+  @override
+  String get hintAction => 'କାର୍ଯ୍ୟ';
+
+  @override
+  String get hintConfirm => 'ନିଶ୍ଚିତ';
+
+  @override
+  String get hintHold => 'ଦବାଇ ରଖନ୍ତୁ';
+
+  @override
+  String get hintArea => 'ବିଭାଗ';
+
+  @override
+  String get hintScroll => 'ସ୍କ୍ରୋଲ';
 }

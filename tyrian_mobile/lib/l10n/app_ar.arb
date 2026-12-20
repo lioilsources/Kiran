@@ -357,5 +357,11 @@
   "grimoireHintKeys": "اكتب الأشكال على لوحة الأرقام أو على U I O / J K L / M , . اضغط Shift للأسلحة، Ctrl للجناح، كليهما لـ MEGA BLAST.",
   "hintHopKeys": "اضغط مفتاحًا واحدًا من لوحة الأرقام: تقفز في ذلك الاتجاه",
   "hintLoopKeys": "اكتب دائرة على لوحة الأرقام: تطير فوق الطلقات",
-  "hintStreamKeys": "اضغط E: تياران أو ثلاثة. Q يُنقص"
+  "hintStreamKeys": "اضغط E: تياران أو ثلاثة. Q يُنقص",
+  "hintWeapon": "السلاح",
+  "hintAction": "الإجراء",
+  "hintConfirm": "تأكيد",
+  "hintHold": "اضغط مطولًا",
+  "hintArea": "القسم",
+  "hintScroll": "تمرير"
 }

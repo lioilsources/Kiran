@@ -1328,4 +1328,22 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'ആയുധം';
+
+  @override
+  String get hintAction => 'പ്രവർത്തനം';
+
+  @override
+  String get hintConfirm => 'സ്ഥിരീകരിക്കുക';
+
+  @override
+  String get hintHold => 'അമർത്തിപ്പിടിക്കുക';
+
+  @override
+  String get hintArea => 'വിഭാഗം';
+
+  @override
+  String get hintScroll => 'സ്ക്രോൾ';
 }

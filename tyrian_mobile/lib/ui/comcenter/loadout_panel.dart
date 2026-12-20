@@ -11,6 +11,9 @@ import '../skin_painter.dart';
 import 'cc_style.dart';
 import 'weapon_look.dart';
 
+/// What can be done with the weapon a row points at.
+enum CcAction { fit, buy, upgrade, sell }
+
 /// What the LOADOUT rows ask of the ComCenter: the catalogue, the selection
 /// and the purchases. The rules live in one place, whichever layout shows
 /// them.
@@ -20,18 +23,19 @@ abstract interface class LoadoutHost {
   bool unlocked(int index);
   int unlockScore(int index);
 
-  /// The unowned weapon the player is looking at in [slot], if any.
-  DevType? pending(WeaponSlot slot);
-
+  /// The weapon [slot]'s buttons act on: under the cursor in its row, else
+  /// the one picked or fitted.
+  DevType? target(WeaponSlot slot);
+  List<CcAction> actionsFor(WeaponSlot slot);
+  void runAction(WeaponSlot slot, CcAction action);
   void tapChip(WeaponSlot slot, int index);
 
-  /// BUY the pending weapon, else upgrade the fitted one.
-  void activateAction(WeaponSlot slot);
-  void sellSlot(WeaponSlot slot);
-
+  bool rowFocused(WeaponSlot slot);
   bool chipFocused(WeaponSlot slot, DevType type);
-  bool actionFocused(WeaponSlot slot);
-  bool sellFocused(WeaponSlot slot);
+  bool actionFocused(WeaponSlot slot, CcAction action);
+
+  /// 0 to 1 while the button that sells [slot]'s weapon is held.
+  double sellProgress(WeaponSlot slot);
 
   /// The cursor is in [slot]'s row and a pad holds it: name the buttons.
   bool padRow(WeaponSlot slot);
@@ -120,52 +124,56 @@ class LoadoutPanel extends StatelessWidget {
 
   Widget _gun(AppLocalizations l, String label, WeaponSlot slot) {
     final cat = host.catalogue(slot);
-    final fitted = v.getDevice(slot);
-    final pending = host.pending(slot);
-    final pad = host.padRow(slot);
-    return _row(
-      label,
-      [for (var i = 0; i < cat.length; i++) _chip(l, slot, i, cat[i])],
-      [
-        if (pending != null)
-          s.action(
-            l.buy,
-            sub: fmtNum(pending.price),
-            color: v.credit >= pending.price
-                ? s.theme.success
-                : s.theme.danger,
-            onTap: v.credit >= pending.price
-                ? () => host.activateAction(slot)
-                : null,
-            focused: host.actionFocused(slot),
-            padKey: pad ? 'A' : null,
-          )
-        else if (fitted != null) ...[
-          _upgrade(l, slot, fitted, pad),
-          s.action(
-            l.sell,
-            sub: fmtNum(fitted.price),
-            color: s.theme.danger,
-            onTap: () => host.sellSlot(slot),
-            focused: host.sellFocused(slot),
-            padKey: pad ? 'X' : null,
-          ),
-        ],
-      ],
-    );
+    return _row(label, [
+      for (var i = 0; i < cat.length; i++) _chip(l, slot, i, cat[i]),
+    ], _actions(l, slot));
   }
 
-  Widget _upgrade(AppLocalizations l, WeaponSlot slot, Device d, bool pad) {
-    final atMax = d.level >= Device.maxLevel;
-    return s.action(
-      atMax ? l.max : l.upgradeShort,
-      sub: atMax ? null : fmtNum(d.price),
-      color: s.theme.upgrade,
-      onTap: atMax || v.credit < d.price
-          ? null
-          : () => host.activateAction(slot),
-      focused: host.actionFocused(slot),
-      padKey: pad && !atMax ? 'A' : null,
+  List<Widget> _actions(AppLocalizations l, WeaponSlot slot) => [
+    for (final a in host.actionsFor(slot)) _action(l, slot, a),
+  ];
+
+  Widget _action(AppLocalizations l, WeaponSlot slot, CcAction a) {
+    final t = s.theme;
+    final d = v.getDevice(slot);
+    final atMax = d != null && d.level >= Device.maxLevel;
+    final (String label, int? price, Color color) = switch (a) {
+      CcAction.fit => (l.modFit, null, s.accent),
+      CcAction.buy => (
+        l.buy,
+        host.target(slot)!.price,
+        v.credit >= host.target(slot)!.price ? t.success : t.danger,
+      ),
+      CcAction.upgrade =>
+        atMax
+            ? (l.max, null, t.upgrade)
+            : (l.upgradeShort, d!.price, t.upgrade),
+      CcAction.sell => (l.sell, d!.price, t.danger),
+    };
+    final can = switch (a) {
+      CcAction.fit || CcAction.sell => true,
+      CcAction.upgrade => !atMax && v.credit >= price!,
+      CcAction.buy => v.credit >= price!,
+    };
+    final focused = host.actionFocused(slot, a);
+    final pad = host.padRow(slot);
+    return s.cursor(
+      s.action(
+        label,
+        sub: price == null ? null : fmtNum(price),
+        color: color,
+        onTap: can ? () => host.runAction(slot, a) : null,
+        padKey: !pad
+            ? null
+            : a == CcAction.sell
+            ? 'X'
+            : focused && can
+            ? 'A'
+            : null,
+        progress: a == CcAction.sell ? host.sellProgress(slot) : 0,
+      ),
+      right: focused,
+      letter: pad,
     );
   }
 
@@ -175,7 +183,7 @@ class LoadoutPanel extends StatelessWidget {
     final hangar = v.hangarEntry(type.name, slot);
     final owned = fitted ?? hangar;
     final unlocked = host.unlocked(i);
-    final pending = host.pending(slot)?.name == type.name;
+    final pending = owned == null && host.target(slot)?.name == type.name;
     final starved = fitted != null && !v.canPower(fitted);
     final c = WeaponLook.colorOf(type) ?? s.theme.accent;
     final delta = unlocked
@@ -202,59 +210,68 @@ class LoadoutPanel extends StatelessWidget {
         : Colors.white24;
 
     final sprite = AssetLibrary.instance.getSprite(type.imgName);
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => host.tapChip(slot, i),
-      child: Opacity(
-        opacity: unlocked ? 1 : 0.45,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          alignment: Alignment.center,
-          decoration: s.frame(
-            frame,
-            fill: fitted != null ? c.withAlpha(55) : s.theme.surfaceMid,
-            width: starved || fitted != null || pending ? 2 : 1,
-            focused: host.chipFocused(slot, type),
-          ),
-          child: Row(
-            children: [
-              if (!unlocked) ...[
-                const Icon(Icons.lock, size: 18, color: Colors.white70),
-                const SizedBox(width: 4),
-              ] else if (icons && sprite != null) ...[
-                SizedBox.square(
-                  dimension: 18,
-                  child: CustomPaint(painter: SpritePainter(sprite, fit: true)),
-                ),
-                const SizedBox(width: 4),
-              ],
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    s.txt(WeaponLook.nameOf(type, l), color: c, bold: true),
-                    Text.rich(
-                      TextSpan(
-                        text: sub,
-                        children: [
-                          if (delta != null)
-                            TextSpan(
-                              text: ' ${DeltaText.label(delta)}',
-                              style: TextStyle(
-                                color: DeltaText.colorOf(delta, s),
-                              ),
-                            ),
-                        ],
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: s.style(color: subColor),
+    final held = fitted == null ? 0.0 : host.sellProgress(slot);
+    return s.cursor(
+      left: host.chipFocused(slot, type),
+      letter: host.padRow(slot),
+      GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => host.tapChip(slot, i),
+        child: Opacity(
+          opacity: unlocked ? 1 : 0.45,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            alignment: Alignment.center,
+            decoration: s.frame(
+              frame,
+              fill: fitted != null ? c.withAlpha(55) : s.theme.surfaceMid,
+              width: starved || fitted != null || pending ? 2 : 1,
+            ),
+            foregroundDecoration: held == 0
+                ? null
+                : s.holdFill(s.theme.danger, held),
+            child: Row(
+              children: [
+                if (!unlocked) ...[
+                  const Icon(Icons.lock, size: 18, color: Colors.white70),
+                  const SizedBox(width: 4),
+                ] else if (icons && sprite != null) ...[
+                  SizedBox.square(
+                    dimension: 18,
+                    child: CustomPaint(
+                      painter: SpritePainter(sprite, fit: true),
                     ),
-                  ],
+                  ),
+                  const SizedBox(width: 4),
+                ],
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      s.txt(WeaponLook.nameOf(type, l), color: c, bold: true),
+                      Text.rich(
+                        TextSpan(
+                          text: sub,
+                          children: [
+                            if (delta != null)
+                              TextSpan(
+                                text: ' ${DeltaText.label(delta)}',
+                                style: TextStyle(
+                                  color: DeltaText.colorOf(delta, s),
+                                ),
+                              ),
+                          ],
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: s.style(color: subColor),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -265,9 +282,10 @@ class LoadoutPanel extends StatelessWidget {
     final gen = v.getDevice(WeaponSlot.generator);
     final icon = AssetLibrary.instance.getIcon('icon_gen');
     final c = s.theme.upgrade;
-    return _row(
-      l.slotGen,
-      [
+    return _row(l.slotGen, [
+      s.cursor(
+        left: host.rowFocused(WeaponSlot.generator),
+        letter: host.padRow(WeaponSlot.generator),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           decoration: s.frame(c.withAlpha(150), fill: c.withAlpha(35)),
@@ -292,17 +310,8 @@ class LoadoutPanel extends StatelessWidget {
             ],
           ),
         ),
-      ],
-      [
-        if (gen != null)
-          _upgrade(
-            l,
-            WeaponSlot.generator,
-            gen,
-            host.padRow(WeaponSlot.generator),
-          ),
-      ],
-    );
+      ),
+    ], _actions(l, WeaponSlot.generator));
   }
 }
 
@@ -316,8 +325,7 @@ class DeltaText extends StatelessWidget {
   static String label(ChipDelta d) =>
       d.value > 0 ? '+${shortNum(d.value)}' : shortNum(d.value);
 
-  static Color colorOf(ChipDelta d, CcStyle s) =>
-      !d.powered || d.value < 0
+  static Color colorOf(ChipDelta d, CcStyle s) => !d.powered || d.value < 0
       ? s.theme.danger
       : d.value > 0
       ? s.theme.success

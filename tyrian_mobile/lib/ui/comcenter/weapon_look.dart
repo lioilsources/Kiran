@@ -15,7 +15,8 @@ abstract final class WeaponLook {
     WeaponFamily.laser: Color(0xFF3DF2FF),
   };
 
-  static WeaponFamily? familyOf(DevType t) => weaponFamilyFromImgName(t.imgName);
+  static WeaponFamily? familyOf(DevType t) =>
+      weaponFamilyFromImgName(t.imgName);
 
   static Color? colorOf(DevType t) => _colors[familyOf(t)];
 

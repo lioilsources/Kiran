@@ -1315,4 +1315,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'हथियार';
+
+  @override
+  String get hintAction => 'क्रिया';
+
+  @override
+  String get hintConfirm => 'पुष्टि';
+
+  @override
+  String get hintHold => 'दबाए रखें';
+
+  @override
+  String get hintArea => 'अनुभाग';
+
+  @override
+  String get hintScroll => 'स्क्रॉल';
 }

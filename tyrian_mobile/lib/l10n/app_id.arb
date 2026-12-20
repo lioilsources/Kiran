@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Ketik bentuknya di numpad atau di U I O / J K L / M , . Tahan Shift untuk ARMS, Ctrl untuk WING, keduanya untuk MEGA BLAST.",
   "hintHopKeys": "Ketuk satu tombol numpad: kamu melompat ke arah itu",
   "hintLoopKeys": "Ketik lingkaran di numpad: kamu terbang melewati tembakan",
-  "hintStreamKeys": "Tekan E: dua atau tiga aliran. Q mengurangi"
+  "hintStreamKeys": "Tekan E: dua atau tiga aliran. Q mengurangi",
+  "hintWeapon": "Senjata",
+  "hintAction": "Aksi",
+  "hintConfirm": "Konfirmasi",
+  "hintHold": "tahan",
+  "hintArea": "Bagian",
+  "hintScroll": "Gulir"
 }

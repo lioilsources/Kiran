@@ -1329,4 +1329,22 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Wapen';
+
+  @override
+  String get hintAction => 'Actie';
+
+  @override
+  String get hintConfirm => 'Bevestigen';
+
+  @override
+  String get hintHold => 'vasthouden';
+
+  @override
+  String get hintArea => 'Sectie';
+
+  @override
+  String get hintScroll => 'Scrollen';
 }

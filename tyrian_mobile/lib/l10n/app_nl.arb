@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Typ de vormen op het numerieke toetsenblok of op U I O / J K L / M , . Houd Shift voor ARMS, Ctrl voor WING, beide voor MEGA BLAST.",
   "hintHopKeys": "Tik één toets van het numerieke blok: je springt die kant op",
   "hintLoopKeys": "Typ een cirkel op het numerieke blok: je vliegt over de kogels",
-  "hintStreamKeys": "Druk op E: twee of drie stralen. Q gaat terug"
+  "hintStreamKeys": "Druk op E: twee of drie stralen. Q gaat terug",
+  "hintWeapon": "Wapen",
+  "hintAction": "Actie",
+  "hintConfirm": "Bevestigen",
+  "hintHold": "vasthouden",
+  "hintArea": "Sectie",
+  "hintScroll": "Scrollen"
 }
