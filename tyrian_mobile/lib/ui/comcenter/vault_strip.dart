@@ -28,6 +28,9 @@ class VaultStrip extends StatefulWidget {
   final ValueChanged<int> onItem;
   final VoidCallback onForge;
 
+  /// A grid that scrolls down (the phone) instead of one long row.
+  final bool grid;
+
   const VaultStrip({
     super.key,
     required this.c,
@@ -36,6 +39,7 @@ class VaultStrip extends StatefulWidget {
     required this.letter,
     required this.onItem,
     required this.onForge,
+    this.grid = false,
   });
 
   @override
@@ -63,6 +67,19 @@ class _VaultStripState extends State<VaultStrip> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_scroll.hasClients) return;
       final p = _scroll.position;
+      if (widget.grid) {
+        final row = c.item ~/ c.columns;
+        final top = row * _rowHeight;
+        final to = p.pixels
+            .clamp(math.min(top + _rowHeight - p.viewportDimension, top), top)
+            .clamp(0.0, p.maxScrollExtent);
+        _scroll.animateTo(
+          to.toDouble(),
+          duration: const Duration(milliseconds: 120),
+          curve: Curves.easeOut,
+        );
+        return;
+      }
       final low = (i + 2) * _cardWidth - p.viewportDimension;
       final high = math.max(low, (i - 1) * _cardWidth);
       final to = p.pixels.clamp(low, high).clamp(0.0, p.maxScrollExtent);
@@ -74,7 +91,7 @@ class _VaultStripState extends State<VaultStrip> {
     });
   }
 
-  static const _cardWidth = 110.0;
+  static const _cardWidth = 110.0, _rowHeight = 62.0;
 
   /// The wheel turns the row: a mouse has no other way along it.
   void _wheel(PointerSignalEvent e) {
@@ -91,9 +108,9 @@ class _VaultStripState extends State<VaultStrip> {
     final hulls = c.showsHulls;
     final items = c.items;
     final cards = [...items.where((i) => i is! ForgeItem)];
-    final canForge = c.canForge;
-    final onForge = widget.active && c.current is ForgeItem;
     _follow();
+    if (widget.grid) return _buildGrid(l, items);
+    c.columns = 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -134,25 +151,74 @@ class _VaultStripState extends State<VaultStrip> {
                         ),
                       ),
               ),
-              if (!hulls)
-                SizedBox(
-                  width: _cardWidth,
-                  child: s.cursor(
-                    right: onForge,
-                    letter: widget.letter,
-                    s.action(
-                      l.modForge,
-                      sub: '${c.forgeSet.length}/3',
-                      color: s.theme.upgrade,
-                      onTap: canForge ? widget.onForge : null,
-                      padKey: widget.letter && onForge && canForge ? 'A' : null,
-                    ),
-                  ),
-                ),
+              if (!hulls) SizedBox(width: _cardWidth, child: _forgeCell(l)),
             ],
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildGrid(AppLocalizations l, List<VaultItem> items) {
+    final what = c.showsHulls
+        ? l.sectionHangar
+        : '${c.filter == null ? l.vaultAll : rackLabel(c.filter!, l).toUpperCase()}'
+              ' ${c.shown.length}';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        GestureDetector(
+          key: const ValueKey('vault_all'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () => c.filter = null,
+          child: s.heading('${l.sectionVault} · $what'),
+        ),
+        const SizedBox(height: 8),
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final n = c.columns = math.max(2, box.maxWidth ~/ 90);
+              return ClipRect(
+                clipper: const _CursorRoom(),
+                child: GridView.builder(
+                  controller: _scroll,
+                  clipBehavior: Clip.none,
+                  padding: EdgeInsets.zero,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: n,
+                    mainAxisExtent: _rowHeight,
+                  ),
+                  itemCount: items.length,
+                  itemBuilder: (_, i) => Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: items[i] is ForgeItem
+                        ? Padding(
+                            padding: const EdgeInsetsDirectional.only(end: 6),
+                            child: _forgeCell(l),
+                          )
+                        : _cell(i, items[i]),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _forgeCell(AppLocalizations l) {
+    final here = widget.active && c.current is ForgeItem;
+    return s.cursor(
+      right: here,
+      letter: widget.letter,
+      s.action(
+        l.modForge,
+        sub: '${c.forgeSet.length}/3',
+        color: s.theme.upgrade,
+        onTap: c.canForge ? widget.onForge : null,
+        padKey: widget.letter && here && c.canForge ? 'A' : null,
+      ),
     );
   }
 
@@ -250,7 +316,9 @@ class _VaultStripState extends State<VaultStrip> {
                   Expanded(
                     child: AspectRatio(
                       aspectRatio: 1,
-                      child: Center(child: ModIcon(spec, s: s, size: 32)),
+                      child: Center(
+                        child: ModIcon(spec, s: s, size: s.compact ? 26 : 32),
+                      ),
                     ),
                   ),
                   s.txt(spec.name, color: color, bold: true),

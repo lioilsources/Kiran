@@ -30,6 +30,7 @@ import '../systems/mods/mods_state.dart';
 import '../systems/weapon_family.dart';
 import 'comcenter/canvas.dart';
 import 'comcenter/cc_style.dart';
+import 'comcenter/compact_layout.dart';
 import 'comcenter/detail_panel.dart';
 import 'comcenter/full_layout.dart';
 import 'comcenter/hangar_controller.dart';
@@ -94,6 +95,9 @@ class ComCenterScreen extends StatefulWidget {
   State<ComCenterScreen> createState() => _ComCenterScreenState();
 }
 
+/// Which arrangement shows (Prompts/38 §3.1).
+enum _Layout { column, full, compact }
+
 /// One focusable cell of a loadout row, in left-to-right order.
 sealed class _Cell {
   const _Cell();
@@ -142,9 +146,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         : catalogue(_rows[row]).length,
   );
   late final StickRepeater _leftStick = StickRepeater(_moveLeft);
-  late final StickRepeater _rightStick = StickRepeater(
-    (dx, _) => _moveRight(dx),
-  );
+  late final StickRepeater _rightStick = StickRepeater(_moveRight);
   final ScrollController _skinScroll = ScrollController();
 
   /// Selling with a pad is a hold, so a slip of the thumb sells nothing. The
@@ -154,13 +156,54 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   final GlobalKey<SkinShopSectionState> _skinShopKey =
       GlobalKey<SkinShopSectionState>();
-  static const _skinColumns = 2;
+  int get _skinColumns => _layout == _Layout.compact ? 3 : 2;
 
-  /// The canvas layout: a desktop window large enough to read it.
-  bool get _wide =>
-      platform.isDesktop &&
-      !platform.isMobile && // a test standing in for a phone
-      ComCenterCanvas.fits(MediaQuery.sizeOf(context));
+  /// A desktop window large enough to read the canvas, a tablet or a phone
+  /// turned by its controller; everything else keeps the column.
+  _Layout _layout = _Layout.column;
+  bool get _wide => _layout != _Layout.column;
+
+  _Layout _layoutFor(Size size) {
+    if (platform.isMobile) {
+      if (!platform.mobileLandscape || size.width <= size.height) {
+        return _Layout.column;
+      }
+      return size.shortestSide >= 700 ? _Layout.full : _Layout.compact;
+    }
+    return platform.isDesktop && ComCenterCanvas.fits(size)
+        ? _Layout.full
+        : _Layout.column;
+  }
+
+  /// A controller was connected or taken away, or the window changed: the
+  /// half-made choice moves along to the other arrangement.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final before = _layout;
+    _layout = _layoutFor(MediaQuery.sizeOf(context));
+    _zones.paged = _layout == _Layout.compact;
+    if ((before == _Layout.column) == (_layout == _Layout.column)) return;
+    if (_wide) {
+      for (final (row, slot) in _rows.indexed) {
+        final t = _pending[slot];
+        if (t == null) continue;
+        _zones.pointAt(row, catalogue(slot).indexOf(t));
+        _describeZone();
+        break;
+      }
+      return;
+    }
+    _selling = null;
+    _sellHold.stop();
+    final t = _zoneType;
+    if (t != null &&
+        actionsFor(_zoneSlot).contains(CcAction.buy) &&
+        _zones.page == CcZone.loadout) {
+      _pending[_zoneSlot] = t;
+    }
+    _hangar.release();
+  }
 
   /// The HANGAR's rules and selection. Here and not in the panels, so it
   /// outlives a change of layout.
@@ -537,6 +580,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     if (_zones.zone == CcZone.skins) return _moveInSkins(dx, dy);
     if (_zones.zone == CcZone.hangar) {
       if (_hangar.moveSpot(dx, dy)) return;
+      if (_zones.paged && dy <= 0) return;
       if (dy < 0) return _changeZone(() => _zones.enter(CcZone.loadout));
       if (dy > 0) return _zoneStart();
       if (dx > 0) _changeZone(() => _zones.enter(CcZone.skins));
@@ -548,9 +592,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     });
   }
 
-  void _moveRight(int delta) {
-    if (_zones.zone == CcZone.hangar) return _hangar.moveItem(delta);
-    if (_zones.zone != CcZone.loadout) return;
+  void _moveRight(int delta, [int dy = 0]) {
+    if (_zones.zone == CcZone.hangar) return _hangar.moveItem(delta, dy);
+    if (_zones.zone != CcZone.loadout || delta == 0) return;
     _cancelSell();
     setState(() => _zones.moveAction(delta, actionsFor(_zoneSlot).length));
   }
@@ -560,6 +604,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     if (shop == null) return;
     final col = shop.padFocusIndex % _skinColumns;
     if (dx < 0 && col == 0) {
+      if (_zones.paged) return;
       _changeZone(() => _zones.leaveSkins(down: false));
     } else if (dx > 0 && col == _skinColumns - 1) {
       return;
@@ -582,7 +627,17 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     if (before == CcZone.hangar) _leaveHangar();
     if (_zones.zone == CcZone.hangar && selectSpot) _hangar.enter();
     final shop = _skinShopKey.currentState;
-    if (_zones.zone == CcZone.skins) shop?.setPadFocus(shop.padFocusIndex);
+    if (_zones.zone == CcZone.skins) {
+      // The phone's page is only being built now.
+      shop == null
+          ? WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted && _zones.zone == CcZone.skins) {
+                _skinShopKey.currentState?.focusActive();
+                setState(() {});
+              }
+            })
+          : shop.focusActive();
+    }
     if (before == CcZone.skins) shop?.setPadFocus(null);
     setState(() {}); // the description reads the grid's cursor
   }
@@ -850,13 +905,14 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   /// One poll of the pad on the wide layout.
   void _padWide(GamepadState gp) {
+    if (_skinShopKey.currentState?.switching ?? false) return;
     final dpadX = (gp.dpadRight ? 1 : 0) - (gp.dpadLeft ? 1 : 0);
     final dpadY = (gp.dpadDown ? 1 : 0) - (gp.dpadUp ? 1 : 0);
     _leftStick.update(
       dpadX != 0 ? dpadX : _sign(gp.leftStickX),
       dpadY != 0 ? dpadY : _sign(gp.leftStickY),
     );
-    _rightStick.update(_sign(gp.rightStickX), 0);
+    _rightStick.update(_sign(gp.rightStickX), _sign(gp.rightStickY));
     if (_zones.zone == CcZone.skins && _skinScroll.hasClients) {
       final d = GamepadInput.deadzone(gp.rightStickY) * 16;
       if (d != 0) {
@@ -894,6 +950,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   /// The keyboard on the wide layout: the same two cursors.
   bool _keyWide(LogicalKeyboardKey key) {
     final shift = HardwareKeyboard.instance.isShiftPressed;
+    if (_skinShopKey.currentState?.switching ?? false) return true;
     switch (key) {
       case LogicalKeyboardKey.arrowUp || LogicalKeyboardKey.keyW:
         _moveLeft(0, -1);
@@ -1059,58 +1116,137 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   // ── The wide layout (Prompts/38) ──
 
   Widget _buildWide() {
-    final s = CcStyle(_theme);
+    final compact = _layout == _Layout.compact;
+    final s = CcStyle(_theme, compact: compact);
     final inHangar = _padUi && _zones.zone == CcZone.hangar;
+    if (compact) return _buildCompact(s, inHangar);
     return FullLayout(
       s: s,
       zone: _padUi ? _zones.zone : null,
       header: _wideHeader(s),
       stats: StatsPanel(v: vessel, s: s, delta: _zoneDelta),
-      loadout: (actionWidth, icons) => LoadoutPanel(
-        host: this,
-        s: s,
-        labelWidth: 62,
-        actionWidth: actionWidth,
-        icons: icons,
-      ),
-      hangar: ShipPanel(
-        c: _hangar,
-        s: s,
+      loadout: (actionWidth, icons) => _loadout(s, 62, actionWidth, icons),
+      hangar: _ship(
+        s,
+        inHangar,
         info: HullInfo(c: _hangar, s: s, onBrowse: _browseHull),
-        active: inHangar,
-        letter: LastInput.pad,
-        onSpot: (spot) => _useHangar(() => _hangar.select(spot)),
       ),
-      detail: DetailPanel(
-        detail: _shownDetail,
-        host: this,
-        c: _hangar,
-        s: s,
-        onFit: _fitMod,
-        onFly: _flyHull,
-        pad: inHangar && LastInput.pad,
-      ),
-      vault: VaultStrip(
-        c: _hangar,
-        s: s,
-        active: inHangar,
-        letter: LastInput.pad,
-        onItem: (i) => _useHangar(() => _hangar.pointItem(i)),
-        onForge: _forge,
-      ),
-      skins: SingleChildScrollView(
-        controller: _skinScroll,
-        child: SkinShopSection(
-          key: _skinShopKey,
-          crossAxisCount: _skinColumns,
-          dense: true,
-          onSkinChanged: _onSkinChanged,
-        ),
-      ),
+      detail: _describe(s, inHangar),
+      vault: _vault(s, inHangar),
+      skins: _skinGrid(),
       bottom: _wideBottom(s),
       overlay: _cheatsEnabled ? _buildCheatBar() : null,
     );
   }
+
+  /// The phone with a controller: the same parts, a page at a time.
+  Widget _buildCompact(CcStyle s, bool inHangar) => CompactLayout(
+    s: s,
+    page: _zones.page,
+    active: _padUi && _zones.zone != CcZone.bar,
+    tabs: {
+      CcZone.loadout: _l.sectionLoadout,
+      CcZone.hangar: _l.sectionHangar,
+      CcZone.skins: _l.skins,
+    },
+    onTab: (z) => _changeZone(() => _zones.enter(z)),
+    info: (narrow) => Row(
+      children: [
+        Expanded(child: _buildPilotName()),
+        const SizedBox(width: 8),
+        GestureDetector(
+          onLongPress: _toggleCheats,
+          child: CreditsWave(
+            value: vessel.credit,
+            textAlign: TextAlign.end,
+            style: s.style(
+              color: _theme.upgrade,
+              size: CcStyle.label,
+              bold: true,
+            ),
+          ),
+        ),
+        if (!narrow) ...[
+          const SizedBox(width: 10),
+          Flexible(child: s.txt(_l.pointsValue(shortNum(vessel.score)))),
+        ],
+      ],
+    ),
+    stats: StatsPanel(v: vessel, s: s, delta: _zoneDelta),
+    detail: _describe(s, inHangar),
+    bottom: _wideBottom(s),
+    overlay: _cheatsEnabled ? _buildCheatBar() : null,
+    content: (page, narrow) => switch (page) {
+      CcZone.hangar => Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            flex: 11,
+            child: Column(
+              children: [
+                Expanded(child: _ship(s, inHangar)),
+                const SizedBox(height: 4),
+                HullName(c: _hangar, s: s, onBrowse: _browseHull),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(flex: 9, child: _vault(s, inHangar, grid: true)),
+        ],
+      ),
+      CcZone.skins => _skinGrid(),
+      CcZone.loadout ||
+      CcZone.bar => _loadout(s, 50, narrow ? 66 : 88, false),
+    },
+  );
+
+  Widget _loadout(CcStyle s, double label, double action, bool icons) =>
+      LoadoutPanel(
+        host: this,
+        s: s,
+        labelWidth: label,
+        actionWidth: action,
+        icons: icons,
+      );
+
+  Widget _ship(CcStyle s, bool active, {Widget? info}) => ShipPanel(
+    c: _hangar,
+    s: s,
+    info: info,
+    active: active,
+    letter: LastInput.pad,
+    onSpot: (spot) => _useHangar(() => _hangar.select(spot)),
+  );
+
+  Widget _describe(CcStyle s, bool inHangar) => DetailPanel(
+    detail: _shownDetail,
+    host: this,
+    c: _hangar,
+    s: s,
+    onFit: _fitMod,
+    onFly: _flyHull,
+    pad: inHangar && LastInput.pad,
+  );
+
+  Widget _vault(CcStyle s, bool active, {bool grid = false}) => VaultStrip(
+    c: _hangar,
+    s: s,
+    active: active,
+    letter: LastInput.pad,
+    onItem: (i) => _useHangar(() => _hangar.pointItem(i)),
+    onForge: _forge,
+    grid: grid,
+  );
+
+  Widget _skinGrid() => SingleChildScrollView(
+    controller: _skinScroll,
+    child: SkinShopSection(
+      key: _skinShopKey,
+      crossAxisCount: _skinColumns,
+      dense: true,
+      onSkinChanged: _onSkinChanged,
+    ),
+  );
 
   void _browseHull(int delta) {
     final spilled = _hangar.browseHull(delta);
@@ -1264,8 +1400,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
           child: GestureDetector(
             onTap: onTap,
             child: Container(
-              constraints: const BoxConstraints(maxWidth: 170),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+              constraints: BoxConstraints(maxWidth: s.compact ? 110 : 170),
+              padding: s.compact
+                  ? const EdgeInsets.symmetric(horizontal: 8, vertical: 11)
+                  : const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
               decoration: s.frame(
                 c.withAlpha(170),
                 fill: s.theme.surfaceDark.withAlpha(150),
@@ -1285,7 +1423,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
           child: ValueListenableBuilder<InputDevice>(
             valueListenable: LastInput.device,
             builder: (context, device, _) =>
-                _wideHints(s, pad: device == InputDevice.pad),
+                _wideHints(
+                  s,
+                  pad: device == InputDevice.pad || platform.isMobile,
+                ),
           ),
         ),
         const SizedBox(width: 12),
@@ -1293,7 +1434,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 220),
+              constraints: BoxConstraints(maxWidth: s.compact ? 120 : 220),
               child: s.txt(
                 _l.hostingAs(vessel.pilotName),
                 color: Colors.white60,
@@ -1311,8 +1452,11 @@ class _ComCenterScreenState extends State<ComCenterScreen>
           key: const ValueKey('launch'),
           onTap: widget.onStart,
           child: Container(
-            constraints: const BoxConstraints(maxWidth: 380),
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+            constraints: BoxConstraints(maxWidth: s.compact ? 200 : 380),
+            padding: EdgeInsets.symmetric(
+              horizontal: s.compact ? 9 : 18,
+              vertical: s.compact ? 10 : 12,
+            ),
             decoration: s.frame(
               _theme.accent,
               fill: _theme.accent,
@@ -1366,7 +1510,8 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         ],
         CcZone.bar => [(select, _l.hintAction), confirm],
       },
-      (pad ? 'LB/RB' : 'TAB', _l.hintArea),
+      // The phone's tabs already stand between LB and RB.
+      if (!s.compact) (pad ? 'LB/RB' : 'TAB', _l.hintArea),
     ];
     final swap = swapHintVisible(vessel)
         ? _l.swapHint

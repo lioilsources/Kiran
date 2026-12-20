@@ -111,7 +111,7 @@ class DetailPanel extends StatelessWidget {
         ),
         if (actions.isNotEmpty)
           SizedBox(
-            height: 50,
+            height: s.compact ? 40 : 50,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -179,6 +179,12 @@ class DetailPanel extends StatelessWidget {
     if (!c.isUnlocked(h))
       s.txt(ModText.hullUnlock(h.id, l), lines: 3, color: s.theme.danger),
     const SizedBox(height: 4),
+    // The wide layout says these beside the ship.
+    if (s.compact) ...[
+      s.txt('${l.hudHp} ×${h.hpMul}  ${l.hudShield} ×${h.shieldMul}'),
+      s.txt('${l.hudGen} ×${h.genMaxMul}  ${l.statAgility} ×${h.agility}'),
+      s.txt('${l.statHitbox} ×${h.hitbox}'),
+    ],
     for (final r in RackKind.values)
       s.txt('${rackLabel(r, l).toUpperCase()} ${h.socketsFor(r)}'),
   ];
@@ -200,7 +206,9 @@ class DetailPanel extends StatelessWidget {
     return [
       s.txt(d.name, size: CcStyle.title, bold: true, color: s.theme.upgrade),
       _level(l, d),
-      s.txt('${l.hudGen} ${v.genMax.round()}  +${(v.genPower * config.originalFps).round()}/s'),
+      s.txt(
+        '${l.hudGen} ${v.genMax.round()}  +${(v.genPower * config.originalFps).round()}/s',
+      ),
       s.txt(
         '${l.power} ${load.round()} %${load > 100 ? ' · ${l.overload}' : ''}',
         color: load > 100 ? s.theme.danger : Colors.white,
@@ -391,7 +399,7 @@ class DetailPanel extends StatelessWidget {
             ),
             SizedBox(
               width: 110,
-              height: 34,
+              height: s.compact ? 30 : 34,
               child: s.action(
                 l.modUnfit,
                 color: s.theme.danger,

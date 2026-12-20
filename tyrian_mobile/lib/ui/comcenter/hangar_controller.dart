@@ -76,6 +76,10 @@ class HangarController extends ChangeNotifier {
   /// Where things stand on screen; the layout writes it when it draws.
   ShipSpots? spots;
 
+  /// Cells in a row of the vault: 1 for the strip, where up and down lead
+  /// nowhere. The vault writes it when it draws.
+  int columns = 1;
+
   /// The right cursor: an index into [items].
   int get item => _item.clamp(0, items.length - 1);
   int _item = 0;
@@ -130,7 +134,19 @@ class HangarController extends ChangeNotifier {
     return true;
   }
 
-  void moveItem(int delta) => pointItem(item + delta);
+  void moveItem(int dx, int dy) {
+    if (dy != 0 && columns == 1) return;
+    pointItem(item + dx + dy * columns);
+  }
+
+  /// The phone's column takes over: no socket is selected there, but the
+  /// filter, the marks and the hull looked at stay. Quiet: it is called while
+  /// the screen rebuilds.
+  void release() {
+    if (showsHulls) _filter = null;
+    spot = null;
+    _item = 0;
+  }
 
   void pointItem(int i) {
     _item = i.clamp(0, items.length - 1);

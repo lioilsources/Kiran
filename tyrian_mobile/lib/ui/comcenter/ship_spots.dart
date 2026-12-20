@@ -38,6 +38,8 @@ class ShipSpots {
     int Function(RackKind) sockets, {
     double side = 60,
     double lead = 0,
+    // The phone: HULL and GEN stack upwards instead of sideways.
+    bool tight = false,
   }) {
     final shipTop = side + gap;
     final shipH = box.height - shipTop;
@@ -45,11 +47,14 @@ class ShipSpots {
     final cx = lead + half;
     // GEN sockets stand side by side right of the ship.
     final reach = math.min(
-      shipH * 0.55,
-      half - sockets(RackKind.gen) * (side + gap) + gap,
+      shipH * (tight ? 0.5 : 0.55),
+      tight
+          ? half - side - 2
+          : half - sockets(RackKind.gen) * (side + gap) + gap,
     );
     final lowY = box.height - side;
-    final midY = shipTop + math.max(0.0, (shipH - side * 2 - gap) * 0.35);
+    final midY =
+        shipTop + (tight ? 4 : math.max(0.0, (shipH - side * 2 - gap) * 0.35));
     final frontW = sockets(RackKind.front) * (side + gap) - gap;
     final step = side + gap;
     Rect at(double x, double y) => Rect.fromLTWH(x, y, side, side);
@@ -68,9 +73,13 @@ class ShipSpots {
           midY,
         ),
       for (var i = 0; i < sockets(RackKind.hull); i++)
-        HangarSpot(RackKind.hull, i): at(cx - reach - side - i * step, lowY),
+        HangarSpot(RackKind.hull, i): tight
+            ? at(cx - reach - side, lowY - i * step)
+            : at(cx - reach - side - i * step, lowY),
       for (var i = 0; i < sockets(RackKind.gen); i++)
-        HangarSpot(RackKind.gen, i): at(cx + reach + i * step, lowY),
+        HangarSpot(RackKind.gen, i): tight
+            ? at(cx + reach, lowY - i * step)
+            : at(cx + reach + i * step, lowY),
     });
   }
 

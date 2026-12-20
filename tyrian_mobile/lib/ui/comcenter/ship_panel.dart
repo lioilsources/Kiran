@@ -22,7 +22,8 @@ class ShipPanel extends StatelessWidget {
   final ValueChanged<HangarSpot> onSpot;
 
   /// The hull's description, top left; the HULL sockets reach in under it.
-  final Widget info;
+  /// Null on the phone, where the sockets stand close and unlabelled.
+  final Widget? info;
 
   const ShipPanel({
     super.key,
@@ -31,7 +32,7 @@ class ShipPanel extends StatelessWidget {
     required this.active,
     required this.letter,
     required this.onSpot,
-    required this.info,
+    this.info,
   });
 
   static const _infoWidth = 210.0;
@@ -42,10 +43,13 @@ class ShipPanel extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth;
+        final tight = info == null;
         final spots = c.spots = ShipSpots(
           box.biggest,
           (r) => c.vessel.racks[r]!.sockets,
-          lead: _infoWidth,
+          lead: tight ? 0 : _infoWidth,
+          side: tight ? 48 : 60,
+          tight: tight,
         );
         final side = spots.side;
         Rect? last(RackKind r) =>
@@ -63,7 +67,8 @@ class ShipPanel extends StatelessWidget {
         return Stack(
           clipBehavior: Clip.none,
           children: [
-            Positioned(left: 0, top: 0, width: _infoWidth, child: info),
+            if (info != null)
+              Positioned(left: 0, top: 0, width: _infoWidth, child: info!),
             Positioned.fromRect(
               rect: spots.ship,
               child: s.cursor(
@@ -83,26 +88,28 @@ class ShipPanel extends StatelessWidget {
                 ),
               ),
             ),
-            if (last(RackKind.front) != null) after(RackKind.front, 4),
-            if (last(RackKind.gen) != null) after(RackKind.gen, side / 2 - 9),
-            // Under the socket: beside it the hull's text stands.
-            if (sideRect != null)
-              Positioned(
-                left: sideRect.left - 10,
-                width: side + 20,
-                top: sideRect.bottom + 1,
-                child: Center(child: label(RackKind.side)),
-              ),
-            if (hullRect != null)
-              Positioned(
-                left: 0,
-                width: math.max(0, hullRect.left - 8),
-                top: hullRect.center.dy - 9,
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: label(RackKind.hull),
+            if (!tight) ...[
+              if (last(RackKind.front) != null) after(RackKind.front, 4),
+              if (last(RackKind.gen) != null) after(RackKind.gen, side / 2 - 9),
+              // Under the socket: beside it the hull's text stands.
+              if (sideRect != null)
+                Positioned(
+                  left: sideRect.left - 10,
+                  width: side + 20,
+                  top: sideRect.bottom + 1,
+                  child: Center(child: label(RackKind.side)),
                 ),
-              ),
+              if (hullRect != null)
+                Positioned(
+                  left: 0,
+                  width: math.max(0, hullRect.left - 8),
+                  top: hullRect.center.dy - 9,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: label(RackKind.hull),
+                  ),
+                ),
+            ],
             for (final MapEntry(key: spot, value: rect) in spots.rects.entries)
               if (spot.rack != null)
                 Positioned.fromRect(rect: rect, child: _socket(spot)),
@@ -142,7 +149,7 @@ class ShipPanel extends StatelessWidget {
                     size: CcStyle.label,
                     bold: true,
                   )
-                : ModIcon(spec, s: s, size: 50),
+                : ModIcon(spec, s: s, size: s.compact ? 38 : 50),
           ),
         ),
       ),
@@ -224,6 +231,49 @@ class HullInfo extends StatelessWidget {
         s.txt('${l.hudHp} ×${h.hpMul}  ${l.hudShield} ×${h.shieldMul}'),
         s.txt('${l.hudGen} ×${h.genMaxMul}  ${l.statAgility} ×${h.agility}'),
         s.txt('${l.statHitbox} ×${h.hitbox}'),
+      ],
+    );
+  }
+}
+
+/// The hull's name between its arrows: all the phone's page has room for.
+class HullName extends StatelessWidget {
+  final HangarController c;
+  final CcStyle s;
+  final ValueChanged<int> onBrowse;
+  const HullName({
+    super.key,
+    required this.c,
+    required this.s,
+    required this.onBrowse,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Widget arrow(IconData i, int delta) => GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => onBrowse(delta),
+      child: SizedBox(
+        width: 40,
+        height: 32,
+        child: Icon(i, size: 26, color: s.accent),
+      ),
+    );
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        arrow(Icons.chevron_left, -1),
+        SizedBox(
+          width: 110,
+          child: s.txt(
+            c.browsed.name,
+            size: CcStyle.button,
+            bold: true,
+            align: TextAlign.center,
+            color: c.browsed.id == c.vessel.hull.id ? s.accent : Colors.white,
+          ),
+        ),
+        arrow(Icons.chevron_right, 1),
       ],
     );
   }

@@ -13,8 +13,13 @@ class ComCenterCanvas {
   /// one-column layout instead.
   static const minScale = 0.75;
 
-  static double scaleFor(Size window) =>
-      math.min(window.width / minWidth, window.height / minHeight);
+  static const fullSize = Size(minWidth, minHeight);
+
+  /// The phone with a controller: units are about points there.
+  static const compactSize = Size(700, 400);
+
+  static double scaleFor(Size window, [Size min = fullSize]) =>
+      math.min(window.width / min.width, window.height / min.height);
 
   static bool fits(Size window) => scaleFor(window) >= minScale;
 }
@@ -22,12 +27,18 @@ class ComCenterCanvas {
 /// Lays [builder] out on the canvas and scales it to fill its box.
 class ComCenterCanvasView extends StatelessWidget {
   final Widget Function(BuildContext context, Size canvas) builder;
-  const ComCenterCanvasView({super.key, required this.builder});
+  final Size minSize;
+  const ComCenterCanvasView({
+    super.key,
+    required this.builder,
+    this.minSize = ComCenterCanvas.fullSize,
+  });
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final canvas = box.biggest / ComCenterCanvas.scaleFor(box.biggest);
+      final canvas =
+          box.biggest / ComCenterCanvas.scaleFor(box.biggest, minSize);
       // Without the expand a FittedBox under loose constraints takes the
       // canvas's own size and never scales.
       return SizedBox.expand(
