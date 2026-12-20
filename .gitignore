@@ -1,6 +1,7 @@
 .DS_Store
 # Runtime data of the repo tools (tutorial captures, voices, renders).
 run/
+/run
 .env
 __pycache__/
 *.pyc
