@@ -91,6 +91,15 @@ void main() {
     expect(game.vessel.getDevice(WeaponSlot.frontGun)?.level, 0);
   });
 
+  testWidgets('the row buttons name the button that presses them',
+      (tester) async {
+    await open(tester);
+    LastInput.use(InputDevice.pad);
+    await tester.pump();
+    expect(find.textContaining('[A]'), findsWidgets);
+    expect(find.textContaining('[B]'), findsNothing);
+  });
+
   testWidgets('the launch button shows its pad button, not under a finger',
       (tester) async {
     LastInput.use(InputDevice.touch);
