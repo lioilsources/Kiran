@@ -174,8 +174,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   Timer? _pollTimer;
   bool _prevUp = false, _prevDown = false;
   bool _prevLeft = false, _prevRight = false;
-  bool _prevConfirm = false, _prevStart = false, _prevBack = false;
-  bool _prevSell = false;
+  // True until the first poll: a button still held from the flight is no press.
+  bool _prevConfirm = true, _prevStart = true, _prevBack = true;
+  bool _prevSell = true, _prevToStart = true;
   bool _prevLb = false, _prevRb = false;
   final FocusNode _focusNode = FocusNode();
 
@@ -396,6 +397,15 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     }
   }
 
+  /// B: straight to the launch button from anywhere, skins included.
+  void _focusStart() {
+    setState(() {
+      if (_inSkins) _leaveSkins();
+      _cursor.region = LoadoutRegion.bottomBar;
+      _cursor.bottomIndex = _bottomActions.length - 1;
+    });
+  }
+
   void _moveRow(int delta) {
     if (_inSkins) {
       final shop = _skinShopKey.currentState;
@@ -488,7 +498,8 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     final down = gp.dpadDown || GamepadInput.deadzone(gp.leftStickY) > 0.5;
     final left = gp.dpadLeft || GamepadInput.deadzone(gp.leftStickX) < -0.5;
     final right = gp.dpadRight || GamepadInput.deadzone(gp.leftStickX) > 0.5;
-    final confirm = gp.buttonB;
+    final confirm = gp.menuConfirm;
+    final toStart = gp.buttonB;
     final sell = gp.buttonX || gp.buttonY;
     final start = gp.start;
     final back = gp.back;
@@ -500,6 +511,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     if (left && !_prevLeft) _moveCell(-1);
     if (right && !_prevRight) _moveCell(1);
     if (confirm && !_prevConfirm) _confirm();
+    if (toStart && !_prevToStart) _focusStart();
     // X/Y = sell — a pad-only Steam Deck player must be able to sell.
     if (sell && !_prevSell) _sellShortcut();
     if ((start && !_prevStart) || (back && !_prevBack)) widget.onStart();
@@ -512,6 +524,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     _prevRight = right;
     _prevConfirm = confirm;
     _prevSell = sell;
+    _prevToStart = toStart;
     _prevStart = start;
     _prevBack = back;
     _prevLb = lb;
@@ -1770,14 +1783,29 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                       )
                     : null),
           child: Center(
-            child: Text(
-              label,
-              style: _theme.styled(
-                TextStyle(
-                  color: btnSprite != null ? _theme.accent : Colors.black,
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 2,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _startKey(
+                      btnSprite != null ? _theme.accent : Colors.black,
+                    ),
+                    Text(
+                      label,
+                      style: _theme.styled(
+                        TextStyle(
+                          color:
+                              btnSprite != null ? _theme.accent : Colors.black,
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 2,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -1786,6 +1814,38 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       ),
     );
   }
+
+  /// The button that launches from anywhere, drawn on the launch button: the
+  /// three lines printed on an Xbox Menu and a PlayStation Options button, or
+  /// ESC for the keyboard. Nothing under a finger.
+  Widget _startKey(Color color) => ValueListenableBuilder<InputDevice>(
+    valueListenable: LastInput.device,
+    builder: (context, device, _) {
+      if (!platform.padCapable ||
+          device == InputDevice.touch ||
+          (!platform.isDesktop && device != InputDevice.pad)) {
+        return const SizedBox.shrink();
+      }
+      return Container(
+        margin: const EdgeInsetsDirectional.only(end: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        decoration: BoxDecoration(
+          border: Border.all(color: color, width: 1.5),
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: device == InputDevice.pad
+            ? Icon(Icons.menu, size: 18, color: color)
+            : Text(
+                'ESC',
+                style: TextStyle(
+                  color: color,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+      );
+    },
+  );
 
   // ── Bottom bar ──
 
@@ -1831,8 +1891,8 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                       ? _l.padControlsHint
                       : _l.keysControlsHint,
                   style: TextStyle(
-                    color: _theme.accentDim.withAlpha(120),
-                    fontSize: 12,
+                    color: Colors.white70,
+                    fontSize: 13,
                   ),
                 ),
               ),

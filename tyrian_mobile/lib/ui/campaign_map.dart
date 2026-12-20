@@ -132,8 +132,8 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
     final gp = _gamepad.primary;
     final up = gp.dpadUp || GamepadInput.deadzone(gp.leftStickY) < -0.5;
     final down = gp.dpadDown || GamepadInput.deadzone(gp.leftStickY) > 0.5;
-    final confirm = gp.buttonB || gp.start;
-    final back = gp.buttonA || gp.back;
+    final confirm = gp.menuConfirm || gp.start;
+    final back = gp.menuBack;
     // Up the screen is forward along the route.
     if (up && !_prevUp) _moveFocus(1);
     if (down && !_prevDown) _moveFocus(-1);

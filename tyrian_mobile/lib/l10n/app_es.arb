@@ -124,7 +124,7 @@
   "launchMission": "LANZAR MISIÓN",
   "startMission": "INICIAR MISIÓN",
   "continueMission": "CONTINUAR MISIÓN",
-  "padControlsHint": "[↑↓] Fila   [←→] Elegir   [B] Comprar/Mejorar/Cambiar   [X/Y] Vender   [OPTIONS] Continuar",
+  "padControlsHint": "[↑↓] Fila   [←→] Elegir   [A] Comprar/Mejorar/Cambiar   [X/Y] Vender   [OPTIONS] Continuar",
   "host": "ANFITRIÓN",
   "hostingAs": "ANFITRIÓN: {name}",
   "join": "UNIRSE",

@@ -470,7 +470,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] সারি   [←→] বাছাই   [B] কিনুন/আপগ্রেড/বদল   [X/Y] বিক্রি   [OPTIONS] মিশন চালিয়ে যান';
+      '[↑↓] সারি   [←→] বাছাই   [A] কিনুন/আপগ্রেড/বদল   [X/Y] বিক্রি   [OPTIONS] মিশন চালিয়ে যান';
 
   @override
   String get host => 'হোস্ট';

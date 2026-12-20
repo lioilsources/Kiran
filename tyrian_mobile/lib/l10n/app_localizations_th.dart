@@ -466,7 +466,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] แถว   [←→] เลือก   [B] ซื้อ/อัปเกรด/สลับ   [X/Y] ขาย   [OPTIONS] ไปต่อ';
+      '[↑↓] แถว   [←→] เลือก   [A] ซื้อ/อัปเกรด/สลับ   [X/Y] ขาย   [OPTIONS] ไปต่อ';
 
   @override
   String get host => 'เป็นโฮสต์';

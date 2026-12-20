@@ -124,7 +124,7 @@
   "launchMission": "BẮT ĐẦU NHIỆM VỤ",
   "startMission": "BẮT ĐẦU NHIỆM VỤ",
   "continueMission": "TIẾP TỤC NHIỆM VỤ",
-  "padControlsHint": "[↑↓] Hàng   [←→] Chọn   [B] Mua/Nâng cấp/Đổi   [X/Y] Bán   [OPTIONS] Tiếp tục",
+  "padControlsHint": "[↑↓] Hàng   [←→] Chọn   [A] Mua/Nâng cấp/Đổi   [X/Y] Bán   [OPTIONS] Tiếp tục",
   "host": "TẠO PHÒNG",
   "hostingAs": "ĐANG TẠO PHÒNG: {name}",
   "join": "THAM GIA",

@@ -472,7 +472,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Rij   [←→] Kiezen   [B] Kopen/Upgraden/Wisselen   [X/Y] Verkopen   [OPTIONS] Missie vervolgen';
+      '[↑↓] Rij   [←→] Kiezen   [A] Kopen/Upgraden/Wisselen   [X/Y] Verkopen   [OPTIONS] Missie vervolgen';
 
   @override
   String get host => 'HOSTEN';

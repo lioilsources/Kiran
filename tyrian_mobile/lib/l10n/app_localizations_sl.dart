@@ -483,7 +483,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Vrstica   [←→] Izbira   [B] Kupi/Nadgradi/Zamenjaj   [X/Y] Prodaj   [OPTIONS] Nadaljuj misijo';
+      '[↑↓] Vrstica   [←→] Izbira   [A] Kupi/Nadgradi/Zamenjaj   [X/Y] Prodaj   [OPTIONS] Nadaljuj misijo';
 
   @override
   String get host => 'GOSTI';

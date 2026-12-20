@@ -124,7 +124,7 @@
   "launchMission": "เริ่มภารกิจ",
   "startMission": "เริ่มภารกิจ",
   "continueMission": "ทำภารกิจต่อ",
-  "padControlsHint": "[↑↓] แถว   [←→] เลือก   [B] ซื้อ/อัปเกรด/สลับ   [X/Y] ขาย   [OPTIONS] ไปต่อ",
+  "padControlsHint": "[↑↓] แถว   [←→] เลือก   [A] ซื้อ/อัปเกรด/สลับ   [X/Y] ขาย   [OPTIONS] ไปต่อ",
   "host": "เป็นโฮสต์",
   "hostingAs": "โฮสต์ในชื่อ {name}",
   "join": "เข้าร่วม",

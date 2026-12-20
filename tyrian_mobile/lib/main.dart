@@ -1284,7 +1284,8 @@ class _GameOverOverlayState extends State<_GameOverOverlay> {
   final _focusNode = FocusNode();
   final GamepadInput _gamepad = GamepadInput();
   Timer? _pollTimer;
-  bool _prevConfirm = false, _prevBack = false;
+  // True until the first poll: a button still held from the flight is no press.
+  bool _prevConfirm = true, _prevBack = true;
 
   @override
   void initState() {
@@ -1309,8 +1310,8 @@ class _GameOverOverlayState extends State<_GameOverOverlay> {
     if (!mounted) return;
     final gp = _gamepad.primary;
 
-    final confirm = gp.buttonA || gp.buttonX;
-    final back = gp.buttonB;
+    final confirm = gp.menuConfirm || gp.buttonX;
+    final back = gp.menuBack;
 
     if ((confirm && !_prevConfirm) || (back && !_prevBack)) {
       widget.onClose();
@@ -1457,7 +1458,9 @@ class _PauseMenuState extends State<_PauseMenu> {
   final GamepadInput _gamepad = GamepadInput();
   Timer? _pollTimer;
   int _index = 0;
-  bool _prevUp = false, _prevDown = false, _prevConfirm = false, _prevBack = false;
+  bool _prevUp = false, _prevDown = false;
+  // True until the first poll: a button still held from the flight is no press.
+  bool _prevConfirm = true, _prevBack = true;
 
   List<(String, VoidCallback)> get _items => [
         (context.l10n.resume, widget.onResume),
@@ -1526,8 +1529,8 @@ class _PauseMenuState extends State<_PauseMenu> {
     final gp = _gamepad.primary;
     final up = gp.dpadUp || GamepadInput.deadzone(gp.leftStickY) < -0.5;
     final down = gp.dpadDown || GamepadInput.deadzone(gp.leftStickY) > 0.5;
-    final confirm = gp.buttonB;
-    final back = gp.buttonA || gp.back;
+    final confirm = gp.menuConfirm;
+    final back = gp.menuBack;
     if (up && !_prevUp) setState(() => _index = (_index - 1).clamp(0, _items.length - 1));
     if (down && !_prevDown) setState(() => _index = (_index + 1).clamp(0, _items.length - 1));
     if (confirm && !_prevConfirm) _items[_index].$2();

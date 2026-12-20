@@ -926,7 +926,7 @@ abstract class AppLocalizations {
   /// No description provided for @padControlsHint.
   ///
   /// In en, this message translates to:
-  /// **'[↑↓] Row   [←→] Select   [B] Buy/Upgrade/Switch   [X/Y] Sell   [OPTIONS] Continue mission'**
+  /// **'[↑↓] Row   [←→] Select   [A] Buy/Upgrade/Switch   [X/Y] Sell   [OPTIONS] Continue mission'**
   String get padControlsHint;
 
   /// No description provided for @host.

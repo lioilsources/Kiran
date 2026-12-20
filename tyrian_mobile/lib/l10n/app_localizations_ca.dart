@@ -473,7 +473,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Fila   [←→] Tria   [B] Compra/Millora/Canvia   [X/Y] Ven   [OPTIONS] Continua la missió';
+      '[↑↓] Fila   [←→] Tria   [A] Compra/Millora/Canvia   [X/Y] Ven   [OPTIONS] Continua la missió';
 
   @override
   String get host => 'AMFITRIÓ';

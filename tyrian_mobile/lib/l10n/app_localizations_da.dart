@@ -471,7 +471,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Række   [←→] Vælg   [B] Køb/Opgrader/Skift   [X/Y] Sælg   [OPTIONS] Fortsæt mission';
+      '[↑↓] Række   [←→] Vælg   [A] Køb/Opgrader/Skift   [X/Y] Sælg   [OPTIONS] Fortsæt mission';
 
   @override
   String get host => 'VÆRT';

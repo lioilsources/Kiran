@@ -474,7 +474,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] வரிசை   [←→] தேர்வு   [B] வாங்கு/மேம்படுத்து/மாற்று   [X/Y] விற்கவும்   [OPTIONS] பணியைத் தொடர்';
+      '[↑↓] வரிசை   [←→] தேர்வு   [A] வாங்கு/மேம்படுத்து/மாற்று   [X/Y] விற்கவும்   [OPTIONS] பணியைத் தொடர்';
 
   @override
   String get host => 'ஹோஸ்ட்';

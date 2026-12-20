@@ -472,7 +472,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Sor   [←→] Választás   [B] Vesz/Fejleszt/Vált   [X/Y] Elad   [OPTIONS] Küldetés folytatása';
+      '[↑↓] Sor   [←→] Választás   [A] Vesz/Fejleszt/Vált   [X/Y] Elad   [OPTIONS] Küldetés folytatása';
 
   @override
   String get host => 'GAZDA';

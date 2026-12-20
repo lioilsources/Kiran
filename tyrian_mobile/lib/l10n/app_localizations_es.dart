@@ -473,7 +473,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Fila   [←→] Elegir   [B] Comprar/Mejorar/Cambiar   [X/Y] Vender   [OPTIONS] Continuar';
+      '[↑↓] Fila   [←→] Elegir   [A] Comprar/Mejorar/Cambiar   [X/Y] Vender   [OPTIONS] Continuar';
 
   @override
   String get host => 'ANFITRIÓN';

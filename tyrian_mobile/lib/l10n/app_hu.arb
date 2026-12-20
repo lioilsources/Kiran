@@ -124,7 +124,7 @@
   "launchMission": "KÜLDETÉS INDÍTÁSA",
   "startMission": "KÜLDETÉS KEZDÉSE",
   "continueMission": "KÜLDETÉS FOLYTATÁSA",
-  "padControlsHint": "[↑↓] Sor   [←→] Választás   [B] Vesz/Fejleszt/Vált   [X/Y] Elad   [OPTIONS] Küldetés folytatása",
+  "padControlsHint": "[↑↓] Sor   [←→] Választás   [A] Vesz/Fejleszt/Vált   [X/Y] Elad   [OPTIONS] Küldetés folytatása",
   "host": "GAZDA",
   "hostingAs": "GAZDA: {name}",
   "join": "CSATLAKOZÁS",

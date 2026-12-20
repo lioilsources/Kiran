@@ -482,7 +482,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Rząd   [←→] Wybór   [B] Kup/Ulepsz/Zmień   [X/Y] Sprzedaj   [OPTIONS] Kontynuuj misję';
+      '[↑↓] Rząd   [←→] Wybór   [A] Kup/Ulepsz/Zmień   [X/Y] Sprzedaj   [OPTIONS] Kontynuuj misję';
 
   @override
   String get host => 'HOSTUJ';

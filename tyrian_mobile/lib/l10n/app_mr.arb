@@ -124,7 +124,7 @@
   "launchMission": "मोहीम सुरू करा",
   "startMission": "मोहीम प्रारंभ",
   "continueMission": "मोहीम सुरू ठेवा",
-  "padControlsHint": "[↑↓] ओळ   [←→] निवडा   [B] खरेदी/अपग्रेड/बदला   [X/Y] विका   [OPTIONS] मोहीम सुरू ठेवा",
+  "padControlsHint": "[↑↓] ओळ   [←→] निवडा   [A] खरेदी/अपग्रेड/बदला   [X/Y] विका   [OPTIONS] मोहीम सुरू ठेवा",
   "host": "होस्ट करा",
   "hostingAs": "{name} म्हणून होस्टिंग",
   "join": "सामील व्हा",

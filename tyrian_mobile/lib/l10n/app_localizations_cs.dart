@@ -476,7 +476,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Řádek   [←→] Výběr   [B] Koupit/Vylepšit/Přepnout   [X/Y] Prodat   [OPTIONS] Pokračovat';
+      '[↑↓] Řádek   [←→] Výběr   [A] Koupit/Vylepšit/Přepnout   [X/Y] Prodat   [OPTIONS] Pokračovat';
 
   @override
   String get host => 'HOSTOVAT';

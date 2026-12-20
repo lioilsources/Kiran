@@ -470,7 +470,7 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] ଧାଡି   [←→] ବାଛନ୍ତୁ   [B] କିଣନ୍ତୁ/ଅପଗ୍ରେଡ/ବଦଳାନ୍ତୁ   [X/Y] ବିକ୍ରି   [OPTIONS] ମିଶନ ଜାରି ରଖନ୍ତୁ';
+      '[↑↓] ଧାଡି   [←→] ବାଛନ୍ତୁ   [A] କିଣନ୍ତୁ/ଅପଗ୍ରେଡ/ବଦଳାନ୍ତୁ   [X/Y] ବିକ୍ରି   [OPTIONS] ମିଶନ ଜାରି ରଖନ୍ତୁ';
 
   @override
   String get host => 'ହୋଷ୍ଟ କରନ୍ତୁ';

@@ -473,7 +473,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Linha   [←→] Escolher   [B] Comprar/Melhorar/Trocar   [X/Y] Vender   [OPTIONS] Continuar';
+      '[↑↓] Linha   [←→] Escolher   [A] Comprar/Melhorar/Trocar   [X/Y] Vender   [OPTIONS] Continuar';
 
   @override
   String get host => 'HOSPEDAR';
@@ -1806,7 +1806,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Linha   [←→] Escolher   [B] Comprar/Melhorar/Trocar   [X/Y] Vender   [OPTIONS] Continuar missão';
+      '[↑↓] Linha   [←→] Escolher   [A] Comprar/Melhorar/Trocar   [X/Y] Vender   [OPTIONS] Continuar missão';
 
   @override
   String get host => 'ALOJAR';

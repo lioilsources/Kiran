@@ -124,7 +124,7 @@
   "launchMission": "MISSIE LANCEREN",
   "startMission": "MISSIE STARTEN",
   "continueMission": "MISSIE VERVOLGEN",
-  "padControlsHint": "[↑↓] Rij   [←→] Kiezen   [B] Kopen/Upgraden/Wisselen   [X/Y] Verkopen   [OPTIONS] Missie vervolgen",
+  "padControlsHint": "[↑↓] Rij   [←→] Kiezen   [A] Kopen/Upgraden/Wisselen   [X/Y] Verkopen   [OPTIONS] Missie vervolgen",
   "host": "HOSTEN",
   "hostingAs": "HOST als {name}",
   "join": "DEELNEMEN",

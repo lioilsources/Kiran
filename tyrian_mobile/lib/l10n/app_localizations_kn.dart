@@ -471,7 +471,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] ಸಾಲು   [←→] ಆಯ್ಕೆ   [B] ಖರೀದಿ/ಅಪ್‌ಗ್ರೇಡ್/ಬದಲಿ   [X/Y] ಮಾರಾಟ   [OPTIONS] ಕಾರ್ಯಾಚರಣೆ ಮುಂದುವರಿಸಿ';
+      '[↑↓] ಸಾಲು   [←→] ಆಯ್ಕೆ   [A] ಖರೀದಿ/ಅಪ್‌ಗ್ರೇಡ್/ಬದಲಿ   [X/Y] ಮಾರಾಟ   [OPTIONS] ಕಾರ್ಯಾಚರಣೆ ಮುಂದುವರಿಸಿ';
 
   @override
   String get host => 'ಹೋಸ್ಟ್';

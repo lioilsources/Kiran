@@ -330,8 +330,8 @@ class _SkinSelectorState extends State<SkinSelector> {
     final right = gp.dpadRight || GamepadInput.deadzone(gp.leftStickX) > 0.5;
     final up = gp.dpadUp || GamepadInput.deadzone(gp.leftStickY) < -0.5;
     final down = gp.dpadDown || GamepadInput.deadzone(gp.leftStickY) > 0.5;
-    final confirm = gp.buttonB || gp.start; // B or Option/Start
-    final discard = gp.buttonA || gp.back;
+    final confirm = gp.menuConfirm || gp.start;
+    final discard = gp.menuBack;
 
     if (left && !_prevLeft) _moveFocus(-1, 0);
     if (right && !_prevRight) _moveFocus(1, 0);

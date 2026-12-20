@@ -480,7 +480,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Ряд   [←→] Выбор   [B] Купить/Улучшить/Сменить   [X/Y] Продать   [OPTIONS] Продолжить';
+      '[↑↓] Ряд   [←→] Выбор   [A] Купить/Улучшить/Сменить   [X/Y] Продать   [OPTIONS] Продолжить';
 
   @override
   String get host => 'СОЗДАТЬ';

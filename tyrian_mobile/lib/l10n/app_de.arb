@@ -124,7 +124,7 @@
   "launchMission": "MISSION STARTEN",
   "startMission": "MISSION BEGINNEN",
   "continueMission": "MISSION FORTSETZEN",
-  "padControlsHint": "[↑↓] Zeile   [←→] Auswahl   [B] Kaufen/Verbessern/Wechseln   [X/Y] Verkaufen   [OPTIONS] Weiter",
+  "padControlsHint": "[↑↓] Zeile   [←→] Auswahl   [A] Kaufen/Verbessern/Wechseln   [X/Y] Verkaufen   [OPTIONS] Weiter",
   "host": "HOSTEN",
   "hostingAs": "HOST als {name}",
   "join": "BEITRETEN",

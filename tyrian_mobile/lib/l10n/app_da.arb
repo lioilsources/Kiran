@@ -124,7 +124,7 @@
   "launchMission": "SEND MISSION AFSTED",
   "startMission": "START MISSION",
   "continueMission": "FORTSÆT MISSION",
-  "padControlsHint": "[↑↓] Række   [←→] Vælg   [B] Køb/Opgrader/Skift   [X/Y] Sælg   [OPTIONS] Fortsæt mission",
+  "padControlsHint": "[↑↓] Række   [←→] Vælg   [A] Køb/Opgrader/Skift   [X/Y] Sælg   [OPTIONS] Fortsæt mission",
   "host": "VÆRT",
   "hostingAs": "VÆRT som {name}",
   "join": "DELTAG",

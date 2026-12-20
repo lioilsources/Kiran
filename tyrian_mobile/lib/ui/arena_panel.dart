@@ -191,8 +191,8 @@ class _ArenaPanelState extends State<ArenaPanel> {
     final r = gp.dpadRight || GamepadInput.deadzone(gp.leftStickX) > 0.5;
     final u = gp.dpadUp || GamepadInput.deadzone(gp.leftStickY) < -0.5;
     final d = gp.dpadDown || GamepadInput.deadzone(gp.leftStickY) > 0.5;
-    final c = gp.buttonB || gp.start;
-    final b = gp.buttonA || gp.back;
+    final c = gp.menuConfirm || gp.start;
+    final b = gp.menuBack;
     if (l && !_pl) _turn(-1);
     if (r && !_pr) _turn(1);
     if (u && !_pu) _move(-1);

@@ -482,7 +482,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Riadok   [←→] Výber   [B] Kúpiť/Vylepšiť/Prepnúť   [X/Y] Predať   [OPTIONS] Pokračovať v misii';
+      '[↑↓] Riadok   [←→] Výber   [A] Kúpiť/Vylepšiť/Prepnúť   [X/Y] Predať   [OPTIONS] Pokračovať v misii';
 
   @override
   String get host => 'HOSTIŤ';

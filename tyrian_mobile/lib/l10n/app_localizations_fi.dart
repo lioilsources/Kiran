@@ -471,7 +471,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Rivi   [←→] Valinta   [B] Osta/Päivitä/Vaihda   [X/Y] Myy   [OPTIONS] Jatka tehtävää';
+      '[↑↓] Rivi   [←→] Valinta   [A] Osta/Päivitä/Vaihda   [X/Y] Myy   [OPTIONS] Jatka tehtävää';
 
   @override
   String get host => 'ISÄNNÖI';

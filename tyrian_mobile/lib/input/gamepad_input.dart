@@ -111,6 +111,11 @@ class GamepadState {
   /// Pause = Start/Options button
   bool get pause => start;
 
+  /// Menus: the bottom face button confirms, the right one goes back, as
+  /// everywhere on Steam. Every menu reads these two, never the raw buttons.
+  bool get menuConfirm => buttonA;
+  bool get menuBack => buttonB || back;
+
   /// Any button down or a stick clearly off centre (last-input statistics).
   bool get touched =>
       buttonA || buttonB || buttonX || buttonY || leftShoulder ||

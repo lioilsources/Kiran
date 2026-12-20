@@ -465,7 +465,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Satır   [←→] Seç   [B] Al/Yükselt/Değiştir   [X/Y] Sat   [OPTIONS] Devam';
+      '[↑↓] Satır   [←→] Seç   [A] Al/Yükselt/Değiştir   [X/Y] Sat   [OPTIONS] Devam';
 
   @override
   String get host => 'SUNUCU OL';

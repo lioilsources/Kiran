@@ -465,7 +465,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Baris   [←→] Pilih   [B] Beli/Tingkatkan/Ganti   [X/Y] Jual   [OPTIONS] Lanjut';
+      '[↑↓] Baris   [←→] Pilih   [A] Beli/Tingkatkan/Ganti   [X/Y] Jual   [OPTIONS] Lanjut';
 
   @override
   String get host => 'JADI HOST';

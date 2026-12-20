@@ -471,7 +471,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Rad   [←→] Välj   [B] Köp/Uppgradera/Byt   [X/Y] Sälj   [OPTIONS] Fortsätt uppdrag';
+      '[↑↓] Rad   [←→] Välj   [A] Köp/Uppgradera/Byt   [X/Y] Sälj   [OPTIONS] Fortsätt uppdrag';
 
   @override
   String get host => 'VÄRD';

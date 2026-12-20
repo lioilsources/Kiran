@@ -124,7 +124,7 @@
   "launchMission": "GÖREVE BAŞLA",
   "startMission": "GÖREVİ BAŞLAT",
   "continueMission": "GÖREVE DEVAM",
-  "padControlsHint": "[↑↓] Satır   [←→] Seç   [B] Al/Yükselt/Değiştir   [X/Y] Sat   [OPTIONS] Devam",
+  "padControlsHint": "[↑↓] Satır   [←→] Seç   [A] Al/Yükselt/Değiştir   [X/Y] Sat   [OPTIONS] Devam",
   "host": "SUNUCU OL",
   "hostingAs": "SUNUCU: {name}",
   "join": "KATIL",
