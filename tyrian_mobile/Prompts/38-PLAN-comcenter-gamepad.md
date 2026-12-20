@@ -158,7 +158,7 @@ Pravidla:
 - **Najetí levým kurzorem nic nemění.** Čip se jen ukáže v popisu a ve statech (§3.6). Pravý kurzor se sám postaví na nejčastější akci: cizí zbraň KOUPIT, vlastněná nenasazená NASADIT, nasazená UPG.
 - Držená páčka opakuje krok (první po 350 ms, další po 120 ms). Dnes je jen jeden krok na vychýlení.
 - LB/RB dnes posouvají řádek, nově přepínají oblast. `[X/Y] Sell` v nápovědě zaniká: Y patří kovárně.
-- Prodej ovladačem je **podržení X 0,4 s** s plnícím se rámečkem. Krátký stisk nic neprodá. Myš a dotyk prodávají klepnutím jako dnes. (Otázka 3.)
+- Prodej ovladačem je **podržení X 0,4 s** s plnícím se rámečkem. Krátký stisk nic neprodá. Myš a dotyk prodávají klepnutím jako dnes.
 - Klávesnice: šipky a WASD jsou levý kurzor, `Tab` přepíná oblast, `Q`/`E` nebo `[`/`]` krokují pravý kurzor, Enter potvrzuje, Delete sundává a prodává. Myš: všechno jde naklikat, klepnutí na socket nebo čip ho vybere, tlačítka akcí jsou v popisu.
 
 ### 3.4 Loď a sockety
@@ -270,7 +270,7 @@ Pravidlo pro desktop a pro mobil s ovladačem (na šířku): **výběr skinu nik
 - Titulek říká, co se stane: `ZMĚNIT SKIN` a pod ním `[A] použít a pokračovat  [B] zpět`.
 - Chování se nemění.
 
-Skin zůstává jeden pro celou hru (`selected_skin`). Kampaň si vlastní skin nepamatuje (otázka 5).
+Skin zůstává jeden pro celou hru (`selected_skin`). Kampaň si vlastní skin nepamatuje.
 
 ## 5. Fáze
 
@@ -320,15 +320,15 @@ Po buildu fáze 6 na TestFlight a do Firebase:
 4. Klepnutí prstem na čip, socket a mod funguje.
 5. Odpojím ovladač uprostřed ComCenteru: hra se otočí na výšku a nic se neztratí.
 
-## 7. Otázky na vlastníka
+## 7. Rozhodnutí vlastníka (2026-12-20)
 
-1. **Myš a klávesnice na desktopu dostanou stejné nové rozložení?** Doporučení: ano, desktop má jedno rozložení a všechno v něm jde naklikat. Druhá možnost je nové rozložení jen s ovladačem v ruce, pak se udržují dvě.
-2. ~~Telefon s připojeným ovladačem.~~ **Rozhodnuto 2026-12-20:** je součástí plánu (§3.8, fáze 6). Vlastník: „telefon v3 s gamepad supportem taky pokryj plánem“.
-3. **Prodej ovladačem podržením X.** Doporučení: ano, páčkou se snadno přejede. Druhá možnost je okamžitý prodej jako dnes.
-4. **Hlavní menu: skin jen vybere, režimy jsou tlačítka (§4.1).** Doporučení: ano. Druhá možnost je nechat menu být a přidat jen skin na mapu kampaně (§4.2).
-5. **Vlastní skin pro kampaň.** Doporučení: ne, jeden skin pro celou hru. Druhá možnost: kampaň si pamatuje skin zvlášť od nekonečné smyčky.
+Všech pět otázek je zodpovězených. Neptat se znovu.
 
-Čísla otázek se nemění, aby seděla s odpověďmi z chatu. Fáze 0 na odpovědích nestojí. Fáze 1 potřebuje odpověď 1, fáze 2 odpověď 3, fáze 5 odpovědi 4 a 5.
+1. **Myš a klávesnice na desktopu dostanou stejné nové rozložení.** Desktop má jedno rozložení a všechno v něm jde naklikat. Vlastník: „1 a“.
+2. **Telefon a tablet s ovladačem jsou součástí plánu** (§3.8, fáze 6). Vlastník: „telefon v3 s gamepad supportem taky pokryj plánem“.
+3. **Prodej ovladačem je podržení X** (0,4 s). Krátký stisk neprodá. Myš a dotyk prodávají klepnutím jako dnes. Vlastník: „3 a“.
+4. **Hlavní menu: skin jen vybere, režimy jsou tlačítka** (§4.1). Platí pro desktop a mobil s ovladačem, telefon bez ovladače zůstává. Vlastník: „4 a“.
+5. **Jeden skin pro celou hru.** Kampaň si vlastní skin nepamatuje. Vlastník: „5 a“.
 
 ## 8. Pravidla práce
 
@@ -353,8 +353,7 @@ Platí pravidla z plánu 31 §5 a §6, z plánu 32 §6 a z plánu 36 §7. Navíc
 - Když by vytažení `HangarController` změnilo chování na telefonu bez ovladače.
 - Když se kompaktní rozložení na 667×375 nevejde ani po úpravě (nejmenší podporovaný telefon).
 - Když náhled rozdílu pro mody (§3.6) dává jiná čísla než skutečné nasazení.
-- Před fázemi, které čekají na odpověď z §7.
 
 ## 10. Zadání do chatu
 
-> Implementuj podle `tyrian_mobile/Prompts/38-PLAN-comcenter-gamepad.md`. Začni fází 0: statická maketa plného i kompaktního rozložení a obrázky z testu pro velikosti z tabulky fází, ve dvou skinech. Pošli mi je a počkej na souhlas. Pak fáze po jedné na vlastních větvích, po zeleném CI PR a build na Steam beta. PR nemerguj a před fázemi, které čekají na odpověď z §7, se zeptej.
+> Implementuj podle `tyrian_mobile/Prompts/38-PLAN-comcenter-gamepad.md`. Začni fází 0: statická maketa plného i kompaktního rozložení a obrázky z testu pro velikosti z tabulky fází, ve dvou skinech. Pošli mi je a počkej na souhlas. Pak fáze po jedné na vlastních větvích, po zeleném CI PR a build na Steam beta. PR nemerguj.
