@@ -363,5 +363,9 @@
   "hintConfirm": "Valider",
   "hintHold": "maintenir",
   "hintArea": "Section",
-  "hintScroll": "Défiler"
+  "hintScroll": "Défiler",
+  "missingCredits": "Il manque {amount} crédits",
+  "newBadge": "NOUV",
+  "skinOwned": "Possédé",
+  "skinActive": "Actif"
 }

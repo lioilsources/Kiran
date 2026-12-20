@@ -1044,5 +1044,26 @@
   "hintScroll": "Scroll",
   "@hintScroll": {
     "description": "ComCenter footer: what a pad button or key does (Prompts/38). One short word"
+  },
+  "missingCredits": "Missing {amount} credits",
+  "@missingCredits": {
+    "description": "ComCenter: the price is out of reach; amount is a formatted number",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newBadge": "NEW",
+  "@newBadge": {
+    "description": "ComCenter: tag on a mod won since the last visit. As short as possible"
+  },
+  "skinOwned": "Owned",
+  "@skinOwned": {
+    "description": "ComCenter: the skin under the cursor is owned"
+  },
+  "skinActive": "Active",
+  "@skinActive": {
+    "description": "ComCenter and main menu: the skin in use"
   }
 }

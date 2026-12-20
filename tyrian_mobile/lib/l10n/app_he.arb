@@ -363,5 +363,9 @@
   "hintConfirm": "אישור",
   "hintHold": "החזקה",
   "hintArea": "אזור",
-  "hintScroll": "גלילה"
+  "hintScroll": "גלילה",
+  "missingCredits": "חסרים {amount} קרדיטים",
+  "newBadge": "חדש",
+  "skinOwned": "בבעלותך",
+  "skinActive": "פעיל"
 }

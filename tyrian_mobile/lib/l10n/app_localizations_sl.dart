@@ -1349,4 +1349,18 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get hintScroll => 'Pomik';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Manjka $amount kreditov';
+  }
+
+  @override
+  String get newBadge => 'NOVO';
+
+  @override
+  String get skinOwned => 'V lasti';
+
+  @override
+  String get skinActive => 'Aktivno';
 }

@@ -1340,4 +1340,18 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get hintScroll => 'Rul';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Mangler $amount kreditter';
+  }
+
+  @override
+  String get newBadge => 'NY';
+
+  @override
+  String get skinOwned => 'Ejet';
+
+  @override
+  String get skinActive => 'Aktiv';
 }

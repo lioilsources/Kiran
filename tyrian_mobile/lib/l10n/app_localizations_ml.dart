@@ -1346,4 +1346,18 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get hintScroll => 'സ്ക്രോൾ';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount ക്രെഡിറ്റ് കുറവാണ്';
+  }
+
+  @override
+  String get newBadge => 'പുതിയത്';
+
+  @override
+  String get skinOwned => 'സ്വന്തം';
+
+  @override
+  String get skinActive => 'സജീവം';
 }

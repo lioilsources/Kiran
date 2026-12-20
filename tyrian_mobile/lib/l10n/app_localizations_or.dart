@@ -1320,4 +1320,18 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get hintScroll => 'ସ୍କ୍ରୋଲ';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount କ୍ରେଡିଟ୍ କମ୍ ଅଛି';
+  }
+
+  @override
+  String get newBadge => 'ନୂଆ';
+
+  @override
+  String get skinOwned => 'ଆପଣଙ୍କର';
+
+  @override
+  String get skinActive => 'ସକ୍ରିୟ';
 }

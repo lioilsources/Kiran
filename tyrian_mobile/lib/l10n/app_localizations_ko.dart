@@ -1302,4 +1302,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hintScroll => '스크롤';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount 크레딧 부족';
+  }
+
+  @override
+  String get newBadge => '신규';
+
+  @override
+  String get skinOwned => '보유 중';
+
+  @override
+  String get skinActive => '사용 중';
 }

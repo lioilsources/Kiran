@@ -363,5 +363,9 @@
   "hintConfirm": "ದೃಢೀಕರಿಸಿ",
   "hintHold": "ಒತ್ತಿ ಹಿಡಿಯಿರಿ",
   "hintArea": "ವಿಭಾಗ",
-  "hintScroll": "ಸ್ಕ್ರಾಲ್"
+  "hintScroll": "ಸ್ಕ್ರಾಲ್",
+  "missingCredits": "{amount} ಕ್ರೆಡಿಟ್ ಕಡಿಮೆ ಇದೆ",
+  "newBadge": "ಹೊಸ",
+  "skinOwned": "ನಿಮ್ಮದು",
+  "skinActive": "ಸಕ್ರಿಯ"
 }

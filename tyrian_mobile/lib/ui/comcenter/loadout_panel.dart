@@ -9,6 +9,7 @@ import '../../systems/dps_preview.dart';
 import '../format.dart';
 import '../skin_painter.dart';
 import 'cc_style.dart';
+import 'shake.dart';
 import 'weapon_look.dart';
 
 /// What can be done with the weapon a row points at.
@@ -36,6 +37,9 @@ abstract interface class LoadoutHost {
 
   /// 0 to 1 while the button that sells [slot]'s weapon is held.
   double sellProgress(WeaponSlot slot);
+
+  /// How often [action] was refused for want of credits; growing shakes it.
+  int refusals(WeaponSlot slot, CcAction action);
 
   /// The cursor is in [slot]'s row and a pad holds it: name the buttons.
   bool padRow(WeaponSlot slot);
@@ -157,23 +161,29 @@ class LoadoutPanel extends StatelessWidget {
     };
     final focused = host.actionFocused(slot, a);
     final pad = host.padRow(slot);
-    return s.cursor(
-      s.action(
-        label,
-        sub: price == null ? null : fmtNum(price),
-        color: color,
-        onTap: can ? () => host.runAction(slot, a) : null,
-        padKey: !pad
-            ? null
-            : a == CcAction.sell
-            ? 'X'
-            : focused && can
-            ? 'A'
-            : null,
-        progress: a == CcAction.sell ? host.sellProgress(slot) : 0,
+    return Shake(
+      count: host.refusals(slot, a),
+      child: s.cursor(
+        s.action(
+          label,
+          sub: price == null ? null : fmtNum(price),
+          color: color,
+          onTap: atMax && a == CcAction.upgrade
+              ? null
+              : () => host.runAction(slot, a),
+          enabled: can,
+          padKey: !pad
+              ? null
+              : a == CcAction.sell
+              ? 'X'
+              : focused && can
+              ? 'A'
+              : null,
+          progress: a == CcAction.sell ? host.sellProgress(slot) : 0,
+        ),
+        right: focused,
+        letter: pad,
       ),
-      right: focused,
-      letter: pad,
     );
   }
 

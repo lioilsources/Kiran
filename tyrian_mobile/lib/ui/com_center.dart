@@ -18,6 +18,10 @@ import '../input/pad_scheme.dart';
 import '../input/stick_repeater.dart';
 import '../services/asset_library.dart';
 import '../services/comcenter_gate.dart';
+import '../services/sound_service.dart';
+import '../systems/campaign.dart';
+import '../systems/sector.dart';
+import '../systems/ship_preview.dart';
 import '../systems/dps_preview.dart';
 import '../systems/mods/hull_spec.dart';
 import '../systems/mods/mod_rack.dart';
@@ -223,7 +227,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     ComCenterGate.markSeen(); // plan 32 Q1: from now on PLAY shows the shop
     _pilotController = TextEditingController(text: vessel.pilotName);
     _theme = UiTheme.forSkin(AssetLibrary.instance.skinId);
-    _pointAtFitted();
+    _openCursor();
     _sellHold =
         AnimationController(
             vsync: this,
@@ -258,6 +262,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   @override
   void dispose() {
     TelemetryProbe.comCenterClosed();
+    ModsState.instance.markSeen();
     _hangar.dispose();
     _bgAnim.dispose();
     _pollTimer?.cancel();
@@ -391,6 +396,16 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   @override
   void runAction(WeaponSlot slot, CcAction action) {
     final t = target(slot);
+    final price = switch (action) {
+      CcAction.buy => t!.price,
+      CcAction.upgrade => vessel.getDevice(slot)!.price,
+      CcAction.fit || CcAction.sell => 0,
+    };
+    if (price > vessel.credit) {
+      _refusals[(slot, action)] = refusals(slot, action) + 1;
+    } else {
+      _soundYes();
+    }
     switch (action) {
       case CcAction.fit:
         tapChip(slot, catalogue(slot).indexOf(t!));
@@ -418,6 +433,23 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     if (before == CcZone.skins) _skinShopKey.currentState?.setPadFocus(null);
   }
 
+  /// The shop opens on the first gun the credits can upgrade, or on the
+  /// launch button when there is none (Prompts/38 §3.7).
+  void _openCursor() {
+    for (final slot in _rows) {
+      final d = vessel.getDevice(slot);
+      if (slot == WeaponSlot.generator || d == null) continue;
+      if (d.level >= Device.maxLevel || d.price > vessel.credit) continue;
+      final i = catalogue(slot).indexWhere((t) => t.name == d.name);
+      if (i < 0) continue;
+      _zones.pointAt(_rows.indexOf(slot), i);
+      _describeZone();
+      return;
+    }
+    _pointAtFitted();
+    _zones.toBar(_bottomActions.length - 1);
+  }
+
   /// The cursor starts on the gun that flies, so its buttons upgrade it.
   void _pointAtFitted() {
     final fitted = vessel.getDevice(_rows.first)?.name;
@@ -427,12 +459,78 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   }
 
   void _describeZone() {
-    if (_zones.zone == CcZone.loadout) {
-      _detail = GunDetail(_zoneSlot, _zoneType);
-    } else if (_zones.zone == CcZone.hangar) {
-      _detail = const HangarDetail();
+    _detail = switch (_zones.zone) {
+      CcZone.loadout => GunDetail(_zoneSlot, _zoneType),
+      CcZone.hangar => const HangarDetail(),
+      // Built with the screen: they read the translations and the grid.
+      CcZone.skins || CcZone.bar => _detail,
+    };
+  }
+
+  CcDetail get _shownDetail {
+    if (!_padUi) return _detail;
+    if (_zones.zone == CcZone.skins) {
+      final shop = _skinShopKey.currentState;
+      if (shop != null) return SkinDetail(shop.focusedSkin);
+    }
+    if (_zones.zone == CcZone.bar) {
+      final campaign = game.mode == GameMode.campaign;
+      final node = campaign ? kCampaignNodes[game.currentSectorIndex] : null;
+      return LaunchDetail(_startLabel, [
+        if (campaign) _l.campaign,
+        if (node?.bossOrdinal case final boss?)
+          _l.nodeLevelBoss(node!.level, 'I' * boss)
+        else
+          _l.nodeLevel(
+            node?.level ?? Sector.levelForIndex(game.currentSectorIndex),
+          ),
+        '${_l.difficulty}: ${game.challenge.localizedLabel(_l)}',
+      ]);
+    }
+    return _detail;
+  }
+
+  /// What the right cursor's action, mod or hull would do to the ship.
+  ShipDelta? get _zoneDelta {
+    if (!_padUi) return null;
+    final p = ShipPreview(vessel);
+    switch (_zones.zone) {
+      case CcZone.loadout:
+        final slot = _zoneSlot;
+        final atMax =
+            (vessel.getDevice(slot)?.level ?? 0) >= Device.maxLevel;
+        return switch (_zoneAction) {
+          CcAction.fit || CcAction.buy => p.fit(slot, _zoneType!),
+          CcAction.upgrade => atMax ? null : p.upgrade(slot),
+          CcAction.sell => p.sell(slot),
+          null => null,
+        };
+      case CcZone.hangar:
+        switch (_hangar.current) {
+          case ModItem(:final mod):
+            final r = _rackFor(mod);
+            if (_hangar.refusal(mod, r) != null) return null;
+            return p.mod(mod, r, replaces: _hangar.inSpot);
+          case HullItem(:final hull):
+            return hull.id == vessel.hull.id ? null : p.hull(hull);
+          case ForgeItem():
+            return null;
+        }
+      case CcZone.skins || CcZone.bar:
+        return null;
     }
   }
+
+  // ── Answers to an action ──
+
+  final Map<(WeaponSlot, CcAction), int> _refusals = {};
+
+  @override
+  int refusals(WeaponSlot slot, CcAction action) =>
+      _refusals[(slot, action)] ?? 0;
+
+  /// The skins have no menu sounds; the pickup's is the nearest to a yes.
+  void _soundYes() => SoundService.instance.play(SfxEvent.pickup);
 
   void _moveLeft(int dx, int dy) {
     _cancelSell();
@@ -465,7 +563,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       _changeZone(() => _zones.leaveSkins(down: false));
     } else if (dx > 0 && col == _skinColumns - 1) {
       return;
-    } else if (!shop.movePadFocus(dx + dy * _skinColumns) && dy > 0) {
+    } else if (shop.movePadFocus(dx + dy * _skinColumns)) {
+      setState(() {});
+    } else if (dy > 0) {
       _changeZone(() => _zones.leaveSkins(down: true));
     }
   }
@@ -484,9 +584,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     final shop = _skinShopKey.currentState;
     if (_zones.zone == CcZone.skins) shop?.setPadFocus(shop.padFocusIndex);
     if (before == CcZone.skins) shop?.setPadFocus(null);
+    setState(() {}); // the description reads the grid's cursor
   }
 
-  /// On the bar the description still speaks of the last weapon.
+  /// Nothing in the hangar is selected any more.
   void _leaveHangar() {
     _hangar.leave();
     if (_detail is HangarDetail) _detail = GunDetail(_zoneSlot, _zoneType);
@@ -964,7 +1065,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       s: s,
       zone: _padUi ? _zones.zone : null,
       header: _wideHeader(s),
-      stats: StatsPanel(v: vessel, s: s),
+      stats: StatsPanel(v: vessel, s: s, delta: _zoneDelta),
       loadout: (actionWidth, icons) => LoadoutPanel(
         host: this,
         s: s,
@@ -981,7 +1082,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         onSpot: (spot) => _useHangar(() => _hangar.select(spot)),
       ),
       detail: DetailPanel(
-        detail: _detail,
+        detail: _shownDetail,
         host: this,
         c: _hangar,
         s: s,
@@ -1018,10 +1119,11 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   void _fitMod(ModInstance i, RackKind r) {
     final why = _hangar.fit(i, r);
-    if (why != null) _toast(refusalText(why, _l));
+    why == null ? _soundYes() : _toast(refusalText(why, _l));
   }
 
   void _flyHull(HullSpec h) {
+    if (_hangar.isUnlocked(h) && h.id != vessel.hull.id) _soundYes();
     final spilled = _hangar.fly(h);
     if (spilled > 0) _toast(_l.modsSpilled(spilled));
   }
@@ -1035,17 +1137,19 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     change();
   }
 
+  /// The selected socket's rack, else the first that takes [mod].
+  RackKind _rackFor(ModInstance mod) =>
+      _hangar.spot?.rack ??
+      RackKind.values.firstWhere(
+        (r) => _hangar.refusal(mod, r) == null,
+        orElse: () => RackKind.values.firstWhere(mod.spec!.fitsRack),
+      );
+
   /// A in the hangar: fit the mod, fly the hull, or forge.
   void _confirmHangar() {
     switch (_hangar.current) {
       case ModItem(:final mod):
-        final r =
-            _hangar.spot?.rack ??
-            RackKind.values.firstWhere(
-              (r) => _hangar.refusal(mod, r) == null,
-              orElse: () => RackKind.values.firstWhere(mod.spec!.fitsRack),
-            );
-        _fitMod(mod, r);
+        _fitMod(mod, _rackFor(mod));
       case HullItem(:final hull):
         _flyHull(hull);
       case ForgeItem():
@@ -1065,6 +1169,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   void _forge() {
     final made = _hangar.forge();
     if (made == null) return;
+    _soundYes();
     _toast('+ ${made.spec?.name ?? ''}');
   }
 

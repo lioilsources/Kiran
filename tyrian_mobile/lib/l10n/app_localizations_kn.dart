@@ -1339,4 +1339,18 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get hintScroll => 'ಸ್ಕ್ರಾಲ್';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount ಕ್ರೆಡಿಟ್ ಕಡಿಮೆ ಇದೆ';
+  }
+
+  @override
+  String get newBadge => 'ಹೊಸ';
+
+  @override
+  String get skinOwned => 'ನಿಮ್ಮದು';
+
+  @override
+  String get skinActive => 'ಸಕ್ರಿಯ';
 }

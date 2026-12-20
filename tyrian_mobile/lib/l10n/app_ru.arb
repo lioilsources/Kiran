@@ -363,5 +363,9 @@
   "hintConfirm": "Подтвердить",
   "hintHold": "удерживать",
   "hintArea": "Раздел",
-  "hintScroll": "Прокрутка"
+  "hintScroll": "Прокрутка",
+  "missingCredits": "Не хватает {amount} кредитов",
+  "newBadge": "НОВОЕ",
+  "skinOwned": "Куплено",
+  "skinActive": "Активен"
 }

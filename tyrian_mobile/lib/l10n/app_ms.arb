@@ -363,5 +363,9 @@
   "hintConfirm": "Sahkan",
   "hintHold": "tahan",
   "hintArea": "Bahagian",
-  "hintScroll": "Tatal"
+  "hintScroll": "Tatal",
+  "missingCredits": "Kurang {amount} kredit",
+  "newBadge": "BARU",
+  "skinOwned": "Dimiliki",
+  "skinActive": "Aktif"
 }

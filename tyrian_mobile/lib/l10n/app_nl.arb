@@ -363,5 +363,9 @@
   "hintConfirm": "Bevestigen",
   "hintHold": "vasthouden",
   "hintArea": "Sectie",
-  "hintScroll": "Scrollen"
+  "hintScroll": "Scrollen",
+  "missingCredits": "{amount} credits tekort",
+  "newBadge": "NIEUW",
+  "skinOwned": "In bezit",
+  "skinActive": "Actief"
 }

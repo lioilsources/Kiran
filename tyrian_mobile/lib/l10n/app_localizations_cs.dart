@@ -1335,4 +1335,18 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get hintScroll => 'Posun';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Chybí $amount kreditů';
+  }
+
+  @override
+  String get newBadge => 'NOVÉ';
+
+  @override
+  String get skinOwned => 'Vlastníš';
+
+  @override
+  String get skinActive => 'Aktivní';
 }

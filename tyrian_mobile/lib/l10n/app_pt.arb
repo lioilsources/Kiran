@@ -363,5 +363,9 @@
   "hintConfirm": "Confirmar",
   "hintHold": "segurar",
   "hintArea": "Seção",
-  "hintScroll": "Rolar"
+  "hintScroll": "Rolar",
+  "missingCredits": "Faltam {amount} créditos",
+  "newBadge": "NOVO",
+  "skinOwned": "Adquirido",
+  "skinActive": "Ativo"
 }

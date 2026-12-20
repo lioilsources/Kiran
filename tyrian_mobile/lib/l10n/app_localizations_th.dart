@@ -1311,4 +1311,18 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get hintScroll => 'เลื่อน';
+
+  @override
+  String missingCredits(String amount) {
+    return 'ขาดอีก $amount เครดิต';
+  }
+
+  @override
+  String get newBadge => 'ใหม่';
+
+  @override
+  String get skinOwned => 'เป็นเจ้าของแล้ว';
+
+  @override
+  String get skinActive => 'ใช้งานอยู่';
 }

@@ -363,5 +363,9 @@
   "hintConfirm": "Potrdi",
   "hintHold": "drži",
   "hintArea": "Razdelek",
-  "hintScroll": "Pomik"
+  "hintScroll": "Pomik",
+  "missingCredits": "Manjka {amount} kreditov",
+  "newBadge": "NOVO",
+  "skinOwned": "V lasti",
+  "skinActive": "Aktivno"
 }

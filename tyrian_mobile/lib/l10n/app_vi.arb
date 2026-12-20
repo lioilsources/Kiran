@@ -363,5 +363,9 @@
   "hintConfirm": "Xác nhận",
   "hintHold": "giữ",
   "hintArea": "Khu vực",
-  "hintScroll": "Cuộn"
+  "hintScroll": "Cuộn",
+  "missingCredits": "Thiếu {amount} tín dụng",
+  "newBadge": "MỚI",
+  "skinOwned": "Đã sở hữu",
+  "skinActive": "Đang dùng"
 }

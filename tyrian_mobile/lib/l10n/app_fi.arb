@@ -363,5 +363,9 @@
   "hintConfirm": "Vahvista",
   "hintHold": "pidä pohjassa",
   "hintArea": "Osio",
-  "hintScroll": "Vieritä"
+  "hintScroll": "Vieritä",
+  "missingCredits": "Puuttuu {amount} krediittiä",
+  "newBadge": "UUSI",
+  "skinOwned": "Omistuksessa",
+  "skinActive": "Käytössä"
 }

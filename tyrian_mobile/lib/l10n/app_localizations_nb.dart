@@ -1339,4 +1339,18 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get hintScroll => 'Rull';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Mangler $amount kreditter';
+  }
+
+  @override
+  String get newBadge => 'NY';
+
+  @override
+  String get skinOwned => 'Eid';
+
+  @override
+  String get skinActive => 'Aktiv';
 }

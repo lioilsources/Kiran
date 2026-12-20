@@ -363,5 +363,9 @@
   "hintConfirm": "ਪੁਸ਼ਟੀ",
   "hintHold": "ਦਬਾ ਕੇ ਰੱਖੋ",
   "hintArea": "ਭਾਗ",
-  "hintScroll": "ਸਕ੍ਰੋਲ"
+  "hintScroll": "ਸਕ੍ਰੋਲ",
+  "missingCredits": "{amount} ਕ੍ਰੈਡਿਟ ਘੱਟ ਹਨ",
+  "newBadge": "ਨਵਾਂ",
+  "skinOwned": "ਤੁਹਾਡਾ ਹੈ",
+  "skinActive": "ਸਰਗਰਮ"
 }

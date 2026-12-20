@@ -363,5 +363,9 @@
   "hintConfirm": "Bestätigen",
   "hintHold": "halten",
   "hintArea": "Bereich",
-  "hintScroll": "Scrollen"
+  "hintScroll": "Scrollen",
+  "missingCredits": "Es fehlen {amount} Credits",
+  "newBadge": "NEU",
+  "skinOwned": "Im Besitz",
+  "skinActive": "Aktiv"
 }

@@ -1347,4 +1347,18 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get hintScroll => 'Rulla';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Saknar $amount krediter';
+  }
+
+  @override
+  String get newBadge => 'NY';
+
+  @override
+  String get skinOwned => 'Ägd';
+
+  @override
+  String get skinActive => 'Aktiv';
 }

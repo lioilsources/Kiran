@@ -1353,6 +1353,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hintScroll => 'Rolar';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Faltam $amount créditos';
+  }
+
+  @override
+  String get newBadge => 'NOVO';
+
+  @override
+  String get skinOwned => 'Adquirido';
+
+  @override
+  String get skinActive => 'Ativo';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -2687,4 +2701,18 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get hintScroll => 'Deslocar';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Faltam $amount créditos';
+  }
+
+  @override
+  String get newBadge => 'NOVO';
+
+  @override
+  String get skinOwned => 'Adquirido';
+
+  @override
+  String get skinActive => 'Ativo';
 }

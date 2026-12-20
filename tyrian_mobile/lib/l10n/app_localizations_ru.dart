@@ -1351,4 +1351,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hintScroll => 'Прокрутка';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Не хватает $amount кредитов';
+  }
+
+  @override
+  String get newBadge => 'НОВОЕ';
+
+  @override
+  String get skinOwned => 'Куплено';
+
+  @override
+  String get skinActive => 'Активен';
 }

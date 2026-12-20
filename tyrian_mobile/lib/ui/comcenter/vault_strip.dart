@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import '../../systems/mods/hull_spec.dart';
 import '../../systems/mods/mod_rack.dart';
+import '../../systems/mods/mods_state.dart';
 import '../../systems/mods/mod_spec.dart';
 import '../hangar_panel.dart' show HullPainter;
 import '../mod_text.dart';
@@ -223,6 +224,7 @@ class _VaultStripState extends State<VaultStrip> {
     final spec = i.spec!;
     final color = ModText.colorOf(spec);
     final marked = c.forgeSet.contains(i);
+    final fresh = ModsState.instance.fresh.contains(i.uid);
     final r = c.spot?.rack;
     return Opacity(
       // The selected socket will not take it; the description says why.
@@ -239,16 +241,37 @@ class _VaultStripState extends State<VaultStrip> {
             fill: color.withAlpha(marked ? 90 : 35),
             width: marked ? 3 : 1,
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Stack(
+            fit: StackFit.expand,
             children: [
-              Expanded(
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: Center(child: ModIcon(spec, s: s, size: 32)),
-                ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: AspectRatio(
+                      aspectRatio: 1,
+                      child: Center(child: ModIcon(spec, s: s, size: 32)),
+                    ),
+                  ),
+                  s.txt(spec.name, color: color, bold: true),
+                ],
               ),
-              s.txt(spec.name, color: color, bold: true),
+              if (fresh)
+                PositionedDirectional(
+                  top: 0,
+                  end: 0,
+                  child: ColoredBox(
+                    color: s.theme.success,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: s.txt(
+                        context.l10n.newBadge,
+                        color: Colors.black,
+                        bold: true,
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),

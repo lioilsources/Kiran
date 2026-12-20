@@ -363,5 +363,9 @@
   "hintConfirm": "Bekräfta",
   "hintHold": "håll in",
   "hintArea": "Sektion",
-  "hintScroll": "Rulla"
+  "hintScroll": "Rulla",
+  "missingCredits": "Saknar {amount} krediter",
+  "newBadge": "NY",
+  "skinOwned": "Ägd",
+  "skinActive": "Aktiv"
 }

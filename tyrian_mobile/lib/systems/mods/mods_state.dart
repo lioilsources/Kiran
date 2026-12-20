@@ -64,6 +64,10 @@ class ModsState {
   /// drop and tests can replay one.
   int seed = 1;
 
+  /// Uids of mods won since the player last left the ComCenter (NEW there).
+  /// Optional in the save: older builds ignore it.
+  final Set<String> fresh = {};
+
   bool _loaded = false;
 
   void reset() {
@@ -72,6 +76,7 @@ class ModsState {
       ..clear()
       ..add(HullSpec.falcon.id);
     claimed.clear();
+    fresh.clear();
     seed = 1;
   }
 
@@ -81,6 +86,7 @@ class ModsState {
     'hulls': unlockedHulls.toList()..sort(),
     'claimed': claimed.toList()..sort(),
     'seed': seed,
+    if (fresh.isNotEmpty) 'fresh': fresh.toList()..sort(),
   };
 
   void loadJson(Map<String, dynamic> m) {
@@ -96,6 +102,16 @@ class ModsState {
       claimed.add(c as String);
     }
     seed = (m['seed'] as num?)?.toInt() ?? 1;
+    for (final u in (m['fresh'] as List?) ?? const []) {
+      fresh.add(u as String);
+    }
+  }
+
+  /// The player has seen what was new.
+  void markSeen() {
+    if (fresh.isEmpty) return;
+    fresh.clear();
+    save();
   }
 
   Future<void> load() async {
@@ -155,6 +171,7 @@ class ModsState {
   ModInstance _add(ModSpec spec, Random rng) {
     final i = ModInstance(_newUid(rng), spec.id);
     vault.add(i);
+    fresh.add(i.uid);
     return i;
   }
 

@@ -155,8 +155,11 @@ class CcStyle {
     required VoidCallback? onTap,
     String? padKey,
     double progress = 0,
+    // Off looks off, but still answers a tap: it says why not.
+    bool enabled = true,
   }) {
-    final c = onTap == null ? color.withAlpha(110) : color;
+    final off = onTap == null || !enabled;
+    final c = off ? color.withAlpha(110) : color;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -164,8 +167,8 @@ class CcStyle {
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 2),
         decoration: frame(
-          color.withAlpha(onTap == null ? 60 : 170),
-          fill: color.withAlpha(onTap == null ? 15 : 40),
+          color.withAlpha(off ? 60 : 170),
+          fill: color.withAlpha(off ? 15 : 40),
         ),
         foregroundDecoration: progress == 0 ? null : holdFill(color, progress),
         child: Column(
@@ -183,7 +186,7 @@ class CcStyle {
                 ),
               ],
             ),
-            if (sub != null) txt(sub, color: onTap == null ? c : Colors.white),
+            if (sub != null) txt(sub, color: off ? c : Colors.white),
           ],
         ),
       ),

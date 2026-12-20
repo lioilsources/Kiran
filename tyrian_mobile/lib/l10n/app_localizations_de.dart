@@ -1358,4 +1358,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hintScroll => 'Scrollen';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Es fehlen $amount Credits';
+  }
+
+  @override
+  String get newBadge => 'NEU';
+
+  @override
+  String get skinOwned => 'Im Besitz';
+
+  @override
+  String get skinActive => 'Aktiv';
 }

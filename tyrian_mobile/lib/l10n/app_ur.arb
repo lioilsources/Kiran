@@ -363,5 +363,9 @@
   "hintConfirm": "تصدیق",
   "hintHold": "دبائے رکھیں",
   "hintArea": "حصہ",
-  "hintScroll": "اسکرول"
+  "hintScroll": "اسکرول",
+  "missingCredits": "{amount} کریڈٹس کم ہیں",
+  "newBadge": "نیا",
+  "skinOwned": "ملکیت میں",
+  "skinActive": "فعال"
 }

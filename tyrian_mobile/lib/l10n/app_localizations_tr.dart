@@ -1335,4 +1335,18 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hintScroll => 'Kaydır';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount kredi eksik';
+  }
+
+  @override
+  String get newBadge => 'YENİ';
+
+  @override
+  String get skinOwned => 'Sahipsin';
+
+  @override
+  String get skinActive => 'Etkin';
 }

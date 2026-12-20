@@ -363,5 +363,9 @@
   "hintConfirm": "സ്ഥിരീകരിക്കുക",
   "hintHold": "അമർത്തിപ്പിടിക്കുക",
   "hintArea": "വിഭാഗം",
-  "hintScroll": "സ്ക്രോൾ"
+  "hintScroll": "സ്ക്രോൾ",
+  "missingCredits": "{amount} ക്രെഡിറ്റ് കുറവാണ്",
+  "newBadge": "പുതിയത്",
+  "skinOwned": "സ്വന്തം",
+  "skinActive": "സജീവം"
 }

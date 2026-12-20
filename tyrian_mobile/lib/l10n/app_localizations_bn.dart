@@ -1328,4 +1328,18 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get hintScroll => 'স্ক্রল';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount ক্রেডিট কম আছে';
+  }
+
+  @override
+  String get newBadge => 'নতুন';
+
+  @override
+  String get skinOwned => 'আপনার আছে';
+
+  @override
+  String get skinActive => 'সক্রিয়';
 }

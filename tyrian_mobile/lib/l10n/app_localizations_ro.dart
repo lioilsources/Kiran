@@ -1355,4 +1355,18 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get hintScroll => 'Derulează';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Lipsesc $amount credite';
+  }
+
+  @override
+  String get newBadge => 'NOU';
+
+  @override
+  String get skinOwned => 'Deținut';
+
+  @override
+  String get skinActive => 'Activ';
 }

@@ -363,5 +363,9 @@
   "hintConfirm": "પુષ્ટિ",
   "hintHold": "દબાવી રાખો",
   "hintArea": "વિભાગ",
-  "hintScroll": "સ્ક્રોલ"
+  "hintScroll": "સ્ક્રોલ",
+  "missingCredits": "{amount} ક્રેડિટ ઓછી છે",
+  "newBadge": "નવું",
+  "skinOwned": "તમારું છે",
+  "skinActive": "સક્રિય"
 }

@@ -363,5 +363,9 @@
   "hintConfirm": "ନିଶ୍ଚିତ",
   "hintHold": "ଦବାଇ ରଖନ୍ତୁ",
   "hintArea": "ବିଭାଗ",
-  "hintScroll": "ସ୍କ୍ରୋଲ"
+  "hintScroll": "ସ୍କ୍ରୋଲ",
+  "missingCredits": "{amount} କ୍ରେଡିଟ୍ କମ୍ ଅଛି",
+  "newBadge": "ନୂଆ",
+  "skinOwned": "ଆପଣଙ୍କର",
+  "skinActive": "ସକ୍ରିୟ"
 }

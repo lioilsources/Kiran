@@ -1339,4 +1339,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hintScroll => 'تمرير';
+
+  @override
+  String missingCredits(String amount) {
+    return 'ينقصك $amount رصيد';
+  }
+
+  @override
+  String get newBadge => 'جديد';
+
+  @override
+  String get skinOwned => 'مملوك';
+
+  @override
+  String get skinActive => 'نشط';
 }

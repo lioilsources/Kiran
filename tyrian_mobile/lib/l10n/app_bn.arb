@@ -363,5 +363,9 @@
   "hintConfirm": "নিশ্চিত",
   "hintHold": "চেপে ধরুন",
   "hintArea": "বিভাগ",
-  "hintScroll": "স্ক্রল"
+  "hintScroll": "স্ক্রল",
+  "missingCredits": "{amount} ক্রেডিট কম আছে",
+  "newBadge": "নতুন",
+  "skinOwned": "আপনার আছে",
+  "skinActive": "সক্রিয়"
 }
