@@ -476,7 +476,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Red   [←→] Odabir   [B] Kupi/Nadogradi/Zamijeni   [X/Y] Prodaj   [OPTIONS] Nastavi misiju';
+      '[↑↓] Red   [←→] Odabir   [A] Kupi/Nadogradi/Zamijeni   [X/Y] Prodaj   [OPTIONS] Nastavi misiju';
 
   @override
   String get host => 'DOMAĆIN';

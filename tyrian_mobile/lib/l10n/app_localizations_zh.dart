@@ -461,7 +461,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] 行   [←→] 选择   [B] 购买/升级/切换   [X/Y] 出售   [OPTIONS] 继续';
+      '[↑↓] 行   [←→] 选择   [A] 购买/升级/切换   [X/Y] 出售   [OPTIONS] 继续';
 
   @override
   String get host => '建立主機';
@@ -1739,7 +1739,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get padControlsHint =>
-      '[↑↓] 行   [←→] 選擇   [B] 購買/升級/切換   [X/Y] 出售   [OPTIONS] 繼續';
+      '[↑↓] 行   [←→] 選擇   [A] 購買/升級/切換   [X/Y] 出售   [OPTIONS] 繼續';
 
   @override
   String get host => '建立主機';

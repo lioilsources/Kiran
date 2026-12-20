@@ -124,7 +124,7 @@
   "launchMission": "LLANÇA LA MISSIÓ",
   "startMission": "COMENÇA LA MISSIÓ",
   "continueMission": "CONTINUA LA MISSIÓ",
-  "padControlsHint": "[↑↓] Fila   [←→] Tria   [B] Compra/Millora/Canvia   [X/Y] Ven   [OPTIONS] Continua la missió",
+  "padControlsHint": "[↑↓] Fila   [←→] Tria   [A] Compra/Millora/Canvia   [X/Y] Ven   [OPTIONS] Continua la missió",
   "host": "AMFITRIÓ",
   "hostingAs": "AMFITRIÓ com a {name}",
   "join": "UNEIX-T'HI",

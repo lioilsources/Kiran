@@ -462,7 +462,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] 줄   [←→] 선택   [B] 구매/강화/교체   [X/Y] 판매   [OPTIONS] 계속';
+      '[↑↓] 줄   [←→] 선택   [A] 구매/강화/교체   [X/Y] 판매   [OPTIONS] 계속';
 
   @override
   String get host => '호스트';

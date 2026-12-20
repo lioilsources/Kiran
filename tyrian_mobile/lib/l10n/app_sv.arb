@@ -124,7 +124,7 @@
   "launchMission": "SKICKA UT UPPDRAG",
   "startMission": "STARTA UPPDRAG",
   "continueMission": "FORTSÄTT UPPDRAG",
-  "padControlsHint": "[↑↓] Rad   [←→] Välj   [B] Köp/Uppgradera/Byt   [X/Y] Sälj   [OPTIONS] Fortsätt uppdrag",
+  "padControlsHint": "[↑↓] Rad   [←→] Välj   [A] Köp/Uppgradera/Byt   [X/Y] Sälj   [OPTIONS] Fortsätt uppdrag",
   "host": "VÄRD",
   "hostingAs": "VÄRD som {name}",
   "join": "GÅ MED",

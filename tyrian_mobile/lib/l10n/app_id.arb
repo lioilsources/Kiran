@@ -124,7 +124,7 @@
   "launchMission": "LUNCURKAN MISI",
   "startMission": "MULAI MISI",
   "continueMission": "LANJUTKAN MISI",
-  "padControlsHint": "[↑↓] Baris   [←→] Pilih   [B] Beli/Tingkatkan/Ganti   [X/Y] Jual   [OPTIONS] Lanjut",
+  "padControlsHint": "[↑↓] Baris   [←→] Pilih   [A] Beli/Tingkatkan/Ganti   [X/Y] Jual   [OPTIONS] Lanjut",
   "host": "JADI HOST",
   "hostingAs": "HOST: {name}",
   "join": "GABUNG",

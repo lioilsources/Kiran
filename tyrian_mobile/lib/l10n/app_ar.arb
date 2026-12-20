@@ -124,7 +124,7 @@
   "launchMission": "إطلاق المهمة",
   "startMission": "بدء المهمة",
   "continueMission": "متابعة المهمة",
-  "padControlsHint": "[↑↓] صف   [←→] اختيار   [B] شراء/تطوير/تبديل   [X/Y] بيع   [OPTIONS] متابعة المهمة",
+  "padControlsHint": "[↑↓] صف   [←→] اختيار   [A] شراء/تطوير/تبديل   [X/Y] بيع   [OPTIONS] متابعة المهمة",
   "host": "استضافة",
   "hostingAs": "تستضيف باسم {name}",
   "join": "انضمام",

@@ -124,7 +124,7 @@
   "launchMission": "মিশন উৎক্ষেপণ",
   "startMission": "মিশন শুরু",
   "continueMission": "মিশন চালিয়ে যান",
-  "padControlsHint": "[↑↓] সারি   [←→] বাছাই   [B] কিনুন/আপগ্রেড/বদল   [X/Y] বিক্রি   [OPTIONS] মিশন চালিয়ে যান",
+  "padControlsHint": "[↑↓] সারি   [←→] বাছাই   [A] কিনুন/আপগ্রেড/বদল   [X/Y] বিক্রি   [OPTIONS] মিশন চালিয়ে যান",
   "host": "হোস্ট",
   "hostingAs": "{name} নামে হোস্টিং",
   "join": "যোগ দিন",

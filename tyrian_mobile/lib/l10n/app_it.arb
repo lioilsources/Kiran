@@ -124,7 +124,7 @@
   "launchMission": "LANCIA MISSIONE",
   "startMission": "INIZIA MISSIONE",
   "continueMission": "CONTINUA MISSIONE",
-  "padControlsHint": "[↑↓] Riga   [←→] Scegli   [B] Compra/Potenzia/Cambia   [X/Y] Vendi   [OPTIONS] Continua",
+  "padControlsHint": "[↑↓] Riga   [←→] Scegli   [A] Compra/Potenzia/Cambia   [X/Y] Vendi   [OPTIONS] Continua",
   "host": "OSPITA",
   "hostingAs": "HOST: {name}",
   "join": "UNISCITI",

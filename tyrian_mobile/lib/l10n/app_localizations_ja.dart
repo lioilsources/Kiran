@@ -462,7 +462,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] 行   [←→] 選択   [B] 購入/強化/切替   [X/Y] 売却   [OPTIONS] 続行';
+      '[↑↓] 行   [←→] 選択   [A] 購入/強化/切替   [X/Y] 売却   [OPTIONS] 続行';
 
   @override
   String get host => 'ホスト';

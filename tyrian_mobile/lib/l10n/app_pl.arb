@@ -124,7 +124,7 @@
   "launchMission": "ROZPOCZNIJ MISJĘ",
   "startMission": "ZACZNIJ MISJĘ",
   "continueMission": "KONTYNUUJ MISJĘ",
-  "padControlsHint": "[↑↓] Rząd   [←→] Wybór   [B] Kup/Ulepsz/Zmień   [X/Y] Sprzedaj   [OPTIONS] Kontynuuj misję",
+  "padControlsHint": "[↑↓] Rząd   [←→] Wybór   [A] Kup/Ulepsz/Zmień   [X/Y] Sprzedaj   [OPTIONS] Kontynuuj misję",
   "host": "HOSTUJ",
   "hostingAs": "HOSTUJESZ jako {name}",
   "join": "DOŁĄCZ",

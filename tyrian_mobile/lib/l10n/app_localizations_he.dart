@@ -474,7 +474,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] שורה   [←→] בחירה   [B] קנייה/שדרוג/החלפה   [X/Y] מכירה   [OPTIONS] המשך משימה';
+      '[↑↓] שורה   [←→] בחירה   [A] קנייה/שדרוג/החלפה   [X/Y] מכירה   [OPTIONS] המשך משימה';
 
   @override
   String get host => 'אירוח';

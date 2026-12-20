@@ -124,7 +124,7 @@
   "launchMission": "שיגור משימה",
   "startMission": "התחלת משימה",
   "continueMission": "המשך משימה",
-  "padControlsHint": "[↑↓] שורה   [←→] בחירה   [B] קנייה/שדרוג/החלפה   [X/Y] מכירה   [OPTIONS] המשך משימה",
+  "padControlsHint": "[↑↓] שורה   [←→] בחירה   [A] קנייה/שדרוג/החלפה   [X/Y] מכירה   [OPTIONS] המשך משימה",
   "host": "אירוח",
   "hostingAs": "מארחים בתור {name}",
   "join": "הצטרפות",

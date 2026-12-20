@@ -475,7 +475,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Ligne   [←→] Choisir   [B] Acheter/Améliorer/Changer   [X/Y] Vendre   [OPTIONS] Continuer';
+      '[↑↓] Ligne   [←→] Choisir   [A] Acheter/Améliorer/Changer   [X/Y] Vendre   [OPTIONS] Continuer';
 
   @override
   String get host => 'HÉBERGER';

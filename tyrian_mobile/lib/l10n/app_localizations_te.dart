@@ -471,7 +471,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] వరుస   [←→] ఎంచుకో   [B] కొను/అప్‌గ్రేడ్/మార్చు   [X/Y] అమ్ము   [OPTIONS] మిషన్ కొనసాగించు';
+      '[↑↓] వరుస   [←→] ఎంచుకో   [A] కొను/అప్‌గ్రేడ్/మార్చు   [X/Y] అమ్ము   [OPTIONS] మిషన్ కొనసాగించు';
 
   @override
   String get host => 'హోస్ట్';

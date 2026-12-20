@@ -124,7 +124,7 @@
   "launchMission": "LANSEAZĂ MISIUNEA",
   "startMission": "ÎNCEPE MISIUNEA",
   "continueMission": "CONTINUĂ MISIUNEA",
-  "padControlsHint": "[↑↓] Rând   [←→] Selecție   [B] Cumpără/Îmbunătățește/Schimbă   [X/Y] Vinde   [OPTIONS] Continuă misiunea",
+  "padControlsHint": "[↑↓] Rând   [←→] Selecție   [A] Cumpără/Îmbunătățește/Schimbă   [X/Y] Vinde   [OPTIONS] Continuă misiunea",
   "host": "GĂZDUIEȘTE",
   "hostingAs": "GĂZDUIEȘTI ca {name}",
   "join": "ALĂTURĂ-TE",

@@ -465,7 +465,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Hàng   [←→] Chọn   [B] Mua/Nâng cấp/Đổi   [X/Y] Bán   [OPTIONS] Tiếp tục';
+      '[↑↓] Hàng   [←→] Chọn   [A] Mua/Nâng cấp/Đổi   [X/Y] Bán   [OPTIONS] Tiếp tục';
 
   @override
   String get host => 'TẠO PHÒNG';

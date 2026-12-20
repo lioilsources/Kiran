@@ -490,7 +490,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] صف   [←→] اختيار   [B] شراء/تطوير/تبديل   [X/Y] بيع   [OPTIONS] متابعة المهمة';
+      '[↑↓] صف   [←→] اختيار   [A] شراء/تطوير/تبديل   [X/Y] بيع   [OPTIONS] متابعة المهمة';
 
   @override
   String get host => 'استضافة';

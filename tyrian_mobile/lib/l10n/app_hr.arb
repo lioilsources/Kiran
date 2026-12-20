@@ -124,7 +124,7 @@
   "launchMission": "LANSIRAJ MISIJU",
   "startMission": "ZAPOČNI MISIJU",
   "continueMission": "NASTAVI MISIJU",
-  "padControlsHint": "[↑↓] Red   [←→] Odabir   [B] Kupi/Nadogradi/Zamijeni   [X/Y] Prodaj   [OPTIONS] Nastavi misiju",
+  "padControlsHint": "[↑↓] Red   [←→] Odabir   [A] Kupi/Nadogradi/Zamijeni   [X/Y] Prodaj   [OPTIONS] Nastavi misiju",
   "host": "DOMAĆIN",
   "hostingAs": "DOMAĆIN kao {name}",
   "join": "PRIDRUŽI SE",

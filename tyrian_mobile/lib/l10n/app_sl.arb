@@ -124,7 +124,7 @@
   "launchMission": "ZAČNI MISIJO",
   "startMission": "ZAŽENI MISIJO",
   "continueMission": "NADALJUJ MISIJO",
-  "padControlsHint": "[↑↓] Vrstica   [←→] Izbira   [B] Kupi/Nadgradi/Zamenjaj   [X/Y] Prodaj   [OPTIONS] Nadaljuj misijo",
+  "padControlsHint": "[↑↓] Vrstica   [←→] Izbira   [A] Kupi/Nadgradi/Zamenjaj   [X/Y] Prodaj   [OPTIONS] Nadaljuj misijo",
   "host": "GOSTI",
   "hostingAs": "GOSTITE kot {name}",
   "join": "PRIDRUŽI SE",

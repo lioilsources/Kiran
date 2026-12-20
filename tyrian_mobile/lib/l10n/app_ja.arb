@@ -124,7 +124,7 @@
   "launchMission": "ミッション開始",
   "startMission": "ミッション開始",
   "continueMission": "ミッション続行",
-  "padControlsHint": "[↑↓] 行   [←→] 選択   [B] 購入/強化/切替   [X/Y] 売却   [OPTIONS] 続行",
+  "padControlsHint": "[↑↓] 行   [←→] 選択   [A] 購入/強化/切替   [X/Y] 売却   [OPTIONS] 続行",
   "host": "ホスト",
   "hostingAs": "ホスト中: {name}",
   "join": "参加",

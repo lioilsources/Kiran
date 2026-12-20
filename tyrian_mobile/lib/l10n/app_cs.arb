@@ -124,7 +124,7 @@
   "launchMission": "SPUSTIT MISI",
   "startMission": "ZAHÁJIT MISI",
   "continueMission": "POKRAČOVAT V MISI",
-  "padControlsHint": "[↑↓] Řádek   [←→] Výběr   [B] Koupit/Vylepšit/Přepnout   [X/Y] Prodat   [OPTIONS] Pokračovat",
+  "padControlsHint": "[↑↓] Řádek   [←→] Výběr   [A] Koupit/Vylepšit/Přepnout   [X/Y] Prodat   [OPTIONS] Pokračovat",
   "host": "HOSTOVAT",
   "hostingAs": "HOSTUJEŠ jako {name}",
   "join": "PŘIPOJIT",

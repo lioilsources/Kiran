@@ -477,7 +477,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Rând   [←→] Selecție   [B] Cumpără/Îmbunătățește/Schimbă   [X/Y] Vinde   [OPTIONS] Continuă misiunea';
+      '[↑↓] Rând   [←→] Selecție   [A] Cumpără/Îmbunătățește/Schimbă   [X/Y] Vinde   [OPTIONS] Continuă misiunea';
 
   @override
   String get host => 'GĂZDUIEȘTE';

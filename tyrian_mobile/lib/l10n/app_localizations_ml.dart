@@ -473,7 +473,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] വരി   [←→] തിരഞ്ഞെടുക്കൂ   [B] വാങ്ങൂ/അപ്ഗ്രേഡ്/മാറ്റൂ   [X/Y] വിൽക്കൂ   [OPTIONS] ദൗത്യം തുടരൂ';
+      '[↑↓] വരി   [←→] തിരഞ്ഞെടുക്കൂ   [A] വാങ്ങൂ/അപ്ഗ്രേഡ്/മാറ്റൂ   [X/Y] വിൽക്കൂ   [OPTIONS] ദൗത്യം തുടരൂ';
 
   @override
   String get host => 'ഹോസ്റ്റ്';

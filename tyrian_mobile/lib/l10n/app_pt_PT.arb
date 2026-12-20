@@ -124,7 +124,7 @@
   "launchMission": "LANÇAR MISSÃO",
   "startMission": "INICIAR MISSÃO",
   "continueMission": "CONTINUAR MISSÃO",
-  "padControlsHint": "[↑↓] Linha   [←→] Escolher   [B] Comprar/Melhorar/Trocar   [X/Y] Vender   [OPTIONS] Continuar missão",
+  "padControlsHint": "[↑↓] Linha   [←→] Escolher   [A] Comprar/Melhorar/Trocar   [X/Y] Vender   [OPTIONS] Continuar missão",
   "host": "ALOJAR",
   "hostingAs": "A ALOJAR como {name}",
   "join": "ENTRAR",

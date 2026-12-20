@@ -124,7 +124,7 @@
   "launchMission": "મિશન લોન્ચ કરો",
   "startMission": "મિશન શરૂ કરો",
   "continueMission": "મિશન ચાલુ રાખો",
-  "padControlsHint": "[↑↓] પંક્તિ   [←→] પસંદ   [B] ખરીદો/અપગ્રેડ/બદલો   [X/Y] વેચો   [OPTIONS] મિશન ચાલુ રાખો",
+  "padControlsHint": "[↑↓] પંક્તિ   [←→] પસંદ   [A] ખરીદો/અપગ્રેડ/બદલો   [X/Y] વેચો   [OPTIONS] મિશન ચાલુ રાખો",
   "host": "હોસ્ટ કરો",
   "hostingAs": "{name} તરીકે હોસ્ટિંગ",
   "join": "જોડાઓ",

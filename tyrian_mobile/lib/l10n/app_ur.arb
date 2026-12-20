@@ -124,7 +124,7 @@
   "launchMission": "مشن روانہ کریں",
   "startMission": "مشن شروع کریں",
   "continueMission": "مشن جاری رکھیں",
-  "padControlsHint": "[↑↓] قطار   [←→] انتخاب   [B] خریدیں/اپ گریڈ/بدلیں   [X/Y] بیچیں   [OPTIONS] مشن جاری رکھیں",
+  "padControlsHint": "[↑↓] قطار   [←→] انتخاب   [A] خریدیں/اپ گریڈ/بدلیں   [X/Y] بیچیں   [OPTIONS] مشن جاری رکھیں",
   "host": "میزبانی",
   "hostingAs": "بطور {name} میزبانی",
   "join": "شامل ہوں",

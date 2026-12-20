@@ -124,7 +124,7 @@
   "launchMission": "임무 개시",
   "startMission": "임무 시작",
   "continueMission": "임무 계속",
-  "padControlsHint": "[↑↓] 줄   [←→] 선택   [B] 구매/강화/교체   [X/Y] 판매   [OPTIONS] 계속",
+  "padControlsHint": "[↑↓] 줄   [←→] 선택   [A] 구매/강화/교체   [X/Y] 판매   [OPTIONS] 계속",
   "host": "호스트",
   "hostingAs": "호스팅 중: {name}",
   "join": "참가",

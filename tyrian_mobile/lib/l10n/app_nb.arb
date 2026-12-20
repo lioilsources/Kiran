@@ -124,7 +124,7 @@
   "launchMission": "SEND UT OPPDRAG",
   "startMission": "START OPPDRAG",
   "continueMission": "FORTSETT OPPDRAG",
-  "padControlsHint": "[↑↓] Rad   [←→] Velg   [B] Kjøp/Oppgrader/Bytt   [X/Y] Selg   [OPTIONS] Fortsett oppdrag",
+  "padControlsHint": "[↑↓] Rad   [←→] Velg   [A] Kjøp/Oppgrader/Bytt   [X/Y] Selg   [OPTIONS] Fortsett oppdrag",
   "host": "VERT",
   "hostingAs": "VERT som {name}",
   "join": "BLI MED",

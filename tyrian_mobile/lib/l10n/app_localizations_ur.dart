@@ -470,7 +470,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] قطار   [←→] انتخاب   [B] خریدیں/اپ گریڈ/بدلیں   [X/Y] بیچیں   [OPTIONS] مشن جاری رکھیں';
+      '[↑↓] قطار   [←→] انتخاب   [A] خریدیں/اپ گریڈ/بدلیں   [X/Y] بیچیں   [OPTIONS] مشن جاری رکھیں';
 
   @override
   String get host => 'میزبانی';

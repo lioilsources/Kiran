@@ -124,7 +124,7 @@
   "launchMission": "開始任務",
   "startMission": "開始任務",
   "continueMission": "繼續任務",
-  "padControlsHint": "[↑↓] 行   [←→] 選擇   [B] 購買/升級/切換   [X/Y] 出售   [OPTIONS] 繼續",
+  "padControlsHint": "[↑↓] 行   [←→] 選擇   [A] 購買/升級/切換   [X/Y] 出售   [OPTIONS] 繼續",
   "host": "建立主機",
   "hostingAs": "主機:{name}",
   "join": "加入",

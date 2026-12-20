@@ -315,7 +315,7 @@
   "launchMission": "LAUNCH MISSION",
   "startMission": "START MISSION",
   "continueMission": "CONTINUE MISSION",
-  "padControlsHint": "[↑↓] Row   [←→] Select   [B] Buy/Upgrade/Switch   [X/Y] Sell   [OPTIONS] Continue mission",
+  "padControlsHint": "[↑↓] Row   [←→] Select   [A] Buy/Upgrade/Switch   [X/Y] Sell   [OPTIONS] Continue mission",
   "host": "HOST",
   "hostingAs": "HOSTING as {name}",
   "@hostingAs": {

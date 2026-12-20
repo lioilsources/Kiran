@@ -475,7 +475,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get padControlsHint =>
-      '[↑↓] Σειρά   [←→] Επιλογή   [B] Αγορά/Αναβάθμιση/Αλλαγή   [X/Y] Πώληση   [OPTIONS] Συνέχιση αποστολής';
+      '[↑↓] Σειρά   [←→] Επιλογή   [A] Αγορά/Αναβάθμιση/Αλλαγή   [X/Y] Πώληση   [OPTIONS] Συνέχιση αποστολής';
 
   @override
   String get host => 'ΦΙΛΟΞΕΝΙΑ';
