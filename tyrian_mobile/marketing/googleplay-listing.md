@@ -326,8 +326,15 @@ form before that build is submitted**, and only after the new
 If the owner turns the country off on the collector (T0), drop the
 *Approximate location* row.
 
-Not collected: precise location, personal info (the pilot name never leaves
-the device), financial info (purchases are Play Billing's data, not ours),
+From the first build with **Ol1n Pass** (2.10.8 (120)) also these two, both
+**Collected**, **not shared** (RevenueCat is a service provider), not
+ephemeral, **Required** (sent at every start), purpose **App functionality**:
+
+- Financial info → **Purchase history**
+- Personal info → **User IDs** (the random Pass ID)
+
+Not collected: precise location, other personal info (the pilot name never
+leaves the device), payment info (it is Play Billing's data, not ours),
 device or other IDs, contacts, files, messages, web browsing.
 **Advertising ID: No** — verified: the merged manifest of the 2.9.1 (85) AAB
 has no `com.google.android.gms.permission.AD_ID` (permissions: INTERNET,
