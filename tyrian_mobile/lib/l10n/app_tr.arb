@@ -367,5 +367,10 @@
   "missingCredits": "{amount} kredi eksik",
   "newBadge": "YENİ",
   "skinOwned": "Sahipsin",
-  "skinActive": "Etkin"
+  "skinActive": "Etkin",
+  "modeEndless": "SONSUZ",
+  "changeSkin": "SKİN DEĞİŞTİR",
+  "hintApplyResume": "Kullan ve devam et",
+  "hintBack": "Geri",
+  "hintMode": "Mod"
 }

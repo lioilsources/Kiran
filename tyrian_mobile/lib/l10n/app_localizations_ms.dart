@@ -1357,4 +1357,19 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get skinActive => 'Aktif';
+
+  @override
+  String get modeEndless => 'TANPA HENTI';
+
+  @override
+  String get changeSkin => 'TUKAR SKIN';
+
+  @override
+  String get hintApplyResume => 'Guna dan teruskan';
+
+  @override
+  String get hintBack => 'Kembali';
+
+  @override
+  String get hintMode => 'Mod';
 }

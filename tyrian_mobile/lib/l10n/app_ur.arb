@@ -367,5 +367,10 @@
   "missingCredits": "{amount} کریڈٹس کم ہیں",
   "newBadge": "نیا",
   "skinOwned": "ملکیت میں",
-  "skinActive": "فعال"
+  "skinActive": "فعال",
+  "modeEndless": "لامتناہی",
+  "changeSkin": "اسکن بدلیں",
+  "hintApplyResume": "استعمال کریں اور جاری رکھیں",
+  "hintBack": "واپس",
+  "hintMode": "موڈ"
 }

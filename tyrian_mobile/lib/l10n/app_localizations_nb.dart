@@ -1353,4 +1353,19 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get skinActive => 'Aktiv';
+
+  @override
+  String get modeEndless => 'ENDELØS';
+
+  @override
+  String get changeSkin => 'BYTT SKIN';
+
+  @override
+  String get hintApplyResume => 'Bruk og fly videre';
+
+  @override
+  String get hintBack => 'Tilbake';
+
+  @override
+  String get hintMode => 'Modus';
 }

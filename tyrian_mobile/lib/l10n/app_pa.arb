@@ -367,5 +367,10 @@
   "missingCredits": "{amount} ਕ੍ਰੈਡਿਟ ਘੱਟ ਹਨ",
   "newBadge": "ਨਵਾਂ",
   "skinOwned": "ਤੁਹਾਡਾ ਹੈ",
-  "skinActive": "ਸਰਗਰਮ"
+  "skinActive": "ਸਰਗਰਮ",
+  "modeEndless": "ਬੇਅੰਤ",
+  "changeSkin": "ਸਕਿਨ ਬਦਲੋ",
+  "hintApplyResume": "ਵਰਤੋ ਅਤੇ ਜਾਰੀ ਰੱਖੋ",
+  "hintBack": "ਪਿੱਛੇ",
+  "hintMode": "ਮੋਡ"
 }

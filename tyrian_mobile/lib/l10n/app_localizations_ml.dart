@@ -1360,4 +1360,19 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get skinActive => 'സജീവം';
+
+  @override
+  String get modeEndless => 'അനന്തം';
+
+  @override
+  String get changeSkin => 'സ്കിൻ മാറ്റുക';
+
+  @override
+  String get hintApplyResume => 'ഉപയോഗിച്ച് തുടരുക';
+
+  @override
+  String get hintBack => 'തിരികെ';
+
+  @override
+  String get hintMode => 'മോഡ്';
 }

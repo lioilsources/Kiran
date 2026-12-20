@@ -367,5 +367,10 @@
   "missingCredits": "ขาดอีก {amount} เครดิต",
   "newBadge": "ใหม่",
   "skinOwned": "เป็นเจ้าของแล้ว",
-  "skinActive": "ใช้งานอยู่"
+  "skinActive": "ใช้งานอยู่",
+  "modeEndless": "ไม่สิ้นสุด",
+  "changeSkin": "เปลี่ยนสกิน",
+  "hintApplyResume": "ใช้แล้วบินต่อ",
+  "hintBack": "กลับ",
+  "hintMode": "โหมด"
 }

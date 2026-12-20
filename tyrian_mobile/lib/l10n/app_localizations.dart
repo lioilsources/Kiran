@@ -2410,6 +2410,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Active'**
   String get skinActive;
+
+  /// Main menu: the endless mode, beside CAMPAIGN and ARENA
+  ///
+  /// In en, this message translates to:
+  /// **'ENDLESS'**
+  String get modeEndless;
+
+  /// Title of the skin picker in the pause and on the campaign map
+  ///
+  /// In en, this message translates to:
+  /// **'CHANGE SKIN'**
+  String get changeSkin;
+
+  /// Pause skin picker: the confirm button uses the skin and resumes the flight
+  ///
+  /// In en, this message translates to:
+  /// **'Use it and fly on'**
+  String get hintApplyResume;
+
+  /// What the back button does. One short word
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get hintBack;
+
+  /// Main menu: what LB and RB switch. One short word
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get hintMode;
 }
 
 class _AppLocalizationsDelegate

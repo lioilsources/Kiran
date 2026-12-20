@@ -1356,4 +1356,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get skinActive => 'Aktívny';
+
+  @override
+  String get modeEndless => 'NEKONEČNÁ';
+
+  @override
+  String get changeSkin => 'ZMENIŤ SKIN';
+
+  @override
+  String get hintApplyResume => 'Použiť a pokračovať';
+
+  @override
+  String get hintBack => 'Späť';
+
+  @override
+  String get hintMode => 'Režim';
 }

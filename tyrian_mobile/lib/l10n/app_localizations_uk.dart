@@ -1363,4 +1363,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get skinActive => 'Активний';
+
+  @override
+  String get modeEndless => 'НЕСКІНЧЕННИЙ';
+
+  @override
+  String get changeSkin => 'ЗМІНИТИ СКІН';
+
+  @override
+  String get hintApplyResume => 'Застосувати й летіти далі';
+
+  @override
+  String get hintBack => 'Назад';
+
+  @override
+  String get hintMode => 'Режим';
 }

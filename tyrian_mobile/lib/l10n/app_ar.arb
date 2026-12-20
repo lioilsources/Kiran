@@ -367,5 +367,10 @@
   "missingCredits": "ينقصك {amount} رصيد",
   "newBadge": "جديد",
   "skinOwned": "مملوك",
-  "skinActive": "نشط"
+  "skinActive": "نشط",
+  "modeEndless": "بلا نهاية",
+  "changeSkin": "تغيير المظهر",
+  "hintApplyResume": "استخدم وتابع",
+  "hintBack": "رجوع",
+  "hintMode": "الوضع"
 }

@@ -1373,23 +1373,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         : swapHintMouseVisible(vessel)
         ? _l.swapHintMouse
         : null;
-    return Text.rich(
-      TextSpan(
-        children: [
-          for (final (k, what) in hints) ...[
-            WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
-              child: s.keyCap(k, Colors.white),
-            ),
-            TextSpan(text: ' $what    '),
-          ],
-          if (swap != null) TextSpan(text: swap),
-        ],
-      ),
-      maxLines: 2,
-      overflow: TextOverflow.ellipsis,
-      style: const TextStyle(color: Colors.white70, fontSize: CcStyle.text),
-    );
+    return s.hints(hints, more: swap);
   }
 
   String get _startLabel => game.mode == GameMode.campaign

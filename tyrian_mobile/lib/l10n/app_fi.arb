@@ -367,5 +367,10 @@
   "missingCredits": "Puuttuu {amount} krediittiä",
   "newBadge": "UUSI",
   "skinOwned": "Omistuksessa",
-  "skinActive": "Käytössä"
+  "skinActive": "Käytössä",
+  "modeEndless": "LOPUTON",
+  "changeSkin": "VAIHDA SKINI",
+  "hintApplyResume": "Käytä ja jatka",
+  "hintBack": "Takaisin",
+  "hintMode": "Tila"
 }

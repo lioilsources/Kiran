@@ -150,7 +150,7 @@ A skin card was chosen in the skin grid.
 |---|---|---|
 | `target` | enum | the tapped skin id |
 | `owned` | bool | already owned |
-| `result` | enum | `play` (owned: loads and plays), `purchase` (not owned: store sheet) |
+| `result` | enum | `play` (owned: loads and plays), `select` (owned: loads, the menu stays; desktop and controllers), `purchase` (not owned: store sheet) |
 | `load_ms` | int | milliseconds to load the skin's art, sound and music; `0` for `purchase` |
 | `where` | enum | `menu` (main menu), `pause` (pause-time selector) |
 

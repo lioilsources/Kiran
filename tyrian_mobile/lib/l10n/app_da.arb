@@ -367,5 +367,10 @@
   "missingCredits": "Mangler {amount} kreditter",
   "newBadge": "NY",
   "skinOwned": "Ejet",
-  "skinActive": "Aktiv"
+  "skinActive": "Aktiv",
+  "modeEndless": "ENDELØS",
+  "changeSkin": "SKIFT SKIN",
+  "hintApplyResume": "Brug og flyv videre",
+  "hintBack": "Tilbage",
+  "hintMode": "Tilstand"
 }

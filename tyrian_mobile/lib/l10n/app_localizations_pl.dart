@@ -1364,4 +1364,19 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get skinActive => 'Aktywny';
+
+  @override
+  String get modeEndless => 'BEZ KOŃCA';
+
+  @override
+  String get changeSkin => 'ZMIEŃ SKÓRKĘ';
+
+  @override
+  String get hintApplyResume => 'Użyj i leć dalej';
+
+  @override
+  String get hintBack => 'Wstecz';
+
+  @override
+  String get hintMode => 'Tryb';
 }

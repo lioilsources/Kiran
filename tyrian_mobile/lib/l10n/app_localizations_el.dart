@@ -1366,4 +1366,19 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get skinActive => 'Ενεργό';
+
+  @override
+  String get modeEndless => 'ΑΤΕΛΕΙΩΤΟ';
+
+  @override
+  String get changeSkin => 'ΑΛΛΑΓΗ SKIN';
+
+  @override
+  String get hintApplyResume => 'Χρήση και συνέχεια';
+
+  @override
+  String get hintBack => 'Πίσω';
+
+  @override
+  String get hintMode => 'Λειτουργία';
 }

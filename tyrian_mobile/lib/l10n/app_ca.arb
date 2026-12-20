@@ -367,5 +367,10 @@
   "missingCredits": "Falten {amount} crèdits",
   "newBadge": "NOU",
   "skinOwned": "En propietat",
-  "skinActive": "Actiu"
+  "skinActive": "Actiu",
+  "modeEndless": "INFINIT",
+  "changeSkin": "CANVIA LA SKIN",
+  "hintApplyResume": "Usa i continua",
+  "hintBack": "Enrere",
+  "hintMode": "Mode"
 }

@@ -1312,6 +1312,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get skinActive => '使用中';
+
+  @override
+  String get modeEndless => '无尽';
+
+  @override
+  String get changeSkin => '更换皮肤';
+
+  @override
+  String get hintApplyResume => '使用并继续';
+
+  @override
+  String get hintBack => '返回';
+
+  @override
+  String get hintMode => '模式';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2609,4 +2624,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get skinActive => '使用中';
+
+  @override
+  String get modeEndless => '無盡';
+
+  @override
+  String get changeSkin => '更換外觀';
+
+  @override
+  String get hintApplyResume => '使用並繼續';
+
+  @override
+  String get hintBack => '返回';
+
+  @override
+  String get hintMode => '模式';
 }

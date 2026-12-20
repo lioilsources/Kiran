@@ -367,5 +367,10 @@
   "missingCredits": "Mangler {amount} kreditter",
   "newBadge": "NY",
   "skinOwned": "Eid",
-  "skinActive": "Aktiv"
+  "skinActive": "Aktiv",
+  "modeEndless": "ENDELØS",
+  "changeSkin": "BYTT SKIN",
+  "hintApplyResume": "Bruk og fly videre",
+  "hintBack": "Tilbake",
+  "hintMode": "Modus"
 }

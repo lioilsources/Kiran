@@ -1,17 +1,14 @@
-import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tyrian_mobile/entities/vessel.dart';
 import 'package:tyrian_mobile/game/tyrian_game.dart';
 import 'package:tyrian_mobile/input/last_input.dart';
 import 'package:tyrian_mobile/l10n/l10n.dart';
-import 'package:tyrian_mobile/services/asset_library.dart';
 import 'package:tyrian_mobile/systems/dev_type.dart';
 import 'package:tyrian_mobile/systems/mods/hull_spec.dart';
 import 'package:tyrian_mobile/systems/mods/mod_rack.dart';
@@ -21,7 +18,8 @@ import 'package:tyrian_mobile/ui/com_center.dart';
 import 'package:tyrian_mobile/ui/comcenter/canvas.dart';
 import 'package:tyrian_mobile/ui/comcenter/cc_style.dart';
 import 'package:tyrian_mobile/ui/comcenter/full_layout.dart';
-import 'package:tyrian_mobile/ui/ui_theme.dart';
+
+import 'mock/shots.dart';
 
 /// The wide ComCenter (Prompts/38 phase 1). A RenderFlex overflow fails a
 /// test through FlutterError; the test font is wider than any skin's.
@@ -267,38 +265,7 @@ void _renderShots() {
   const skins = ['default', 'abadox', 'space_invaders', 'ikaruga'];
   for (final skin in skins) {
     testWidgets('shots $skin', (tester) async {
-      HttpOverrides.global = null;
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        const MethodChannel('plugins.flutter.io/path_provider'),
-        (_) async => Directory.systemTemp.path,
-      );
-      await tester.runAsync(() async {
-        await AssetLibrary.instance.loadSkin(skin);
-        await AssetLibrary.instance.loadPreviews();
-        // Roboto: what the texts without a skin font ask for here.
-        final families = <String>{'MaterialIcons', 'Roboto'};
-        for (final w in [FontWeight.normal, FontWeight.bold]) {
-          families.addAll(
-            UiTheme.forSkin(skin)
-                    .styled(TextStyle(fontWeight: w))
-                    .fontFamilyFallback ??
-                const [],
-          );
-        }
-        await GoogleFonts.pendingFonts();
-        // A test has no system fonts for the letters a skin's font lacks:
-        // stand Arial in under google_fonts' own fallback name.
-        for (final f in families) {
-          final path = f == 'MaterialIcons'
-              ? '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/'
-                    'material_fonts/MaterialIcons-Regular.otf'
-              : '/System/Library/Fonts/Supplemental/Arial.ttf';
-          final bytes = File(path).readAsBytesSync();
-          await (FontLoader(f)
-                ..addFont(Future.value(ByteData.sublistView(bytes))))
-              .load();
-        }
-      });
+      await loadShotSkin(tester, skin);
       for (final (size, hull, tap) in [
         (const Size(1280, 720), 'falcon', null),
         (const Size(1280, 800), 'colossus', 'vault'),
@@ -323,23 +290,8 @@ void _renderShots() {
           await tester.tap(_key('vault_u_triple'));
           await tester.pump();
         }
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 300)),
-        );
-        await tester.pump(const Duration(milliseconds: 100));
         final name = '${skin}_${size.width.round()}x${size.height.round()}';
-        // ignore: avoid_print
-        print('$name ${tester.takeException() ?? 'ok'}');
-        await tester.runAsync(() async {
-          final b =
-              key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-          final png = await (await b.toImage()).toByteData(
-            format: ui.ImageByteFormat.png,
-          );
-          File('$_shots/$name.png')
-            ..parent.createSync(recursive: true)
-            ..writeAsBytesSync(png!.buffer.asUint8List());
-        });
+        await saveShot(tester, key, '$_shots/$name.png');
       }
     });
   }

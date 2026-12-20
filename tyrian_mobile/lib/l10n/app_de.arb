@@ -367,5 +367,10 @@
   "missingCredits": "Es fehlen {amount} Credits",
   "newBadge": "NEU",
   "skinOwned": "Im Besitz",
-  "skinActive": "Aktiv"
+  "skinActive": "Aktiv",
+  "modeEndless": "ENDLOS",
+  "changeSkin": "SKIN WECHSELN",
+  "hintApplyResume": "Nutzen und weiterfliegen",
+  "hintBack": "Zurück",
+  "hintMode": "Modus"
 }

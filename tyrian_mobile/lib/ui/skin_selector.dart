@@ -18,8 +18,12 @@ import '../game/challenge.dart';
 import '../game/platform_config.dart' as platform;
 import '../game/telemetry_probe.dart';
 import '../input/gamepad_input.dart';
+import '../input/last_input.dart';
 import '../l10n/l10n.dart';
 import '../l10n/language_choice.dart';
+import 'comcenter/cc_style.dart';
+import 'skin_reveal.dart';
+import 'ui_theme.dart';
 
 /// Full-screen skin selection overlay (dark gradient, cyan accents).
 class SkinSelector extends StatefulWidget {
@@ -151,6 +155,10 @@ class _SkinSelectorState extends State<SkinSelector> {
       return;
     }
     final loadTime = Stopwatch()..start();
+    final reveal =
+        platform.fullControls && id != AssetLibrary.instance.skinId
+        ? SkinReveal.show(context, id)
+        : null;
     setState(() => _loading = true);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('selected_skin', id);
@@ -161,6 +169,8 @@ class _SkinSelectorState extends State<SkinSelector> {
     await SoundService.instance.loadSkin(id);
     await MusicService.instance.loadSkin(id);
     _trackTap(id, owned: true, loadMs: loadTime.elapsedMilliseconds);
+    // The flight resumes only once the boss's head is off the screen.
+    await reveal?.finish();
     widget.onPlay();
   }
 
@@ -172,6 +182,20 @@ class _SkinSelectorState extends State<SkinSelector> {
         'load_ms': loadMs.clamp(0, 3600000),
         'where': widget.onDiscard == null ? 'menu' : 'pause',
       });
+
+  /// Over a paused flight with full controls: say that picking goes on with it.
+  bool get _pausedPick => widget.onDiscard != null && platform.fullControls;
+
+  Widget _pauseHints(BuildContext context) => ValueListenableBuilder(
+    valueListenable: LastInput.device,
+    builder: (context, device, _) {
+      final pad = device == InputDevice.pad || platform.isMobile;
+      return CcStyle(UiTheme.forSkin(AssetLibrary.instance.skinId)).hints([
+        (pad ? 'A' : 'ENTER', context.l10n.hintApplyResume),
+        if (pad) ('B', context.l10n.hintBack),
+      ]);
+    },
+  );
 
   bool get _hasQuit => widget.showQuit && platform.isDesktop;
   bool get _hasCampaign => widget.onCampaign != null;
@@ -399,7 +423,7 @@ class _SkinSelectorState extends State<SkinSelector> {
           child: LayoutBuilder(builder: (context, box) {
             final side = platform.isLandscape && box.maxHeight < 560;
             final title = Text(
-                  context.l10n.selectSkin,
+                  _pausedPick ? context.l10n.changeSkin : context.l10n.selectSkin,
                   style: const TextStyle(
                     color: Colors.cyanAccent,
                     fontSize: 24,
@@ -633,6 +657,7 @@ class _SkinSelectorState extends State<SkinSelector> {
                     child: Column(children: [
                       const SizedBox(height: 8),
                       title,
+                      if (_pausedPick) _pauseHints(context),
                       const SizedBox(height: 8),
                       grid,
                     ]),
@@ -653,6 +678,10 @@ class _SkinSelectorState extends State<SkinSelector> {
               children: [
                 const SizedBox(height: 24),
                 title,
+                if (_pausedPick) ...[
+                  const SizedBox(height: 6),
+                  _pauseHints(context),
+                ],
                 const SizedBox(height: 20),
                 grid,
                 ...footer,
@@ -722,6 +751,9 @@ class SkinCard extends StatelessWidget {
   /// name without its year on up to two lines.
   final bool dense;
 
+  /// Say on the picture that this skin is the one in use.
+  final bool active;
+
   const SkinCard({
     super.key,
     required this.skin,
@@ -736,6 +768,7 @@ class SkinCard extends StatelessWidget {
     this.allBuying = false,
     this.onBuyAll,
     this.dense = false,
+    this.active = false,
   });
 
   @override
@@ -778,6 +811,24 @@ class SkinCard extends StatelessWidget {
                               ),
                             ),
                     ),
+                    if (active)
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Container(
+                          width: double.infinity,
+                          color: Colors.cyanAccent,
+                          child: Text(
+                            context.l10n.skinActive,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            style: const TextStyle(
+                              color: Colors.black,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
                     if (!unlocked)
                       Center(
                         child: buying
@@ -954,11 +1005,16 @@ class SkinShopSection extends StatefulWidget {
   /// Two narrow columns on the ComCenter's canvas, see [SkinCard.dense].
   final bool dense;
 
+  /// In a menu: the skin in use is marked on its card and picks are counted
+  /// as the selector's are.
+  final bool inMenu;
+
   const SkinShopSection({
     super.key,
     required this.crossAxisCount,
     required this.onSkinChanged,
     this.dense = false,
+    this.inMenu = false,
   });
 
   @override
@@ -988,6 +1044,10 @@ class SkinShopSectionState extends State<SkinShopSection> {
 
   int get cardCount => _skins.length;
 
+  /// A skin is loading; nothing should start meanwhile.
+  bool get switching => _switching;
+  SkinReveal? _reveal;
+
   /// The skin under the cursor.
   SkinInfo get focusedSkin => _skins[padFocusIndex];
 
@@ -996,6 +1056,12 @@ class SkinShopSectionState extends State<SkinShopSection> {
     if (!mounted) return;
     setState(() => _padFocus = index?.clamp(0, _skins.length - 1));
     if (index != null) _scrollPadFocusIntoView();
+  }
+
+  /// Show the cursor on the skin in use.
+  void focusActive() {
+    final i = _skins.indexWhere((s) => s.id == AssetLibrary.instance.skinId);
+    setPadFocus(i < 0 ? 0 : i);
   }
 
   /// Step the cursor by [delta] cards. Returns false when the move would run
@@ -1042,6 +1108,7 @@ class SkinShopSectionState extends State<SkinShopSection> {
   @override
   void dispose() {
     SkinStoreService.instance.removeListener(_onStoreChanged);
+    _reveal?.cancel();
     super.dispose();
   }
 
@@ -1068,24 +1135,31 @@ class SkinShopSectionState extends State<SkinShopSection> {
     if (_switching) return;
     // Same gate as the selector: "select" becomes "buy" for skins not owned.
     if (!SkinStoreService.instance.isUnlocked(id)) {
+      _track(id, 'purchase', 0);
       SkinStoreService.instance.buy(id);
       return;
     }
     if (id == AssetLibrary.instance.skinId) return;
+    final clock = Stopwatch()..start();
     // Previews live outside Flame's image cache (see loadPreviews), so they
     // survive the loadSkin cache clear and the cards never flicker.
     setState(() => _switching = true);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('selected_skin', id);
-    // As in _selectAndPlay: the graphics swap re-points the game on its own.
-    // onSkinChanged below is only the ComCenter's re-theme, so it is safe for
-    // it to sit behind the audio and the mounted check — the ship is not.
-    await AssetLibrary.instance.loadSkin(id);
-    await SoundService.instance.loadSkin(id);
-    await MusicService.instance.loadSkin(id);
+    final reveal = _reveal = platform.fullControls
+        ? SkinReveal.show(context, id)
+        : null;
+    try {
+      await _load(id);
+    } finally {
+      if (!mounted) reveal?.cancel();
+    }
+    if (!mounted) return;
+    _track(id, 'select', clock.elapsedMilliseconds);
+    // Re-themed under the cover of the boss's head.
+    widget.onSkinChanged(id);
+    await reveal?.finish();
+    _reveal = null;
     if (!mounted) return;
     setState(() => _switching = false);
-    widget.onSkinChanged(id);
     // The host re-themes on the callback above and the sections above this
     // grid change height with the new skin's fonts, dragging the cards away
     // from where the user just tapped. Re-anchor the switched card once the
@@ -1096,6 +1170,28 @@ class SkinShopSectionState extends State<SkinShopSection> {
       if (ctx == null) return;
       Scrollable.ensureVisible(ctx, alignment: 0.5);
     });
+  }
+
+  void _track(String id, String result, int loadMs) {
+    if (!widget.inMenu) return;
+    TelemetryService.instance.track('skin_tap', {
+      'target': id,
+      'owned': result != 'purchase',
+      'result': result,
+      'load_ms': loadMs.clamp(0, 3600000),
+      'where': 'menu',
+    });
+  }
+
+  Future<void> _load(String id) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('selected_skin', id);
+    // As in _selectAndPlay: the graphics swap re-points the game on its own.
+    // onSkinChanged below is only the ComCenter's re-theme, so it is safe for
+    // it to sit behind the audio and the mounted check — the ship is not.
+    await AssetLibrary.instance.loadSkin(id);
+    await SoundService.instance.loadSkin(id);
+    await MusicService.instance.loadSkin(id);
   }
 
   @override
@@ -1140,6 +1236,7 @@ class SkinShopSectionState extends State<SkinShopSection> {
                 allBuying: store.bundlePending,
                 onBuyAll: store.buyAllSkins,
                 dense: dense,
+                active: widget.inMenu && skin.id == active,
                 onTap: () => _select(skin.id),
               ),
           ],

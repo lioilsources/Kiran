@@ -1346,4 +1346,19 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get skinActive => 'فعال';
+
+  @override
+  String get modeEndless => 'لامتناہی';
+
+  @override
+  String get changeSkin => 'اسکن بدلیں';
+
+  @override
+  String get hintApplyResume => 'استعمال کریں اور جاری رکھیں';
+
+  @override
+  String get hintBack => 'واپس';
+
+  @override
+  String get hintMode => 'موڈ';
 }

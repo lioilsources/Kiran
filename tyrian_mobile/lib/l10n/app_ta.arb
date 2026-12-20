@@ -367,5 +367,10 @@
   "missingCredits": "{amount} கிரெடிட்கள் குறைவு",
   "newBadge": "புதிது",
   "skinOwned": "உங்களுடையது",
-  "skinActive": "செயலில்"
+  "skinActive": "செயலில்",
+  "modeEndless": "முடிவற்றது",
+  "changeSkin": "ஸ்கின் மாற்று",
+  "hintApplyResume": "பயன்படுத்தி தொடர்",
+  "hintBack": "பின்",
+  "hintMode": "பயன்முறை"
 }

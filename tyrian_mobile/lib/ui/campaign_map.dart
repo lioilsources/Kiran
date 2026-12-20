@@ -7,10 +7,14 @@ import 'package:flutter/services.dart';
 import '../game/platform_config.dart' as platform;
 import '../game/tyrian_game.dart';
 import '../input/gamepad_input.dart';
+import '../input/last_input.dart';
+import '../input/stick_repeater.dart';
 import '../services/asset_library.dart';
 import '../systems/campaign.dart';
 import 'campaign_backdrop.dart';
 import 'campaign_result.dart';
+import 'comcenter/cc_style.dart';
+import 'skin_selector.dart' show SkinShopSection, SkinShopSectionState;
 import 'ui_theme.dart';
 import '../l10n/l10n.dart';
 
@@ -62,7 +66,43 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
   Timer? _pollTimer;
   bool _prevUp = false, _prevDown = false;
   // Start true so a button still held from the last mission is not a press.
-  bool _prevConfirm = true, _prevBack = true;
+  bool _prevConfirm = true, _prevBack = true, _prevSkin = true;
+
+  /// Y: the skins over the map (Prompts/38 §4.2).
+  bool _choosing = false;
+  final _shop = GlobalKey<SkinShopSectionState>();
+  late final StickRepeater _shopStick = StickRepeater(_moveInSkins);
+  static const _skinColumns = 4;
+
+  void _openSkins() {
+    setState(() => _choosing = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _shop.currentState?.focusActive();
+    });
+  }
+
+  void _closeSkins() {
+    if (_shop.currentState?.switching ?? false) return;
+    setState(() => _choosing = false);
+  }
+
+  void _moveInSkins(int dx, int dy) {
+    final shop = _shop.currentState;
+    if (shop == null || shop.switching) return;
+    final col = shop.padFocusIndex % _skinColumns;
+    if ((dx < 0 && col == 0) || (dx > 0 && col == _skinColumns - 1)) return;
+    shop.movePadFocus(dx + dy * _skinColumns);
+  }
+
+  /// The skin in use needs no loading: back to the map with it.
+  void _pickSkin() {
+    final shop = _shop.currentState;
+    if (shop == null || shop.switching) return;
+    if (shop.focusedSkin.id == AssetLibrary.instance.skinId) {
+      return _closeSkins();
+    }
+    shop.activatePadFocus();
+  }
 
   CampaignState get _state => widget.game.campaign ?? CampaignState();
 
@@ -81,6 +121,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
   @override
   void dispose() {
     _pollTimer?.cancel();
+    _shopStick.dispose();
     _scroll.dispose();
     _focusNode.dispose();
     super.dispose();
@@ -132,8 +173,27 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
     final gp = _gamepad.primary;
     final up = gp.dpadUp || GamepadInput.deadzone(gp.leftStickY) < -0.5;
     final down = gp.dpadDown || GamepadInput.deadzone(gp.leftStickY) > 0.5;
+    final left = gp.dpadLeft || GamepadInput.deadzone(gp.leftStickX) < -0.5;
+    final right = gp.dpadRight || GamepadInput.deadzone(gp.leftStickX) > 0.5;
     final confirm = gp.menuConfirm || gp.start;
     final back = gp.menuBack;
+    final skin = gp.buttonY;
+    if (_choosing) {
+      _shopStick.update(
+        (right ? 1 : 0) - (left ? 1 : 0),
+        (down ? 1 : 0) - (up ? 1 : 0),
+      );
+      if (confirm && !_prevConfirm) _pickSkin();
+      if ((back && !_prevBack) || (skin && !_prevSkin)) _closeSkins();
+      _prevUp = up;
+      _prevDown = down;
+      _prevConfirm = confirm;
+      _prevBack = back;
+      _prevSkin = skin;
+      return;
+    }
+    if (skin && !_prevSkin && platform.fullControls) _openSkins();
+    _prevSkin = skin;
     // Up the screen is forward along the route.
     if (up && !_prevUp) _moveFocus(1);
     if (down && !_prevDown) _moveFocus(-1);
@@ -148,6 +208,29 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final k = event.logicalKey;
+    if (_choosing) {
+      switch (k) {
+        case LogicalKeyboardKey.arrowUp || LogicalKeyboardKey.keyW:
+          _moveInSkins(0, -1);
+        case LogicalKeyboardKey.arrowDown || LogicalKeyboardKey.keyS:
+          _moveInSkins(0, 1);
+        case LogicalKeyboardKey.arrowLeft || LogicalKeyboardKey.keyA:
+          _moveInSkins(-1, 0);
+        case LogicalKeyboardKey.arrowRight || LogicalKeyboardKey.keyD:
+          _moveInSkins(1, 0);
+        case LogicalKeyboardKey.enter || LogicalKeyboardKey.space:
+          _pickSkin();
+        case LogicalKeyboardKey.escape || LogicalKeyboardKey.keyY:
+          _closeSkins();
+        default:
+          return KeyEventResult.ignored;
+      }
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.keyY && platform.fullControls) {
+      _openSkins();
+      return KeyEventResult.handled;
+    }
     if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.keyW) {
       _moveFocus(1);
       return KeyEventResult.handled;
@@ -220,13 +303,82 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
             ],
           ),
             ),
+            if (_choosing) Positioned.fill(child: _buildSkins()),
           ],
         ),
       ),
     );
   }
 
+  Widget _buildSkins() {
+    final s = CcStyle(_theme);
+    return ColoredBox(
+      color: Colors.black.withAlpha(225),
+      child: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(child: s.heading(context.l10n.changeSkin)),
+                      IconButton(
+                        onPressed: _closeSkins,
+                        icon: Icon(Icons.close, color: s.accent),
+                      ),
+                    ],
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: SkinShopSection(
+                        key: _shop,
+                        crossAxisCount: _skinColumns,
+                        dense: true,
+                        inMenu: true,
+                        onSkinChanged: (id) {
+                          widget.game.refreshSprites();
+                          setState(() {
+                            _theme = UiTheme.forSkin(id);
+                            _choosing = false;
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  _hints([
+                    ('A', 'ENTER', context.l10n.hintConfirm),
+                    ('B', 'ESC', context.l10n.hintBack),
+                  ]),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Button, key, meaning.
+  Widget _hints(List<(String, String, String)> hints) =>
+      ValueListenableBuilder(
+        valueListenable: LastInput.device,
+        builder: (_, device, _) {
+          final pad = device == InputDevice.pad || platform.isMobile;
+          return CcStyle(_theme).hints([
+            for (final (button, key, what) in hints) (pad ? button : key, what),
+          ]);
+        },
+      );
+
   Widget _buildHeader(CampaignState state) {
+    final l = context.l10n;
+    final controls =
+        platform.fullControls && MediaQuery.sizeOf(context).width >= 700;
     var stars = 0;
     for (final s in state.stars.values) {
       stars += s.length;
@@ -251,6 +403,21 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
               )),
             ),
           ),
+          if (controls) ...[
+            Expanded(
+              flex: 2,
+              child: _hints([
+                ('A', 'ENTER', l.launch),
+                ('Y', 'Y', l.skins),
+                ('B', 'ESC', l.mainMenu),
+              ]),
+            ),
+            IconButton(
+              onPressed: _openSkins,
+              icon: Icon(Icons.palette, color: _theme.accent),
+              tooltip: l.changeSkin,
+            ),
+          ],
           Text(
             '${state.completed.length}/${kCampaignNodes.length}   ★ $stars',
             style: _theme.styled(TextStyle(

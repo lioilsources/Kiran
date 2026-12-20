@@ -1349,4 +1349,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get skinActive => 'Etkin';
+
+  @override
+  String get modeEndless => 'SONSUZ';
+
+  @override
+  String get changeSkin => 'SKİN DEĞİŞTİR';
+
+  @override
+  String get hintApplyResume => 'Kullan ve devam et';
+
+  @override
+  String get hintBack => 'Geri';
+
+  @override
+  String get hintMode => 'Mod';
 }

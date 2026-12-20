@@ -1351,4 +1351,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skinActive => 'Active';
+
+  @override
+  String get modeEndless => 'ENDLESS';
+
+  @override
+  String get changeSkin => 'CHANGE SKIN';
+
+  @override
+  String get hintApplyResume => 'Use it and fly on';
+
+  @override
+  String get hintBack => 'Back';
+
+  @override
+  String get hintMode => 'Mode';
 }

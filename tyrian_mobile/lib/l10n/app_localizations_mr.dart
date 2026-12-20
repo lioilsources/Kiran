@@ -1341,4 +1341,19 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get skinActive => 'सक्रिय';
+
+  @override
+  String get modeEndless => 'अंतहीन';
+
+  @override
+  String get changeSkin => 'स्किन बदला';
+
+  @override
+  String get hintApplyResume => 'वापरा आणि पुढे चला';
+
+  @override
+  String get hintBack => 'मागे';
+
+  @override
+  String get hintMode => 'मोड';
 }

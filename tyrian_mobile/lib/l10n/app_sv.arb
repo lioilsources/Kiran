@@ -367,5 +367,10 @@
   "missingCredits": "Saknar {amount} krediter",
   "newBadge": "NY",
   "skinOwned": "Ägd",
-  "skinActive": "Aktiv"
+  "skinActive": "Aktiv",
+  "modeEndless": "ÄNDLÖS",
+  "changeSkin": "BYT SKIN",
+  "hintApplyResume": "Använd och fortsätt",
+  "hintBack": "Tillbaka",
+  "hintMode": "Läge"
 }

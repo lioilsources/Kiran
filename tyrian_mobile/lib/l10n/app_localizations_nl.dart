@@ -1361,4 +1361,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get skinActive => 'Actief';
+
+  @override
+  String get modeEndless => 'EINDELOOS';
+
+  @override
+  String get changeSkin => 'SKIN WISSELEN';
+
+  @override
+  String get hintApplyResume => 'Gebruiken en verder';
+
+  @override
+  String get hintBack => 'Terug';
+
+  @override
+  String get hintMode => 'Modus';
 }

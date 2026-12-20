@@ -1314,4 +1314,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get skinActive => '使用中';
+
+  @override
+  String get modeEndless => 'エンドレス';
+
+  @override
+  String get changeSkin => 'スキン変更';
+
+  @override
+  String get hintApplyResume => '適用して続ける';
+
+  @override
+  String get hintBack => '戻る';
+
+  @override
+  String get hintMode => 'モード';
 }
