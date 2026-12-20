@@ -47,7 +47,9 @@ bool get isLandscape =>
 /// The full controls are at hand: a desktop, or a phone with a controller.
 /// Sigils, the boss duel and the arena need them. Upright promo footage
 /// films what a phone without a controller shows, so they stay off there.
-bool get fullControls => isLandscape;
+/// Guide footage of the sigils filmed upright: a phone with a controller.
+const bool promoSigils = String.fromEnvironment('PROMO_SIGILS') != '';
+bool get fullControls => isLandscape || (promoPortrait && promoSigils);
 
 /// Camera angle in landscape. The camera shows the portrait field turned a
 /// quarter counter-clockwise, so game UP (the way the ship flies) renders as

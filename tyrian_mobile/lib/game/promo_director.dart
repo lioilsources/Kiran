@@ -17,6 +17,10 @@ import '../systems/dev_type.dart';
 import '../systems/device.dart';
 import '../systems/mods/mod_rack.dart';
 import '../systems/mods/mod_spec.dart';
+import '../systems/sigils/sigil_catalog.dart';
+import '../systems/sigils/sigil_hints.dart';
+import '../systems/sigils/sigil_spec.dart';
+import '../systems/training/arena_ghost.dart';
 import '../services/skin_registry.dart';
 import '../services/sound_service.dart';
 import '../systems/tutor.dart';
@@ -84,6 +88,9 @@ class PromoDirector {
     v.shield = 0;
     v.takeDamage(v.hpMax.round() * 10);
   }
+
+  /// The ship survives every hit (a ram included) unless a driver [kill]s it.
+  bool get immortal => !_mortal;
 
   /// Back to an invulnerable autopilot for the next flight.
   void revive() => _mortal = false;
@@ -156,6 +163,8 @@ class PromoDirector {
         });
       }
       _fitGuns(game.vessel);
+      if (_modPlan.isNotEmpty) _fitSegment();
+      if (sigilScene) _startGhost();
       await _setSkin(0);
       _report();
     } finally {
@@ -296,6 +305,115 @@ class PromoDirector {
     });
   }
 
+  // ── Guide footage (sigils and mods, one at a time) ──
+
+  /// `PROMO_SIGILS=strike,volley,…` (SigilKind names): the arena ghost
+  /// draws these in turn in the live run, on the sigil pad, with an endless
+  /// charge, `PROMO_SIGIL_REST` seconds apart. Each drawing is logged to
+  /// events.json (`sigils`) for the captions.
+  static const String _sigilPlan = String.fromEnvironment('PROMO_SIGILS');
+  static bool get sigilScene => _sigilPlan.isNotEmpty;
+  static final double _sigilRest =
+      double.tryParse(const String.fromEnvironment('PROMO_SIGIL_REST')) ?? 2.5;
+  /// `PROMO_SIGIL_LEAD`: seconds of plain fighting before the first one.
+  static final double _sigilLead =
+      double.tryParse(const String.fromEnvironment('PROMO_SIGIL_LEAD')) ?? 1.5;
+  final List<Map<String, dynamic>> _sigilLog = [];
+  SigilSpec? _lastSigil;
+
+  void _startGhost() {
+    final specs = <SigilSpec>[];
+    for (final name in _sigilPlan.split(',')) {
+      final k = SigilKind.values.where((k) => k.name == name.trim()).firstOrNull;
+      if (k == null) {
+        // ignore: avoid_print
+        print('[PROMO] unknown sigil $name');
+        continue;
+      }
+      specs.add(SigilCatalog.of(k));
+    }
+    PadSettings.scheme = PadScheme.sigil;
+    SigilHints.silent = true;
+    game.vessel.caster.meter.infinite = true;
+    game.promoGhost = true;
+    game.ghost = ArenaGhost(specs, rest: _sigilRest, lead: _sigilLead);
+  }
+
+  void _logSigil() {
+    final cur = game.ghost?.current;
+    if (cur != null && !identical(cur, _lastSigil)) {
+      _sigilLog.add({
+        'frame': _frame,
+        't': _t,
+        'kind': cur.kind.name,
+        'layer': cur.layer.name,
+      });
+      // ignore: avoid_print
+      print('[PROMO] frame $_frame sigil ${cur.kind.name}');
+    }
+    _lastSigil = cur;
+  }
+
+  /// `PROMO_MODS=front:triple;front:hydra|Bubble Gun,Small Bubble;…`: one
+  /// loadout of mods per segment (`rack:id+id,rack:id`), optionally with the
+  /// guns it needs after `|`, swapped every `PROMO_MOD_EVERY` seconds. The
+  /// racks hold only the segment's mods, so each one is seen alone.
+  static const String _modsDefine = String.fromEnvironment('PROMO_MODS');
+  static final List<String> _modPlan =
+      _modsDefine.isEmpty ? const [] : _modsDefine.split(';');
+  static final double _modEvery =
+      double.tryParse(const String.fromEnvironment('PROMO_MOD_EVERY')) ?? 5;
+  int _segment = 0;
+  double _sinceMods = 0;
+  final List<Map<String, dynamic>> _modLog = [];
+
+  void _fitSegment() {
+    final seg = _modPlan[_segment % _modPlan.length];
+    final parts = seg.split('|');
+    final v = game.vessel;
+    for (final r in v.racks.values) {
+      r.fitted.clear();
+    }
+    v.refreshMods();
+    if (parts.length > 1) _equip(v, parts[1]);
+    final ids = <String>[];
+    for (final entry in parts[0].split(',')) {
+      final kv = entry.split(':');
+      if (kv.length != 2) continue;
+      final rack =
+          RackKind.values.where((r) => r.name == kv[0].trim()).firstOrNull;
+      if (rack == null) continue;
+      for (final id in kv[1].split('+')) {
+        ids.add(id.trim());
+        _fitMods(v, {rack: [id.trim()]});
+      }
+    }
+    _modLog.add({'frame': _frame, 't': _t, 'mods': ids, 'guns': parts.length > 1 ? parts[1] : null});
+    // ignore: avoid_print
+    print('[PROMO] frame $_frame mods $seg');
+  }
+
+  void _equip(Vessel v, String guns) {
+    final lvl = v.devices
+        .where((d) => d.slot == WeaponSlot.frontGun)
+        .map((d) => d.level)
+        .fold<int>(1, (a, b) => b > a ? b : a);
+    for (final name in guns.split(',')) {
+      final t = DevType.byName(name.trim());
+      if (t == null) continue;
+      final slots = DevType.frontWeapons.contains(t)
+          ? const [WeaponSlot.frontGun]
+          : const [WeaponSlot.leftGun, WeaponSlot.rightGun];
+      for (final slot in slots) {
+        final d = v.equipWeapon(t, slot);
+        for (var i = 1; i < lvl; i++) {
+          d.upgrade();
+        }
+      }
+    }
+    _levelGuns(v);
+  }
+
   void _report() {
     final b = _bossCentre();
     if (b != null) {
@@ -362,6 +480,19 @@ class PromoDirector {
   }
 
   void _fly(Vessel v, int who) {
+    if (sigilScene && who == 0) {
+      // The ghost holds the stick: while it draws or a sigil flies the
+      // hull, hands off; between sigils the ship eases back to its weave.
+      v.fire = true;
+      v.genValue = v.genMax;
+      v.hp = v.hpMax;
+      v.shield = v.shieldMax;
+      if (game.ghost?.current != null || v.caster.run != null) return;
+      final (x, y) = _weave(v, who);
+      v.adjustPosition(v.position.x + (x - v.position.x) * 0.04,
+          v.position.y + (y - v.position.y) * 0.04);
+      return;
+    }
     final t = _t + who * 1.7;
     final w = config.gameWidth.toDouble();
     final h = config.gameHeight.toDouble();
@@ -394,6 +525,18 @@ class PromoDirector {
     v.genValue = v.genMax;
     v.hp = v.hpMax;
     v.shield = v.shieldMax;
+  }
+
+  /// Where the autopilot wants [v] now (see [_fly]), boss or not.
+  (double, double) _weave(Vessel v, int who) {
+    final t = _t + who * 1.7;
+    final w = config.gameWidth.toDouble();
+    final h = config.gameHeight.toDouble();
+    final x = w * 0.5 + w * 0.2 * math.sin(t * 0.85);
+    final y = h * 0.74 + h * 0.05 * math.sin(t * 1.25 + who);
+    final boss = _bossCentre();
+    if (boss == null) return (x, y);
+    return ((boss.x + x) / 2, math.max(y, boss.y + h * 0.42));
   }
 
   /// The boss itself, not its escorts: a boss fleet also carries ordinary
@@ -467,6 +610,19 @@ class PromoDirector {
       _frame++;
       if (_frame % 15 == 0) _crowd.add([_frame, _crowdNow()]);
       if (_frame % 60 == 0) _report();
+      if (sigilScene) _logSigil();
+      if (_modPlan.length > 1) {
+        _sinceMods += step * 2;
+        if (_sinceMods >= _modEvery) {
+          _sinceMods = 0;
+          _segment++;
+          if (_segment >= _modPlan.length) {
+            await _finish();
+            return;
+          }
+          _fitSegment();
+        }
+      }
       _sinceSwitch += step * 2;
       if (_loadouts.length > 1) {
         _sinceGuns += step * 2;
@@ -570,6 +726,8 @@ class PromoDirector {
       'cuts': _cuts,
       'sfx': _sfx,
       'crowd': _crowd,
+      'sigils': _sigilLog,
+      'mods': _modLog,
     }));
     await _rawSink?.close();
     // ignore: avoid_print

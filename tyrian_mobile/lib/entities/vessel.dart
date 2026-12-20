@@ -1221,6 +1221,8 @@ class Vessel extends PositionComponent
     dmgTaken = 4; // Flash frames
     game.shaderPipeline.triggerAberration();
 
+    // Filmed footage: hits land and show, the autopilot never dies of them.
+    if (hp <= 0 && game.promo?.immortal == true) hp = 1;
     if (hp <= 0) {
       if (game.arenaKnockout(this)) return;
       hp = 0;
@@ -1265,6 +1267,8 @@ class Vessel extends PositionComponent
     dmgTaken = 4; // flash frames + brief invuln (mirrors takeDamage)
     game.shaderPipeline.triggerAberration();
 
+    // Filmed footage: hits land and show, the autopilot never dies of them.
+    if (hp <= 0 && game.promo?.immortal == true) hp = 1;
     if (hp <= 0) {
       if (game.arenaKnockout(this)) return;
       hp = 0;

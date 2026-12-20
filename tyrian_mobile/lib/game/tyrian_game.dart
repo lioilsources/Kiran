@@ -308,6 +308,9 @@ class TyrianGame extends FlameGame
   static const bool sigilDemo = bool.fromEnvironment('SIGIL_DEMO');
   ArenaGhost? ghost;
 
+  /// Guide footage: the promo's ghost holds the pad in a live run too.
+  bool promoGhost = false;
+
   /// The drilled sigil's lesson (Prompts/29 §4), or null in free play.
   Lesson? lesson;
 
@@ -2093,7 +2096,7 @@ class TyrianGame extends FlameGame
     final caster = vessel.caster;
     final kb = keyboardInput;
     // The demo ghost may fly a real duel too (DUEL_PREVIEW + SIGIL_DEMO).
-    final g = mode == GameMode.training || sigilDemo ? ghost : null;
+    final g = mode == GameMode.training || sigilDemo || promoGhost ? ghost : null;
     if (g != null) {
       g
         ..duel = true
@@ -2243,7 +2246,7 @@ class TyrianGame extends FlameGame
   /// keyboard flies, as far as a running sigil leaves the stick free; the
   /// right stick draws; RT fires with its analog cadence.
   void _processSigilPad(GamepadState gp, double dt) {
-    final g = mode == GameMode.training ? ghost : null;
+    final g = mode == GameMode.training || promoGhost ? ghost : null;
     g?.duel = false;
     final f = g != null
         ? g.frame(dt)

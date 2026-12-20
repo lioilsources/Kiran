@@ -32,8 +32,12 @@ class SigilHints {
     }
   }
 
+  /// Filmed footage: no hints on screen, none marked as seen.
+  static bool silent = false;
+
   /// Show [h] if it never was. True when it starts now.
   bool offer(SigilHint h) {
+    if (silent) return false;
     if (shown.contains(h) || active != null) return false;
     shown.add(h);
     active = h;
