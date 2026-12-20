@@ -123,6 +123,10 @@ class AssetLibrary {
     Flame.images.clearCache();
     _skinId = skinId;
     await loadAll();
+    // Again: a painter built while the skin loaded drew nothing, and only a
+    // new generation makes it paint the loaded art (the hull stayed blank in
+    // the ComCenter until the cursor touched it).
+    _generation++;
     // Before anything else can await: every live entity is still pointing at
     // the images clearCache() just disposed.
     onSkinAssetsChanged?.call();
