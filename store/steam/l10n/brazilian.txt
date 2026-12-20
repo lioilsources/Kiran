@@ -1,0 +1,27 @@
+Jogo de tiro espacial arcade com melhorias permanentes. Morrer custa o casco, nunca o progresso: guarde armas, créditos e pontos, volte ao setor 1 e vá mais longe. 24 visuais mudam o jogo inteiro: naves, inimigos, cenários, interface e som. Todos incluídos.
+===
+[h2]A morte é um tropeço, não o fim[/h2]
+Pilote uma nave solitária por um corredor sem fim de inimigos, um setor de sessenta segundos por vez. Perder a nave não encerra nada. Você guarda cada arma, cada crédito e cada ponto conquistado, e volta ao setor 1 para ir mais longe do que da última vez. O progresso é permanente. Só o casco é reiniciado.
+
+[h2]Dois jeitos de voar[/h2]
+[b]Voo sem fim.[/b] Dezoito setores feitos à mão em seis zonas, cada um com sessenta segundos intensos, formações próprias e ritmo próprio. Depois deles um gerador assume e nunca para: a dificuldade sobe sem teto e um chefe espera a cada cinco níveis.
+
+[b]Campanha.[/b] Vinte nós, quatro chefes, progressão própria a partir do zero e um save separado. Cada nó traz uma tarefa obrigatória e outras opcionais: passar sem levar dano, manter um equipamento, terminar dentro do tempo. Os chefes são construídos, não sorteados: cada um acrescenta mais uma parte ao mesmo núcleo, então o último é quatro vezes o primeiro.
+
+[h2]Destruição elemental[/h2]
+Os inimigos morrem de acordo com a arma que os abateu. Canhões de bolhas os estouram em água. Canhões os estilhaçam em gelo que cai pesado e frio. Canhões estelares os deixam queimando, com chamas que sobem e brasas à deriva. Lasers se descarregam num lampejo de raios. Blasters os implodem numa nova de plasma magenta. Cada abate se entende num relance.
+
+[h2]Monte sua nave[/h2]
+Entre os setores, o Com Center é seu: canhões frontais e laterais, geradores, casco e escudos, tudo com melhorias em até vinte e cinco níveis. A energia é limitada. Um canhão mais pesado esgota um gerador que não dá conta, então cada equipamento é uma escolha, não uma lista de compras.
+
+[h2]Vinte e quatro jogos em um[/h2]
+Cada visual transforma tudo: naves, inimigos, cenários, interface, som e música. Invasores monocromáticos, aramado vetorial, grade neon, frota cromada, combate aéreo em sépia, deserto pixelado. No celular, a maioria é paga. Aqui estão todos: um preço só, sem compras no jogo, sem anúncios, sem assinaturas, nada para desbloquear com dinheiro.
+
+[h2]Cooperativo local[/h2]
+Dois jogadores na rede local, com detecção automática. Sem contas, sem servidores, sem internet. Uma máquina hospeda, a outra entra, e vocês voam juntos no mesmo setor.
+
+[h2]Feito para ser gostoso de jogar[/h2]
+Shaders de GPU cuidam do bloom, das linhas de varredura, da vinheta e da aberração cromática. Os inimigos se quebram em fragmentos com física, recortados dos próprios sprites. No PC a ação corre de lado numa tela horizontal; não há modo vertical (tate). Jogue com controle ou teclado, em janela ou tela cheia, no Windows, macOS, Linux ou Steam Deck.
+
+[hr][/hr]
+Kirian é o remake de um jogo escrito por um amigo do desenvolvedor, reconstruído a partir do código-fonte original com a bênção dele.

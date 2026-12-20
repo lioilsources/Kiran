@@ -1,0 +1,27 @@
+Game bắn súng không gian phong cách arcade với nâng cấp vĩnh viễn. Chết chỉ mất thân tàu, không mất tiến trình: giữ mọi vũ khí, tín dụng và điểm, quay lại khu vực 1 rồi tiến xa hơn. 24 giao diện đổi mới cả game: tàu, kẻ địch, phông nền, UI, âm thanh. Đã bao gồm tất cả.
+===
+[h2]Cái chết là bước lùi, không phải kết thúc[/h2]
+Lái một con tàu chiến đơn độc xuyên qua hành lang kẻ địch vô tận, từng khu vực dài sáu mươi giây. Mất tàu không có nghĩa là hết. Bạn giữ lại mọi vũ khí, mọi tín dụng, mọi điểm đã kiếm được, rồi quay về khu vực 1 để tiến xa hơn lần trước. Tiến trình là vĩnh viễn. Chỉ thân tàu bị đặt lại.
+
+[h2]Hai cách chơi[/h2]
+[b]Bay vô tận.[/b] Mười tám khu vực thiết kế thủ công trải trên sáu vùng, mỗi khu vực là sáu mươi giây dồn dập với đội hình và nhịp điệu riêng. Sau đó, một bộ sinh màn tiếp quản và không bao giờ dừng: độ khó tăng không giới hạn, cứ năm cấp lại có một con trùm chờ sẵn.
+
+[b]Chiến dịch.[/b] Hai mươi nút, bốn trùm, tiến trình riêng từ con số không và bản lưu riêng. Mỗi nút có một nhiệm vụ bắt buộc và vài nhiệm vụ tùy chọn: bay không trúng đạn, giữ nguyên bộ trang bị, hoàn thành trong thời gian cho phép. Trùm được lắp ráp chứ không chọn ngẫu nhiên: mỗi con mọc thêm một bộ phận trên cùng một lõi, nên con cuối mạnh gấp bốn con đầu.
+
+[h2]Hủy diệt theo nguyên tố[/h2]
+Kẻ địch chết theo vũ khí đã hạ chúng. Súng bong bóng làm chúng vỡ thành nước. Đại bác đập chúng thành băng rơi nặng và lạnh. Súng sao để chúng cháy với ngọn lửa bốc lên và tàn lửa bay. Laser phóng điện thành tia chớp lập lòe. Blaster khiến chúng sụp vào trong thành một vụ nổ plasma màu đỏ tươi. Nhìn một cái là hiểu.
+
+[h2]Chế tạo con tàu của bạn[/h2]
+Giữa các khu vực, Com Center là của bạn: súng trước, súng bên, máy phát, thân tàu và khiên, tất cả đều nâng cấp được tới hai mươi lăm cấp. Năng lượng có hạn. Súng nặng hơn sẽ rút cạn máy phát không theo kịp, nên mỗi bộ trang bị là một sự đánh đổi, không phải danh sách mua sắm.
+
+[h2]Hai mươi bốn game trong một[/h2]
+Mỗi giao diện thay đổi toàn bộ: tàu, kẻ địch, phông nền, giao diện người dùng, âm thanh và nhạc. Kẻ xâm lăng đơn sắc, khung dây vector, lưới neon, hạm đội chrome, không chiến màu nâu đỏ, hoang mạc pixel. Trên di động, phần lớn phải trả tiền. Ở đây có đủ: một giá duy nhất, không mua trong game, không quảng cáo, không thuê bao, không có gì phải mở khóa bằng tiền.
+
+[h2]Co-op cục bộ[/h2]
+Hai người chơi qua mạng nội bộ, tự động tìm thấy nhau. Không tài khoản, không máy chủ, không internet. Một máy làm chủ, máy kia tham gia, và hai bạn cùng bay qua một khu vực.
+
+[h2]Chăm chút cảm giác chơi[/h2]
+Shader GPU tạo hiệu ứng bloom, dòng quét, tối viền và quang sai màu. Kẻ địch vỡ thành các mảnh cắt từ chính sprite của chúng và chuyển động theo vật lý. Trên PC, hành động diễn ra theo chiều ngang trên màn hình ngang; không có chế độ màn hình dọc (tate). Chơi bằng tay cầm hoặc bàn phím, cửa sổ hoặc toàn màn hình, trên Windows, macOS, Linux hoặc Steam Deck.
+
+[hr][/hr]
+Kirian là bản làm lại của một trò chơi do một người bạn của nhà phát triển viết, được dựng lại từ mã nguồn gốc với sự chấp thuận của người đó.

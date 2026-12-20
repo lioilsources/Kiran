@@ -1,0 +1,27 @@
+Arkádová vesmírná střílečka s trvalými vylepšeními. Smrt tě stojí trup, nikdy postup: nech si každou zbraň, kredit i bod, vrať se do sektoru 1 a probij se dál. Dvacet čtyři skinů promění celou hru: lodě, nepřátele, pozadí, rozhraní i zvuk. Všechny jsou v ceně.
+===
+[h2]Smrt je zdržení, ne konec[/h2]
+Proleť s osamělou bojovou lodí nekonečným koridorem nepřátel, vždy jeden šedesátivteřinový sektor za druhým. Ztráta lodi nic nekončí. Necháš si každou zbraň, každý kredit i každý získaný bod, vrátíš se do sektoru 1 a probiješ se dál než minule. Postup je trvalý. Resetuje se jen trup.
+
+[h2]Dva způsoby hry[/h2]
+[b]Nekonečný let.[/b] Osmnáct ručně navržených sektorů v šesti zónách, každý je sevřených šedesát vteřin s vlastními formacemi a rytmem. Za nimi přebírá řízení generátor a už nikdy nepřestane: obtížnost roste bez stropu a na každé páté úrovni čeká boss.
+
+[b]Kampaň.[/b] Dvacet uzlů, čtyři bossové, vlastní postup od nuly a vlastní uložená pozice. Každý uzel má povinný úkol a k němu nepovinné: proleť bez zásahu, udrž výbavu, dokonči to v limitu. Bossové se stavějí, ne losují: každý přidá na stejné jádro další část, takže ten poslední je čtyřnásobkem prvního.
+
+[h2]Zkáza podle živlu[/h2]
+Nepřátelé umírají podle zbraně, která je zničila. Bublinové zbraně je rozprsknou ve vodu. Kanóny je roztříští v led, který padá těžce a chladně. Hvězdné zbraně je nechají hořet ve stoupajícím plameni a poletujících jiskrách. Lasery se vybijí v záblesku blesků. Blastery je zhroutí do purpurové plazmové novy. Každý zásah přečteš na první pohled.
+
+[h2]Postav si svou loď[/h2]
+Mezi sektory je Com Center jen tvoje: přední a boční zbraně, generátory, trup i štíty, vše s vylepšením až na dvacet pět úrovní. Energie je omezená. Těžší zbraň vyčerpá generátor, který jí nestačí, takže každá výbava je kompromis, ne nákupní seznam.
+
+[h2]Dvacet čtyři her v jedné[/h2]
+Každý skin promění úplně všechno: lodě, nepřátele, pozadí, rozhraní, zvuky i hudbu. Černobílí vetřelci, vektorový drátěný model, neonová mřížka, chromová flotila, sépiový souboj, pixelová pustina. Na mobilu se za většinu z nich připlácí. Tady jsou všechny v balení: jedna cena, žádné nákupy ve hře, žádné reklamy, žádné předplatné, nic k odemykání za peníze.
+
+[h2]Lokální kooperace[/h2]
+Dva hráči po místní síti s automatickým vyhledáním. Žádné účty, žádné servery, žádný internet. Jeden počítač hostuje, druhý se připojí a letíte stejným sektorem spolu.
+
+[h2]Laděno na pocit z hraní[/h2]
+GPU shadery se starají o bloom, řádkování, vinětaci a chromatickou aberaci. Nepřátelé se tříští na úlomky vyříznuté z vlastních spritů a řízené fyzikou. Na PC běží akce do stran přes obrazovku na šířku, svislý režim (tate) tu není. Hraj s ovladačem nebo na klávesnici, v okně nebo na celé obrazovce, na Windows, macOS, Linuxu i Steam Decku.
+
+[hr][/hr]
+Kirian je remake hry, kterou napsal přítel vývojáře. Vznikl z původního zdrojového kódu a s jeho požehnáním.

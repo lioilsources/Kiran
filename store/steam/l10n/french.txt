@@ -1,0 +1,27 @@
+Un jeu de tir spatial arcade à améliorations permanentes. Mourir coûte la coque, jamais la progression : garde armes, crédits et points, repars du secteur 1 et va plus loin. 24 skins changent tout le jeu : vaisseaux, ennemis, décors, interface, son. Tous inclus.
+===
+[h2]La mort est un contretemps, pas une fin[/h2]
+Pilote un vaisseau solitaire dans un couloir sans fin d'ennemis, un secteur de soixante secondes à la fois. Perdre ton vaisseau n'arrête pas l'aventure. Tu gardes chaque arme, chaque crédit, chaque point gagné, et tu repars du secteur 1 pour aller plus loin que la dernière fois. La progression est permanente. Seule ta coque repart de zéro.
+
+[h2]Deux façons de voler[/h2]
+[b]Vol sans fin.[/b] Dix-huit secteurs conçus à la main répartis sur six zones, chacun en soixante secondes intenses avec ses propres formations et son propre rythme. Au-delà, un générateur prend le relais et ne s'arrête jamais : la difficulté grimpe sans plafond et un boss attend tous les cinq niveaux.
+
+[b]Campagne.[/b] Vingt nœuds, quatre boss, une progression propre à partir de zéro et sa propre sauvegarde. Chaque nœud impose un objectif et en propose d'autres, facultatifs : passer sans dégâts, conserver un équipement, finir dans les temps. Les boss sont construits, pas tirés au sort : chacun greffe une nouvelle pièce sur le même noyau, si bien que le dernier vaut quatre fois le premier.
+
+[h2]Destruction élémentaire[/h2]
+Les ennemis meurent selon l'arme qui les a abattus. Les canons à bulles les font éclater en eau. Les canons les brisent en une glace lourde et froide. Les canons stellaires les laissent brûler, entre flammes montantes et braises à la dérive. Les lasers se déchargent en éclairs. Les blasters les font imploser en une nova de plasma magenta. Chaque destruction se lit d'un coup d'œil.
+
+[h2]Construis ton vaisseau[/h2]
+Entre les secteurs, le Com Center est à toi : canons avant, canons latéraux, générateurs, coque et boucliers, tous améliorables sur vingt-cinq niveaux. L'énergie est limitée. Un canon plus lourd vide un générateur qui ne suit pas : chaque équipement est un compromis, pas une liste de courses.
+
+[h2]Vingt-quatre jeux en un[/h2]
+Chaque skin transforme l'ensemble : vaisseaux, ennemis, décors, interface, sons et musique. Envahisseurs monochromes, fil de fer vectoriel, grille néon, flotte chromée, combat aérien sépia, désert en pixels. Sur mobile, la plupart sont payants. Ici, tout est compris : un seul prix, pas d'achats intégrés, pas de publicité, pas d'abonnement, rien à débloquer avec de l'argent.
+
+[h2]Coop locale[/h2]
+Deux joueurs sur le réseau local, avec détection automatique. Pas de compte, pas de serveur, pas d'internet. Une machine héberge, l'autre rejoint, et vous volez ensemble dans le même secteur.
+
+[h2]Pensé pour les sensations[/h2]
+Les shaders GPU gèrent le bloom, les lignes de balayage, le vignettage et l'aberration chromatique. Les ennemis éclatent en fragments soumis à la physique, découpés dans leurs propres sprites. Sur PC, l'action défile latéralement sur un écran au format paysage ; il n'y a pas de mode vertical (tate). Joue à la manette ou au clavier, en fenêtre ou en plein écran, sur Windows, macOS, Linux ou Steam Deck.
+
+[hr][/hr]
+Kirian est le remake d'un jeu écrit par un ami du développeur, reconstruit à partir du code source d'origine avec sa bénédiction.
