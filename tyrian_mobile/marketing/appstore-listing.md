@@ -138,6 +138,8 @@ first and keep anything else already declared there.
 | Usage Data → **Product Interaction** | **No** | **No** | **Analytics** |
 | Diagnostics → **Performance Data** | **No** | **No** | **Analytics** |
 | Location → **Coarse Location** | **No** | **No** | **Analytics** |
+| Purchases → **Purchase History** (Ol1n Pass, RevenueCat) | **No** | **No** | **App Functionality** |
+| Identifiers → **User ID** (Ol1n Pass, random ID) | **No** | **No** | **App Functionality** |
 
 Why each:
 
@@ -152,12 +154,13 @@ Why each:
 
 Not collected (leave unticked): Contact Info, Health & Fitness, Financial
 Info, Precise Location, Sensitive Info, Contacts, User Content, Browsing
-History, Search History, Identifiers (no User ID and no Device ID: the
-session id is random, lives in memory and is never reused), Purchases,
+History, Search History, Device ID (the statistics' session id is random,
+lives in memory and is never reused),
 Other Usage Data, Crash Data, Other Diagnostic Data, Other Data.
 
-**Linked to the user: No**, for every type: no account, no identifier, no
-pilot name; two sessions cannot be connected to each other.
+**Linked to the user: No**, for every type: no account and no
+pilot name. The statistics carry no identifier; the random Pass ID is not
+connected to them or to any person.
 
 **Tracking: No.** Nothing is combined with other companies' data or shared
 with data brokers, and there is no advertising. No App Tracking
