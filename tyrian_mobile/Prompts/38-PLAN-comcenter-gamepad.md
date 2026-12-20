@@ -1,10 +1,10 @@
 # Plán 38: ComCenter pro ovladač a jasné přepínání skinů (zadání pro Opus)
 
-Stav 2026-12-20, ověřeno na `main` (`3d278bcb`, verze 3.10.7 + PR #122). **Jen linie 3.x, rozložení pro desktop a Steam.** Do `release/2.9.x` se neportuje nic. Jednosloupcové rozložení pro telefon s dotykem se nemění.
+Stav 2026-12-20, ověřeno na `main` (`3d278bcb`, verze 3.10.7 + PR #122). **Jen linie 3.x, všude, kde má hráč v ruce ovladač:** desktop a Steam, a telefon nebo tablet s připojeným ovladačem (ten hraje na šířku). Do `release/2.9.x` se neportuje nic. Telefon bez ovladače (na výšku, dotyk) se nemění.
 
 Zdroj: vlastník hrál 3.10.7 na Steamu s ovladačem (dogfood). Jeho slova jsou v §2, návrh v §3 a §4.
 
-Cíl: hráč s ovladačem v ComCenteru vidí, s čím si hraje, dosáhne na každou věc včetně trezoru a nic není drobné. Výběr skinu nikdy nespustí hru, takže je jasné, kdy poletí kampaň a kdy nekonečná smyčka.
+Cíl: hráč s ovladačem, na Steamu i na telefonu, v ComCenteru vidí, s čím si hraje, dosáhne na každou věc včetně trezoru a nic není drobné. Výběr skinu nikdy nespustí hru, takže je jasné, kdy poletí kampaň a kdy nekonečná smyčka.
 
 ## 1. Kde to stojí (ověřeno v kódu)
 
@@ -20,6 +20,15 @@ Cíl: hráč s ovladačem v ComCenteru vidí, s čím si hraje, dosáhne na kaž
 | Hangár a trezor | `HangarPanel`: výběr trupu šipkami, čtyři řady socketů (FRONT, SIDE, GEN, HULL), trezor s filtrem a kovárnou. **Jen dotyk a myš: žádný kurzor, žádné klávesy.** Karta modu je `AlertDialog` | `lib/ui/hangar_panel.dart` |
 | Popis vybrané věci | jen řádek `poškození × rychlost` pod řadou zbraní. Mod se popíše až v dialogu po klepnutí | `_buildRateLine`, `_showCard` |
 | Nápověda | jeden řádek dole (`padControlsHint`), od PR #122 značka ☰ na tlačítku mise | `_buildBottomBar`, `_startKey` |
+
+### Telefon a tablet s ovladačem
+
+| Oblast | Dnešní stav | Kde |
+|---|---|---|
+| Otočení | připojený ovladač (Backbone, Kishi, Bluetooth) otočí hru na šířku, odpojení zpět na výšku. Na mobilu tedy platí: na šířku = ovladač | `lib/input/pad_orientation.dart`, `platform.fullControls` |
+| ComCenter | `_twoColumn` chce desktop, takže telefon na šířku dostane **sloupec pro výšku** v okně vysokém asi 390 bodů. Kurzor ovladače v něm funguje (`_padUi`), hangár a trezor ne | `com_center.dart` |
+| Hlavní menu | mřížka 4 sloupce, patička se na nízké obrazovce stěhuje do sloupce vpravo (`side`) | `skin_selector.dart:400` |
+| Mapa kampaně | na 844 × 390 se vejde (test) | `test/campaign_ui_test.dart` |
 
 Data, se kterými návrh počítá:
 
@@ -37,6 +46,7 @@ Data, se kterými návrh počítá:
 - **G5. Není vidět, co je vybrané a co to dělá.** Popis zbraně, modu, úrovně a trupu chybí nebo je schovaný v dialogu.
 - **G6. Jedna páčka dělá všechno.** K tlačítku UPG se musí dojet přes všechny čipy řádku.
 - **G7. Staty neukážou dopad předem.** Změna je vidět až po nákupu.
+- **G8. Telefon s ovladačem roluje sloupec určený pro výšku.** Na obrazovce vysoké 390 bodů je vidět zhruba jedna sekce, staty odjedou, jakmile kurzor sjede k zbraním, a do hangáru se ovladačem nedá.
 
 ### Skiny a režimy (`lib/ui/skin_selector.dart`, `lib/main.dart`)
 
@@ -59,17 +69,42 @@ Data, se kterými návrh počítá:
 
 > Ještě se podívej na to, jak když jsem v kampani snadno přepínat mezi skiny, přijde mi to krkolomné a nejasné, kdy výběr skinu spustí nekonečný loop a kdy kampaň.
 
+> telefon v3 s gamepad supportem taky pokryj plánem
+
 Výklad, se kterým plán počítá: „sloty“ na lodi jsou sockety modů (`RackKind`), „itemy“ v trezoru jsou mody. Řady zbraní (LOADOUT) zůstávají nahoře vedle statů.
 
 ## 3. Návrh: ComCenter
 
-### 3.1 Referenční plátno
+### 3.1 Dvě plátna
 
-Nové rozložení se kreslí na plátno vysoké **720 jednotek** a celé se zvětší podle výšky okna (`scale = výška / 720`). Na 1080p je všechno 1,5× větší, na 4K 3×. Šířka plátna je `šířka okna / scale` (1 280 při 16:9, 1 152 při 16:10 na Steam Decku).
+Obrazovka se kreslí na plátno pevné velikosti a celé se zvětší podle okna. Plátna jsou dvě, protože televize a telefon se čtou z jiné vzdálenosti:
 
-Nejmenší velikosti na plátně: běžný text 14, popisky 16, tlačítka 18 tučně. Čip zbraně aspoň 56 vysoký, akční tlačítko 120 × 56, socket 64 × 64, karta modu v trezoru 104 × 72.
+| Plátno | Velikost | Měřítko | Kde |
+|---|---|---|---|
+| **Plné** (§3.2) | výška 720, šířka aspoň 1 152 | `min(výška / 720, šířka / 1152)` | desktop, Steam Deck, tablet s ovladačem |
+| **Kompaktní** (§3.8) | výška 400, šířka aspoň 700 | `min(výška / 400, šířka / 700)` | telefon s ovladačem |
 
-Nové rozložení se použije na desktopu, když je plátno aspoň 1 100 široké. Užší okno a telefon dostanou dnešní jeden sloupec beze změny.
+Na 1080p je plné plátno 1,5× větší než dnes, na 4K 3×. Kompaktní plátno má na telefonu měřítko zhruba 1, takže jeho jednotky jsou body obrazovky.
+
+Nejmenší velikosti:
+
+| | Plné | Kompaktní |
+|---|---|---|
+| Běžný text | 14 | 12 |
+| Popisky | 16 | 13 |
+| Tlačítka (tučně) | 18 | 14 |
+| Čip zbraně, výška | 56 | 44 |
+| Akční tlačítko | 120 × 56 | 92 × 44 |
+| Socket | 64 × 64 | 48 × 48 |
+| Karta modu v trezoru | 104 × 72 | 88 × 56 |
+
+Které rozložení se použije:
+
+- **Desktop:** plné, když má plátno aspoň 1 152 jednotek na šířku (poměr stran od 16:10). Užší okno dostane dnešní sloupec.
+- **Mobil na šířku (ovladač):** kratší strana obrazovky aspoň 700 bodů (tablet) → plné, jinak kompaktní.
+- **Mobil na výšku (bez ovladače):** dnešní sloupec beze změny.
+
+Prahy jsou výchozí bod. Fáze 0 je ověří na obrázcích pro velikosti z §6.
 
 ### 3.2 Rozložení (plátno 1 280 × 720)
 
@@ -178,9 +213,40 @@ V hangáru je popis dvousloupcový: vlevo co je v socketu, vpravo kandidát z tr
 
 Mimo plán: ikony tlačítek PlayStation (hra neví, jaký ovladač drží), psaní jména pilota ovladačem, automatické nasazení nejlepší výbavy.
 
+### 3.8 Kompaktní rozložení: telefon s ovladačem
+
+Stejné oblasti, stejné dva kurzory a stejná tlačítka jako v §3.3. Liší se jen uspořádání: na telefon se celé plné rozložení čitelně nevejde, takže je **na obrazovce vždy jedna oblast** a LB/RB mezi nimi listuje. Přepnutí oblasti je tu přepnutí stránky.
+
+Plátno 866 × 400 (telefon 844 × 390):
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│ LB ‹ [LOADOUT]  HANGÁR  SKINY › RB        kredity   skóre   (40) │
+├──────────────────────────────────────────────┬───────────────────┤
+│ FRONT  [čip][čip][čip][čip]   [UPG] [SELL]   │ STATS             │
+│ LEFT   [čip][čip][čip][čip]   [UPG] [SELL]   │ HP SH GEN PWR     │
+│ RIGHT  [čip][čip][čip][čip]   [BUY]          │ DPS  +12          │
+│ GEN    [generátor L3 · 450]   [UPG]          ├───────────────────┤
+│                                              │ POPIS vybrané věci│
+│                                       (304)  │                   │
+├──────────────────────────────────────────────┴───────────────────┤
+│ nápověda podle oblasti          [HOST] [JOIN] [☰ LAUNCH]    (56) │
+└──────────────────────────────────────────────────────────────────┘
+        oblast 66 % šířky                    staty a popis 34 %
+```
+
+- **Pravý sloupec je na všech stránkách stejný:** nahoře staty s náhledem rozdílu, pod nimi popis. Staty tak nikdy neodjedou z obrazovky.
+- **Stránka HANGÁR:** vlevo loď se sockety na svých místech (asi 280 široká), vedle ní trezor jako mřížka, která roluje svisle. Filtr a kovárna jako v §3.5.
+- **Stránka SKINY:** mřížka 3 sloupce, roluje svisle.
+- **Záložky nahoře** ukazují, kde hráč je, a značky LB a RB. Levá páčka přes okraj stránky nepřechází do jiné oblasti (žádná tam není), jen dolů na lištu.
+- **Dotyk funguje dál.** Telefon v Backbonu má obrazovku po ruce: klepnutí na záložku, čip, socket, mod i tlačítko dělá totéž co ovladač. Jméno pilota a skryté cheaty zůstávají na dotyku v hlavičce.
+- **Výřez a zaoblené rohy:** celé plátno je uvnitř `SafeArea`, na šířku je výřez na boku.
+- **Odpojení ovladače uprostřed** otočí telefon na výšku a ComCenter přejde na dnešní sloupec. Rozpracovaný výběr (`_pending`, označení pro kovárnu, procházený trup) přežije a nic nespadne. Stav proto žije nad větví rozložení, ne v ní.
+- **Tablet s ovladačem** dostane plné rozložení z §3.2.
+
 ## 4. Návrh: skiny a režimy
 
-Pravidlo pro desktop a ovladač: **výběr skinu nikdy nic nespouští.** Skin je vzhled, režim je tlačítko.
+Pravidlo pro desktop a pro mobil s ovladačem (na šířku): **výběr skinu nikdy nic nespouští.** Skin je vzhled, režim je tlačítko. Mobil bez ovladače se nemění.
 
 ### 4.1 Hlavní menu
 
@@ -189,13 +255,15 @@ Pravidlo pro desktop a ovladač: **výběr skinu nikdy nic nespouští.** Skin j
 - Start (☰) spustí zvýrazněný režim odkudkoli, i z mřížky.
 - Obtížnost, jazyk a konec hry zůstávají v patičce.
 - Nápověda dole: `[A] vybrat  [☰] spustit <režim>  [LB/RB] režim`.
-- Telefon s dotykem se nemění: klepnutí na skin dál rovnou hraje (plán 32, rychlý start).
+- Na telefonu s ovladačem je obrazovka nízká: režimy, obtížnost a jazyk jsou ve sloupci vpravo (dnešní `side`), mřížka skinů vlevo. ARÉNA se nabízí i tady, s ovladačem jsou sigily dostupné.
+- Telefon bez ovladače se nemění: klepnutí na skin dál rovnou hraje (plán 32, rychlý start).
 
 ### 4.2 Mapa kampaně
 
 - `Y` otevře výběr skinu. A skin použije a vrátí na mapu, B vrátí beze změny. Mapa se přebarví podle nového skinu.
 - Řádek nápovědy na mapě: `[A] start  [Y] skin  [B] menu`.
 - B z mapy vede do hlavního menu s kurzorem na tlačítku KAMPAŇ, takže A vrátí zpět.
+- Platí i na telefonu s ovladačem; mapa se na 844 × 390 vejde už dnes.
 
 ### 4.3 Výběr skinu v pauze
 
@@ -206,18 +274,19 @@ Skin zůstává jeden pro celou hru (`selected_skin`). Kampaň si vlastní skin 
 
 ## 5. Fáze
 
-Každá fáze je jeden PR do `main`. Po zeleném CI jde build na Steam větev `beta` a vlastník dostane seznam, co zkusit.
+Každá fáze je jeden PR do `main`. Po zeleném CI jde build na Steam větev `beta` a vlastník dostane seznam, co zkusit. Po fázích 5 a 6 jde build 3.x také na TestFlight a do Firebase.
 
 | Fáze | Obsah | Řeší |
 |---|---|---|
-| 0 | Statická maketa nového rozložení se skutečnými daty, bez ovládání. Obrázky z testu pro 1280×720, 1280×800 a 1920×1080 ve dvou skinech (jeden s pixelovým písmem). Poslat vlastníkovi a **počkat na souhlas s rozložením**. | |
+| 0 | Statická maketa obou rozložení se skutečnými daty, bez ovládání. Obrázky z testu: plné pro 1280×720, 1280×800 a 1920×1080, kompaktní (všechny tři stránky) pro 844×390 a 667×375. Dva skiny, jeden s pixelovým písmem. Poslat vlastníkovi a **počkat na souhlas s rozložením**. | |
 | 1 | Referenční plátno a škálování, nové rozložení, skiny ve 2 sloupcích, větší čipy a tlačítka, pás popisu se základním obsahem. Kurzor zatím dnešní. | G1, G2, G5 |
-| 2 | Model oblastí a dvou kurzorů, pravá páčka v LOADOUT, opakování páčky, LB/RB, podržení pro prodej, nápověda podle oblasti. | G6 |
+| 2 | Model oblastí a dvou kurzorů, pravá páčka v LOADOUT, opakování páčky, LB/RB, podržení pro prodej, nápověda podle oblasti. Model neví nic o uspořádání na obrazovce: stejný poslouží kompaktnímu rozložení. | G6 |
 | 3 | `HangarController`, loď se sockety, trezor ovladačem, výběr trupu, kovárna. | G3, G4 |
 | 4 | Plný obsah popisu, náhled rozdílu ve statech, body z §3.7. | G5, G7 |
-| 5 | Hlavní menu s režimy, skin na mapě kampaně, titulek v pauze. | S1 až S4 |
+| 5 | Hlavní menu s režimy, skin na mapě kampaně, titulek v pauze. Desktop i mobil s ovladačem. | S1 až S4 |
+| 6 | Kompaktní rozložení pro telefon s ovladačem ze stejných dílů (model kurzorů, loď se sockety, trezor, popis). Tablet s ovladačem na plné. Odpojení ovladače uprostřed. | G8 |
 
-Fáze 5 na ostatních nezávisí a může jít kdykoli po fázi 0. Fáze 3 potřebuje fázi 2.
+Fáze 5 na ostatních nezávisí a může jít kdykoli po fázi 0. Fáze 3 potřebuje fázi 2. Fáze 6 potřebuje fáze 2 až 4.
 
 ## 6. Testy
 
@@ -225,7 +294,10 @@ Fáze 5 na ostatních nezávisí a může jít kdykoli po fázi 0. Fáze 3 potř
 - **Obrázky pro fázi 0:** test s načtenými písmy hry (jinak jsou místo textu obdélníky) vykreslí obrazovku do PNG. Aplikace se na vývojovém stroji nespustí, obrázek z testu je jediný náhled.
 - **Navigace:** čistý model oblastí a kurzorů jako `loadout_cursor_test.dart`: každá buňka je dosažitelná, přechody přes okraj, pět trupů.
 - **Ovladač přes kanál** (`com.tyrian/gamepad`, vzor `test/com_center_pad_test.dart`): pravá páčka vybere UPG a A vylepší; levá na socket, pravá na mod, A nasadí; X sundá; krátké X neprodá, držené prodá; Y třikrát a kovárna ukuje; LB/RB přepne oblast; Start spustí odkudkoli; tlačítko držené z letu nic neudělá.
-- **Telefon beze změny:** stávající testy `com_center_layout_test.dart` pro 375 pt a `loadout_inventory_test.dart` projdou bez úprav.
+- **Kompaktní rozložení:** 667×375, 800×360, 844×390 a 932×430 jako mobil na šířku (`mobileOverride`, `mobileLandscape`), stejné jazyky a trupy, všechny tři stránky. Žádné přetečení, žádný text pod 12 jednotek. Tablet 1180×820 a 1280×800 dostane plné rozložení.
+- **Telefon s ovladačem přes kanál:** LB/RB listuje stránkami; scénáře z předchozího bodu projdou i tady; klepnutí prstem na čip, socket a mod dělá totéž co ovladač.
+- **Odpojení ovladače:** uprostřed nákupu a s mody označenými pro kovárnu přepnout `mobileLandscape` na `false`. Sloupec na výšku ukáže stejný rozpracovaný stav, nic nespadne.
+- **Telefon bez ovladače beze změny:** stávající testy `com_center_layout_test.dart` pro 375 pt a `loadout_inventory_test.dart` projdou bez úprav.
 - **Skiny a režimy:** A na skinu v hlavním menu na desktopu nezavolá `onPlay`; Start zavolá režim pod kurzorem; `Y` na mapě otevře výběr a A vrátí na mapu; na telefonu klepnutí na skin dál hraje.
 - **Brána před pushem** v `tyrian_mobile/`: `flutter analyze --no-fatal-infos` a `flutter test`.
 
@@ -240,24 +312,33 @@ Po buildu fáze 2 a 3 na Steam `beta` napsat vlastníkovi:
 7. ☰ spustí misi odkudkoli.
 8. Steam Deck: dotyk na obrazovce pořád funguje.
 
+Po buildu fáze 6 na TestFlight a do Firebase:
+
+1. Telefon v ovladači (Backbone nebo Bluetooth): ComCenter je na šířku a čitelný, nic není uříznuté výřezem.
+2. LB a RB listují LOADOUT, HANGÁR, SKINY. Staty vpravo zůstávají vidět.
+3. Stejné kroky 2 až 7 jako na Steamu.
+4. Klepnutí prstem na čip, socket a mod funguje.
+5. Odpojím ovladač uprostřed ComCenteru: hra se otočí na výšku a nic se neztratí.
+
 ## 7. Otázky na vlastníka
 
 1. **Myš a klávesnice na desktopu dostanou stejné nové rozložení?** Doporučení: ano, desktop má jedno rozložení a všechno v něm jde naklikat. Druhá možnost je nové rozložení jen s ovladačem v ruce, pak se udržují dvě.
-2. **Telefon s připojeným ovladačem (na šířku).** Doporučení: zatím dnešní sloupec, obrazovka 390 bodů na výšku je na nové rozložení malá. Druhá možnost je zmenšená verze v další fázi.
+2. ~~Telefon s připojeným ovladačem.~~ **Rozhodnuto 2026-12-20:** je součástí plánu (§3.8, fáze 6). Vlastník: „telefon v3 s gamepad supportem taky pokryj plánem“.
 3. **Prodej ovladačem podržením X.** Doporučení: ano, páčkou se snadno přejede. Druhá možnost je okamžitý prodej jako dnes.
 4. **Hlavní menu: skin jen vybere, režimy jsou tlačítka (§4.1).** Doporučení: ano. Druhá možnost je nechat menu být a přidat jen skin na mapu kampaně (§4.2).
 5. **Vlastní skin pro kampaň.** Doporučení: ne, jeden skin pro celou hru. Druhá možnost: kampaň si pamatuje skin zvlášť od nekonečné smyčky.
 
-Fáze 0 na odpovědích nestojí. Fáze 1 potřebuje odpověď 1, fáze 2 odpověď 3, fáze 5 odpovědi 4 a 5.
+Čísla otázek se nemění, aby seděla s odpověďmi z chatu. Fáze 0 na odpovědích nestojí. Fáze 1 potřebuje odpověď 1, fáze 2 odpověď 3, fáze 5 odpovědi 4 a 5.
 
 ## 8. Pravidla práce
 
 Platí pravidla z plánu 31 §5 a §6, z plánu 32 §6 a z plánu 36 §7. Navíc:
 
-- **Telefon se nemění.** Jednosloupcové rozložení, klepání a dlouhý stisk v hangáru zůstávají. Testy pro 375 pt projdou bez úprav.
+- **Telefon bez ovladače se nemění.** Jednosloupcové rozložení na výšku, klepání a dlouhý stisk v hangáru zůstávají. Testy pro 375 pt projdou bez úprav.
+- **Jedny díly, dvě uspořádání.** Plné a kompaktní rozložení skládají stejné widgety a stejný model kurzorů. Kompaktní nesmí mít vlastní kopii lodi, trezoru ani popisu.
 - **Žádná herní čísla.** Ceny, úrovně, sockety, účinky modů a parita s VB6 se nemění. Mění se jen obrazovka.
 - **Jedno místo pro pravidla.** Nákup, vylepšení, prodej a nasazení volají stejné metody jako dnes (`_buy`, `_upgradeSlot`, `_sellSlot`, `fitMod`, `unfitMod`, `setHull`). Nové rozložení nesmí mít vlastní kopii pravidel.
-- `com_center.dart` už má přes 2 000 řádků. Nové věci patří do `lib/ui/comcenter/` (model kurzorů, loď se sockety, trezor, popis). Starý soubor si nechá telefon.
+- `com_center.dart` už má přes 2 000 řádků. Nové věci patří do `lib/ui/comcenter/` (model kurzorů, loď se sockety, trezor, popis). Starý soubor si nechá sloupec na výšku.
 - Menu čtou `menuConfirm` a `menuBack`, nikdy `buttonA` a `buttonB` přímo. Stav `_prev…` začíná na `true`, aby tlačítko držené z letu neplatilo.
 - Texty jdou do všech ARB souborů. Názvy modů a trupů se nepřekládají.
 - Telemetrie `ComCenterAction` hlásí stejné akce jako dnes.
@@ -269,10 +350,11 @@ Platí pravidla z plánu 31 §5 a §6, z plánu 32 §6 a z plánu 36 §7. Navíc
 - Po fázi 0: bez souhlasu vlastníka s obrázkem se rozložení nezapojuje.
 - Merge PR, tag, zvednutí verze, vydání na Steam do `default`.
 - Když rozpočet výšky z §3.2 na 720 nevyjde ani po úpravě a něco by muselo zmizet.
-- Když by vytažení `HangarController` změnilo chování na telefonu.
+- Když by vytažení `HangarController` změnilo chování na telefonu bez ovladače.
+- Když se kompaktní rozložení na 667×375 nevejde ani po úpravě (nejmenší podporovaný telefon).
 - Když náhled rozdílu pro mody (§3.6) dává jiná čísla než skutečné nasazení.
 - Před fázemi, které čekají na odpověď z §7.
 
 ## 10. Zadání do chatu
 
-> Implementuj podle `tyrian_mobile/Prompts/38-PLAN-comcenter-gamepad.md`. Začni fází 0: statická maketa nového rozložení a obrázky z testu pro tři rozlišení a dva skiny. Pošli mi je a počkej na souhlas. Pak fáze po jedné na vlastních větvích, po zeleném CI PR a build na Steam beta. PR nemerguj a před fázemi, které čekají na odpověď z §7, se zeptej.
+> Implementuj podle `tyrian_mobile/Prompts/38-PLAN-comcenter-gamepad.md`. Začni fází 0: statická maketa plného i kompaktního rozložení a obrázky z testu pro velikosti z tabulky fází, ve dvou skinech. Pošli mi je a počkej na souhlas. Pak fáze po jedné na vlastních větvích, po zeleném CI PR a build na Steam beta. PR nemerguj a před fázemi, které čekají na odpověď z §7, se zeptej.
