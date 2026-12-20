@@ -285,6 +285,7 @@ Každá fáze je jeden PR do `main`. Po zeleném CI jde build na Steam větev `b
 | 4 | Plný obsah popisu, náhled rozdílu ve statech, body z §3.7. | G5, G7 |
 | 5 | Hlavní menu s režimy, skin na mapě kampaně, titulek v pauze. Desktop i mobil s ovladačem. | S1 až S4 |
 | 6 | Kompaktní rozložení pro telefon s ovladačem ze stejných dílů (model kurzorů, loď se sockety, trezor, popis). Tablet s ovladačem na plné. Odpojení ovladače uprostřed. | G8 |
+| 7 | Boss za ComCenterem: úvod s mrknutím, pak ztmavená hlava za průsvitnými panely (§7 bod 9). | — |
 
 Fáze 5 na ostatních nezávisí a může jít kdykoli po fázi 0. Fáze 3 potřebuje fázi 2. Fáze 6 potřebuje fáze 2 až 4.
 
@@ -334,7 +335,11 @@ Po maketě z fáze 0 (2026-12-20, „1 a 2 a 3 b“):
 
 6. **Plné rozložení je varianta B:** popis stojí vpravo vedle lodi, ne v pásu dole, takže je loď větší. Platí místo náčrtku v §3.2. Řada zbraní má výšku asi 48 a čipy ukazují zkrácená čísla, přesnou cenu má tlačítko a popis.
 7. **Kompaktní rozložení pro telefon s ovladačem je schválené** podle makety.
-8. **Hlava bosse se ukáže jen při přepnutí skinu**, přes celou obrazovku a krátce. Za ComCenterem nebude. Patří do fáze 5.
+8. **Hlava bosse se ukáže jen při přepnutí skinu**, přes celou obrazovku a krátce. Za ComCenterem nebude. Patří do fáze 5. Změněno bodem 9.
+
+Po videu makety (2026-12-20, „1 a 2 a 3 a“):
+
+9. **Boss za ComCenterem** (fáze 7). Při každém vstupu na plné nebo kompaktní rozložení hlava zaplní obrazovku a mrkne, pak ustoupí, ztmavne na 60 % a usadí se za průsvitnými panely. Jakýkoli vstup úvod přeskočí a nic jiného neudělá. Potom zůstane stát poslední snímek, smyčka neběží. Animace mají všech 24 skinů (`ui/boss_blink.webp`, nejvýš asi 450 kB na skin). Telefon na výšku bez ovladače se nemění.
 
 ## 8. Pravidla práce
 
