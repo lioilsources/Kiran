@@ -1,0 +1,149 @@
+import 'package:flutter/material.dart';
+
+import '../ui_theme.dart';
+
+/// Text sizes, panels and buttons of the canvas layouts (Prompts/38 §3.1).
+/// Sizes are canvas units; nothing on the canvas is smaller than [text].
+class CcStyle {
+  final UiTheme theme;
+  const CcStyle(this.theme);
+
+  static const text = 14.0, label = 16.0, button = 18.0, title = 20.0;
+
+  /// Some accents (abadox's blood red) are too dark for text and frames.
+  Color get accent => theme.accent.computeLuminance() > 0.25
+      ? theme.accent
+      : Color.lerp(theme.accent, Colors.white, 0.4)!;
+
+  BorderRadius get radius => BorderRadius.circular(theme.cornerRadius);
+
+  /// Press Start 2P is as wide as it is tall: its capitals fill the
+  /// line, so it reads at less of the size, and only there fits the chips.
+  TextStyle style({
+    Color color = Colors.white,
+    double size = text,
+    bool bold = false,
+  }) => theme.styled(
+    TextStyle(
+      color: color,
+      fontSize: theme.fontScale < 1 ? size * 0.72 : size,
+      // VT323 carries its own leading; with more the rows do not fit.
+      height: theme.fontScale > 1 ? 1.0 : (theme.fontScale < 1 ? 1.5 : 1.15),
+      fontWeight: bold ? FontWeight.bold : FontWeight.normal,
+    ),
+  );
+
+  Widget txt(
+    String s, {
+    Color color = Colors.white,
+    double size = text,
+    bool bold = false,
+    int lines = 1,
+    TextAlign align = TextAlign.start,
+  }) => Text(
+    s,
+    maxLines: lines,
+    overflow: TextOverflow.ellipsis,
+    textAlign: align,
+    style: style(color: color, size: size, bold: bold),
+  );
+
+  Widget heading(String s) => txt(
+    s,
+    color: Color.lerp(theme.accent, Colors.white, 0.35)!,
+    size: label,
+    bold: true,
+  );
+
+  Widget panel(
+    Widget child, {
+    EdgeInsets pad = const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+  }) => Container(
+    padding: pad,
+    decoration: BoxDecoration(
+      color: theme.surfaceDark.withAlpha(205),
+      border: Border.all(color: theme.accent.withAlpha(70)),
+      borderRadius: radius,
+    ),
+    child: child,
+  );
+
+  /// The frame of a chip, socket or button; [focused] is the pad's cursor.
+  BoxDecoration frame(
+    Color color, {
+    Color? fill,
+    double width = 1,
+    bool focused = false,
+  }) => BoxDecoration(
+    color: fill,
+    border: Border.all(
+      color: focused ? Colors.white : color,
+      width: focused ? 3 : width,
+    ),
+    borderRadius: radius,
+  );
+
+  /// A pad button's name on the control it presses.
+  Widget keyCap(String k, Color color) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 5),
+    decoration: BoxDecoration(
+      color: Colors.black54,
+      border: Border.all(color: color.withAlpha(200)),
+      borderRadius: BorderRadius.circular(9),
+    ),
+    child: txt(k, color: color, bold: true),
+  );
+
+  /// An action with an optional second line (a price, a rack).
+  Widget action(
+    String label, {
+    String? sub,
+    required Color color,
+    required VoidCallback? onTap,
+    bool focused = false,
+    String? padKey,
+  }) {
+    final c = onTap == null ? color.withAlpha(110) : color;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        decoration: frame(
+          color.withAlpha(onTap == null ? 60 : 170),
+          fill: color.withAlpha(onTap == null ? 15 : (focused ? 90 : 40)),
+          focused: focused,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (padKey != null) ...[
+                  keyCap(padKey, c),
+                  const SizedBox(width: 5),
+                ],
+                Flexible(child: txt(label, color: c, size: button, bold: true)),
+              ],
+            ),
+            if (sub != null) txt(sub, color: onTap == null ? c : Colors.white),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// `60k`, `1.1k`, `4M`: chips have room for a glance, the buttons and the
+/// description carry the exact number.
+String shortNum(int n) {
+  final a = n.abs();
+  if (a < 1000) return '$n';
+  final (div, unit) = a < 1000000 ? (1000, 'k') : (1000000, 'M');
+  final x = n / div;
+  return a < 10 * div && a % div >= div ~/ 10
+      ? '${x.toStringAsFixed(1)}$unit'
+      : '${x.round()}$unit';
+}

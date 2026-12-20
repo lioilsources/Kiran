@@ -21,10 +21,13 @@ class SpritePainter extends CustomPainter {
   final Sprite sprite;
   final double darkOverlay;
 
+  /// Keep the sprite's aspect inside the box instead of covering it.
+  final bool fit;
+
   /// The AssetLibrary generation [sprite] was captured from — see [_atlasGone].
   final int generation;
 
-  SpritePainter(this.sprite, {this.darkOverlay = 0.0})
+  SpritePainter(this.sprite, {this.darkOverlay = 0.0, this.fit = false})
       : generation = AssetLibrary.instance.generation;
 
   @override
@@ -36,7 +39,12 @@ class SpritePainter extends CustomPainter {
       sprite.srcSize.x,
       sprite.srcSize.y,
     );
-    final dst = Rect.fromLTWH(0, 0, size.width, size.height);
+    final dst = fit
+        ? Alignment.center.inscribe(
+            applyBoxFit(BoxFit.contain, src.size, size).destination,
+            Offset.zero & size,
+          )
+        : Offset.zero & size;
     canvas.drawImageRect(sprite.image, src, dst,
         Paint()..filterQuality = FilterQuality.medium);
 
@@ -52,6 +60,7 @@ class SpritePainter extends CustomPainter {
   bool shouldRepaint(SpritePainter old) =>
       old.sprite != sprite ||
       old.darkOverlay != darkOverlay ||
+      old.fit != fit ||
       old.generation != generation;
 }
 

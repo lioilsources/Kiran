@@ -330,6 +330,12 @@ Všech pět otázek je zodpovězených. Neptat se znovu.
 4. **Hlavní menu: skin jen vybere, režimy jsou tlačítka** (§4.1). Platí pro desktop a mobil s ovladačem, telefon bez ovladače zůstává. Vlastník: „4 a“.
 5. **Jeden skin pro celou hru.** Kampaň si vlastní skin nepamatuje. Vlastník: „5 a“.
 
+Po maketě z fáze 0 (2026-12-20, „1 a 2 a 3 b“):
+
+6. **Plné rozložení je varianta B:** popis stojí vpravo vedle lodi, ne v pásu dole, takže je loď větší. Platí místo náčrtku v §3.2. Řada zbraní má výšku asi 48 a čipy ukazují zkrácená čísla, přesnou cenu má tlačítko a popis.
+7. **Kompaktní rozložení pro telefon s ovladačem je schválené** podle makety.
+8. **Hlava bosse se ukáže jen při přepnutí skinu**, přes celou obrazovku a krátce. Za ComCenterem nebude. Patří do fáze 5.
+
 ## 8. Pravidla práce
 
 Platí pravidla z plánu 31 §5 a §6, z plánu 32 §6 a z plánu 36 §7. Navíc:
