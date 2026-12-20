@@ -138,8 +138,8 @@ first and keep anything else already declared there.
 | Usage Data → **Product Interaction** | **No** | **No** | **Analytics** |
 | Diagnostics → **Performance Data** | **No** | **No** | **Analytics** |
 | Location → **Coarse Location** | **No** | **No** | **Analytics** |
-| Purchases → **Purchase History** (Ol1n Pass, RevenueCat) | **No** | **No** | **App Functionality** |
-| Identifiers → **User ID** (Ol1n Pass, random ID) | **No** | **No** | **App Functionality** |
+| Purchases → **Purchase History** (Ol1n Pass, RevenueCat) | **Yes** | **No** | **App Functionality** |
+| Identifiers → **User ID** (Ol1n Pass, random ID) | **Yes** | **No** | **App Functionality** |
 
 Why each:
 
@@ -158,9 +158,10 @@ History, Search History, Device ID (the statistics' session id is random,
 lives in memory and is never reused),
 Other Usage Data, Crash Data, Other Diagnostic Data, Other Data.
 
-**Linked to the user: No**, for every type: no account and no
-pilot name. The statistics carry no identifier; the random Pass ID is not
-connected to them or to any person.
+**Linked to the user: No** for the statistics: no account, no pilot name and
+no identifier. **Yes** for the two Ol1n Pass types: the random Pass ID stays
+the same on the device and the purchase is stored under it, which Apple counts
+as linked. The Pass ID is not connected to the statistics.
 
 **Tracking: No.** Nothing is combined with other companies' data or shared
 with data brokers, and there is no advertising. No App Tracking
