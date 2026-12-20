@@ -34,6 +34,8 @@ MIN_ITEM = 3.6    # the shortest an item stays on screen
 END_CARD = 3.2
 MUSIC_VOL = 0.2
 ACCENT = (74, 222, 232)
+RARITY = {'COMMON': (235, 240, 245), 'RARE': (110, 180, 255),
+          'MYTHIC': (255, 190, 70), 'CURSE': (255, 90, 90)}
 
 
 def font(size, black=False):
@@ -140,6 +142,9 @@ def item_card(w, h, item, layer_tag, landscape, out):
         x, y, name_s, sub_s, dia = 70, 60, 104, 38, 190
     else:
         x, y, name_s, sub_s, dia = 60, 150, 112, 40, 230
+    mod = 'seg' in item
+    if mod:  # mods have no stroke: the name carries the rarity's colour
+        dia = -60
     fn, fs = font(name_s, True), font(int(sub_s * 0.82))
     tag = font(int(sub_s * 0.8), True)
     detail = item['how'] + '  ·  ' + item['what']
@@ -153,14 +158,16 @@ def item_card(w, h, item, layer_tag, landscape, out):
     pw = text_w + dia + 110
     if not landscape:
         x = (w - pw) // 2
-    ph = max(dia + 60, 40 + sub_s + name_s + (2 if '\n' in detail else 1) * int(sub_s * 1.1) + 40)
+    ph = max(dia + 60 if not mod else 0, 40 + sub_s + name_s + (2 if '\n' in detail else 1) * int(sub_s * 1.1) + 40)
     c.d.rounded_rectangle([x, y, x + pw, y + ph], radius=28, fill=(5, 8, 18, 175))
     tx = x + 36
     c.d.text((tx, y + 24), layer_tag, font=tag, fill=ACCENT + (255,))
-    c.d.text((tx, y + 24 + sub_s), item['name'], font=fn, fill=(255, 255, 255, 255))
+    name_col = RARITY.get(item['how'].split('·')[-1].strip(), (255, 255, 255)) if mod else (255, 255, 255)
+    c.d.text((tx, y + 24 + sub_s), item['name'], font=fn, fill=name_col + (255,))
     c.d.multiline_text((tx, y + 40 + sub_s + name_s), detail, font=fs,
                        spacing=8, fill=(220, 225, 235, 255))
-    diagram(c, x + pw - dia - 30, y + 30, dia, item.get('dots'), landscape, ACCENT)
+    if not mod:
+        diagram(c, x + pw - dia - 30, y + 30, dia, item.get('dots'), landscape, ACCENT)
     return c.save(out)
 
 

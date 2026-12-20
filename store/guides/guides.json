@@ -27,11 +27,11 @@
       "take": {
         "scenario": "boss",
         "defines": {
-          "PROMO_SKINS": "geometry_wars,rtype,galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon",
+          "PROMO_SKINS": "rtype,galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars",
           "PROMO_SWITCH": "3",
           "PROMO_SECONDS": "150",
           "PROMO_BOSS_KILL": "999",
-          "PROMO_DAMAGE": "0.5",
+          "PROMO_DAMAGE": "0.25",
           "PROMO_SIGIL_REST": "7",
           "PROMO_SIGIL_LEAD": "10",
           "PROMO_SIGILS": "sidestep,volley,warden,loop,storm"
@@ -201,12 +201,12 @@
       "take": {
         "scenario": "boss",
         "defines": {
-          "PROMO_SKINS": "geometry_wars,rtype,galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon",
+          "PROMO_SKINS": "galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars,rtype",
           "PROMO_SWITCH": "3",
           "PROMO_SECONDS": "150",
           "PROMO_BOSS_KILL": "999",
-          "PROMO_DAMAGE": "0.5",
-          "PROMO_SIGIL_REST": "6",
+          "PROMO_DAMAGE": "0.25",
+          "PROMO_SIGIL_REST": "5.5",
           "PROMO_SIGIL_LEAD": "8",
           "PROMO_SIGILS": "hop,sidestep,strike,retreat,dash,roll,shadow,echo,loop,slalom,corkscrew"
         }
@@ -502,7 +502,7 @@
           "PROMO_SWITCH": "3",
           "PROMO_SECONDS": "110",
           "PROMO_BOSS_KILL": "999",
-          "PROMO_DAMAGE": "0.5",
+          "PROMO_DAMAGE": "0.25",
           "PROMO_SIGIL_REST": "6.5",
           "PROMO_SIGIL_LEAD": "8",
           "PROMO_SIGILS": "snapshot,broadside,volley,caltrop,frenzy,stasis,halo,radial,storm"
@@ -753,11 +753,11 @@
       "take": {
         "scenario": "boss",
         "defines": {
-          "PROMO_SKINS": "geometry_wars,rtype,galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon",
+          "PROMO_SKINS": "lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars,rtype,galaga,nex_machina",
           "PROMO_SWITCH": "3",
           "PROMO_SECONDS": "150",
           "PROMO_BOSS_KILL": "999",
-          "PROMO_DAMAGE": "0.5",
+          "PROMO_DAMAGE": "0.25",
           "PROMO_SIGIL_REST": "6.5",
           "PROMO_SIGIL_LEAD": "8",
           "PROMO_SIGILS": "wingman,hunter,warden,ping,formation,whirl,sacrifice"
@@ -948,13 +948,14 @@
       "take": {
         "scenario": "skins",
         "defines": {
-          "PROMO_SKINS": "geometry_wars,rtype,galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon",
+          "PROMO_SKINS": "tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars,rtype,galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default",
           "PROMO_SWITCH": "3",
           "PROMO_SECONDS": "53",
-          "PROMO_LEVEL": "9",
-          "PROMO_DAMAGE": "0.4",
+          "PROMO_LEVEL": "6",
+          "PROMO_DAMAGE": "0.3",
           "PROMO_MODS": "front:double|Vulcan Cannon,Small Vulcan;front:triple|Vulcan Cannon,Small Vulcan;front:hydra|Blaster,Star Gun;front:salvo|Blaster,Star Gun;front:wide|Laser,Small Laser;side:crossfire|Laser,Small Laser;side:rearguard|Vulcan Cannon,Small Vulcan;front:orbit,side:orbit|Bubble Gun,Small Bubble",
-          "PROMO_MOD_EVERY": "6"
+          "PROMO_MOD_EVERY": "6",
+          "PROMO_GUN_LEVEL": "6"
         }
       },
       "intro": [
@@ -1127,13 +1128,14 @@
       "take": {
         "scenario": "boss",
         "defines": {
-          "PROMO_SKINS": "geometry_wars,rtype,galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon",
+          "PROMO_SKINS": "nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars,rtype,galaga",
           "PROMO_SWITCH": "3",
           "PROMO_SECONDS": "65",
           "PROMO_BOSS_KILL": "999",
           "PROMO_DAMAGE": "0.5",
           "PROMO_MODS": "front:rate_plus|Vulcan Cannon,Small Vulcan;front:overdrive|Vulcan Cannon,Small Vulcan;front:heavy_plus|Blaster,Star Gun;front:deadeye|Blaster,Star Gun;front:lance|Laser,Small Laser;front:seeker|Bubble Gun,Small Bubble;front:chain|Vulcan Cannon,Small Vulcan;front:pinball|Blaster,Star Gun;front:frost|Bubble Gun,Small Bubble;front:furnace|Laser,Small Laser",
-          "PROMO_MOD_EVERY": "6"
+          "PROMO_MOD_EVERY": "6",
+          "PROMO_GUN_LEVEL": "6"
         }
       },
       "intro": [
