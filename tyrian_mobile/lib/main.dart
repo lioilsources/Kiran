@@ -4,6 +4,7 @@ import 'dart:ui' show AppExitResponse;
 
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -175,7 +176,8 @@ void main() async {
     if (CaptureDirector.requested) {
       await windowManager.setSize(const Size(900, 900));
     }
-    if (!windowed && (prefs.getBool('fullscreen') ?? true)) {
+    // TapFun streams the window: always fullscreen, whatever a pref says.
+    if (!windowed && (platform.tapfunBuild || (prefs.getBool('fullscreen') ?? true))) {
       await windowManager.setFullScreen(true);
     }
   } else {
@@ -223,6 +225,9 @@ void main() async {
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
   await LanguageChoice.load();
+  // TapFun: the bundled fonts (assets/google_fonts/) or nothing. A download
+  // would reach the network and leave a cache file beside the save.
+  if (platform.tapfunBuild) GoogleFonts.config.allowRuntimeFetching = false;
   runApp(const TyrianApp());
 }
 
@@ -472,7 +477,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         (HardwareKeyboard.instance.isAltPressed &&
             event.logicalKey == LogicalKeyboardKey.enter &&
             _game.state != GameState.playing);
-    if (!isToggle) return false;
+    if (!isToggle || platform.tapfunBuild) return false;
     () async {
       final fs = await windowManager.isFullScreen();
       await windowManager.setFullScreen(!fs);
@@ -1097,10 +1102,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 game: _game,
                 onStart: _onComCenterStart,
                 // No LAN in a browser: the web demo is single-player.
-                onJoin: webDemo || _game.mode == GameMode.campaign
+                // TapFun runs on a server: no LAN to find anyone on.
+                onJoin: webDemo || platform.tapfunBuild || _game.mode == GameMode.campaign
                     ? null
                     : _showJoinDialog,
-                onHost: webDemo || _game.mode == GameMode.campaign
+                onHost: webDemo || platform.tapfunBuild || _game.mode == GameMode.campaign
                     ? null
                     : _startHosting,
               ),

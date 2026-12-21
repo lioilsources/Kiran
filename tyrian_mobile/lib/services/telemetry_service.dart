@@ -8,6 +8,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../game/platform_config.dart' show tapfunBuild;
 import 'telemetry_dictionary.dart';
 
 export 'telemetry_dictionary.dart';
@@ -80,7 +81,7 @@ class TelemetryService {
   /// The sink this build would use: none without a key and an https host.
   static TelemetrySink? defaultSink() {
     if (_debugLog) return const LogSink();
-    if (_key.isEmpty || _host.isEmpty) return null;
+    if (tapfunBuild || _key.isEmpty || _host.isEmpty) return null;
     final uri = Uri.tryParse(_host);
     if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) return null;
     return CollectorSink(host: uri, app: collectorApp, key: _key);
