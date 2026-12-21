@@ -2,10 +2,11 @@
 """Voice the Field Guide commentators for one or more episodes.
 
     bin/guide_voice.py arms [wing …]
+    bin/guide_voice.py -lang japanese [arms …]   # a dub (store/guides/i18n/)
 
 Reads store/guides/guides.json and asks the SPARK audio service
 (KIRIAN_AUDIO_URL in the environment) for every line, in the speaker's voice.
-One WAV per line: run/guides/en/<episode>/<section>_<nn>.wav, where section
+One WAV per line: run/guides/<en|lang>/<episode>/<section>_<nn>.wav, where section
 is `intro`, `outro` or the item's key. A line already voiced with the same
 text and voice is skipped; a take whose length does not fit the text is
 retried with another seed (bin/trailer_voice.py).
@@ -20,10 +21,14 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from guide_i18n import load  # noqa: E402
 from trailer_voice import SEEDS, env, plausible, seconds, synth  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GUIDES = os.path.join(ROOT, 'store', 'guides', 'guides.json')
+
+
+def vo_dir(lang, episode):
+    return os.path.join(ROOT, 'run', 'guides', lang if lang and lang != 'english' else 'en', episode)
 
 
 def lines_of(ep):
@@ -38,13 +43,18 @@ def lines_of(ep):
 
 
 def main():
-    data = json.load(open(GUIDES, encoding='utf-8'))
-    names = sys.argv[1:] or list(data['episodes'])
+    args = sys.argv[1:]
+    lang = None
+    if args[:1] == ['-lang']:
+        lang, args = args[1], args[2:]
+    data = load(lang)
+    tts = data['tts_lang']
+    names = args or list(data['episodes'])
     base = env('KIRIAN_AUDIO_URL').rstrip('/')
     ok = failed = 0
     for name in names:
         ep = data['episodes'][name]
-        folder = os.path.join(ROOT, 'run', 'guides', 'en', name)
+        folder = vo_dir(lang, name)
         os.makedirs(folder, exist_ok=True)
         for stem, who, text in lines_of(ep):
             v = data['voices'][who]
@@ -55,9 +65,9 @@ def main():
                 continue
             try:
                 for seed in SEEDS:
-                    synth(base, text, 'en', v['voice'], v['engine'], seed, out)
+                    synth(base, text, tts, v['voice'], v['engine'], seed, out)
                     secs = seconds(out)
-                    if plausible(text, 'en', secs):
+                    if plausible(text, tts, secs):
                         break
                 else:
                     failed += 1

@@ -3,6 +3,7 @@
 
     bin/guide_cut.py arms              # landscape, YouTube
     bin/guide_cut.py arms -portrait    # upright, TikTok / Shorts
+    bin/guide_cut.py arms -lang japanese   # a dub: <ep>_landscape_japanese.mp4
 
 Reads store/guides/guides.json, the take run/promo/guide_<ep>[_v].mp4 with
 its events.json (bin/guide_takes.py) and the voices run/guides/en/<ep>/
@@ -24,10 +25,19 @@ import tempfile
 
 from PIL import Image, ImageDraw, ImageFont
 
+from guide_i18n import load
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-GUIDES = ROOT / 'store/guides/guides.json'
 FONT = '/System/Library/Fonts/HelveticaNeue.ttc'
 BLACK, BOLD = 9, 4
+# Helvetica has no CJK. (regular file, index), (black file, index) per language.
+_HIRA = '/System/Library/Fonts/ヒラギノ角ゴシック W{}.ttc'
+CJK = {'japanese': ((_HIRA.format(6), 0), (_HIRA.format(8), 0)),
+       'schinese': (('/System/Library/Fonts/Hiragino Sans GB.ttc', 2),
+                    ('/System/Library/Fonts/Hiragino Sans GB.ttc', 2)),
+       'tchinese': (('/System/Library/Fonts/STHeiti Medium.ttc', 0),
+                    ('/System/Library/Fonts/STHeiti Medium.ttc', 0))}
+LANG = 'english'
 GAP = 0.25        # silence between two lines
 LEAD_IN = 0.35    # a cut starts this long before its item shows
 MIN_ITEM = 3.6    # the shortest an item stays on screen
@@ -39,7 +49,19 @@ RARITY = {'COMMON': (235, 240, 245), 'RARE': (110, 180, 255),
 
 
 def font(size, black=False):
+    if LANG in CJK:
+        path, index = CJK[LANG][1 if black else 0]
+        return ImageFont.truetype(path, size, index=index)
     return ImageFont.truetype(FONT, size, index=BLACK if black else BOLD)
+
+
+def fitted(c, s, size, black, width):
+    """The font at `size`, smaller if `s` would not fit in `width`."""
+    f = font(size, black)
+    while size > 20 and c.text_w(s, f) > width:
+        size = int(size * 0.92)
+        f = font(size, black)
+    return f
 
 
 def seconds(path):
@@ -69,6 +91,15 @@ class Canvas:
 
 
 def wrap(c, text, f, width):
+    if LANG in CJK:  # no spaces between words: break between characters
+        lines, cur = [], ''
+        for ch in text:
+            if cur and c.text_w(cur + ch, f) > width and ch not in '，。、！？：；）」』':
+                lines.append(cur)
+                cur = ch
+            else:
+                cur += ch
+        return lines + ([cur] if cur else [])
     words, lines, cur = text.split(), [], ''
     for w in words:
         t = (cur + ' ' + w).strip()
@@ -162,7 +193,7 @@ def item_card(w, h, item, layer_tag, landscape, out):
     c.d.rounded_rectangle([x, y, x + pw, y + ph], radius=28, fill=(5, 8, 18, 175))
     tx = x + 36
     c.d.text((tx, y + 24), layer_tag, font=tag, fill=ACCENT + (255,))
-    name_col = RARITY.get(item['how'].split('·')[-1].strip(), (255, 255, 255)) if mod else (255, 255, 255)
+    name_col = RARITY.get(item['how_en'].split('·')[-1].strip(), (255, 255, 255)) if mod else (255, 255, 255)
     c.d.text((tx, y + 24 + sub_s), item['name'], font=fn, fill=name_col + (255,))
     c.d.multiline_text((tx, y + 40 + sub_s + name_s), detail, font=fs,
                        spacing=8, fill=(220, 225, 235, 255))
@@ -196,11 +227,12 @@ def title_card(w, h, data, ep, landscape, out):
     c.d.rectangle([0, 0, w, h], fill=(0, 0, 0, 120))
     big = font(150 if landscape else 120, True)
     cy = h * (0.42 if landscape else 0.36)
+    room = w - 120
     lines = [(data['series'], font(44, True), ACCENT),
-             (f'EPISODE {ep["n"]}', font(40), (220, 225, 235)),
-             (ep['title'], big, (255, 255, 255)),
-             (ep['tagline'], font(64, True), ACCENT),
-             (ep['layer'], font(36), (220, 225, 235))]
+             (data['ui']['episode'].format(n=ep['n']), font(40), (220, 225, 235)),
+             (ep['title'], fitted(c, ep['title'], big.size, True, room), (255, 255, 255)),
+             (ep['tagline'], fitted(c, ep['tagline'], 64, True, room), ACCENT),
+             (ep['layer'], fitted(c, ep['layer'], 36, False, room), (220, 225, 235))]
     y = cy - 200
     for s, f, col in lines:
         tw = c.text_w(s, f)
@@ -209,14 +241,14 @@ def title_card(w, h, data, ep, landscape, out):
     return c.save(out)
 
 
-def end_card(w, h, nxt, landscape, out):
+def end_card(w, h, nxt, ui, landscape, out):
     c = Canvas(w, h)
     c.d.rectangle([0, 0, w, h], fill=(0, 0, 0, 170))
     y = h * (0.36 if landscape else 0.32)
     for s, f, col in [('KIRIAN', font(170 if landscape else 150, True), (255, 255, 255)),
-                      ('ON STEAM NOW', font(64, True), ACCENT),
-                      ('PC  ·  MAC  ·  LINUX  ·  STEAM DECK', font(36), (220, 225, 235)),
-                      (('NEXT: ' + nxt) if nxt else '', font(44, True), (255, 200, 120))]:
+                      (ui['on_steam'], font(64, True), ACCENT),
+                      (ui['platforms'], font(36), (220, 225, 235)),
+                      (ui['next'].format(next=nxt) if nxt else '', font(44, True), (255, 200, 120))]:
         if s:
             tw = c.text_w(s, f)
             c.d.text(((w - tw) / 2, y), s, font=f, fill=col + (255,))
@@ -233,15 +265,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
     ap.add_argument('-portrait', action='store_true')
+    ap.add_argument('-lang', default='english')
     args = ap.parse_args()
-    data = json.load(open(GUIDES, encoding='utf-8'))
+    global LANG
+    LANG = args.lang
+    data = load(args.lang)
     ep = data['episodes'][args.episode]
     landscape = not args.portrait
     suf = '' if landscape else '_v'
     w, h = (1920, 1080) if landscape else (1080, 1920)
     take = ROOT / f'run/promo/guide_{args.episode}{suf}.mp4'
     events = json.load(open(ROOT / f'run/promo/guide_{args.episode}{suf}.events.json'))
-    vo = ROOT / 'run/guides/en' / args.episode
+    vo = ROOT / 'run/guides' / ('en' if args.lang == 'english' else args.lang) / args.episode
     out_dir = ROOT / 'run/guides/out'
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = pathlib.Path(tempfile.mkdtemp(prefix=f'guide_{args.episode}_'))
@@ -297,7 +332,7 @@ def main():
         placed.append((who, text, p, t, d))
         t += d + GAP
     dur = t + END_CARD
-    end = end_card(w, h, ep.get('next'), landscape, tmp / 'end.png')
+    end = end_card(w, h, ep.get('next'), data['ui'], landscape, tmp / 'end.png')
     take_len = seconds(take)
     segs.append((min(src_end, take_len - dur), dur, [(end, t - 0.2, dur)], placed))
 
@@ -352,6 +387,8 @@ def main():
     fc.append(f'{"".join(mix)}amix=inputs={len(mix)}:normalize=0,'
               f'loudnorm=I=-14:TP=-1.5:LRA=11[a]')
     name = f'{args.episode}_{"landscape" if landscape else "vertical"}'
+    if args.lang != 'english':
+        name += '_' + args.lang
     out = out_dir / f'{name}.mp4'
     cmd += ['-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[a]',
             '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',

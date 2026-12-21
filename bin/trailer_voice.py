@@ -31,7 +31,7 @@ I18N = os.path.join(ROOT, 'store', 'steam', 'trailer_i18n.json')
 
 # Characters a second a normal read covers, per script; see
 # bin/tutorial_narrate.py for why a take far off this was not read.
-RATE = {'ja': 7.0, 'ko': 7.0}
+RATE = {'ja': 7.0, 'ko': 7.0, 'zh': 4.5}
 DEFAULT_RATE = 14.0
 SUSPECT = 2.5
 SEEDS = (7, 11, 23)
