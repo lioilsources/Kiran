@@ -65,6 +65,7 @@ class TelemetryService {
   static const _kQueue = 'telemetry_queue';
   static const _kPending = 'telemetry_pending';
   static const _kDaysBand = 'telemetry_days_band';
+  static const _kLastOpenDay = 'telemetry_last_open_day';
 
   /// The app's id at the collector (protocol v1 envelope `app`).
   static const collectorApp = 'kirian';
@@ -110,6 +111,7 @@ class TelemetryService {
   int _seq = 0; // order within the session (`i`), from 1
   int _sessionNumber = 1;
   String? _lastDaysBand; // the days band of the last app_open
+  int? _lastOpenDay; // local day of the last app_open
   int _installDay = 0;
   bool _legacy = false;
   DateTime? _launchedAt;
@@ -186,6 +188,7 @@ class TelemetryService {
       _sessionNumber = (p.getInt(_kSessions) ?? 0) + 1;
       await p.setInt(_kSessions, _sessionNumber);
       _lastDaysBand = p.getString(_kDaysBand);
+      _lastOpenDay = p.getInt(_kLastOpenDay);
 
       if (_enabled) {
         _queue.addAll(_decode(p.getString(_kQueue)));
@@ -317,7 +320,34 @@ class TelemetryService {
         _prefs?.setString(_kDaysBand, days);
       } catch (_) {}
     }
-    return {'session_band_first': sessionFirst, 'days_band_first': daysFirst};
+    // Pulse (LIVEOPS §6.2): the first open of this install on its day, week
+    // and month gives DAU, WAU and MAU without any id.
+    final today = _day(now());
+    final last = _lastOpenDay;
+    final dayFirst = last != today;
+    final weekFirst = last == null ||
+        TelemetryCalendar.week(last) != TelemetryCalendar.week(today);
+    final monthFirst = last == null ||
+        TelemetryCalendar.month(last) != TelemetryCalendar.month(today);
+    if (dayFirst) {
+      _lastOpenDay = today;
+      try {
+        _prefs?.setInt(_kLastOpenDay, today);
+      } catch (_) {}
+    }
+    return {
+      'session_band_first': sessionFirst,
+      'days_band_first': daysFirst,
+      'day_first': dayFirst,
+      'week_first': weekFirst,
+      'month_first': monthFirst,
+      // Install cohort (LIVEOPS D10): once a day, and never for pilots who
+      // played before measuring began, whose install day is unknown.
+      if (dayFirst && !_legacy) ...{
+        'install_week': TelemetryCalendar.week(_installDay),
+        'day_index': (today - _installDay).clamp(0, kTelemetryMaxDayIndex),
+      },
+    };
   }
 
   static String _platform() {
