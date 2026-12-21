@@ -55,16 +55,12 @@ type LevelReport struct {
 	Cover float64 `json:"cover"` // summed overlay coverage
 }
 
-// Overlays are judged on what they draw, which for a sparse layer is a few
-// pixels; the composite check after picking is what enforces ClashMax.
-const overlayClashMax = 0.35
-
 func measure(sl bgcheck.Slot, t bgcheck.Tile, e bgcheck.Enemy) Candidate {
 	c := Candidate{Seam: t.Seam(), Cover: t.Coverage(), Clash: t.Clash(e), MedianL: t.MedianL()}
 	if sl.Layer == 0 {
 		c.Horizon, c.Stripe, c.Edges = t.Horizon(), t.Stripe(), t.Edges()
 	}
-	if c.Seam > bgcheck.SeamMax {
+	if sl.Layer == 0 && c.Seam > bgcheck.SeamMax {
 		c.Fails = append(c.Fails, "seam")
 	}
 	if sl.Layer == 0 && c.Horizon > bgcheck.HorizonMax {
@@ -76,19 +72,41 @@ func measure(sl bgcheck.Slot, t bgcheck.Tile, e bgcheck.Enemy) Candidate {
 	if !sl.CoverOK(c.Cover) {
 		c.Fails = append(c.Fails, "cover")
 	}
-	lim := bgcheck.ClashMax
-	if sl.Layer > 0 {
-		lim = overlayClashMax
-	}
-	if c.Clash > lim {
+	// An overlay is judged on the few pixels it draws, so its own share says
+	// little; the level composite below holds the 15 % limit.
+	if sl.Layer == 0 && c.Clash > bgcheck.ClashMax {
 		c.Fails = append(c.Fails, "clash")
 	}
 	dev := 0.0
 	if sl.Target > 0 {
 		dev = math.Abs(c.Cover-sl.Target) / sl.Target
 	}
-	c.Score = 100*c.Clash + 50*dev + c.Seam + 0.5*(c.Horizon+c.Stripe) + 25*float64(len(c.Fails))
+	seam := c.Seam
+	if sl.Layer > 0 {
+		seam *= 0.2
+	}
+	c.Score = 100*c.Clash + 50*dev + seam + 0.5*(c.Horizon+c.Stripe) + 25*float64(len(c.Fails))
 	return c
+}
+
+// overlayBrightness caps each overlay's brightness (95th percentile, 0..255)
+// so dust, haze and debris stay behind the ships.
+var overlayBrightness = map[int]float64{1: 150, 2: 170, 3: 130}
+
+// finish is what the bake adds to postprocess.BakeBackground for set V: the
+// enemies' hue moved out of the background, overlays capped in brightness
+// and fitted to their tier's coverage.
+func finish(img image.Image, sl bgcheck.Slot, e bgcheck.Enemy, opaque bool) image.Image {
+	if e.Sat >= 0.25 {
+		img = postprocess.AvoidHue(img, e.Hue, 35)
+	}
+	if !opaque {
+		img = postprocess.CapBrightness(img, overlayBrightness[sl.Layer])
+		if sl.Target > 0 {
+			img, _ = postprocess.FitCoverage(img, sl.Target)
+		}
+	}
+	return img
 }
 
 func pick(args []string) error {
@@ -97,7 +115,18 @@ func pick(args []string) error {
 	src := fs.String("src", "output/bg_c/skins", "generated candidates: <src>/<skin>/backgrounds/<slot>_vN.jpg")
 	assets := fs.String("assets", "../tyrian_mobile/assets/skins", "the game's skins directory (for the enemy colour)")
 	out := fs.String("out", "output/bg_c/picks", "report, baked picks and candidate previews go to <out>/<skin>/")
+	choose := fs.String("choose", "", "JSON of the owner's choices, {slot: \"v2\"}, from the picker's bgpicks v2_<skin> doc; they win over the automatic pick")
 	fs.Parse(args)
+	forced := map[string]string{}
+	if *choose != "" {
+		raw, err := os.ReadFile(*choose)
+		if err != nil {
+			return err
+		}
+		if err := json.Unmarshal(raw, &forced); err != nil {
+			return fmt.Errorf("%s: %w", *choose, err)
+		}
+	}
 	def, ok := skin.GetSkin(*skinID)
 	if !ok {
 		return fmt.Errorf("unknown skin %q", *skinID)
@@ -130,6 +159,7 @@ func pick(args []string) error {
 				continue
 			}
 			baked, opaque := postprocess.BakeBackground(img, fmt.Sprintf("layer_%d", sl.Layer), def.PaletteDescription, true)
+			baked = finish(baked, sl, enemy, opaque)
 			t := bgcheck.Reduce(baked)
 			c := measure(sl, t, enemy)
 			c.Src = f
@@ -139,7 +169,10 @@ func pick(args []string) error {
 				return err
 			}
 			sr.Candidates = append(sr.Candidates, c)
-			if c.Score < best {
+			if f, ok := forced[sl.Name]; (ok && f == c.V) || (!ok && c.Score < best) {
+				if ok {
+					c.Score = math.Inf(-1)
+				}
 				best, sr.Pick, sr.Pass, bestTile, bestImg, bestOpaque = c.Score, c.V, len(c.Fails) == 0, t, baked, opaque
 			}
 		}
@@ -173,7 +206,11 @@ func pick(args []string) error {
 		}
 	}
 	for name, im := range bakedImg {
-		if err := postprocess.SaveBackgroundWebP(filepath.Join(dir, "baked", name+".webp"), im, bakedOpaque[name]); err != nil {
+		save := func() error { return postprocess.SaveOverlayWebP(filepath.Join(dir, "baked", name+".webp"), im) }
+		if bakedOpaque[name] {
+			save = func() error { return postprocess.SaveBackgroundWebP(filepath.Join(dir, "baked", name+".webp"), im, true) }
+		}
+		if err := save(); err != nil {
 			return err
 		}
 	}

@@ -108,10 +108,10 @@ var bgDebrisForm = [bgcheck.DebrisPerTier]string{
 }
 
 var bgDebrisAmount = [bgcheck.Tiers]string{
-	"3 to 5 small pieces, widely spaced",
-	"8 to 12 pieces of small and medium size",
-	"15 to 25 pieces of mixed sizes",
-	"25 to 40 pieces of mixed sizes, a few large ones near the edges",
+	"3 to 5 small pieces, widely spaced, each smaller than a twentieth of the frame width",
+	"8 to 12 small pieces, each smaller than a fifteenth of the frame width",
+	"15 to 25 pieces, small and a few medium, none wider than a tenth of the frame",
+	"25 to 40 pieces of mixed sizes, none wider than an eighth of the frame",
 }
 
 // coldDangerMood replaces backgroundZones' dangerMood for skins whose enemies
@@ -140,7 +140,7 @@ Tall portrait format.`
 
 const bgV2Overlay = `Seamless tileable overlay layer for a vertical scrolling {{.SceneNoun}} shooter, seen straight down.
 Layer: {{.Form}}. How much: {{.Amount}}.
-Every element glows in the colours of this palette: {{.PaletteDescription}}; {{.EnemyColours}} appear nowhere, because those are the enemies' colours.
+Every element is drawn in the darker, quieter colours of this palette: {{.PaletteDescription}}; {{.EnemyColours}} appear nowhere, because those are the enemies' colours. Dim and soft, never as bright as a spaceship.
 ` + isolatedOnBlack + `.
 Style: {{.StyleKeywords}}. Palette shift: {{.DangerMood}}.
 Must tile seamlessly top to bottom: the top edge continues the bottom edge exactly. Spread evenly over the frame, never in one straight line down the middle.

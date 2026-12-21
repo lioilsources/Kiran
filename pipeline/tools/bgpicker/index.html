@@ -83,7 +83,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 
 function sheet(s, L) {
   const k = s + L;
-  if (!sheets[k]) { const im = new Image(); im.src = `sheets/v_${s}_L${L}.webp`; im.onload = () => { renderLayers(); }; sheets[k] = im; }
+  if (!sheets[k]) { const im = new Image(); im.src = `sheets/v_${s}_L${L}.webp`; im.onload = () => { renderLayers(); }; im.onerror = () => status("List " + im.src + " se nenačetl.", "err"); sheets[k] = im; }
   return sheets[k];
 }
 function rowsOf(L) { return MAN[skin].layers[String(L)].rows; }
