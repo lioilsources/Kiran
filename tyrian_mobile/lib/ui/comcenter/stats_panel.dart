@@ -25,7 +25,7 @@ class StatsPanel extends StatelessWidget {
     final t = s.theme;
     final load = v.generatorLoad;
     final d = delta;
-    const gap = SizedBox(height: 6);
+    final gap = SizedBox(height: s.compact ? 2 : 6);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -58,7 +58,7 @@ class StatsPanel extends StatelessWidget {
           d?.load,
           lessIsBetter: true,
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: s.compact ? 2 : 8),
         Row(
           children: [
             Flexible(
@@ -72,7 +72,7 @@ class StatsPanel extends StatelessWidget {
             if ((d?.dps ?? 0) != 0) _change(d!.dps, size: CcStyle.title),
           ],
         ),
-        const SizedBox(height: 4),
+        if (!s.compact) const SizedBox(height: 4),
         ..._foot(l),
       ],
     );
@@ -94,6 +94,8 @@ class StatsPanel extends StatelessWidget {
         ),
       ];
     }
+    // The phone has room for the warning only.
+    if (s.compact) return const [];
     final tier = v.nextWeaponLevel;
     if (tier >= Vessel.wepLevScores.length ||
         tier + 1 >= DevType.frontWeapons.length) {
@@ -141,7 +143,7 @@ class StatsPanel extends StatelessWidget {
           borderRadius: BorderRadius.circular(2),
           child: LinearProgressIndicator(
             value: k.isFinite ? k.clamp(0.0, 1.0) : 0,
-            minHeight: 12,
+            minHeight: s.compact ? 9 : 12,
             color: c,
             backgroundColor: Colors.black54,
           ),

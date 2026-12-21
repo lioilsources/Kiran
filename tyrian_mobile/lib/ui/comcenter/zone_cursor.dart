@@ -20,6 +20,13 @@ class ZoneCursor {
   ZoneCursor({required this.zones, required this.chipsIn})
     : assert(zones.last == CcZone.bar);
 
+  /// One zone fills the phone's screen (§3.8): the stick stays on its page,
+  /// but for the step down to the bar, and LB/RB turn the pages.
+  bool paged = false;
+
+  /// The zone shown while the cursor is on the bar too.
+  CcZone get page => _zone == CcZone.bar ? _back : _zone;
+
   CcZone get zone => _zone;
   CcZone _zone = CcZone.loadout;
 
@@ -43,8 +50,16 @@ class ZoneCursor {
   }
 
   /// LB / RB and Tab.
-  void cycle(int delta) =>
-      enter(zones[(zones.indexOf(_zone) + delta) % zones.length]);
+  void cycle(int delta) {
+    final ring = paged
+        ? [
+            for (final z in zones)
+              if (z != CcZone.bar) z,
+          ]
+        : zones;
+    final at = ring.indexOf(paged ? page : _zone);
+    enter(ring[(at + delta) % ring.length]);
+  }
 
   /// Straight to a button of the bar; up from there leads back.
   void toBar(int index) {
@@ -68,14 +83,18 @@ class ZoneCursor {
           if (row < rowCount - 1) {
             row++;
           } else {
-            enter(zones.contains(CcZone.hangar) ? CcZone.hangar : CcZone.bar);
+            enter(
+              !paged && zones.contains(CcZone.hangar)
+                  ? CcZone.hangar
+                  : CcZone.bar,
+            );
           }
         }
         if (dx < 0 && chip > 0) _col = chip - 1;
         if (dx > 0) {
           if (chip < chipsIn(row) - 1) {
             _col = chip + 1;
-          } else {
+          } else if (!paged) {
             enter(CcZone.skins);
           }
         }

@@ -6,7 +6,20 @@ import '../ui_theme.dart';
 /// Sizes are canvas units; nothing on the canvas is smaller than [text].
 class CcStyle {
   final UiTheme theme;
-  const CcStyle(this.theme);
+
+  /// On the phone's canvas (§3.8) every size is the smaller one of §3.1.
+  final bool compact;
+  const CcStyle(this.theme, {this.compact = false});
+
+  double px(double size) => !compact
+      ? size
+      : size <= text
+      ? 12
+      : size <= label
+      ? 13
+      : size <= button
+      ? 14
+      : 15;
 
   static const text = 14.0, label = 16.0, button = 18.0, title = 20.0;
 
@@ -26,7 +39,7 @@ class CcStyle {
   }) => theme.styled(
     TextStyle(
       color: color,
-      fontSize: theme.fontScale < 1 ? size * 0.72 : size,
+      fontSize: theme.fontScale < 1 ? px(size) * 0.72 : px(size),
       // VT323 carries its own leading; with more the rows do not fit.
       height: theme.fontScale > 1 ? 1.0 : (theme.fontScale < 1 ? 1.5 : 1.15),
       fontWeight: bold ? FontWeight.bold : FontWeight.normal,
@@ -163,7 +176,7 @@ class CcStyle {
     ),
     maxLines: 2,
     overflow: TextOverflow.ellipsis,
-    style: const TextStyle(color: Colors.white70, fontSize: text),
+    style: TextStyle(color: Colors.white70, fontSize: px(text)),
   );
 
   /// An action with an optional second line (a price, a rack).

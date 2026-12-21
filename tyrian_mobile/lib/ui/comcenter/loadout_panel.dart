@@ -242,10 +242,10 @@ class LoadoutPanel extends StatelessWidget {
                 : s.holdFill(s.theme.danger, held),
             child: Row(
               children: [
-                if (!unlocked) ...[
+                if (!unlocked && !s.compact) ...[
                   const Icon(Icons.lock, size: 18, color: Colors.white70),
                   const SizedBox(width: 4),
-                ] else if (icons && sprite != null) ...[
+                ] else if (unlocked && icons && sprite != null) ...[
                   SizedBox.square(
                     dimension: 18,
                     child: CustomPaint(
@@ -259,6 +259,9 @@ class LoadoutPanel extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // The phone's cell is too narrow for a lock beside it.
+                      if (!unlocked && s.compact)
+                        const Icon(Icons.lock, size: 13, color: Colors.white70),
                       s.txt(WeaponLook.nameOf(type, l), color: c, bold: true),
                       Text.rich(
                         TextSpan(
