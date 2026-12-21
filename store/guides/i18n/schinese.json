@@ -2,12 +2,12 @@
   "tts_lang": "zh",
   "voices": {
     "jax": {
-      "voice": "custom:kirian-jax",
-      "engine": "chatterbox"
+      "voice": "kokoro:zm_yunjian",
+      "engine": "kokoro"
     },
     "mira": {
-      "voice": "custom:kirian-mira",
-      "engine": "chatterbox"
+      "voice": "kokoro:zf_xiaobei",
+      "engine": "kokoro"
     }
   },
   "series": "KIRIAN 实战指南",

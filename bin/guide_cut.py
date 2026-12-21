@@ -266,6 +266,9 @@ def main():
     ap.add_argument('episode')
     ap.add_argument('-portrait', action='store_true')
     ap.add_argument('-lang', default='english')
+    # A language no TTS here speaks well (Chinese) keeps the English voices
+    # and gets its own subtitles and cards: -lang schinese -voices english.
+    ap.add_argument('-voices', default=None)
     args = ap.parse_args()
     global LANG
     LANG = args.lang
@@ -276,7 +279,8 @@ def main():
     w, h = (1920, 1080) if landscape else (1080, 1920)
     take = ROOT / f'run/promo/guide_{args.episode}{suf}.mp4'
     events = json.load(open(ROOT / f'run/promo/guide_{args.episode}{suf}.events.json'))
-    vo = ROOT / 'run/guides' / ('en' if args.lang == 'english' else args.lang) / args.episode
+    voices_lang = args.voices or args.lang
+    vo = ROOT / 'run/guides' / ('en' if voices_lang == 'english' else voices_lang) / args.episode
     out_dir = ROOT / 'run/guides/out'
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = pathlib.Path(tempfile.mkdtemp(prefix=f'guide_{args.episode}_'))
