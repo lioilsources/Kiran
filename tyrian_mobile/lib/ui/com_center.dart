@@ -29,6 +29,7 @@ import '../systems/mods/mod_spec.dart';
 import '../systems/mods/mods_state.dart';
 import '../systems/weapon_family.dart';
 import 'comcenter/canvas.dart';
+import 'comcenter/boss_backdrop.dart';
 import 'comcenter/cc_style.dart';
 import 'comcenter/compact_layout.dart';
 import 'comcenter/detail_panel.dart';
@@ -62,9 +63,11 @@ bool swapHintMouseVisible(Vessel v) =>
     LastInput.keyboardMouse &&
     _hasAlternate(v);
 
-bool _hasAlternate(Vessel v) =>
-    const [WeaponSlot.frontGun, WeaponSlot.leftGun, WeaponSlot.rightGun]
-        .any((s) => v.alternateFor(s) != null);
+bool _hasAlternate(Vessel v) => const [
+  WeaponSlot.frontGun,
+  WeaponSlot.leftGun,
+  WeaponSlot.rightGun,
+].any((s) => v.alternateFor(s) != null);
 
 /// Ported from ComCenter.cls — the between-sector equipment screen.
 ///
@@ -141,9 +144,8 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   /// skins' grid owns its focus, scroll and buy rules.
   late final ZoneCursor _zones = ZoneCursor(
     zones: CcZone.values,
-    chipsIn: (row) => _rows[row] == WeaponSlot.generator
-        ? 1
-        : catalogue(_rows[row]).length,
+    chipsIn: (row) =>
+        _rows[row] == WeaponSlot.generator ? 1 : catalogue(_rows[row]).length,
   );
   late final StickRepeater _leftStick = StickRepeater(_moveLeft);
   late final StickRepeater _rightStick = StickRepeater(_moveRight);
@@ -204,6 +206,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     }
     _hangar.release();
   }
+
+  /// The boss behind the wide and the phone's layouts.
+  final _backdrop = GlobalKey<BossBackdropState>();
 
   /// The HANGAR's rules and selection. Here and not in the panels, so it
   /// outlives a change of layout.
@@ -540,8 +545,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     switch (_zones.zone) {
       case CcZone.loadout:
         final slot = _zoneSlot;
-        final atMax =
-            (vessel.getDevice(slot)?.level ?? 0) >= Device.maxLevel;
+        final atMax = (vessel.getDevice(slot)?.level ?? 0) >= Device.maxLevel;
         return switch (_zoneAction) {
           CcAction.fit || CcAction.buy => p.fit(slot, _zoneType!),
           CcAction.upgrade => atMax ? null : p.upgrade(slot),
@@ -803,9 +807,8 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     () => _cursor.moveRow(delta, _cellCounts, _bottomActions.length),
   );
 
-  void _cycleRow(int delta) => setState(
-    () => _cursor.cycle(delta, _cellCounts, _bottomActions.length),
-  );
+  void _cycleRow(int delta) =>
+      setState(() => _cursor.cycle(delta, _cellCounts, _bottomActions.length));
 
   void _moveCell(int delta) => setState(
     () => _cursor.moveCell(delta, _cellCounts, _bottomActions.length),
@@ -869,7 +872,26 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     final lb = gp.leftShoulder;
     final rb = gp.rightShoulder;
 
-    if (_wide) {
+    // The boss is looking at the player: a fresh press skips the entrance and
+    // does nothing else.
+    final boss = _backdrop.currentState;
+    final entrance = boss != null && boss.intro;
+    if (entrance) {
+      final fresh = [
+        (up, _prevUp),
+        (down, _prevDown),
+        (left, _prevLeft),
+        (right, _prevRight),
+        (confirm, _prevConfirm),
+        (sell, _prevSell),
+        (toStart, _prevToStart),
+        (start, _prevStart),
+        (back, _prevBack),
+        (lb, _prevLb),
+        (rb, _prevRb),
+      ].any((p) => p.$1 && !p.$2);
+      if (fresh) boss.settle();
+    } else if (_wide) {
       _padWide(gp);
     } else {
       if (up && !_prevUp) _moveRow(-1);
@@ -883,7 +905,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       if (lb && !_prevLb) _moveRow(-1);
       if (rb && !_prevRb) _moveRow(1);
     }
-    if ((start && !_prevStart) || (back && !_prevBack)) widget.onStart();
+    if (!entrance && ((start && !_prevStart) || (back && !_prevBack))) {
+      widget.onStart();
+    }
 
     _prevUp = up;
     _prevDown = down;
@@ -984,6 +1008,11 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final key = event.logicalKey;
+    final boss = _backdrop.currentState;
+    if (boss != null && boss.intro) {
+      boss.settle();
+      return KeyEventResult.handled;
+    }
 
     // The pilot is writing their name: w, a, s and d are letters.
     if (_pilotFocus.hasFocus) {
@@ -1073,43 +1102,49 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       focusNode: _focusNode,
       autofocus: true,
       onKeyEvent: _handleKeyEvent,
-      child: Stack(
-        children: [
-          _SkinBackground(phase: _bgPhase, theme: _theme),
-          SafeArea(
-            child: _wide ? _buildWide() : Column(
+      child: _wide
+          ? BossBackdrop(
+              key: _backdrop,
+              skinId: AssetLibrary.instance.skinId,
+              child: SafeArea(child: _buildWide()),
+            )
+          : Stack(
               children: [
-                _buildHeader(),
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (_cheatsEnabled) _buildCheatBar(),
-                          _sectionHeader(_l.sectionStats),
-                          _buildStats(),
-                          _sectionHeader(_l.sectionLoadout),
-                          _buildLoadout(),
-                          _sectionHeader(_l.sectionHangar),
-                          _buildHangar(),
-                          _sectionHeader(_l.skins),
-                          Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: SkinShopSection(
-                              crossAxisCount: 2,
-                              onSkinChanged: _onSkinChanged,
-                            ),
+                _SkinBackground(phase: _bgPhase, theme: _theme),
+                SafeArea(
+                  child: Column(
+                    children: [
+                      _buildHeader(),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (_cheatsEnabled) _buildCheatBar(),
+                              _sectionHeader(_l.sectionStats),
+                              _buildStats(),
+                              _sectionHeader(_l.sectionLoadout),
+                              _buildLoadout(),
+                              _sectionHeader(_l.sectionHangar),
+                              _buildHangar(),
+                              _sectionHeader(_l.skins),
+                              Padding(
+                                padding: const EdgeInsets.all(12),
+                                child: SkinShopSection(
+                                  crossAxisCount: 2,
+                                  onSkinChanged: _onSkinChanged,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
-                    ),
+                      _buildBottomBar(),
+                    ],
                   ),
-                _buildBottomBar(),
+                ),
               ],
             ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -1195,8 +1230,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         ],
       ),
       CcZone.skins => _skinGrid(),
-      CcZone.loadout ||
-      CcZone.bar => _loadout(s, 50, narrow ? 66 : 88, false),
+      CcZone.loadout || CcZone.bar => _loadout(s, 50, narrow ? 66 : 88, false),
     },
   );
 
@@ -1422,11 +1456,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         Expanded(
           child: ValueListenableBuilder<InputDevice>(
             valueListenable: LastInput.device,
-            builder: (context, device, _) =>
-                _wideHints(
-                  s,
-                  pad: device == InputDevice.pad || platform.isMobile,
-                ),
+            builder: (context, device, _) => _wideHints(
+              s,
+              pad: device == InputDevice.pad || platform.isMobile,
+            ),
           ),
         ),
         const SizedBox(width: 12),
@@ -1608,7 +1641,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                       // Which challenge this mission flies at. Campaign: fixed for the
                       // run. Endless: whatever the main menu says right now.
                       Padding(
-                        padding: const EdgeInsetsDirectional.only(start: 10, bottom: 2),
+                        padding: const EdgeInsetsDirectional.only(
+                          start: 10,
+                          bottom: 2,
+                        ),
                         child: Text(
                           game.challenge.localizedLabel(_l),
                           style: TextStyle(
@@ -1925,7 +1961,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     final progress = ((vessel.score - prev) / span).clamp(0.0, 1.0);
     final front = DevType.frontWeapons[nextIndex];
     final side = DevType.sideWeapons[nextIndex];
-    final families = {WeaponLook.familyOf(front), WeaponLook.familyOf(side)}.whereType<WeaponFamily>();
+    final families = {
+      WeaponLook.familyOf(front),
+      WeaponLook.familyOf(side),
+    }.whereType<WeaponFamily>();
     return [
       const SizedBox(height: 5),
       Row(
@@ -1939,7 +1978,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                 children: [
                   Text('${_l.nextWeapon} ', style: _labelStyle(_theme.upgrade)),
                   for (final f in families) ...[
-                    _familyIcon(f == WeaponLook.familyOf(front) ? front : side, 14),
+                    _familyIcon(
+                      f == WeaponLook.familyOf(front) ? front : side,
+                      14,
+                    ),
                     const SizedBox(width: 3),
                     Text(
                       WeaponLook.familyName(f, _l),
@@ -1999,11 +2041,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       width: size,
       height: size,
       child: sprite == null
-          ? Icon(
-              Icons.circle,
-              size: size * 0.6,
-              color: WeaponLook.colorOf(t),
-            )
+          ? Icon(Icons.circle, size: size * 0.6, color: WeaponLook.colorOf(t))
           : CustomPaint(painter: SpritePainter(sprite)),
     );
   }
@@ -2081,7 +2119,8 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                       hangar: vessel.hangarEntry(cat[i].name, slot),
                       pending: pending?.name == cat[i].name,
                       starved:
-                          fitted?.name == cat[i].name && starved.contains(fitted),
+                          fitted?.name == cat[i].name &&
+                          starved.contains(fitted),
                     ),
                   ),
                 ),
@@ -2179,7 +2218,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        family == null ? type.name : WeaponLook.familyName(family, _l),
+                        family == null
+                            ? type.name
+                            : WeaponLook.familyName(family, _l),
                         maxLines: 1,
                         style: _theme.styled(
                           TextStyle(
@@ -2596,15 +2637,14 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    _startKey(
-                      btnSprite != null ? _theme.accent : Colors.black,
-                    ),
+                    _startKey(btnSprite != null ? _theme.accent : Colors.black),
                     Text(
                       label,
                       style: _theme.styled(
                         TextStyle(
-                          color:
-                              btnSprite != null ? _theme.accent : Colors.black,
+                          color: btnSprite != null
+                              ? _theme.accent
+                              : Colors.black,
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 2,
@@ -2624,34 +2664,35 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   /// The button that launches from anywhere, drawn on the launch button: the
   /// three lines printed on an Xbox Menu and a PlayStation Options button, or
   /// ESC for the keyboard. Nothing under a finger.
-  Widget _startKey(Color color, {double size = 12}) => ValueListenableBuilder<InputDevice>(
-    valueListenable: LastInput.device,
-    builder: (context, device, _) {
-      if (!platform.padCapable ||
-          device == InputDevice.touch ||
-          (!platform.isDesktop && device != InputDevice.pad)) {
-        return const SizedBox.shrink();
-      }
-      return Container(
-        margin: const EdgeInsetsDirectional.only(end: 10),
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: BoxDecoration(
-          border: Border.all(color: color, width: 1.5),
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: device == InputDevice.pad
-            ? Icon(Icons.menu, size: 18, color: color)
-            : Text(
-                'ESC',
-                style: TextStyle(
-                  color: color,
-                  fontSize: size,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+  Widget _startKey(Color color, {double size = 12}) =>
+      ValueListenableBuilder<InputDevice>(
+        valueListenable: LastInput.device,
+        builder: (context, device, _) {
+          if (!platform.padCapable ||
+              device == InputDevice.touch ||
+              (!platform.isDesktop && device != InputDevice.pad)) {
+            return const SizedBox.shrink();
+          }
+          return Container(
+            margin: const EdgeInsetsDirectional.only(end: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              border: Border.all(color: color, width: 1.5),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: device == InputDevice.pad
+                ? Icon(Icons.menu, size: 18, color: color)
+                : Text(
+                    'ESC',
+                    style: TextStyle(
+                      color: color,
+                      fontSize: size,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+          );
+        },
       );
-    },
-  );
 
   // ── Bottom bar ──
 
@@ -2684,21 +2725,18 @@ class _ComCenterScreenState extends State<ComCenterScreen>
             // A phone shows it only once a controller is in use.
             ValueListenableBuilder<InputDevice>(
               valueListenable: LastInput.device,
-              builder: (context, device, _) => !platform.isDesktop &&
-                      device != InputDevice.pad
+              builder: (context, device, _) =>
+                  !platform.isDesktop && device != InputDevice.pad
                   ? const SizedBox.shrink()
                   : Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text(
-                  device == InputDevice.pad
-                      ? _l.padControlsHint
-                      : _l.keysControlsHint,
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 13,
-                  ),
-                ),
-              ),
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        device == InputDevice.pad
+                            ? _l.padControlsHint
+                            : _l.keysControlsHint,
+                        style: TextStyle(color: Colors.white70, fontSize: 13),
+                      ),
+                    ),
             ),
           Row(
             children: [

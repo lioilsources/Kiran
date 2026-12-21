@@ -7,11 +7,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tyrian_mobile/services/asset_library.dart';
+import 'package:tyrian_mobile/ui/comcenter/boss_backdrop.dart';
 import 'package:tyrian_mobile/ui/ui_theme.dart';
 
 /// Pictures of a screen with the skins' own fonts and art, for tests run with
 /// `--dart-define=SHOT_OUT=/some/dir`. FLUTTER_ROOT must be exported.
 Future<void> loadShotSkin(WidgetTester tester, String skin) async {
+  // A picture wants the panels, not the boss's entrance.
+  BossBackdrop.introEnabled = false;
   HttpOverrides.global = null;
   tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
     const MethodChannel('plugins.flutter.io/path_provider'),
@@ -39,8 +42,9 @@ Future<void> loadShotSkin(WidgetTester tester, String skin) async {
                 'material_fonts/MaterialIcons-Regular.otf'
           : '/System/Library/Fonts/Supplemental/Arial.ttf';
       final bytes = File(path).readAsBytesSync();
-      await (FontLoader(f)..addFont(Future.value(ByteData.sublistView(bytes))))
-          .load();
+      await (FontLoader(
+        f,
+      )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
     }
   });
 }

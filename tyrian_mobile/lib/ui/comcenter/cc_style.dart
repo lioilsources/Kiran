@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'boss_backdrop.dart';
+
 import '../ui_theme.dart';
 
 /// Text sizes, panels and buttons of the canvas layouts (Prompts/38 §3.1).
@@ -118,7 +120,8 @@ class CcStyle {
   }) => Container(
     padding: pad,
     decoration: BoxDecoration(
-      color: theme.surfaceDark.withAlpha(205),
+      // The boss shows through (BossBackdrop).
+      color: theme.surfaceDark.withAlpha(BossBackdrop.panelAlpha),
       border: Border.all(color: active ? accent : theme.accent.withAlpha(70)),
       borderRadius: radius,
     ),
