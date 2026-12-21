@@ -55,7 +55,7 @@ The background is one flat solid pure magenta (#FF00FF) color: no gradient, no v
 	"mod_icon": `{{.ArtDirective}}
 A single game ITEM ICON for a ship upgrade module called {{.ModName}}: {{.ModDirective}}.
 {{.RarityDirective}}
-One bold symbolic emblem, seen straight on and flat, centred and filling about 75% of the frame. It must read at 64 pixels: a strong silhouette and two or three clear shapes, no tiny detail. No text, no letters, no numbers, no frame, no border, no card, no spaceship, no scene.
+One single object, seen straight on, centred and filling about 80% of the frame, with a silhouette unlike a circle. Drawn as bold flat shapes with a thick dark outline, two or three flat colours, the main colour {{.RackColour}}. It must read at 32 pixels: no thin lines, no tiny detail. Not a round badge: no ring, no circle frame, no crosshair, no HUD frame around it. No text, no letters, no numbers, no border, no card, no spaceship, no scene.
 Style: {{.StyleKeywords}}. Color palette: {{.PaletteDescription}}.
 The background is one flat solid pure magenta (#FF00FF) color: no gradient, no vignette, no glow or shadow in the background.`,
 

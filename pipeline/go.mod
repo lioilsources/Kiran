@@ -7,6 +7,8 @@ require (
 	gopkg.in/yaml.v3 v3.0.1
 )
 
+require golang.org/x/image v0.23.0 // indirect
+
 // AiStack není publikovaný modul (repo je lioilsources/AiStack, cesta modulu
 // github.com/ol1n/AiStack/… se nedá stáhnout), takže se bere z pracovní kopie
 // vedle tohohle repa. Kirian CI Go pipeline nestaví — buildí se jen Flutter —
