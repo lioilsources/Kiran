@@ -1,0 +1,9 @@
+Fonts bundled so the game never downloads them at runtime (google_fonts
+looks for these files first). All three are licensed under the SIL Open Font
+License, Version 1.1: https://openfontlicense.org
+
+Press Start 2P   Copyright 2012 The Press Start 2P Project Authors,
+                 with Reserved Font Name "Press Start 2P"
+VT323            Copyright 2011, The VT323 Project Authors
+Share Tech Mono  Copyright (c) 2012, Carrois Type Design, Ralph du Carrois,
+                 with Reserved Font Name 'Share'

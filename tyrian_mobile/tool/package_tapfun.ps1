@@ -26,6 +26,12 @@ if ($exe.Name -cne 'Kirian.exe') {
     Rename-Item (Join-Path $stage 'tmp-kirian.exe') 'Kirian.exe'
 }
 
+# The skin fonts must be inside: this build may not download them.
+foreach ($font in 'PressStart2P-Regular.ttf', 'VT323-Regular.ttf', 'ShareTechMono-Regular.ttf') {
+    $f = Join-Path $stage "data\flutter_assets\assets\google_fonts\$font"
+    if (-not (Test-Path $f)) { throw "font not bundled: $font" }
+}
+
 # The VC++ runtime beside the exe, so a clean Windows needs no redistributable
 # (app-local deployment, allowed by the Visual C++ redistributable licence).
 foreach ($dll in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll') {

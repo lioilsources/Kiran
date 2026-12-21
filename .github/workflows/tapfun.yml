@@ -46,6 +46,17 @@ jobs:
         run: |
           echo "v=$(grep '^version:' pubspec.yaml | sed -E 's/^version: ([0-9.]+).*/\1/')" >> "$GITHUB_OUTPUT"
 
+      # The skin fonts ship inside this build only (it may not download them).
+      # Other builds keep fetching them, so their bundles and tests stay as
+      # they were.
+      - name: Bundle skin fonts
+        shell: bash
+        working-directory: tyrian_mobile
+        run: |
+          # \r?: the Windows checkout may have CRLF line ends.
+          sed -i -E 's#^(    - assets/skins/default/ui/\r?)$#    - assets/google_fonts/\n\1#' pubspec.yaml
+          grep -qE '^    - assets/google_fonts/' pubspec.yaml
+
       # No TELEMETRY_* defines: the TapFun build sends nothing anywhere.
       - name: Build Windows (release, TapFun)
         working-directory: tyrian_mobile
