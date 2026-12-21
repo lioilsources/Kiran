@@ -32,17 +32,14 @@ void main() {
   late DateTime clock;
   late FakeSink sink;
 
-  Future<TelemetryService> start({
-    Map<String, Object> prefs = const {},
-    bool resetPrefs = true,
-  }) async {
+  Future<TelemetryService> start(
+      {Map<String, Object> prefs = const {}, bool resetPrefs = true}) async {
     if (resetPrefs) SharedPreferences.setMockInitialValues(prefs);
     final t = TelemetryService.resetForTest()..now = () => clock;
     await t.init(
-      sink: sink,
-      prefs: await SharedPreferences.getInstance(),
-      startTimer: false,
-    );
+        sink: sink,
+        prefs: await SharedPreferences.getInstance(),
+        startTimer: false);
     return t;
   }
 
@@ -55,112 +52,47 @@ void main() {
 
   group('bands', () {
     test('sessions', () {
-      expect(
-        [
-          for (final n in [1, 2, 3, 5, 6, 10, 11, 500])
-            TelemetryBands.session(n),
-        ],
-        ['1', '2', '3-5', '3-5', '6-10', '6-10', '11+', '11+'],
-      );
+      expect([for (final n in [1, 2, 3, 5, 6, 10, 11, 500]) TelemetryBands.session(n)],
+          ['1', '2', '3-5', '3-5', '6-10', '6-10', '11+', '11+']);
     });
     test('days since install', () {
-      expect(
-        [
-          for (final d in [0, 1, 2, 6, 7, 29, 30, 400])
-            TelemetryBands.daysSince(d),
-        ],
-        ['0', '1', '2-6', '2-6', '7-29', '7-29', '30+', '30+'],
-      );
+      expect([for (final d in [0, 1, 2, 6, 7, 29, 30, 400]) TelemetryBands.daysSince(d)],
+          ['0', '1', '2-6', '2-6', '7-29', '7-29', '30+', '30+']);
       expect(TelemetryBands.daysSince(0, legacy: true), 'pre');
     });
     test('credits and DPS', () {
-      expect(
-        [
-          for (final c in [
-            0,
-            1,
-            999,
-            1000,
-            9999,
-            10000,
-            99999,
-            100000,
-            999999,
-            1000000,
-          ])
-            TelemetryBands.creditsOf(c),
-        ],
-        [
-          '0',
-          '1-999',
-          '1-999',
-          '1k-10k',
-          '1k-10k',
-          '10k-100k',
-          '10k-100k',
-          '100k-1m',
-          '100k-1m',
-          '1m+',
-        ],
-      );
-      expect(
-        [
-          for (final v in [
-            0.0,
-            99.9,
-            100.0,
-            299.0,
-            300.0,
-            999.0,
-            1000.0,
-            2999.0,
-            3000.0,
-            9999.0,
-            10000.0,
-          ])
-            TelemetryBands.dpsOf(v),
-        ],
-        [
-          '0-99',
-          '0-99',
-          '100-299',
-          '100-299',
-          '300-999',
-          '300-999',
-          '1k-3k',
-          '1k-3k',
-          '3k-10k',
-          '3k-10k',
-          '10k+',
-        ],
-      );
+      expect([for (final c in [0, 1, 999, 1000, 9999, 10000, 99999, 100000, 999999, 1000000])
+          TelemetryBands.creditsOf(c)],
+          ['0', '1-999', '1-999', '1k-10k', '1k-10k', '10k-100k', '10k-100k',
+           '100k-1m', '100k-1m', '1m+']);
+      expect([for (final v in [0.0, 99.9, 100.0, 299.0, 300.0, 999.0, 1000.0, 2999.0, 3000.0, 9999.0, 10000.0])
+          TelemetryBands.dpsOf(v)],
+          ['0-99', '0-99', '100-299', '100-299', '300-999', '300-999', '1k-3k',
+           '1k-3k', '3k-10k', '3k-10k', '10k+']);
     });
   });
 
   group('dictionary', () {
-    test(
-      'every value is a whole number, a yes/no or a token from a fixed list',
-      () {
-        final token = RegExp(r'^[A-Za-z0-9_.+\-]{1,32}$');
-        final all = {
-          ...TelemetryDictionary.common,
-          for (final e in TelemetryDictionary.events.values) ...e,
-        };
-        for (final MapEntry(:key, :value) in all.entries) {
-          switch (value) {
-            case EnumProp(:final values):
-              expect(values, isNotEmpty, reason: key);
-              for (final v in values) {
-                expect(token.hasMatch(v), isTrue, reason: '$key: "$v"');
-              }
-            case IntProp(:final max):
-              expect(max, lessThanOrEqualTo(1000000000), reason: key);
-            case BoolProp():
-              break;
-          }
+    test('every value is a whole number, a yes/no or a token from a fixed list', () {
+      final token = RegExp(r'^[A-Za-z0-9_.+\-]{1,32}$');
+      final all = {
+        ...TelemetryDictionary.common,
+        for (final e in TelemetryDictionary.events.values) ...e,
+      };
+      for (final MapEntry(:key, :value) in all.entries) {
+        switch (value) {
+          case EnumProp(:final values):
+            expect(values, isNotEmpty, reason: key);
+            for (final v in values) {
+              expect(token.hasMatch(v), isTrue, reason: '$key: "$v"');
+            }
+          case IntProp(:final max):
+            expect(max, lessThanOrEqualTo(1000000000), reason: key);
+          case BoolProp():
+            break;
         }
-      },
-    );
+      }
+    });
 
     test('no pilot name, no free text, no unknown key gets through', () {
       final props = <String, Object>{
@@ -186,41 +118,23 @@ void main() {
       expect(TelemetryDictionary.valid('app_open', props), isTrue);
       for (var i = 0; i < 20; i++) {
         final name = PilotNameGenerator.randomCodename();
-        expect(
-          TelemetryDictionary.valid('app_open', {...props, 'start': name}),
-          isFalse,
-          reason: name,
-        );
-        expect(
-          TelemetryDictionary.valid('app_open', {...props, 'skin': name}),
-          isFalse,
-          reason: name,
-        );
+        expect(TelemetryDictionary.valid('app_open', {...props, 'start': name}),
+            isFalse, reason: name);
+        expect(TelemetryDictionary.valid('app_open', {...props, 'skin': name}),
+            isFalse, reason: name);
       }
-      expect(
-        TelemetryDictionary.valid('app_open', {...props, 'pilot': 'x'}),
-        isFalse,
-      );
-      expect(
-        TelemetryDictionary.valid('app_open', {...props}..remove('start')),
-        isFalse,
-      );
+      expect(TelemetryDictionary.valid('app_open', {...props, 'pilot': 'x'}), isFalse);
+      expect(TelemetryDictionary.valid('app_open', {...props}..remove('start')), isFalse);
       expect(TelemetryDictionary.valid('pilot_renamed', props), isFalse);
-      expect(
-        TelemetryDictionary.valid('app_open', {...props, 'start': 3}),
-        isFalse,
-      );
+      expect(TelemetryDictionary.valid('app_open', {...props, 'start': 3}), isFalse);
     });
 
     test('names and values fit collector protocol v1', () {
       final name = RegExp(r'^[a-z][a-z0-9_]{1,39}$');
       for (final MapEntry(:key, :value) in TelemetryDictionary.events.entries) {
         expect(name.hasMatch(key), isTrue, reason: key);
-        expect(
-          value.length + TelemetryDictionary.common.length,
-          lessThanOrEqualTo(32),
-          reason: key,
-        );
+        expect(value.length + TelemetryDictionary.common.length,
+            lessThanOrEqualTo(32), reason: key);
         for (final p in [...value.keys, ...TelemetryDictionary.common.keys]) {
           expect(name.hasMatch(p), isTrue, reason: '$key.$p');
         }
@@ -230,16 +144,10 @@ void main() {
     test('languages are the shipped locales, as the app names them', () {
       for (final l in AppLocalizations.supportedLocales) {
         final name = lookupAppLocalizations(l).localeName;
-        expect(
-          TelemetryDictionary.languages,
-          contains(telemetryLocaleId(name)),
-          reason: '$l',
-        );
+        expect(TelemetryDictionary.languages, contains(telemetryLocaleId(name)),
+            reason: '$l');
       }
-      expect(
-        TelemetryDictionary.languages,
-        containsAll(['en', 'pt_PT', 'zh_Hant']),
-      );
+      expect(TelemetryDictionary.languages, containsAll(['en', 'pt_PT', 'zh_Hant']));
     });
 
     test('docs/telemetry.md lists exactly the dictionary', () {
@@ -256,10 +164,11 @@ void main() {
       for (final e in TelemetryDictionary.events.entries) {
         expect(documented[e.key], e.value.keys.toSet(), reason: e.key);
       }
-      final common = doc.split('## Common properties')[1].split('## Events')[0];
-      expect({
-        for (final m in row.allMatches(common)) m.group(1)!,
-      }, TelemetryDictionary.common.keys.toSet());
+      final common = doc
+          .split('## Common properties')[1]
+          .split('## Events')[0];
+      expect({for (final m in row.allMatches(common)) m.group(1)!},
+          TelemetryDictionary.common.keys.toSet());
     });
 
     test('the code sends only dictionary events, and every one of them', () {
@@ -277,21 +186,16 @@ void main() {
         // this scan sees all of them.
         final calls = anyTrack.allMatches(src).length;
         final literals = RegExp(r"\.track\(\s*'").allMatches(src).length;
-        expect(
-          literals,
-          calls,
-          reason: '${f.path}: track() needs a literal name',
-        );
+        expect(literals, calls, reason: '${f.path}: track() needs a literal name');
       }
       expect(sent, TelemetryDictionary.events.keys.toSet());
     });
 
     test('app version matches pubspec.yaml', () {
       final pubspec = File('pubspec.yaml').readAsStringSync();
-      final v = RegExp(
-        r'^version:\s*([0-9.]+)',
-        multiLine: true,
-      ).firstMatch(pubspec)!.group(1);
+      final v = RegExp(r'^version:\s*([0-9.]+)', multiLine: true)
+          .firstMatch(pubspec)!
+          .group(1);
       expect(kTelemetryAppVersion, v);
     });
 
@@ -305,19 +209,15 @@ void main() {
         'steam-deploy.yml',
       ]) {
         final src = File('../.github/workflows/$f').readAsStringSync();
-        final builds = RegExp(r'flutter build \w+ --release[^\n]*')
-            .allMatches(src)
-            .toList();
+        final builds =
+            RegExp(r'flutter build \w+ --release[^\n]*').allMatches(src).toList();
         expect(builds, isNotEmpty, reason: f);
         for (final b in builds) {
           expect(
-            b.group(0),
-            allOf(
-              contains(r'TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }}'),
-              contains(r'TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}'),
-            ),
-            reason: f,
-          );
+              b.group(0),
+              allOf(contains(r'TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }}'),
+                  contains(r'TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}')),
+              reason: f);
         }
       }
     });
@@ -340,31 +240,25 @@ void main() {
       expect(TelemetryService.defaultSink(), isNull);
     });
 
-    test(
-      'tracking without a sink touches neither the network nor the disk',
-      () async {
-        var clients = 0;
-        await HttpOverrides.runZoned(
-          () async {
-            SharedPreferences.setMockInitialValues({});
-            final t = TelemetryService.resetForTest();
-            await t.init(startTimer: false);
-            expect(t.active, isFalse);
-            t.track('app_open', {'start': 'cold'});
-            t.appPaused(screen: 'menu', index: 0);
-            await t.flush();
-            expect(t.queued, isEmpty);
-            final prefs = await SharedPreferences.getInstance();
-            expect(prefs.getKeys(), isEmpty);
-          },
-          createHttpClient: (_) {
-            clients++;
-            throw StateError('network');
-          },
-        );
-        expect(clients, 0);
-      },
-    );
+    test('tracking without a sink touches neither the network nor the disk', () async {
+      var clients = 0;
+      await HttpOverrides.runZoned(() async {
+        SharedPreferences.setMockInitialValues({});
+        final t = TelemetryService.resetForTest();
+        await t.init(startTimer: false);
+        expect(t.active, isFalse);
+        t.track('app_open', {'start': 'cold'});
+        t.appPaused(screen: 'menu', index: 0);
+        await t.flush();
+        expect(t.queued, isEmpty);
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.getKeys(), isEmpty);
+      }, createHttpClient: (_) {
+        clients++;
+        throw StateError('network');
+      });
+      expect(clients, 0);
+    });
 
     test('a service nobody initialised records nothing', () {
       final t = TelemetryService.resetForTest();
@@ -374,19 +268,16 @@ void main() {
   });
 
   group('queue', () {
-    test(
-      'keeps at most 500, dropping the oldest; time is creation time',
-      () async {
-        final t = await start();
-        for (var i = 0; i < 600; i++) {
-          clock = clock.add(const Duration(seconds: 1));
-          t.track('menu_ready', {'ms': i});
-        }
-        expect(t.queued.length, TelemetryService.maxQueue);
-        expect(t.queued.first.props['ms'], 100);
-        expect(t.queued.last.at, clock);
-      },
-    );
+    test('keeps at most 500, dropping the oldest; time is creation time', () async {
+      final t = await start();
+      for (var i = 0; i < 600; i++) {
+        clock = clock.add(const Duration(seconds: 1));
+        t.track('menu_ready', {'ms': i});
+      }
+      expect(t.queued.length, TelemetryService.maxQueue);
+      expect(t.queued.first.props['ms'], 100);
+      expect(t.queued.last.at, clock);
+    });
 
     test('sends in batches of 50 and keeps what failed', () async {
       final t = await start();
@@ -419,17 +310,13 @@ void main() {
       t.appPaused(screen: 'menu', index: 0); // persists
       await Future<void>.delayed(Duration.zero);
       final t2 = await start(resetPrefs: false);
-      expect([
-        for (final e in t2.queued) e.name,
-      ], containsAllInOrder(['menu_ready', 'session_pause']));
+      expect([for (final e in t2.queued) e.name],
+          containsAllInOrder(['menu_ready', 'session_pause']));
     });
 
     test('events are validated: a bad one is refused', () async {
       final t = await start();
-      expect(
-        () => t.track('menu_ready', {'ms': 'fast'}),
-        throwsA(isA<AssertionError>()),
-      );
+      expect(() => t.track('menu_ready', {'ms': 'fast'}), throwsA(isA<AssertionError>()));
       expect(() => t.track('nope'), throwsA(isA<AssertionError>()));
     });
   });
@@ -493,87 +380,77 @@ void main() {
       expect(p['first_session'], isFalse);
     });
 
-    test(
-      'more than 30 minutes away starts a new session; less does not',
-      () async {
-        final t = await start();
-        final first = t.sessionId;
-        clock = clock.add(const Duration(minutes: 5));
-        t.appPaused(screen: 'menu', index: 0);
-        clock = clock.add(const Duration(minutes: 10));
-        t.appResumed();
-        expect(t.sessionId, first);
+    test('more than 30 minutes away starts a new session; less does not', () async {
+      final t = await start();
+      final first = t.sessionId;
+      clock = clock.add(const Duration(minutes: 5));
+      t.appPaused(screen: 'menu', index: 0);
+      clock = clock.add(const Duration(minutes: 10));
+      t.appResumed();
+      expect(t.sessionId, first);
 
-        t.appPaused(screen: 'game', index: 3);
-        clock = clock.add(const Duration(minutes: 31));
-        t.appResumed();
-        expect(t.sessionId, isNot(first));
-        final open = t.queued.last;
-        expect(open.name, 'app_open');
-        expect(open.props['start'], 'resume');
-        expect(open.props['session_band'], '2');
-        expect(open.session, t.sessionId);
-      },
-    );
+      t.appPaused(screen: 'game', index: 3);
+      clock = clock.add(const Duration(minutes: 31));
+      t.appResumed();
+      expect(t.sessionId, isNot(first));
+      final open = t.queued.last;
+      expect(open.name, 'app_open');
+      expect(open.props['start'], 'resume');
+      expect(open.props['session_band'], '2');
+      expect(open.session, t.sessionId);
+    });
 
-    test(
-      'events are numbered within the session; a new session restarts at 1',
-      () async {
-        final t = await start();
+    test('events are numbered within the session; a new session restarts at 1',
+        () async {
+      final t = await start();
+      t.track('app_open', {'start': 'cold'});
+      t.menuReady();
+      t.appPaused(screen: 'menu', index: 0);
+      expect([for (final e in t.queued) e.seq], [1, 2, 3]);
+      clock = clock.add(const Duration(minutes: 31));
+      t.appResumed();
+      final open = t.queued.last;
+      expect(open.name, 'app_open');
+      expect(open.seq, 1);
+      expect(open.toJson()['i'], 1);
+    });
+
+    test('app_open says whether this is the first session in its bands', () async {
+      Map<String, Object> open() {
+        final e = TelemetryService.instance.queued
+            .firstWhere((e) => e.name == 'app_open');
+        return {
+          's': e.props['session_band_first']!,
+          'd': e.props['days_band_first']!,
+        };
+      }
+
+      final seen = <Map<String, Object>>[];
+      for (final days in [0, 0, 0, 1, 1, 6, 7]) {
+        clock = DateTime(2026, 11, 14, 12).add(Duration(days: days));
+        final t = await start(resetPrefs: seen.isEmpty);
         t.track('app_open', {'start': 'cold'});
-        t.menuReady();
-        t.appPaused(screen: 'menu', index: 0);
-        expect([for (final e in t.queued) e.seq], [1, 2, 3]);
-        clock = clock.add(const Duration(minutes: 31));
-        t.appResumed();
-        final open = t.queued.last;
-        expect(open.name, 'app_open');
-        expect(open.seq, 1);
-        expect(open.toJson()['i'], 1);
-      },
-    );
-
-    test(
-      'app_open says whether this is the first session in its bands',
-      () async {
-        Map<String, Object> open() {
-          final e = TelemetryService.instance.queued.firstWhere(
-            (e) => e.name == 'app_open',
-          );
-          return {
-            's': e.props['session_band_first']!,
-            'd': e.props['days_band_first']!,
-          };
-        }
-
-        final seen = <Map<String, Object>>[];
-        for (final days in [0, 0, 0, 1, 1, 6, 7]) {
-          clock = DateTime(2026, 11, 14, 12).add(Duration(days: days));
-          final t = await start(resetPrefs: seen.isEmpty);
-          t.track('app_open', {'start': 'cold'});
-          seen.add(open());
-        }
-        // sessions 1, 2, 3-5 (3), 3-5 (4), 3-5 (5), 6-10 (6), 6-10 (7)
-        // days    0, 0, 0, 1, 1, 2-6, 7-29
-        expect(seen, [
-          {'s': true, 'd': true},
-          {'s': true, 'd': false},
-          {'s': true, 'd': false},
-          {'s': false, 'd': true},
-          {'s': false, 'd': false},
-          {'s': true, 'd': true},
-          {'s': false, 'd': true},
-        ]);
-      },
-    );
+        seen.add(open());
+      }
+      // sessions 1, 2, 3-5 (3), 3-5 (4), 3-5 (5), 6-10 (6), 6-10 (7)
+      // days    0, 0, 0, 1, 1, 2-6, 7-29
+      expect(seen, [
+        {'s': true, 'd': true},
+        {'s': true, 'd': false},
+        {'s': true, 'd': false},
+        {'s': false, 'd': true},
+        {'s': false, 'd': false},
+        {'s': true, 'd': true},
+        {'s': false, 'd': true},
+      ]);
+    });
 
     test('app_open carries the pulse flags and the install cohort', () async {
       Map<String, Object?> open() {
-        final e = TelemetryService.instance.queued.lastWhere(
-          (e) => e.name == 'app_open',
-        );
+        final e = TelemetryService.instance.queued
+            .lastWhere((e) => e.name == 'app_open');
         return {
-          for (final k in [
+          for (final k in const [
             'day_first',
             'week_first',
             'month_first',
@@ -599,57 +476,31 @@ void main() {
         seen.add(open());
       }
       // Monday 30 Nov 2026 is local day 20787, week 2970.
+      Map<String, Object?> row(bool d, bool w, bool m, [int? day]) => {
+            'day_first': d,
+            'week_first': w,
+            'month_first': m,
+            'install_week': day == null ? null : 2970,
+            'day_index': day,
+          };
       expect(seen, [
-        {
-          'day_first': true,
-          'week_first': true,
-          'month_first': true,
-          'install_week': 2970,
-          'day_index': 0,
-        },
-        {
-          'day_first': false,
-          'week_first': false,
-          'month_first': false,
-          'install_week': null,
-          'day_index': null,
-        },
-        {
-          'day_first': true,
-          'week_first': false,
-          'month_first': true,
-          'install_week': 2970,
-          'day_index': 1,
-        },
-        {
-          'day_first': true,
-          'week_first': false,
-          'month_first': false,
-          'install_week': 2970,
-          'day_index': 6,
-        },
-        {
-          'day_first': true,
-          'week_first': true,
-          'month_first': false,
-          'install_week': 2970,
-          'day_index': 7,
-        },
+        row(true, true, true, 0),
+        row(false, false, false),
+        row(true, false, true, 1),
+        row(true, false, false, 6),
+        row(true, true, false, 7),
       ]);
     });
 
-    test(
-      'a pilot from before measuring gets the flags but no cohort',
-      () async {
-        clock = DateTime(2026, 11, 30, 9);
-        final t = await start(prefs: {'game_state': '{}'});
-        t.track('app_open', {'start': 'cold'});
-        final p = t.queued.lastWhere((e) => e.name == 'app_open').props;
-        expect(p['day_first'], isTrue);
-        expect(p.containsKey('install_week'), isFalse);
-        expect(p.containsKey('day_index'), isFalse);
-      },
-    );
+    test('a pilot from before measuring gets the flags but no cohort', () async {
+      clock = DateTime(2026, 11, 30, 9);
+      final t = await start(prefs: {'game_state': '{}'});
+      t.track('app_open', {'start': 'cold'});
+      final p = t.queued.lastWhere((e) => e.name == 'app_open').props;
+      expect(p['day_first'], isTrue);
+      expect(p.containsKey('install_week'), isFalse);
+      expect(p.containsKey('day_index'), isFalse);
+    });
 
     test('session_pause reports foreground time, sectors and deaths', () async {
       final t = await start();
@@ -668,26 +519,23 @@ void main() {
       expect(pause['screen'], 'game_over');
     });
 
-    test(
-      'the session id never reaches the disk outside unsent events',
-      () async {
-        final t = await start();
-        t.track('app_open', {'start': 'cold'});
-        t.appPaused(screen: 'menu', index: 0);
-        await t.flush();
-        final prefs = await SharedPreferences.getInstance();
-        expect(prefs.getKeys(), {
-          'telemetry_install_day',
-          'telemetry_legacy',
-          'telemetry_sessions',
-          'telemetry_days_band',
-          'telemetry_last_open_day',
-        });
-        for (final k in prefs.getKeys()) {
-          expect('${prefs.get(k)}', isNot(contains(t.sessionId)), reason: k);
-        }
-      },
-    );
+    test('the session id never reaches the disk outside unsent events', () async {
+      final t = await start();
+      t.track('app_open', {'start': 'cold'});
+      t.appPaused(screen: 'menu', index: 0);
+      await t.flush();
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getKeys(), {
+        'telemetry_install_day',
+        'telemetry_legacy',
+        'telemetry_sessions',
+        'telemetry_days_band',
+        'telemetry_last_open_day',
+      });
+      for (final k in prefs.getKeys()) {
+        expect('${prefs.get(k)}', isNot(contains(t.sessionId)), reason: k);
+      }
+    });
   });
 
   group('sectors left in the background', () {
@@ -700,40 +548,29 @@ void main() {
       t.appResumed();
       expect(prefs.getString('telemetry_pending'), isNull);
       t.sectorEnded('completed', secs: 60, part: 2, boss: false);
-      expect(
-        [
-          for (final e in t.queued)
-            if (e.name == 'sector_end') e.props['result'],
-        ],
-        ['completed'],
-      );
+      expect([for (final e in t.queued) if (e.name == 'sector_end') e.props['result']],
+          ['completed']);
     });
 
-    test(
-      'a process that never comes back reports it on the next launch',
-      () async {
-        final t = await start();
-        final session = t.sessionId;
-        t.sectorStarted(
-          _sector(4),
-          live: () => (secs: 30, part: 2, boss: true),
-        );
-        clock = clock.add(const Duration(seconds: 30));
-        t.appPaused(screen: 'game', index: 4);
-        final pausedAt = clock;
-        clock = clock.add(const Duration(hours: 5));
-        final t2 = await start(resetPrefs: false);
-        final end = t2.queued.lastWhere((e) => e.name == 'sector_end');
-        final pause = sink.sent.lastWhere((e) => e.name == 'session_pause');
-        expect(end.seq, greaterThan(0));
-        expect(pause.seq, end.seq + 1);
-        expect(end.props['result'], 'background');
-        expect(end.props['secs'], 30);
-        expect(end.props['part'], 2);
-        expect(end.at.isAtSameMomentAs(pausedAt), isTrue);
-        expect(end.session, session);
-      },
-    );
+    test('a process that never comes back reports it on the next launch', () async {
+      final t = await start();
+      final session = t.sessionId;
+      t.sectorStarted(_sector(4), live: () => (secs: 30, part: 2, boss: true));
+      clock = clock.add(const Duration(seconds: 30));
+      t.appPaused(screen: 'game', index: 4);
+      final pausedAt = clock;
+      clock = clock.add(const Duration(hours: 5));
+      final t2 = await start(resetPrefs: false);
+      final end = t2.queued.lastWhere((e) => e.name == 'sector_end');
+      final pause = sink.sent.lastWhere((e) => e.name == 'session_pause');
+      expect(end.seq, greaterThan(0));
+      expect(pause.seq, end.seq + 1);
+      expect(end.props['result'], 'background');
+      expect(end.props['secs'], 30);
+      expect(end.props['part'], 2);
+      expect(end.at.isAtSameMomentAs(pausedAt), isTrue);
+      expect(end.session, session);
+    });
   });
 
   group('ComCenter', () {
@@ -741,14 +578,13 @@ void main() {
       final t = await start();
       t.comCenterReason = 'sector';
       t.comCenterOpened(
-        props: () => {
-          'credits_band': '1k-10k',
-          'index': 3,
-          'buys_avail': 2,
-          'upgrades_avail': 1,
-        },
-        affordableLeft: () => true,
-      );
+          props: () => {
+                'credits_band': '1k-10k',
+                'index': 3,
+                'buys_avail': 2,
+                'upgrades_avail': 1,
+              },
+          affordableLeft: () => true);
       t.comCenterAction(ComCenterAction.buy);
       t.comCenterAction(ComCenterAction.unavailable);
       t.comCenterAction(ComCenterAction.unavailable);
@@ -766,30 +602,26 @@ void main() {
     test('the background closes a visit and coming back reopens it', () async {
       final t = await start();
       t.comCenterOpened(
-        props: () => {
-          'credits_band': '0',
-          'index': 0,
-          'buys_avail': 0,
-          'upgrades_avail': 0,
-        },
-        affordableLeft: () => false,
-      );
+          props: () => {
+                'credits_band': '0',
+                'index': 0,
+                'buys_avail': 0,
+                'upgrades_avail': 0,
+              },
+          affordableLeft: () => false);
       t.appPaused(screen: 'comcenter', index: 0);
       t.appResumed();
       t.comCenterClosed();
-      expect(
-        [
-          for (final e in t.queued)
-            if (e.name.startsWith('comcenter'))
-              '${e.name}:${e.props['reason'] ?? e.props['exit']}',
-        ],
-        [
-          'comcenter_open:first',
-          'comcenter_close:background',
-          'comcenter_open:resume',
-          'comcenter_close:start',
-        ],
-      );
+      expect([
+        for (final e in t.queued)
+          if (e.name.startsWith('comcenter'))
+            '${e.name}:${e.props['reason'] ?? e.props['exit']}'
+      ], [
+        'comcenter_open:first',
+        'comcenter_close:background',
+        'comcenter_open:resume',
+        'comcenter_close:start',
+      ]);
     });
   });
 
@@ -804,25 +636,17 @@ void main() {
           expect(req.method, 'POST');
           expect(req.uri.path, '/x/v1/batch');
           keys.add(req.headers.value('X-Telemetry-Key'));
-          bodies.add(
-            jsonDecode(await utf8.decodeStream(req)) as Map<String, dynamic>,
-          );
+          bodies.add(jsonDecode(await utf8.decodeStream(req)) as Map<String, dynamic>);
           req.response.statusCode = status;
           await req.response.close();
         });
         final s = CollectorSink(
-          host: Uri.parse('http://127.0.0.1:${server.port}/x/'),
-          app: 'kirian',
-          key: 'k',
-        );
+            host: Uri.parse('http://127.0.0.1:${server.port}/x/'),
+            app: 'kirian',
+            key: 'k');
         const session = '0123456789abcdef0123456789abcdef';
-        final e = TelemetryEvent(
-          'menu_ready',
-          const {'ms': 5},
-          DateTime.utc(2026, 11, 14, 12),
-          session,
-          2,
-        );
+        final e = TelemetryEvent('menu_ready', const {'ms': 5},
+            DateTime.utc(2026, 11, 14, 12), session, 2);
         expect(await s.send([e]), SinkResult.sent);
         expect(keys.single, 'k');
         expect(bodies.single, {
@@ -835,17 +659,14 @@ void main() {
               's': session,
               'i': 2,
               'p': {'ms': 5},
-            },
+            }
           ],
         });
 
         // Over 100 events: split, and every part goes.
         bodies.clear();
         expect(await s.send(List.filled(150, e)), SinkResult.sent);
-        expect(
-          [for (final b in bodies) (b['events'] as List).length],
-          [75, 75],
-        );
+        expect([for (final b in bodies) (b['events'] as List).length], [75, 75]);
 
         status = 401;
         expect(await s.send([e]), SinkResult.drop);
@@ -860,30 +681,29 @@ void main() {
 
     test('status codes map as the protocol says', () {
       expect(
-        {
-          for (final c in [200, 204, 400, 401, 408, 413, 429, 500, 503])
-            c: CollectorSink.resultFor(c),
-        },
-        {
-          200: SinkResult.sent,
-          204: SinkResult.sent,
-          400: SinkResult.drop,
-          401: SinkResult.drop,
-          408: SinkResult.retry,
-          413: SinkResult.drop,
-          429: SinkResult.retry,
-          500: SinkResult.retry,
-          503: SinkResult.retry,
-        },
-      );
+          {
+            for (final c in [200, 204, 400, 401, 408, 413, 429, 500, 503])
+              c: CollectorSink.resultFor(c)
+          },
+          {
+            200: SinkResult.sent,
+            204: SinkResult.sent,
+            400: SinkResult.drop,
+            401: SinkResult.drop,
+            408: SinkResult.retry,
+            413: SinkResult.drop,
+            429: SinkResult.retry,
+            500: SinkResult.retry,
+            503: SinkResult.retry,
+          });
     });
   });
 }
 
 Map<String, Object> _sector(int index) => {
-  'index': index,
-  'level': 1,
-  'dps_band': '0-99',
-  'front': 'bubble_gun',
-  'front_level': 0,
-};
+      'index': index,
+      'level': 1,
+      'dps_band': '0-99',
+      'front': 'bubble_gun',
+      'front_level': 0,
+    };

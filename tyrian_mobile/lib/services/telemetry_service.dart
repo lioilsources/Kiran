@@ -297,13 +297,11 @@ class TelemetryService {
   }
 
   Map<String, Object> _cohort() => {
-    'session_band': TelemetryBands.session(_sessionNumber),
-    'days_band': TelemetryBands.daysSince(
-      _day(now()) - _installDay,
-      legacy: _legacy,
-    ),
-    'first_session': _sessionNumber == 1 && !_legacy,
-  };
+        'session_band': TelemetryBands.session(_sessionNumber),
+        'days_band': TelemetryBands.daysSince(_day(now()) - _installDay,
+            legacy: _legacy),
+        'first_session': _sessionNumber == 1 && !_legacy,
+      };
 
   /// `app_open` only: is this the install's first session in its session
   /// band, and the first in its days band? Counted on the device, so the
@@ -311,13 +309,10 @@ class TelemetryService {
   /// without any id (ol1n_telemetry, DevConventions plan 04 §6.2).
   Map<String, Object> _firsts() {
     final band = TelemetryBands.session(_sessionNumber);
-    final sessionFirst =
-        _sessionNumber <= 1 ||
+    final sessionFirst = _sessionNumber <= 1 ||
         band != TelemetryBands.session(_sessionNumber - 1);
-    final days = TelemetryBands.daysSince(
-      _day(now()) - _installDay,
-      legacy: _legacy,
-    );
+    final days =
+        TelemetryBands.daysSince(_day(now()) - _installDay, legacy: _legacy);
     final daysFirst = days != _lastDaysBand;
     if (daysFirst) {
       _lastDaysBand = days;
@@ -330,11 +325,9 @@ class TelemetryService {
     final today = _day(now());
     final last = _lastOpenDay;
     final dayFirst = last != today;
-    final weekFirst =
-        last == null ||
+    final weekFirst = last == null ||
         TelemetryCalendar.week(last) != TelemetryCalendar.week(today);
-    final monthFirst =
-        last == null ||
+    final monthFirst = last == null ||
         TelemetryCalendar.month(last) != TelemetryCalendar.month(today);
     if (dayFirst) {
       _lastOpenDay = today;
@@ -398,15 +391,8 @@ class TelemetryService {
       try {
         live = _sectorLive?.call() ?? live;
       } catch (_) {}
-      _savePending(
-        _sectorEndEvent(
-          s,
-          'background',
-          secs: live.secs,
-          part: live.part,
-          boss: live.boss,
-        ),
-      );
+      _savePending(_sectorEndEvent(s, 'background',
+          secs: live.secs, part: live.part, boss: live.boss));
     }
     track('session_pause', {
       'active_secs': _active.inSeconds.clamp(0, 86400),
@@ -464,10 +450,8 @@ class TelemetryService {
   /// A sector begins. Props: index, level, dps_band, front, front_level.
   /// [live] reports seconds, part and boss for an end the service has to
   /// write itself (the app went to the background mid-sector).
-  void sectorStarted(
-    Map<String, Object> props, {
-    ({int secs, int part, bool boss}) Function()? live,
-  }) {
+  void sectorStarted(Map<String, Object> props,
+      {({int secs, int part, bool boss}) Function()? live}) {
     _sector = (
       index: props['index'] as int? ?? 0,
       level: props['level'] as int? ?? 1,
@@ -480,12 +464,8 @@ class TelemetryService {
   }
 
   /// The sector being flown ends. No-op when none is open.
-  void sectorEnded(
-    String result, {
-    required int secs,
-    required int part,
-    required bool boss,
-  }) {
+  void sectorEnded(String result,
+      {required int secs, required int part, required bool boss}) {
     final s = _sector;
     if (s == null) return;
     _sector = null;
@@ -495,29 +475,23 @@ class TelemetryService {
     track(e.name, e.props);
   }
 
-  TelemetryEvent _sectorEndEvent(
-    ({int index, int level}) s,
-    String result, {
-    required int secs,
-    required int part,
-    required bool boss,
-  }) {
+  TelemetryEvent _sectorEndEvent(({int index, int level}) s, String result,
+      {required int secs, required int part, required bool boss}) {
     return TelemetryEvent(
-      'sector_end',
-      {
-        'index': s.index.clamp(0, 10000),
-        'level': s.level.clamp(0, 10000),
-        'result': result,
-        'secs': secs.clamp(0, 86400),
-        'part': part.clamp(0, 3),
-        'cause': result == 'death' ? _lastCause : 'none',
-        'boss': boss,
-        'switches': _switches,
-      },
-      now(),
-      _session,
-      0,
-    );
+        'sector_end',
+        {
+          'index': s.index.clamp(0, 10000),
+          'level': s.level.clamp(0, 10000),
+          'result': result,
+          'secs': secs.clamp(0, 86400),
+          'part': part.clamp(0, 3),
+          'cause': result == 'death' ? _lastCause : 'none',
+          'boss': boss,
+          'switches': _switches,
+        },
+        now(),
+        _session,
+        0);
   }
 
   /// What last hurt the hull; read only if that hit was fatal.
@@ -606,10 +580,8 @@ class TelemetryService {
         final batch = _queue.take(batchSize).toList();
         final r = await sink
             .send(batch)
-            .timeout(
-              const Duration(seconds: 12),
-              onTimeout: () => SinkResult.retry,
-            )
+            .timeout(const Duration(seconds: 12),
+                onTimeout: () => SinkResult.retry)
             .catchError((Object _) => SinkResult.retry);
         if (!_enabled) break; // switched off mid-flight: already wiped
         if (r == SinkResult.retry) break;
@@ -726,34 +698,24 @@ class TelemetryEvent {
   /// collector drops a repeated `(s, i)`, so a batch sent twice is stored
   /// once.
   final int seq;
-  const TelemetryEvent(
-    this.name,
-    this.props,
-    this.at,
-    this.session, [
-    this.seq = 0,
-  ]);
+  const TelemetryEvent(this.name, this.props, this.at, this.session,
+      [this.seq = 0]);
 
   /// The wire and queue shape: `{n, t, s, i, p}` (`i` left out while 0).
   Map<String, Object> toJson() => {
-    'n': name,
-    't': at.toUtc().toIso8601String(),
-    's': session,
-    if (seq > 0) 'i': seq,
-    'p': props,
-  };
+        'n': name,
+        't': at.toUtc().toIso8601String(),
+        's': session,
+        if (seq > 0) 'i': seq,
+        'p': props,
+      };
 
   static TelemetryEvent? fromJson(Map<String, dynamic> j) {
     final at = DateTime.tryParse(j['t'] as String? ?? '');
     final n = j['n'], s = j['s'], p = j['p'], i = j['i'];
     if (at == null || n is! String || s is! String || p is! Map) return null;
     return TelemetryEvent(
-      n,
-      Map<String, Object>.from(p),
-      at,
-      s,
-      i is int && i > 0 ? i : 0,
-    );
+        n, Map<String, Object>.from(p), at, s, i is int && i > 0 ? i : 0);
   }
 }
 
@@ -792,12 +754,11 @@ class CollectorSink implements TelemetrySink {
   final String app;
   final String key;
   final Duration timeout;
-  const CollectorSink({
-    required this.host,
-    required this.app,
-    required this.key,
-    this.timeout = const Duration(seconds: 8),
-  });
+  const CollectorSink(
+      {required this.host,
+      required this.app,
+      required this.key,
+      this.timeout = const Duration(seconds: 8)});
 
   /// `{host}/v1/batch`, keeping any path prefix of the host.
   Uri get endpoint {
@@ -814,10 +775,10 @@ class CollectorSink implements TelemetrySink {
   }
 
   Map<String, Object> body(List<TelemetryEvent> batch) => {
-    'v': version,
-    'app': app,
-    'events': [for (final e in batch) e.toJson()],
-  };
+        'v': version,
+        'app': app,
+        'events': [for (final e in batch) e.toJson()],
+      };
 
   /// 2xx sent; 408, 429 and 5xx later; anything else dropped.
   static SinkResult resultFor(int status) {
@@ -841,10 +802,7 @@ class CollectorSink implements TelemetrySink {
     }
   }
 
-  Future<SinkResult> _send(
-    HttpClient client,
-    List<TelemetryEvent> batch,
-  ) async {
+  Future<SinkResult> _send(HttpClient client, List<TelemetryEvent> batch) async {
     final bytes = utf8.encode(jsonEncode(body(batch)));
     if (bytes.length > maxBodyBytes || batch.length > maxEvents) {
       if (batch.length == 1) return SinkResult.drop;
@@ -875,10 +833,8 @@ class LogSink implements TelemetrySink {
   @override
   Future<SinkResult> send(List<TelemetryEvent> batch) async {
     for (final e in batch) {
-      debugPrint(
-        'telemetry ${e.at.toUtc().toIso8601String()} '
-        'i=${e.seq} ${e.name} ${e.props}',
-      );
+      debugPrint('telemetry ${e.at.toUtc().toIso8601String()} '
+          'i=${e.seq} ${e.name} ${e.props}');
     }
     return SinkResult.sent;
   }
