@@ -1342,4 +1342,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Arma';
+
+  @override
+  String get hintAction => 'Azione';
+
+  @override
+  String get hintConfirm => 'Conferma';
+
+  @override
+  String get hintHold => 'tieni premuto';
+
+  @override
+  String get hintArea => 'Sezione';
+
+  @override
+  String get hintScroll => 'Scorri';
 }

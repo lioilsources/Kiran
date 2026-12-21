@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Digita le forme sul tastierino numerico o su U I O / J K L / M , . Tieni Maiusc per ARMS, Ctrl per WING, entrambi per MEGA BLAST.",
   "hintHopKeys": "Premi un tasto del tastierino: salti in quella direzione",
   "hintLoopKeys": "Digita un cerchio sul tastierino: voli sopra i colpi",
-  "hintStreamKeys": "Premi E: due o tre flussi. Q torna indietro"
+  "hintStreamKeys": "Premi E: due o tre flussi. Q torna indietro",
+  "hintWeapon": "Arma",
+  "hintAction": "Azione",
+  "hintConfirm": "Conferma",
+  "hintHold": "tieni premuto",
+  "hintArea": "Sezione",
+  "hintScroll": "Scorri"
 }

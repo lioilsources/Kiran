@@ -357,5 +357,11 @@
   "grimoireHintKeys": "พิมพ์รูปบนแป้นตัวเลขหรือบน U I O / J K L / M , . กด Shift ค้างสำหรับ ARMS, Ctrl สำหรับ WING, ทั้งสองสำหรับ MEGA BLAST",
   "hintHopKeys": "แตะแป้นตัวเลขหนึ่งปุ่ม: กระโดดไปทางนั้น",
   "hintLoopKeys": "พิมพ์วงกลมบนแป้นตัวเลข: บินข้ามกระสุน",
-  "hintStreamKeys": "กด E: สองหรือสามสาย Q ลดลง"
+  "hintStreamKeys": "กด E: สองหรือสามสาย Q ลดลง",
+  "hintWeapon": "อาวุธ",
+  "hintAction": "การกระทำ",
+  "hintConfirm": "ยืนยัน",
+  "hintHold": "กดค้าง",
+  "hintArea": "ส่วน",
+  "hintScroll": "เลื่อน"
 }

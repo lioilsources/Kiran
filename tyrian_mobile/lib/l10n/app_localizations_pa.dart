@@ -1313,4 +1313,22 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'ਹਥਿਆਰ';
+
+  @override
+  String get hintAction => 'ਕਾਰਵਾਈ';
+
+  @override
+  String get hintConfirm => 'ਪੁਸ਼ਟੀ';
+
+  @override
+  String get hintHold => 'ਦਬਾ ਕੇ ਰੱਖੋ';
+
+  @override
+  String get hintArea => 'ਭਾਗ';
+
+  @override
+  String get hintScroll => 'ਸਕ੍ਰੋਲ';
 }

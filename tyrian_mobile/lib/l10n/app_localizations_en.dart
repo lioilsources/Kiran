@@ -1319,4 +1319,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Weapon';
+
+  @override
+  String get hintAction => 'Action';
+
+  @override
+  String get hintConfirm => 'Confirm';
+
+  @override
+  String get hintHold => 'hold';
+
+  @override
+  String get hintArea => 'Section';
+
+  @override
+  String get hintScroll => 'Scroll';
 }

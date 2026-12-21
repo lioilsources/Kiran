@@ -1317,4 +1317,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Silah';
+
+  @override
+  String get hintAction => 'Eylem';
+
+  @override
+  String get hintConfirm => 'Onayla';
+
+  @override
+  String get hintHold => 'basılı tut';
+
+  @override
+  String get hintArea => 'Bölüm';
+
+  @override
+  String get hintScroll => 'Kaydır';
 }

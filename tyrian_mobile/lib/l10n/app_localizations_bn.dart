@@ -1310,4 +1310,22 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'অস্ত্র';
+
+  @override
+  String get hintAction => 'কাজ';
+
+  @override
+  String get hintConfirm => 'নিশ্চিত';
+
+  @override
+  String get hintHold => 'চেপে ধরুন';
+
+  @override
+  String get hintArea => 'বিভাগ';
+
+  @override
+  String get hintScroll => 'স্ক্রল';
 }

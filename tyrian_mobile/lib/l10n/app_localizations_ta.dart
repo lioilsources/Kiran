@@ -1333,4 +1333,22 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'ஆயுதம்';
+
+  @override
+  String get hintAction => 'செயல்';
+
+  @override
+  String get hintConfirm => 'உறுதிசெய்';
+
+  @override
+  String get hintHold => 'அழுத்திப் பிடி';
+
+  @override
+  String get hintArea => 'பகுதி';
+
+  @override
+  String get hintScroll => 'உருட்டு';
 }

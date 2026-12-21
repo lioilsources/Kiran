@@ -357,5 +357,11 @@
   "grimoireHintKeys": "आकृतियाँ न्यूमपैड पर या U I O / J K L / M , . पर टाइप करें। ARMS के लिए Shift, WING के लिए Ctrl, MEGA BLAST के लिए दोनों दबाएँ।",
   "hintHopKeys": "न्यूमपैड की एक कुंजी दबाएँ: आप उसी ओर छलाँग लगाते हैं",
   "hintLoopKeys": "न्यूमपैड पर एक गोला टाइप करें: आप गोलियों के ऊपर से उड़ते हैं",
-  "hintStreamKeys": "E दबाएँ: दो या तीन धाराएँ। Q घटाता है"
+  "hintStreamKeys": "E दबाएँ: दो या तीन धाराएँ। Q घटाता है",
+  "hintWeapon": "हथियार",
+  "hintAction": "क्रिया",
+  "hintConfirm": "पुष्टि",
+  "hintHold": "दबाए रखें",
+  "hintArea": "अनुभाग",
+  "hintScroll": "स्क्रॉल"
 }

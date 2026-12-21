@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Kirjoita muodot numeronäppäimistöllä tai näppäimillä U I O / J K L / M , . Pidä Shift ARMSille, Ctrl WINGille, molemmat MEGA BLASTille.",
   "hintHopKeys": "Napauta yhtä numeronäppäintä: hyppäät siihen suuntaan",
   "hintLoopKeys": "Kirjoita ympyrä numeronäppäimillä: lennät ammusten yli",
-  "hintStreamKeys": "Paina E: kaksi tai kolme suihkua. Q vähentää"
+  "hintStreamKeys": "Paina E: kaksi tai kolme suihkua. Q vähentää",
+  "hintWeapon": "Ase",
+  "hintAction": "Toiminto",
+  "hintConfirm": "Vahvista",
+  "hintHold": "pidä pohjassa",
+  "hintArea": "Osio",
+  "hintScroll": "Vieritä"
 }

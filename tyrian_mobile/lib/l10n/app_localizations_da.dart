@@ -1322,4 +1322,22 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Våben';
+
+  @override
+  String get hintAction => 'Handling';
+
+  @override
+  String get hintConfirm => 'Bekræft';
+
+  @override
+  String get hintHold => 'hold nede';
+
+  @override
+  String get hintArea => 'Sektion';
+
+  @override
+  String get hintScroll => 'Rul';
 }

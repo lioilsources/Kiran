@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Tape les formes sur le pavé numérique ou sur U I O / J K L / M , . Maintiens Maj pour ARMS, Ctrl pour WING, les deux pour MEGA BLAST.",
   "hintHopKeys": "Appuie sur une touche du pavé numérique : tu bondis dans cette direction",
   "hintLoopKeys": "Tape un cercle sur le pavé numérique : tu passes au-dessus des tirs",
-  "hintStreamKeys": "Appuie sur E : deux ou trois flux. Q pour revenir"
+  "hintStreamKeys": "Appuie sur E : deux ou trois flux. Q pour revenir",
+  "hintWeapon": "Arme",
+  "hintAction": "Action",
+  "hintConfirm": "Valider",
+  "hintHold": "maintenir",
+  "hintArea": "Section",
+  "hintScroll": "Défiler"
 }

@@ -1314,4 +1314,22 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'ہتھیار';
+
+  @override
+  String get hintAction => 'عمل';
+
+  @override
+  String get hintConfirm => 'تصدیق';
+
+  @override
+  String get hintHold => 'دبائے رکھیں';
+
+  @override
+  String get hintArea => 'حصہ';
+
+  @override
+  String get hintScroll => 'اسکرول';
 }

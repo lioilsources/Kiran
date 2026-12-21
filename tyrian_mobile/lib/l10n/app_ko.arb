@@ -357,5 +357,11 @@
   "grimoireHintKeys": "숫자 패드나 U I O / J K L / M , . 에서 모양을 입력하세요. Shift는 ARMS, Ctrl은 WING, 둘 다는 MEGA BLAST.",
   "hintHopKeys": "숫자 패드 키 하나를 누르세요: 그쪽으로 도약합니다",
   "hintLoopKeys": "숫자 패드로 원을 입력하세요: 탄환 위로 날아갑니다",
-  "hintStreamKeys": "E를 누르세요: 두세 줄기. Q로 줄입니다"
+  "hintStreamKeys": "E를 누르세요: 두세 줄기. Q로 줄입니다",
+  "hintWeapon": "무기",
+  "hintAction": "동작",
+  "hintConfirm": "확인",
+  "hintHold": "길게 누르기",
+  "hintArea": "구역",
+  "hintScroll": "스크롤"
 }

@@ -361,5 +361,11 @@
   "webDemoEndTitle": "ÚROVEŇ 1 HOTOVÁ",
   "webDemoEndBody": "Tohle bylo webové demo. Celá hra se všemi úrovněmi, kampaní, arénou, co-opem a všemi skiny je v appce.",
   "webDemoGetApp": "STÁHNOUT APPKU",
-  "webDemoReplay": "HRÁT ZNOVU"
+  "webDemoReplay": "HRÁT ZNOVU",
+  "hintWeapon": "Zbraň",
+  "hintAction": "Akce",
+  "hintConfirm": "Potvrdit",
+  "hintHold": "podržet",
+  "hintArea": "Oblast",
+  "hintScroll": "Posun"
 }

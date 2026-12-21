@@ -15,6 +15,7 @@ import '../entities/vessel.dart';
 import '../input/gamepad_input.dart';
 import '../input/last_input.dart';
 import '../input/pad_scheme.dart';
+import '../input/stick_repeater.dart';
 import '../services/asset_library.dart';
 import '../services/comcenter_gate.dart';
 import '../systems/dps_preview.dart';
@@ -34,6 +35,7 @@ import 'comcenter/ship_panel.dart';
 import 'comcenter/stats_panel.dart';
 import 'comcenter/vault_strip.dart';
 import 'comcenter/weapon_look.dart';
+import 'comcenter/zone_cursor.dart';
 import 'hangar_panel.dart';
 import 'loadout_cursor.dart';
 import 'ui_theme.dart';
@@ -107,7 +109,7 @@ class _SellCell extends _Cell {
 }
 
 class _ComCenterScreenState extends State<ComCenterScreen>
-    with SingleTickerProviderStateMixin
+    with TickerProviderStateMixin
     implements LoadoutHost {
   TyrianGame get game => widget.game;
   @override
@@ -127,18 +129,33 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   final LoadoutCursor _cursor = LoadoutCursor();
 
-  /// The SKINS grid is a third pad region in the desktop two-column layout:
-  /// → off the end of a loadout row enters it, ← off its left column leaves.
-  /// The grid owns its own focus, scroll and buy/select rules; this screen
-  /// only says move, activate, or "the pad went elsewhere".
+  /// The wide layout's two cursors. The hangar joins its zones with phase 3
+  /// of Prompts/38. The skins' grid owns its focus, scroll and buy rules.
+  late final ZoneCursor _zones = ZoneCursor(
+    zones: const [CcZone.loadout, CcZone.skins, CcZone.bar],
+    chipsIn: (row) => _rows[row] == WeaponSlot.generator
+        ? 1
+        : catalogue(_rows[row]).length,
+  );
+  late final StickRepeater _leftStick = StickRepeater(_moveLeft);
+  late final StickRepeater _rightStick = StickRepeater(
+    (dx, _) => _moveRight(dx),
+  );
+  final ScrollController _skinScroll = ScrollController();
+
+  /// Selling with a pad is a hold, so a slip of the thumb sells nothing. The
+  /// slot being sold and whether A (else X) holds it.
+  late final AnimationController _sellHold;
+  (WeaponSlot, bool)? _selling;
+
   final GlobalKey<SkinShopSectionState> _skinShopKey =
       GlobalKey<SkinShopSectionState>();
-  bool _inSkins = false;
   static const _skinColumns = 2;
 
   /// The canvas layout: a desktop window large enough to read it.
   bool get _wide =>
       platform.isDesktop &&
+      !platform.isMobile && // a test standing in for a phone
       ComCenterCanvas.fits(MediaQuery.sizeOf(context));
 
   /// The HANGAR's rules and selection. Here and not in the panels, so it
@@ -158,17 +175,11 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   /// What the description shows: the last thing pointed at.
   CcDetail _detail = const GunDetail(WeaponSlot.frontGun);
 
-  /// The description follows the cursor through the loadout.
-  void _describeCursor() {
-    if (_inSkins || _cursor.region != LoadoutRegion.loadout) return;
-    final slot = _rows[_cursor.row];
-    final cells = _cells(slot);
-    final cell = _cursor.cell < cells.length ? cells[_cursor.cell] : null;
-    _detail = GunDetail(
-      slot,
-      cell is _ChipCell ? cell.type : _selected(slot),
-    );
-  }
+  WeaponSlot get _zoneSlot => _rows[_zones.row];
+
+  DevType? get _zoneType => _zoneSlot == WeaponSlot.generator
+      ? null
+      : catalogue(_zoneSlot)[_zones.chip];
 
   /// The pad cursor and button hints show on desktop, and on a phone once
   /// a controller is the thing in the player's hands.
@@ -202,8 +213,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   // True until the first poll: a button still held from the flight is no press.
   bool _prevConfirm = true, _prevStart = true, _prevBack = true;
   bool _prevSell = true, _prevToStart = true;
-  bool _prevLb = false, _prevRb = false;
+  bool _prevLb = true, _prevRb = true;
   final FocusNode _focusNode = FocusNode();
+  final FocusNode _pilotFocus = FocusNode();
 
   @override
   void initState() {
@@ -211,6 +223,19 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     ComCenterGate.markSeen(); // plan 32 Q1: from now on PLAY shows the shop
     _pilotController = TextEditingController(text: vessel.pilotName);
     _theme = UiTheme.forSkin(AssetLibrary.instance.skinId);
+    _pointAtFitted();
+    _sellHold =
+        AnimationController(
+            vsync: this,
+            duration: const Duration(milliseconds: 400),
+          )
+          ..addListener(_rebuild)
+          ..addStatusListener((status) {
+            final slot = _selling?.$1;
+            if (status != AnimationStatus.completed || slot == null) return;
+            _cancelSell();
+            sellSlot(slot);
+          });
     _bgAnim = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 800), // 12 phases × ~67ms
@@ -236,7 +261,12 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     _hangar.dispose();
     _bgAnim.dispose();
     _pollTimer?.cancel();
+    _sellHold.dispose();
+    _leftStick.dispose();
+    _rightStick.dispose();
+    _skinScroll.dispose();
     _focusNode.dispose();
+    _pilotFocus.dispose();
     _pilotController.dispose();
     super.dispose();
   }
@@ -299,7 +329,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   ];
 
   bool _cellFocused(WeaponSlot slot, _Cell cell) {
-    if (!_padUi || _inSkins) return false;
+    if (!_padUi) return false;
     if (_cursor.region != LoadoutRegion.loadout) return false;
     if (_rows[_cursor.row] != slot) return false;
     final cells = _cells(slot);
@@ -313,32 +343,178 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     };
   }
 
+  // ── The wide layout's loadout ──
+
   @override
-  DevType? pending(WeaponSlot slot) => _pending[slot];
+  bool rowFocused(WeaponSlot slot) =>
+      _padUi && _zones.zone == CcZone.loadout && _zoneSlot == slot;
+
+  @override
+  bool padRow(WeaponSlot slot) => LastInput.pad && rowFocused(slot);
 
   @override
   bool chipFocused(WeaponSlot slot, DevType type) =>
-      _cellFocused(slot, _ChipCell(type));
+      rowFocused(slot) && _zoneType?.name == type.name;
 
   @override
-  bool actionFocused(WeaponSlot slot) =>
-      _cellFocused(slot, const _ActionCell());
+  bool actionFocused(WeaponSlot slot, CcAction action) =>
+      rowFocused(slot) && _zoneAction == action;
 
   @override
-  bool sellFocused(WeaponSlot slot) => _cellFocused(slot, const _SellCell());
+  double sellProgress(WeaponSlot slot) =>
+      _selling?.$1 == slot ? _sellHold.value : 0;
 
   @override
-  bool padRow(WeaponSlot slot) =>
-      LastInput.pad &&
-      !_inSkins &&
-      _cursor.region == LoadoutRegion.loadout &&
-      _rows[_cursor.row] == slot;
+  DevType? target(WeaponSlot slot) =>
+      rowFocused(slot) ? _zoneType : _selected(slot);
+
+  @override
+  List<CcAction> actionsFor(WeaponSlot slot) {
+    final fitted = vessel.getDevice(slot);
+    if (slot == WeaponSlot.generator) {
+      return fitted == null ? const [] : const [CcAction.upgrade];
+    }
+    final t = target(slot);
+    if (t == null || !unlocked(catalogue(slot).indexOf(t))) return const [];
+    if (fitted?.name == t.name) return const [CcAction.upgrade, CcAction.sell];
+    return vessel.hangarEntry(t.name, slot) != null
+        ? const [CcAction.fit]
+        : const [CcAction.buy];
+  }
+
+  /// What the right cursor stands on.
+  CcAction? get _zoneAction {
+    final a = actionsFor(_zoneSlot);
+    return a.isEmpty ? null : a[_zones.action.clamp(0, a.length - 1)];
+  }
+
+  @override
+  void runAction(WeaponSlot slot, CcAction action) {
+    final t = target(slot);
+    switch (action) {
+      case CcAction.fit:
+        tapChip(slot, catalogue(slot).indexOf(t!));
+      case CcAction.buy:
+        _buy(t!, slot);
+      case CcAction.upgrade:
+        _upgradeSlot(slot);
+      case CcAction.sell:
+        sellSlot(slot);
+    }
+    setState(() {
+      _zones.pointAt(
+        _rows.indexOf(slot),
+        t == null ? _zones.chip : catalogue(slot).indexOf(t),
+      );
+      _describeZone();
+    });
+  }
+
+  /// The cursor starts on the gun that flies, so its buttons upgrade it.
+  void _pointAtFitted() {
+    final fitted = vessel.getDevice(_rows.first)?.name;
+    final i = catalogue(_rows.first).indexWhere((t) => t.name == fitted);
+    _zones.pointAt(0, i < 0 ? 0 : i);
+    _describeZone();
+  }
+
+  void _describeZone() {
+    if (_zones.zone == CcZone.loadout) {
+      _detail = GunDetail(_zoneSlot, _zoneType);
+    }
+  }
+
+  void _moveLeft(int dx, int dy) {
+    _cancelSell();
+    if (_zones.zone == CcZone.skins) return _moveInSkins(dx, dy);
+    _changeZone(() {
+      if (dx != 0 && _zones.zone == CcZone.loadout) _pending[_zoneSlot] = null;
+      _zones.move(dx, dy, barCount: _bottomActions.length);
+    });
+  }
+
+  void _moveRight(int delta) {
+    if (_zones.zone != CcZone.loadout) return;
+    _cancelSell();
+    setState(() => _zones.moveAction(delta, actionsFor(_zoneSlot).length));
+  }
+
+  void _moveInSkins(int dx, int dy) {
+    final shop = _skinShopKey.currentState;
+    if (shop == null) return;
+    final col = shop.padFocusIndex % _skinColumns;
+    if (dx < 0 && col == 0) {
+      _changeZone(() => _zones.leaveSkins(down: false));
+    } else if (dx > 0 && col == _skinColumns - 1) {
+      return;
+    } else if (!shop.movePadFocus(dx + dy * _skinColumns) && dy > 0) {
+      _changeZone(() => _zones.leaveSkins(down: true));
+    }
+  }
+
+  /// Run [move] and hand the skins' grid its cursor when the zone changed.
+  void _changeZone(VoidCallback move) {
+    final before = _zones.zone;
+    _cancelSell();
+    setState(() {
+      move();
+      _describeZone();
+    });
+    if (_zones.zone == before) return;
+    final shop = _skinShopKey.currentState;
+    if (_zones.zone == CcZone.skins) shop?.setPadFocus(shop.padFocusIndex);
+    if (before == CcZone.skins) shop?.setPadFocus(null);
+  }
+
+  void _cycleZone(int delta) => _changeZone(() {
+    _zones.cycle(delta);
+    if (_zones.zone == CcZone.bar) _zones.bar = _bottomActions.length - 1;
+  });
+
+  void _holdSell({required bool withA}) {
+    if (_zones.zone != CcZone.loadout ||
+        _zoneSlot == WeaponSlot.generator ||
+        vessel.getDevice(_zoneSlot) == null) {
+      return;
+    }
+    _selling = (_zoneSlot, withA);
+    _sellHold.forward(from: 0);
+  }
+
+  void _cancelSell() {
+    if (_selling == null) return;
+    _selling = null;
+    _sellHold.stop();
+    _sellHold.value = 0;
+  }
+
+  void _confirmZone() {
+    switch (_zones.zone) {
+      case CcZone.skins:
+        _skinShopKey.currentState?.activatePadFocus();
+      case CcZone.bar:
+        _pressBar(_zones.bar);
+      case CcZone.loadout:
+        final a = _zoneAction;
+        if (a != null) {
+          runAction(_zoneSlot, a);
+        } else if (_zoneType != null) {
+          tapChip(_zoneSlot, _zones.chip); // locked: says when it opens
+        }
+      case CcZone.hangar:
+        break;
+    }
+  }
 
   bool _bottomFocused(String action) {
-    if (!_padUi || _inSkins) return false;
-    if (_cursor.region != LoadoutRegion.bottomBar) return false;
+    if (!_padUi) return false;
+    final bar = _wide
+        ? _zones.zone == CcZone.bar
+        : _cursor.region == LoadoutRegion.bottomBar;
+    if (!bar) return false;
     final actions = _bottomActions;
-    return actions[_cursor.bottomIndex.clamp(0, actions.length - 1)] == action;
+    final i = _wide ? _zones.bar : _cursor.bottomIndex;
+    return actions[i.clamp(0, actions.length - 1)] == action;
   }
 
   // ── Actions ──
@@ -346,7 +522,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   @override
   void tapChip(WeaponSlot slot, int index) {
     final type = catalogue(slot)[index];
-    setState(() => _detail = GunDetail(slot, type));
+    setState(() {
+      _detail = GunDetail(slot, type);
+      if (_wide) _zones.pointAt(_rows.indexOf(slot), index);
+    });
     if (!unlocked(index)) {
       TelemetryProbe.comCenterAction(ComCenterAction.unavailable);
       final now = DateTime.now();
@@ -372,8 +551,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     });
   }
 
-  @override
-  void activateAction(WeaponSlot slot) {
+  void _activateAction(WeaponSlot slot) {
     final pending = _pending[slot];
     if (pending != null) {
       _buy(pending, slot);
@@ -410,7 +588,6 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   /// Sell the fitted weapon. The slot stays empty even when the hangar holds
   /// something for it: switching is the player's call.
-  @override
   void sellSlot(WeaponSlot slot) {
     final gained = vessel.sellFitted(slot);
     if (gained == 0) return;
@@ -432,100 +609,42 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   // ── Pad / keyboard ──
 
-  void _enterSkins() {
-    final shop = _skinShopKey.currentState;
-    if (shop == null) return;
-    _inSkins = true;
-    shop.setPadFocus(shop.padFocusIndex);
-  }
-
-  void _leaveSkins({bool toBottom = false}) {
-    _inSkins = false;
-    _skinShopKey.currentState?.setPadFocus(null);
-    if (toBottom) {
-      _cursor.region = LoadoutRegion.bottomBar;
-      _cursor.bottomIndex = _cursor.bottomIndex.clamp(
-        0,
-        _bottomActions.length - 1,
-      );
-    }
-  }
-
   /// B: straight to the launch button from anywhere, skins included.
   void _focusStart() {
     setState(() {
-      if (_inSkins) _leaveSkins();
       _cursor.region = LoadoutRegion.bottomBar;
       _cursor.bottomIndex = _bottomActions.length - 1;
     });
   }
 
-  void _moveRow(int delta) {
-    if (_inSkins) {
-      final shop = _skinShopKey.currentState;
-      if (shop != null && shop.movePadFocus(delta * _skinColumns)) return;
-      if (delta > 0) setState(() => _leaveSkins(toBottom: true));
-      return;
-    }
-    setState(() {
-      _cursor.moveRow(delta, _cellCounts, _bottomActions.length);
-      _describeCursor();
-    });
-  }
+  void _moveRow(int delta) => setState(
+    () => _cursor.moveRow(delta, _cellCounts, _bottomActions.length),
+  );
 
-  void _cycleRow(int delta) {
-    if (_inSkins) {
-      setState(() => _leaveSkins(toBottom: true));
-      return;
-    }
-    setState(() {
-      _cursor.cycle(delta, _cellCounts, _bottomActions.length);
-      _describeCursor();
-    });
-  }
+  void _cycleRow(int delta) => setState(
+    () => _cursor.cycle(delta, _cellCounts, _bottomActions.length),
+  );
 
-  void _moveCell(int delta) {
-    if (_inSkins) {
-      final shop = _skinShopKey.currentState;
-      if (shop == null) return;
-      final col = shop.padFocusIndex % _skinColumns;
-      if (delta < 0 && col == 0) {
-        setState(_leaveSkins);
-      } else if (!(delta > 0 && col == _skinColumns - 1)) {
-        shop.movePadFocus(delta);
-      }
-      return;
-    }
-    var moved = false;
-    setState(() {
-      moved = _cursor.moveCell(delta, _cellCounts, _bottomActions.length);
-      _describeCursor();
-    });
-    if (!moved &&
-        delta > 0 &&
-        _wide &&
-        _cursor.region == LoadoutRegion.loadout) {
-      setState(_enterSkins);
+  void _moveCell(int delta) => setState(
+    () => _cursor.moveCell(delta, _cellCounts, _bottomActions.length),
+  );
+
+  void _pressBar(int index) {
+    final actions = _bottomActions;
+    switch (actions[index.clamp(0, actions.length - 1)]) {
+      case 'host':
+        widget.onHost?.call();
+        setState(() {});
+      case 'join':
+        widget.onJoin?.call();
+      default:
+        widget.onStart();
     }
   }
 
   void _confirm() {
-    if (_inSkins) {
-      _skinShopKey.currentState?.activatePadFocus();
-      return;
-    }
     if (_cursor.region == LoadoutRegion.bottomBar) {
-      final actions = _bottomActions;
-      switch (actions[_cursor.bottomIndex.clamp(0, actions.length - 1)]) {
-        case 'host':
-          widget.onHost?.call();
-          setState(() {});
-        case 'join':
-          widget.onJoin?.call();
-        default:
-          widget.onStart();
-      }
-      return;
+      return _pressBar(_cursor.bottomIndex);
     }
     final slot = _rows[_cursor.row];
     final cells = _cells(slot);
@@ -534,7 +653,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       case _ChipCell(:final type):
         tapChip(slot, catalogue(slot).indexOf(type));
       case _ActionCell():
-        activateAction(slot);
+        _activateAction(slot);
       case _SellCell():
         sellSlot(slot);
     }
@@ -544,7 +663,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   /// X/Y / Delete: sell the fitted weapon of the cursor's row, wherever in the
   /// row the cursor sits.
   void _sellShortcut() {
-    if (_inSkins || _cursor.region != LoadoutRegion.loadout) return;
+    if (_cursor.region != LoadoutRegion.loadout) return;
     final slot = _rows[_cursor.row];
     sellSlot(slot);
     setState(() => _cursor.clamp(_cells(slot).length));
@@ -561,23 +680,28 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     final right = gp.dpadRight || GamepadInput.deadzone(gp.leftStickX) > 0.5;
     final confirm = gp.menuConfirm;
     final toStart = gp.buttonB;
-    final sell = gp.buttonX || gp.buttonY;
+    // Y belongs to the forge on the wide layout.
+    final sell = gp.buttonX || (gp.buttonY && !_wide);
     final start = gp.start;
     final back = gp.back;
     final lb = gp.leftShoulder;
     final rb = gp.rightShoulder;
 
-    if (up && !_prevUp) _moveRow(-1);
-    if (down && !_prevDown) _moveRow(1);
-    if (left && !_prevLeft) _moveCell(-1);
-    if (right && !_prevRight) _moveCell(1);
-    if (confirm && !_prevConfirm) _confirm();
-    if (toStart && !_prevToStart) _focusStart();
-    // X/Y = sell — a pad-only Steam Deck player must be able to sell.
-    if (sell && !_prevSell) _sellShortcut();
+    if (_wide) {
+      _padWide(gp);
+    } else {
+      if (up && !_prevUp) _moveRow(-1);
+      if (down && !_prevDown) _moveRow(1);
+      if (left && !_prevLeft) _moveCell(-1);
+      if (right && !_prevRight) _moveCell(1);
+      if (confirm && !_prevConfirm) _confirm();
+      if (toStart && !_prevToStart) _focusStart();
+      // X/Y = sell — a pad-only Steam Deck player must be able to sell.
+      if (sell && !_prevSell) _sellShortcut();
+      if (lb && !_prevLb) _moveRow(-1);
+      if (rb && !_prevRb) _moveRow(1);
+    }
     if ((start && !_prevStart) || (back && !_prevBack)) widget.onStart();
-    if (lb && !_prevLb) _moveRow(-1);
-    if (rb && !_prevRb) _moveRow(1);
 
     _prevUp = up;
     _prevDown = down;
@@ -592,9 +716,93 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     _prevRb = rb;
   }
 
+  static int _sign(double v) {
+    final d = GamepadInput.deadzone(v);
+    return d > 0.5 ? 1 : (d < -0.5 ? -1 : 0);
+  }
+
+  /// One poll of the pad on the wide layout.
+  void _padWide(GamepadState gp) {
+    final dpadX = (gp.dpadRight ? 1 : 0) - (gp.dpadLeft ? 1 : 0);
+    final dpadY = (gp.dpadDown ? 1 : 0) - (gp.dpadUp ? 1 : 0);
+    _leftStick.update(
+      dpadX != 0 ? dpadX : _sign(gp.leftStickX),
+      dpadY != 0 ? dpadY : _sign(gp.leftStickY),
+    );
+    _rightStick.update(_sign(gp.rightStickX), 0);
+    if (_zones.zone == CcZone.skins && _skinScroll.hasClients) {
+      final d = GamepadInput.deadzone(gp.rightStickY) * 16;
+      if (d != 0) {
+        _skinScroll.jumpTo(
+          (_skinScroll.offset + d).clamp(
+            0.0,
+            _skinScroll.position.maxScrollExtent,
+          ),
+        );
+      }
+    }
+    if (_selling case (_, final withA)) {
+      if (!(withA ? gp.menuConfirm : gp.buttonX)) _cancelSell();
+    }
+    if (gp.menuConfirm && !_prevConfirm) {
+      if (_zones.zone == CcZone.loadout && _zoneAction == CcAction.sell) {
+        _holdSell(withA: true);
+      } else {
+        _confirmZone();
+      }
+    }
+    if (gp.buttonX && !_prevSell) _holdSell(withA: false);
+    if (gp.buttonB && !_prevToStart) _zoneStart();
+    if (gp.leftShoulder && !_prevLb) _cycleZone(-1);
+    if (gp.rightShoulder && !_prevRb) _cycleZone(1);
+  }
+
+  void _zoneStart() =>
+      _changeZone(() => _zones.toBar(_bottomActions.length - 1));
+
+  /// The keyboard on the wide layout: the same two cursors.
+  bool _keyWide(LogicalKeyboardKey key) {
+    final shift = HardwareKeyboard.instance.isShiftPressed;
+    switch (key) {
+      case LogicalKeyboardKey.arrowUp || LogicalKeyboardKey.keyW:
+        _moveLeft(0, -1);
+      case LogicalKeyboardKey.arrowDown || LogicalKeyboardKey.keyS:
+        _moveLeft(0, 1);
+      case LogicalKeyboardKey.arrowLeft || LogicalKeyboardKey.keyA:
+        _moveLeft(-1, 0);
+      case LogicalKeyboardKey.arrowRight || LogicalKeyboardKey.keyD:
+        _moveLeft(1, 0);
+      case LogicalKeyboardKey.keyQ || LogicalKeyboardKey.bracketLeft:
+        _moveRight(-1);
+      case LogicalKeyboardKey.keyE || LogicalKeyboardKey.bracketRight:
+        _moveRight(1);
+      case LogicalKeyboardKey.tab:
+        _cycleZone(shift ? -1 : 1);
+      case LogicalKeyboardKey.enter || LogicalKeyboardKey.space:
+        _confirmZone();
+      case LogicalKeyboardKey.escape:
+        widget.onStart();
+      case LogicalKeyboardKey.delete || LogicalKeyboardKey.backspace:
+        if (_zones.zone == CcZone.loadout) sellSlot(_zoneSlot);
+      default:
+        return false;
+    }
+    return true;
+  }
+
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final key = event.logicalKey;
+
+    // The pilot is writing their name: w, a, s and d are letters.
+    if (_pilotFocus.hasFocus) {
+      if (key != LogicalKeyboardKey.escape) return KeyEventResult.ignored;
+      _focusNode.requestFocus();
+      return KeyEventResult.handled;
+    }
+    if (_wide) {
+      return _keyWide(key) ? KeyEventResult.handled : KeyEventResult.ignored;
+    }
 
     // Same cursor model as the pad — the two must not disagree.
     if (key == LogicalKeyboardKey.arrowUp || key == LogicalKeyboardKey.keyW) {
@@ -720,6 +928,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     final s = CcStyle(_theme);
     return FullLayout(
       s: s,
+      zone: _padUi ? _zones.zone : null,
       header: _wideHeader(s),
       stats: StatsPanel(v: vessel, s: s),
       loadout: (actionWidth, icons) => LoadoutPanel(
@@ -760,6 +969,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         onForge: _forge,
       ),
       skins: SingleChildScrollView(
+        controller: _skinScroll,
         child: SkinShopSection(
           key: _skinShopKey,
           crossAxisCount: _skinColumns,
@@ -901,24 +1111,8 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         Expanded(
           child: ValueListenableBuilder<InputDevice>(
             valueListenable: LastInput.device,
-            builder: (context, device, _) => Text(
-              [
-                device == InputDevice.pad
-                    ? _l.padControlsHint
-                    : _l.keysControlsHint,
-                if (swapHintVisible(vessel))
-                  _l.swapHint
-                else if (swapHintMouseVisible(vessel))
-                  _l.swapHintMouse,
-              ].join('   ·   '),
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: CcStyle.text,
-                height: 1.1,
-              ),
-            ),
+            builder: (context, device, _) =>
+                _wideHints(s, pad: device == InputDevice.pad),
           ),
         ),
         const SizedBox(width: 12),
@@ -968,6 +1162,51 @@ class _ComCenterScreenState extends State<ComCenterScreen>
           ),
         ),
       ],
+    );
+  }
+
+  /// What the buttons do in this zone, and the second set's reminder.
+  Widget _wideHints(CcStyle s, {required bool pad}) {
+    final select = pad ? 'L' : '←↑↓→';
+    final confirm = (pad ? 'A' : 'ENTER', _l.hintConfirm);
+    final hints = [
+      ...switch (_zones.zone) {
+        CcZone.loadout => [
+          (select, _l.hintWeapon),
+          (pad ? 'R' : 'Q E', _l.hintAction),
+          confirm,
+          pad ? ('X', '${_l.sell} (${_l.hintHold})') : ('DEL', _l.sell),
+        ],
+        CcZone.skins => [
+          (select, _l.skins),
+          if (pad) ('R', _l.hintScroll),
+          confirm,
+        ],
+        CcZone.hangar || CcZone.bar => [(select, _l.hintAction), confirm],
+      },
+      (pad ? 'LB/RB' : 'TAB', _l.hintArea),
+    ];
+    final swap = swapHintVisible(vessel)
+        ? _l.swapHint
+        : swapHintMouseVisible(vessel)
+        ? _l.swapHintMouse
+        : null;
+    return Text.rich(
+      TextSpan(
+        children: [
+          for (final (k, what) in hints) ...[
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: s.keyCap(k, Colors.white),
+            ),
+            TextSpan(text: ' $what    '),
+          ],
+          if (swap != null) TextSpan(text: swap),
+        ],
+      ),
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(color: Colors.white70, fontSize: CcStyle.text),
     );
   }
 
@@ -1172,6 +1411,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   Widget _buildPilotName({double hintSize = 13}) {
     return TextField(
       controller: _pilotController,
+      focusNode: _pilotFocus,
       textAlign: TextAlign.end,
       style: const TextStyle(color: Colors.white, fontSize: 15),
       decoration: InputDecoration(

@@ -1331,4 +1331,22 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Orožje';
+
+  @override
+  String get hintAction => 'Dejanje';
+
+  @override
+  String get hintConfirm => 'Potrdi';
+
+  @override
+  String get hintHold => 'drži';
+
+  @override
+  String get hintArea => 'Razdelek';
+
+  @override
+  String get hintScroll => 'Pomik';
 }

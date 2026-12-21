@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Tastează formele pe tastatura numerică sau pe U I O / J K L / M , . Ține Shift pentru ARMS, Ctrl pentru WING, ambele pentru MEGA BLAST.",
   "hintHopKeys": "Apasă o tastă numerică: sari în acea direcție",
   "hintLoopKeys": "Tastează un cerc pe tastatura numerică: zbori peste gloanțe",
-  "hintStreamKeys": "Apasă E: două sau trei fluxuri. Q dă înapoi"
+  "hintStreamKeys": "Apasă E: două sau trei fluxuri. Q dă înapoi",
+  "hintWeapon": "Armă",
+  "hintAction": "Acțiune",
+  "hintConfirm": "Confirmă",
+  "hintHold": "ține apăsat",
+  "hintArea": "Secțiune",
+  "hintScroll": "Derulează"
 }

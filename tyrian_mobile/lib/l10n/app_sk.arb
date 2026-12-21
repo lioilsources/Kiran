@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Píš tvary na numerickej klávesnici alebo na U I O / J K L / M , . Drž Shift pre ARMS, Ctrl pre WING, oba pre MEGA BLAST.",
   "hintHopKeys": "Ťukni na jeden kláves numpadu: skočíš tým smerom",
   "hintLoopKeys": "Napíš na numpade kruh: preletíš ponad strely",
-  "hintStreamKeys": "Stlač E: dva alebo tri prúdy. Q uberie"
+  "hintStreamKeys": "Stlač E: dva alebo tri prúdy. Q uberie",
+  "hintWeapon": "Zbraň",
+  "hintAction": "Akcia",
+  "hintConfirm": "Potvrdiť",
+  "hintHold": "podržať",
+  "hintArea": "Oblasť",
+  "hintScroll": "Posun"
 }

@@ -1333,4 +1333,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Оружие';
+
+  @override
+  String get hintAction => 'Действие';
+
+  @override
+  String get hintConfirm => 'Подтвердить';
+
+  @override
+  String get hintHold => 'удерживать';
+
+  @override
+  String get hintArea => 'Раздел';
+
+  @override
+  String get hintScroll => 'Прокрутка';
 }

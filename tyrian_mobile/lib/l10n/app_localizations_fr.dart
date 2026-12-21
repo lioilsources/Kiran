@@ -1343,4 +1343,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Arme';
+
+  @override
+  String get hintAction => 'Action';
+
+  @override
+  String get hintConfirm => 'Valider';
+
+  @override
+  String get hintHold => 'maintenir';
+
+  @override
+  String get hintArea => 'Section';
+
+  @override
+  String get hintScroll => 'Défiler';
 }

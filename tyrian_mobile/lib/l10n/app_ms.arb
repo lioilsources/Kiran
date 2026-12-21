@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Taip bentuk pada pad nombor atau pada U I O / J K L / M , . Tahan Shift untuk ARMS, Ctrl untuk WING, kedua-duanya untuk MEGA BLAST.",
   "hintHopKeys": "Ketik satu kekunci pad nombor: anda melompat ke arah itu",
   "hintLoopKeys": "Taip bulatan pada pad nombor: anda terbang melepasi tembakan",
-  "hintStreamKeys": "Tekan E: dua atau tiga aliran. Q mengurangkan"
+  "hintStreamKeys": "Tekan E: dua atau tiga aliran. Q mengurangkan",
+  "hintWeapon": "Senjata",
+  "hintAction": "Tindakan",
+  "hintConfirm": "Sahkan",
+  "hintHold": "tahan",
+  "hintArea": "Bahagian",
+  "hintScroll": "Tatal"
 }

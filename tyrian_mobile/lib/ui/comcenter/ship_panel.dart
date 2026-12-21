@@ -51,8 +51,7 @@ class ShipPanel extends StatelessWidget {
           half - n(RackKind.gen) * (_side + _gap) + _gap,
         );
         final lowY = h - _side;
-        final midY =
-            shipTop + math.max(0.0, (shipH - _side * 2 - _gap) * 0.35);
+        final midY = shipTop + math.max(0.0, (shipH - _side * 2 - _gap) * 0.35);
         final frontW = n(RackKind.front) * (_side + _gap) - _gap;
         Widget label(RackKind r) =>
             s.txt(rackLabel(r, l).toUpperCase(), color: Colors.white70);

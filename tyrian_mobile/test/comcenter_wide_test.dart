@@ -239,8 +239,8 @@ void main() {
     await _pump(tester, size: const Size(1280, 720));
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump();
-    // The description follows the cursor: the LEFT row's first chip.
-    expect(find.text(DevType.smallBubble.name), findsOneWidget);
+    // The description follows the cursor, which starts on the fitted Vulcan.
+    expect(find.text(DevType.smallVulcan.name), findsOneWidget);
     for (var i = 0; i < 8; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
       await tester.pump(const Duration(milliseconds: 200));

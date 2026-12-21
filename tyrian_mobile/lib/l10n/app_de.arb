@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Tippe die Formen auf dem Ziffernblock oder auf U I O / J K L / M , . Halte Shift für ARMS, Strg für WING, beide für MEGA BLAST.",
   "hintHopKeys": "Tippe eine Ziffernblock-Taste: du springst in diese Richtung",
   "hintLoopKeys": "Tippe einen Kreis auf dem Ziffernblock: du fliegst über die Schüsse",
-  "hintStreamKeys": "Drücke E: zwei oder drei Strahlen. Q geht zurück"
+  "hintStreamKeys": "Drücke E: zwei oder drei Strahlen. Q geht zurück",
+  "hintWeapon": "Waffe",
+  "hintAction": "Aktion",
+  "hintConfirm": "Bestätigen",
+  "hintHold": "halten",
+  "hintArea": "Bereich",
+  "hintScroll": "Scrollen"
 }

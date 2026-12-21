@@ -2350,6 +2350,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PLAY AGAIN'**
   String get webDemoReplay;
+
+  /// ComCenter footer: what a pad button or key does (Prompts/38). One short word
+  ///
+  /// In en, this message translates to:
+  /// **'Weapon'**
+  String get hintWeapon;
+
+  /// ComCenter footer: what a pad button or key does (Prompts/38). One short word
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get hintAction;
+
+  /// ComCenter footer: what a pad button or key does (Prompts/38). One short word
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get hintConfirm;
+
+  /// ComCenter footer: what a pad button or key does (Prompts/38). One short word
+  ///
+  /// In en, this message translates to:
+  /// **'hold'**
+  String get hintHold;
+
+  /// ComCenter footer: what a pad button or key does (Prompts/38). One short word
+  ///
+  /// In en, this message translates to:
+  /// **'Section'**
+  String get hintArea;
+
+  /// ComCenter footer: what a pad button or key does (Prompts/38). One short word
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll'**
+  String get hintScroll;
 }
 
 class _AppLocalizationsDelegate

@@ -357,5 +357,11 @@
   "grimoireHintKeys": "הקלד את הצורות במקלדת המספרים או על U I O / J K L / M , . החזק Shift ל-ARMS, Ctrl ל-WING, את שניהם ל-MEGA BLAST.",
   "hintHopKeys": "הקש מקש אחד במקלדת המספרים: אתה קופץ לכיוון הזה",
   "hintLoopKeys": "הקלד עיגול במקלדת המספרים: אתה טס מעל היריות",
-  "hintStreamKeys": "לחץ E: שניים או שלושה זרמים. Q מוריד"
+  "hintStreamKeys": "לחץ E: שניים או שלושה זרמים. Q מוריד",
+  "hintWeapon": "נשק",
+  "hintAction": "פעולה",
+  "hintConfirm": "אישור",
+  "hintHold": "החזקה",
+  "hintArea": "אזור",
+  "hintScroll": "גלילה"
 }

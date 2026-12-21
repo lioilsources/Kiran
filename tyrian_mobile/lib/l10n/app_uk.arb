@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Набирай фігури на цифровій клавіатурі або на U I O / J K L / M , . Тримай Shift для ARMS, Ctrl для WING, обидві для MEGA BLAST.",
   "hintHopKeys": "Натисни одну клавішу цифрового блоку: стрибок у той бік",
   "hintLoopKeys": "Набери коло на цифровому блоці: пролетиш над пострілами",
-  "hintStreamKeys": "Натисни E: два або три потоки. Q зменшує"
+  "hintStreamKeys": "Натисни E: два або три потоки. Q зменшує",
+  "hintWeapon": "Зброя",
+  "hintAction": "Дія",
+  "hintConfirm": "Підтвердити",
+  "hintHold": "утримувати",
+  "hintArea": "Розділ",
+  "hintScroll": "Прокрутка"
 }

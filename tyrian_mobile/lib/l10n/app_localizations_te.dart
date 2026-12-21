@@ -1319,4 +1319,22 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'ఆయుధం';
+
+  @override
+  String get hintAction => 'చర్య';
+
+  @override
+  String get hintConfirm => 'నిర్ధారించు';
+
+  @override
+  String get hintHold => 'నొక్కి ఉంచు';
+
+  @override
+  String get hintArea => 'విభాగం';
+
+  @override
+  String get hintScroll => 'స్క్రోల్';
 }

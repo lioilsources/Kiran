@@ -87,10 +87,7 @@ class StatsPanel extends StatelessWidget {
       WeaponLook.nameOf(DevType.sideWeapons[tier + 1], l),
     };
     return [
-      s.txt(
-        '${l.nextWeapon} ${families.join(' / ')}',
-        color: s.theme.upgrade,
-      ),
+      s.txt('${l.nextWeapon} ${families.join(' / ')}', color: s.theme.upgrade),
       s.txt(
         l.pointsValue(
           '${fmtNum(v.score)} / ${shortNum(Vessel.wepLevScores[tier])}',

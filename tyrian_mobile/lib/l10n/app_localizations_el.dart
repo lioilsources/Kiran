@@ -1334,4 +1334,22 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Όπλο';
+
+  @override
+  String get hintAction => 'Ενέργεια';
+
+  @override
+  String get hintConfirm => 'Επιβεβαίωση';
+
+  @override
+  String get hintHold => 'κράτημα';
+
+  @override
+  String get hintArea => 'Ενότητα';
+
+  @override
+  String get hintScroll => 'Κύλιση';
 }

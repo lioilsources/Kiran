@@ -357,5 +357,11 @@
   "grimoireHintKeys": "ଆକାରଗୁଡ଼ିକ ନମ୍ପ୍ୟାଡରେ କିମ୍ବା U I O / J K L / M , . ରେ ଟାଇପ୍ କରନ୍ତୁ। ARMS ପାଇଁ Shift, WING ପାଇଁ Ctrl, MEGA BLAST ପାଇଁ ଦୁଇଟି ଚାପନ୍ତୁ।",
   "hintHopKeys": "ନମ୍ପ୍ୟାଡର ଗୋଟିଏ କି ଦବାନ୍ତୁ: ଆପଣ ସେହି ଦିଗକୁ ଡେଇଁବେ",
   "hintLoopKeys": "ନମ୍ପ୍ୟାଡରେ ଏକ ବୃତ୍ତ ଟାଇପ୍ କରନ୍ତୁ: ଆପଣ ଗୁଳି ଉପରେ ଉଡ଼ିବେ",
-  "hintStreamKeys": "E ଦବାନ୍ତୁ: ଦୁଇ ବା ତିନି ଧାରା। Q କମାଏ"
+  "hintStreamKeys": "E ଦବାନ୍ତୁ: ଦୁଇ ବା ତିନି ଧାରା। Q କମାଏ",
+  "hintWeapon": "ଅସ୍ତ୍ର",
+  "hintAction": "କାର୍ଯ୍ୟ",
+  "hintConfirm": "ନିଶ୍ଚିତ",
+  "hintHold": "ଦବାଇ ରଖନ୍ତୁ",
+  "hintArea": "ବିଭାଗ",
+  "hintScroll": "ସ୍କ୍ରୋଲ"
 }

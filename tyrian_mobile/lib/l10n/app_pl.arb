@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Wpisuj kształty na klawiaturze numerycznej lub na U I O / J K L / M , . Trzymaj Shift dla ARMS, Ctrl dla WING, oba dla MEGA BLAST.",
   "hintHopKeys": "Stuknij jeden klawisz numeryczny: skaczesz w tę stronę",
   "hintLoopKeys": "Wpisz okrąg na klawiaturze numerycznej: przelatujesz nad pociskami",
-  "hintStreamKeys": "Naciśnij E: dwa lub trzy strumienie. Q cofa"
+  "hintStreamKeys": "Naciśnij E: dwa lub trzy strumienie. Q cofa",
+  "hintWeapon": "Broń",
+  "hintAction": "Akcja",
+  "hintConfirm": "Potwierdź",
+  "hintHold": "przytrzymaj",
+  "hintArea": "Sekcja",
+  "hintScroll": "Przewiń"
 }

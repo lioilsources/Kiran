@@ -357,5 +357,11 @@
   "grimoireHintKeys": "આકારો ન્યૂમપેડ પર અથવા U I O / J K L / M , . પર ટાઇપ કરો. ARMS માટે Shift, WING માટે Ctrl, MEGA BLAST માટે બંને દબાવો.",
   "hintHopKeys": "ન્યૂમપેડની એક કી દબાવો: તમે એ દિશામાં કૂદો છો",
   "hintLoopKeys": "ન્યૂમપેડ પર વર્તુળ ટાઇપ કરો: તમે ગોળીઓ ઉપરથી ઊડો છો",
-  "hintStreamKeys": "E દબાવો: બે કે ત્રણ ધારા. Q ઘટાડે છે"
+  "hintStreamKeys": "E દબાવો: બે કે ત્રણ ધારા. Q ઘટાડે છે",
+  "hintWeapon": "હથિયાર",
+  "hintAction": "ક્રિયા",
+  "hintConfirm": "પુષ્ટિ",
+  "hintHold": "દબાવી રાખો",
+  "hintArea": "વિભાગ",
+  "hintScroll": "સ્ક્રોલ"
 }

@@ -357,5 +357,11 @@
   "grimoireHintKeys": "在數字鍵盤或 U I O / J K L / M , . 上輸入圖形。按住 Shift 為 ARMS，Ctrl 為 WING，兩者同時為 MEGA BLAST。",
   "hintHopKeys": "按一個數字鍵：朝那個方向躍遷",
   "hintLoopKeys": "在數字鍵盤上輸入一個圓：飛越彈幕",
-  "hintStreamKeys": "按 E：兩道或三道彈流。Q 減少"
+  "hintStreamKeys": "按 E：兩道或三道彈流。Q 減少",
+  "hintWeapon": "武器",
+  "hintAction": "操作",
+  "hintConfirm": "確認",
+  "hintHold": "按住",
+  "hintArea": "區域",
+  "hintScroll": "捲動"
 }

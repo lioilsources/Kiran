@@ -1328,4 +1328,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Senjata';
+
+  @override
+  String get hintAction => 'Aksi';
+
+  @override
+  String get hintConfirm => 'Konfirmasi';
+
+  @override
+  String get hintHold => 'tahan';
+
+  @override
+  String get hintArea => 'Bagian';
+
+  @override
+  String get hintScroll => 'Gulir';
 }

@@ -1325,4 +1325,22 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Ase';
+
+  @override
+  String get hintAction => 'Toiminto';
+
+  @override
+  String get hintConfirm => 'Vahvista';
+
+  @override
+  String get hintHold => 'pidä pohjassa';
+
+  @override
+  String get hintArea => 'Osio';
+
+  @override
+  String get hintScroll => 'Vieritä';
 }

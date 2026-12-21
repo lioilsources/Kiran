@@ -1329,4 +1329,22 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => 'Vapen';
+
+  @override
+  String get hintAction => 'Åtgärd';
+
+  @override
+  String get hintConfirm => 'Bekräfta';
+
+  @override
+  String get hintHold => 'håll in';
+
+  @override
+  String get hintArea => 'Sektion';
+
+  @override
+  String get hintScroll => 'Rulla';
 }

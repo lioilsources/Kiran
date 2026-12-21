@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Skriv formene på talltastaturet eller på U I O / J K L / M , . Hold Shift for ARMS, Ctrl for WING, begge for MEGA BLAST.",
   "hintHopKeys": "Trykk én talltast: du hopper den veien",
   "hintLoopKeys": "Skriv en sirkel på talltastaturet: du flyr over skuddene",
-  "hintStreamKeys": "Trykk E: to eller tre stråler. Q går tilbake"
+  "hintStreamKeys": "Trykk E: to eller tre stråler. Q går tilbake",
+  "hintWeapon": "Våpen",
+  "hintAction": "Handling",
+  "hintConfirm": "Bekreft",
+  "hintHold": "hold inne",
+  "hintArea": "Seksjon",
+  "hintScroll": "Rull"
 }

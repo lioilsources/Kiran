@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Gõ các hình trên bàn phím số hoặc trên U I O / J K L / M , . Giữ Shift cho ARMS, Ctrl cho WING, cả hai cho MEGA BLAST.",
   "hintHopKeys": "Nhấn một phím số: bạn nhảy theo hướng đó",
   "hintLoopKeys": "Gõ một vòng tròn trên bàn phím số: bạn bay qua làn đạn",
-  "hintStreamKeys": "Nhấn E: hai hoặc ba luồng. Q giảm lại"
+  "hintStreamKeys": "Nhấn E: hai hoặc ba luồng. Q giảm lại",
+  "hintWeapon": "Vũ khí",
+  "hintAction": "Hành động",
+  "hintConfirm": "Xác nhận",
+  "hintHold": "giữ",
+  "hintArea": "Khu vực",
+  "hintScroll": "Cuộn"
 }

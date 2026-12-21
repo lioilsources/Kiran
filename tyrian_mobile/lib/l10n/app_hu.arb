@@ -357,5 +357,11 @@
   "grimoireHintKeys": "Írd be az alakzatokat a numerikus billentyűzeten vagy az U I O / J K L / M , . gombokon. Shift az ARMS, Ctrl a WING, mindkettő a MEGA BLAST.",
   "hintHopKeys": "Nyomj meg egy numerikus gombot: arra ugrasz",
   "hintLoopKeys": "Írj egy kört a numerikus billentyűzeten: átrepülsz a lövések fölött",
-  "hintStreamKeys": "Nyomd meg az E-t: két vagy három sugár. Q visszavesz"
+  "hintStreamKeys": "Nyomd meg az E-t: két vagy három sugár. Q visszavesz",
+  "hintWeapon": "Fegyver",
+  "hintAction": "Művelet",
+  "hintConfirm": "Megerősítés",
+  "hintHold": "tartsd nyomva",
+  "hintArea": "Szakasz",
+  "hintScroll": "Görgetés"
 }

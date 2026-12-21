@@ -1282,4 +1282,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get webDemoReplay => 'PLAY AGAIN';
+
+  @override
+  String get hintWeapon => '武器';
+
+  @override
+  String get hintAction => '操作';
+
+  @override
+  String get hintConfirm => '決定';
+
+  @override
+  String get hintHold => '長押し';
+
+  @override
+  String get hintArea => 'エリア';
+
+  @override
+  String get hintScroll => 'スクロール';
 }
