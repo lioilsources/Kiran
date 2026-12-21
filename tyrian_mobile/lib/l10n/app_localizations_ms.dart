@@ -1343,4 +1343,18 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get hintScroll => 'Tatal';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Kurang $amount kredit';
+  }
+
+  @override
+  String get newBadge => 'BARU';
+
+  @override
+  String get skinOwned => 'Dimiliki';
+
+  @override
+  String get skinActive => 'Aktif';
 }

@@ -363,5 +363,9 @@
   "hintConfirm": "Bekreft",
   "hintHold": "hold inne",
   "hintArea": "Seksjon",
-  "hintScroll": "Rull"
+  "hintScroll": "Rull",
+  "missingCredits": "Mangler {amount} kreditter",
+  "newBadge": "NY",
+  "skinOwned": "Eid",
+  "skinActive": "Aktiv"
 }

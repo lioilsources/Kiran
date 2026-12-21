@@ -363,5 +363,9 @@
   "hintConfirm": "पुष्टि",
   "hintHold": "दबाए रखें",
   "hintArea": "अनुभाग",
-  "hintScroll": "स्क्रॉल"
+  "hintScroll": "स्क्रॉल",
+  "missingCredits": "{amount} क्रेडिट कम हैं",
+  "newBadge": "नया",
+  "skinOwned": "आपका है",
+  "skinActive": "सक्रिय"
 }

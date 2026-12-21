@@ -1353,4 +1353,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hintScroll => 'Desplazar';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Faltan $amount créditos';
+  }
+
+  @override
+  String get newBadge => 'NUEVO';
+
+  @override
+  String get skinOwned => 'En propiedad';
+
+  @override
+  String get skinActive => 'Activo';
 }

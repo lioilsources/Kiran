@@ -1345,4 +1345,18 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get hintScroll => 'Görgetés';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Hiányzik $amount kredit';
+  }
+
+  @override
+  String get newBadge => 'ÚJ';
+
+  @override
+  String get skinOwned => 'Megvan';
+
+  @override
+  String get skinActive => 'Aktív';
 }

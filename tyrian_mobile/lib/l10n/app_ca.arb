@@ -363,5 +363,9 @@
   "hintConfirm": "Confirma",
   "hintHold": "mantén",
   "hintArea": "Secció",
-  "hintScroll": "Desplaça"
+  "hintScroll": "Desplaça",
+  "missingCredits": "Falten {amount} crèdits",
+  "newBadge": "NOU",
+  "skinOwned": "En propietat",
+  "skinActive": "Actiu"
 }

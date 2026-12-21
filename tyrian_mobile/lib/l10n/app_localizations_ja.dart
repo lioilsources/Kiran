@@ -1300,4 +1300,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hintScroll => 'スクロール';
+
+  @override
+  String missingCredits(String amount) {
+    return 'あと$amountクレジット不足';
+  }
+
+  @override
+  String get newBadge => '新着';
+
+  @override
+  String get skinOwned => '所有済み';
+
+  @override
+  String get skinActive => '使用中';
 }

@@ -363,5 +363,9 @@
   "hintConfirm": "உறுதிசெய்",
   "hintHold": "அழுத்திப் பிடி",
   "hintArea": "பகுதி",
-  "hintScroll": "உருட்டு"
+  "hintScroll": "உருட்டு",
+  "missingCredits": "{amount} கிரெடிட்கள் குறைவு",
+  "newBadge": "புதிது",
+  "skinOwned": "உங்களுடையது",
+  "skinActive": "செயலில்"
 }

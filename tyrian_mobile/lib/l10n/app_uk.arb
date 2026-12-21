@@ -363,5 +363,9 @@
   "hintConfirm": "Підтвердити",
   "hintHold": "утримувати",
   "hintArea": "Розділ",
-  "hintScroll": "Прокрутка"
+  "hintScroll": "Прокрутка",
+  "missingCredits": "Бракує {amount} кредитів",
+  "newBadge": "НОВЕ",
+  "skinOwned": "Придбано",
+  "skinActive": "Активний"
 }

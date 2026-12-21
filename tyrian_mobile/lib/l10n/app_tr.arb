@@ -363,5 +363,9 @@
   "hintConfirm": "Onayla",
   "hintHold": "basılı tut",
   "hintArea": "Bölüm",
-  "hintScroll": "Kaydır"
+  "hintScroll": "Kaydır",
+  "missingCredits": "{amount} kredi eksik",
+  "newBadge": "YENİ",
+  "skinOwned": "Sahipsin",
+  "skinActive": "Etkin"
 }

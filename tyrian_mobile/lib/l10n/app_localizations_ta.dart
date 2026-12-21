@@ -1351,4 +1351,18 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get hintScroll => 'உருட்டு';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount கிரெடிட்கள் குறைவு';
+  }
+
+  @override
+  String get newBadge => 'புதிது';
+
+  @override
+  String get skinOwned => 'உங்களுடையது';
+
+  @override
+  String get skinActive => 'செயலில்';
 }

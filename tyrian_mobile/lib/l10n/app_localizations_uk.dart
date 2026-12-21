@@ -1349,4 +1349,18 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get hintScroll => 'Прокрутка';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Бракує $amount кредитів';
+  }
+
+  @override
+  String get newBadge => 'НОВЕ';
+
+  @override
+  String get skinOwned => 'Придбано';
+
+  @override
+  String get skinActive => 'Активний';
 }

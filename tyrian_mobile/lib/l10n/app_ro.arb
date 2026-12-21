@@ -363,5 +363,9 @@
   "hintConfirm": "Confirmă",
   "hintHold": "ține apăsat",
   "hintArea": "Secțiune",
-  "hintScroll": "Derulează"
+  "hintScroll": "Derulează",
+  "missingCredits": "Lipsesc {amount} credite",
+  "newBadge": "NOU",
+  "skinOwned": "Deținut",
+  "skinActive": "Activ"
 }

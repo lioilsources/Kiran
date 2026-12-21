@@ -363,5 +363,9 @@
   "hintConfirm": "확인",
   "hintHold": "길게 누르기",
   "hintArea": "구역",
-  "hintScroll": "스크롤"
+  "hintScroll": "스크롤",
+  "missingCredits": "{amount} 크레딧 부족",
+  "newBadge": "신규",
+  "skinOwned": "보유 중",
+  "skinActive": "사용 중"
 }

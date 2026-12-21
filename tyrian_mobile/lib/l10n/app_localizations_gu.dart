@@ -1326,4 +1326,18 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get hintScroll => 'સ્ક્રોલ';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount ક્રેડિટ ઓછી છે';
+  }
+
+  @override
+  String get newBadge => 'નવું';
+
+  @override
+  String get skinOwned => 'તમારું છે';
+
+  @override
+  String get skinActive => 'સક્રિય';
 }

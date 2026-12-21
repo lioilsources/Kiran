@@ -363,5 +363,9 @@
   "hintConfirm": "Megerősítés",
   "hintHold": "tartsd nyomva",
   "hintArea": "Szakasz",
-  "hintScroll": "Görgetés"
+  "hintScroll": "Görgetés",
+  "missingCredits": "Hiányzik {amount} kredit",
+  "newBadge": "ÚJ",
+  "skinOwned": "Megvan",
+  "skinActive": "Aktív"
 }

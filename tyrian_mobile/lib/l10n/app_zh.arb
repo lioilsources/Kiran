@@ -363,5 +363,9 @@
   "hintConfirm": "确认",
   "hintHold": "按住",
   "hintArea": "区域",
-  "hintScroll": "滚动"
+  "hintScroll": "滚动",
+  "missingCredits": "还差 {amount} 点数",
+  "newBadge": "新",
+  "skinOwned": "已拥有",
+  "skinActive": "使用中"
 }

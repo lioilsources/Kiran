@@ -1350,4 +1350,18 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get hintScroll => 'Desplaça';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Falten $amount crèdits';
+  }
+
+  @override
+  String get newBadge => 'NOU';
+
+  @override
+  String get skinOwned => 'En propietat';
+
+  @override
+  String get skinActive => 'Actiu';
 }

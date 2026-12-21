@@ -1347,4 +1347,18 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hintScroll => 'Scrollen';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount credits tekort';
+  }
+
+  @override
+  String get newBadge => 'NIEUW';
+
+  @override
+  String get skinOwned => 'In bezit';
+
+  @override
+  String get skinActive => 'Actief';
 }

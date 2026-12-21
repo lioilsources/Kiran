@@ -1350,4 +1350,18 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hintScroll => 'Przewiń';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Brakuje $amount kredytów';
+  }
+
+  @override
+  String get newBadge => 'NOWE';
+
+  @override
+  String get skinOwned => 'Posiadany';
+
+  @override
+  String get skinActive => 'Aktywny';
 }

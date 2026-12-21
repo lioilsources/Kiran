@@ -363,5 +363,9 @@
   "hintConfirm": "Confirmar",
   "hintHold": "mantener",
   "hintArea": "Sección",
-  "hintScroll": "Desplazar"
+  "hintScroll": "Desplazar",
+  "missingCredits": "Faltan {amount} créditos",
+  "newBadge": "NUEVO",
+  "skinOwned": "En propiedad",
+  "skinActive": "Activo"
 }

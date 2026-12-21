@@ -1343,4 +1343,18 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hintScroll => 'Vieritä';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Puuttuu $amount krediittiä';
+  }
+
+  @override
+  String get newBadge => 'UUSI';
+
+  @override
+  String get skinOwned => 'Omistuksessa';
+
+  @override
+  String get skinActive => 'Käytössä';
 }

@@ -1331,4 +1331,18 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get hintScroll => 'ਸਕ੍ਰੋਲ';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount ਕ੍ਰੈਡਿਟ ਘੱਟ ਹਨ';
+  }
+
+  @override
+  String get newBadge => 'ਨਵਾਂ';
+
+  @override
+  String get skinOwned => 'ਤੁਹਾਡਾ ਹੈ';
+
+  @override
+  String get skinActive => 'ਸਰਗਰਮ';
 }

@@ -1327,4 +1327,18 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get hintScroll => 'स्क्रोल';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount क्रेडिट कमी आहेत';
+  }
+
+  @override
+  String get newBadge => 'नवीन';
+
+  @override
+  String get skinOwned => 'तुमचे आहे';
+
+  @override
+  String get skinActive => 'सक्रिय';
 }

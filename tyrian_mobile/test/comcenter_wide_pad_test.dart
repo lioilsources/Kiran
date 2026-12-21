@@ -13,8 +13,13 @@ import 'package:tyrian_mobile/systems/mods/mod_rack.dart';
 import 'package:tyrian_mobile/systems/mods/mod_spec.dart';
 import 'package:tyrian_mobile/systems/mods/mods_state.dart';
 import 'package:tyrian_mobile/ui/com_center.dart';
+import 'package:tyrian_mobile/systems/dps_preview.dart';
+import 'package:tyrian_mobile/ui/comcenter/detail_panel.dart';
 import 'package:tyrian_mobile/ui/comcenter/full_layout.dart';
+import 'package:tyrian_mobile/ui/comcenter/shake.dart';
+import 'package:tyrian_mobile/ui/comcenter/stats_panel.dart';
 import 'package:tyrian_mobile/ui/comcenter/zone_cursor.dart';
+import 'package:tyrian_mobile/ui/format.dart';
 
 /// The wide ComCenter through the pad's channel (Prompts/38 phase 2).
 void main() {
@@ -58,7 +63,7 @@ void main() {
       hold(tester, {b: true}, 60);
 
   /// FRONT: Vulcan flies, Bubble waits. LEFT: Bubble. RIGHT: empty.
-  Future<Vessel> open(WidgetTester tester) async {
+  Future<Vessel> open(WidgetTester tester, {int credit = 123456789}) async {
     tester.view.physicalSize = const Size(1280, 720);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -69,7 +74,7 @@ void main() {
     v.fitWeapon(DevType.vulcanCannon, WeaponSlot.frontGun);
     v.fitWeapon(DevType.smallBubble, WeaponSlot.leftGun);
     v.nextWeaponLevel = 2;
-    v.credit = 123456789;
+    v.credit = credit;
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -302,6 +307,75 @@ void main() {
       await press(tester, 'lb');
       expect(find.text('VAULT 2'), findsOneWidget);
     });
+  });
+
+  testWidgets('no credits: opens on the launch button, A there launches', (
+    tester,
+  ) async {
+    await open(tester, credit: 10);
+    expect(zone(tester), CcZone.bar);
+    expect(find.text('LEVEL 1'), findsOneWidget);
+    await press(tester, 'a');
+    expect(launches, 1);
+  });
+
+  testWidgets('a purchase out of reach shakes and says what is missing', (
+    tester,
+  ) async {
+    final v = await open(tester, credit: 10);
+    await press(tester, 'du');
+    expect(zone(tester), CcZone.loadout);
+    final price = front(v)!.price;
+    expect(find.text('Missing ${fmtNum(price - 10)} credits'), findsOneWidget);
+    int refused() => tester
+        .widgetList<Shake>(find.byType(Shake))
+        .fold(0, (sum, w) => sum + w.count);
+    expect(refused(), 0);
+    await press(tester, 'a');
+    expect(refused(), 1);
+    expect((v.credit, front(v)!.level), (10, 0));
+    await wait(tester, 400);
+  });
+
+  testWidgets('STATS foretell what A then does', (tester) async {
+    final v = await open(tester);
+    StatsPanel panel() => tester.widget<StatsPanel>(find.byType(StatsPanel));
+    for (final move in [
+      <String, Object>{},
+      {'lx': -1.0},
+      {'dr': true},
+      {'dr': true},
+    ]) {
+      if (move.isNotEmpty) await hold(tester, move, 60);
+      final d = panel().delta;
+      if (d == null) continue;
+      final (dps, load) = (
+        DpsPreview.powered(v).round(),
+        v.generatorLoad.round(),
+      );
+      await press(tester, 'a');
+      expect(DpsPreview.powered(v).round() - dps, d.dps);
+      expect(v.generatorLoad.round() - load, d.load);
+    }
+    await wait(tester, 1300);
+  });
+
+  testWidgets('a mod won since the last visit is NEW once', (tester) async {
+    ModsState.instance.dropRarity(ModRarity.rare);
+    await open(tester);
+    expect(find.text('NEW'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await open(tester);
+    expect(find.text('NEW'), findsNothing);
+  });
+
+  testWidgets('the skins describe the card under the cursor', (tester) async {
+    await open(tester);
+    await press(tester, 'lb');
+    await press(tester, 'lb');
+    expect(zone(tester), CcZone.skins);
+    final panel = tester.widget<DetailPanel>(find.byType(DetailPanel));
+    expect(panel.detail, isA<SkinDetail>());
   });
 
   testWidgets('keys: E and Enter sell; letters go to the pilot name', (

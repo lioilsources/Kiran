@@ -363,5 +363,9 @@
   "hintConfirm": "ยืนยัน",
   "hintHold": "กดค้าง",
   "hintArea": "ส่วน",
-  "hintScroll": "เลื่อน"
+  "hintScroll": "เลื่อน",
+  "missingCredits": "ขาดอีก {amount} เครดิต",
+  "newBadge": "ใหม่",
+  "skinOwned": "เป็นเจ้าของแล้ว",
+  "skinActive": "ใช้งานอยู่"
 }

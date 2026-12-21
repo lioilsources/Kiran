@@ -363,5 +363,9 @@
   "hintConfirm": "Potwierdź",
   "hintHold": "przytrzymaj",
   "hintArea": "Sekcja",
-  "hintScroll": "Przewiń"
+  "hintScroll": "Przewiń",
+  "missingCredits": "Brakuje {amount} kredytów",
+  "newBadge": "NOWE",
+  "skinOwned": "Posiadany",
+  "skinActive": "Aktywny"
 }

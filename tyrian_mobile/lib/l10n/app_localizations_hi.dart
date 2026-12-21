@@ -1333,4 +1333,18 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hintScroll => 'स्क्रॉल';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount क्रेडिट कम हैं';
+  }
+
+  @override
+  String get newBadge => 'नया';
+
+  @override
+  String get skinOwned => 'आपका है';
+
+  @override
+  String get skinActive => 'सक्रिय';
 }

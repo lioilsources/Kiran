@@ -1337,4 +1337,18 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get hintScroll => 'స్క్రోల్';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount క్రెడిట్లు తక్కువ';
+  }
+
+  @override
+  String get newBadge => 'కొత్త';
+
+  @override
+  String get skinOwned => 'మీ సొంతం';
+
+  @override
+  String get skinActive => 'యాక్టివ్';
 }

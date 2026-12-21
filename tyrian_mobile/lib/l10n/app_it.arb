@@ -363,5 +363,9 @@
   "hintConfirm": "Conferma",
   "hintHold": "tieni premuto",
   "hintArea": "Sezione",
-  "hintScroll": "Scorri"
+  "hintScroll": "Scorri",
+  "missingCredits": "Mancano {amount} crediti",
+  "newBadge": "NUOVO",
+  "skinOwned": "Posseduto",
+  "skinActive": "Attivo"
 }

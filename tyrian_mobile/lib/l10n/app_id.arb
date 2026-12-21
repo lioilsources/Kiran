@@ -363,5 +363,9 @@
   "hintConfirm": "Konfirmasi",
   "hintHold": "tahan",
   "hintArea": "Bagian",
-  "hintScroll": "Gulir"
+  "hintScroll": "Gulir",
+  "missingCredits": "Kurang {amount} kredit",
+  "newBadge": "BARU",
+  "skinOwned": "Dimiliki",
+  "skinActive": "Aktif"
 }

@@ -1322,4 +1322,18 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get hintScroll => 'גלילה';
+
+  @override
+  String missingCredits(String amount) {
+    return 'חסרים $amount קרדיטים';
+  }
+
+  @override
+  String get newBadge => 'חדש';
+
+  @override
+  String get skinOwned => 'בבעלותך';
+
+  @override
+  String get skinActive => 'פעיל';
 }

@@ -363,5 +363,9 @@
   "hintConfirm": "Επιβεβαίωση",
   "hintHold": "κράτημα",
   "hintArea": "Ενότητα",
-  "hintScroll": "Κύλιση"
+  "hintScroll": "Κύλιση",
+  "missingCredits": "Λείπουν {amount} μονάδες",
+  "newBadge": "ΝΕΟ",
+  "skinOwned": "Αποκτημένο",
+  "skinActive": "Ενεργό"
 }

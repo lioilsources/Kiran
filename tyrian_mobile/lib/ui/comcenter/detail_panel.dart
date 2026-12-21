@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../entities/vessel.dart';
+import '../../game/game_config.dart' as config;
 import '../../l10n/l10n.dart';
 import '../../services/asset_library.dart';
+import '../../services/skin_registry.dart';
+import '../../services/skin_store_service.dart';
 import '../../systems/dev_type.dart';
 import '../../systems/device.dart';
 import '../../systems/dps_preview.dart';
@@ -33,6 +36,19 @@ class GunDetail extends CcDetail {
 /// The selected socket or ship and what the vault's cursor stands on.
 class HangarDetail extends CcDetail {
   const HangarDetail();
+}
+
+/// The skin's card under the cursor.
+class SkinDetail extends CcDetail {
+  final SkinInfo skin;
+  const SkinDetail(this.skin);
+}
+
+/// The launch button: [title], then what is about to be flown.
+class LaunchDetail extends CcDetail {
+  final String title;
+  final List<String> lines;
+  const LaunchDetail(this.title, this.lines);
 }
 
 /// The description beside the ship, with the actions a mouse needs under it.
@@ -67,6 +83,20 @@ class DetailPanel extends StatelessWidget {
       GunDetail(slot: WeaponSlot.generator) => (_generator(l), <Widget>[]),
       GunDetail(:final slot, :final type) => (_gun(l, slot, type), <Widget>[]),
       HangarDetail() => _hangar(l),
+      SkinDetail(:final skin) => (_skin(l, skin), <Widget>[]),
+      LaunchDetail(:final title, :final lines) => (
+        [
+          s.txt(
+            title,
+            size: CcStyle.title,
+            bold: true,
+            color: s.accent,
+            lines: 2,
+          ),
+          for (final x in lines) s.txt(x, lines: 2),
+        ],
+        <Widget>[],
+      ),
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -94,6 +124,21 @@ class DetailPanel extends StatelessWidget {
           ),
       ],
     );
+  }
+
+  List<Widget> _skin(AppLocalizations l, SkinInfo k) {
+    final store = SkinStoreService.instance;
+    final active = k.id == AssetLibrary.instance.skinId;
+    return [
+      s.txt(k.name, size: CcStyle.title, bold: true, color: s.accent, lines: 2),
+      if (store.isUnlocked(k.id))
+        s.txt(
+          active ? l.skinActive : l.skinOwned,
+          color: active ? s.theme.success : Colors.white,
+        )
+      else
+        s.txt([l.buy, ?store.priceFor(k.id)].join(' '), color: s.theme.upgrade),
+    ];
   }
 
   (List<Widget>, List<Widget>) _hangar(AppLocalizations l) {
@@ -155,37 +200,46 @@ class DetailPanel extends StatelessWidget {
     return [
       s.txt(d.name, size: CcStyle.title, bold: true, color: s.theme.upgrade),
       _level(l, d),
-      s.txt('${l.hudGen} ${v.genMax.round()}'),
+      s.txt('${l.hudGen} ${v.genMax.round()}  +${(v.genPower * config.originalFps).round()}/s'),
       s.txt(
         '${l.power} ${load.round()} %${load > 100 ? ' · ${l.overload}' : ''}',
         color: load > 100 ? s.theme.danger : Colors.white,
       ),
-      if (d.level < Device.maxLevel) _price(d.price),
+      if (d.level < Device.maxLevel) ..._price(l, d.price),
     ];
   }
 
   Widget _level(AppLocalizations l, Device d) =>
       s.txt('${l.levelShort(d.level)} / ${Device.maxLevel}');
 
-  Widget _price(int price) {
+  /// The price, and how much of it is missing.
+  List<Widget> _price(AppLocalizations l, int price) {
     final icon = AssetLibrary.instance.getIcon('icon_credit');
-    return Row(
-      children: [
-        if (icon != null) ...[
-          SizedBox.square(
-            dimension: 16,
-            child: CustomPaint(painter: SpritePainter(icon)),
+    return [
+      Row(
+        children: [
+          if (icon != null) ...[
+            SizedBox.square(
+              dimension: 16,
+              child: CustomPaint(painter: SpritePainter(icon)),
+            ),
+            const SizedBox(width: 5),
+          ],
+          Flexible(
+            child: s.txt(
+              fmtNum(price),
+              color: v.credit >= price ? s.theme.upgrade : s.theme.danger,
+            ),
           ),
-          const SizedBox(width: 5),
         ],
-        Flexible(
-          child: s.txt(
-            fmtNum(price),
-            color: v.credit >= price ? s.theme.upgrade : s.theme.danger,
-          ),
+      ),
+      if (v.credit < price)
+        s.txt(
+          l.missingCredits(fmtNum(price - v.credit)),
+          color: s.theme.danger,
+          lines: 2,
         ),
-      ],
-    );
+    ];
   }
 
   List<Widget> _gun(AppLocalizations l, WeaponSlot slot, DevType? chip) {
@@ -200,7 +254,8 @@ class DetailPanel extends StatelessWidget {
     final preview = DpsPreview(v);
     String hit(Device d) {
       final b = preview.breakdown(d);
-      return '${fmtNum(b.damage)} × ${b.rate.toStringAsFixed(1)}/s';
+      return '${fmtNum(b.damage)} × ${b.rate.toStringAsFixed(1)}/s'
+          ' = ${fmtNum(b.damage * b.rate)}';
     }
 
     final rack = slot == WeaponSlot.frontGun ? RackKind.front : RackKind.side;
@@ -230,6 +285,13 @@ class DetailPanel extends StatelessWidget {
         '${l.power} ${d.pwrNeed.round()} / ${v.genMax.round()}',
         color: v.canPower(d) ? Colors.white : s.theme.danger,
       ),
+      if (!v.canPower(d))
+        s.txt(
+          l.weaponOff(WeaponLook.nameOf(type, l)),
+          color: s.theme.danger,
+          bold: true,
+          lines: 2,
+        ),
       if (open) ...[
         const SizedBox(height: 4),
         if (here != null && here.level < Device.maxLevel) ...[
@@ -238,9 +300,9 @@ class DetailPanel extends StatelessWidget {
             '${hit(DpsPreview.nextLevel(here))}',
             color: s.theme.success,
           ),
-          _price(here.price),
+          ..._price(l, here.price),
         ] else if (here == null && stored == null)
-          _price(type.price),
+          ..._price(l, type.price),
         if (preview.chip(slot, type, fitted: here, hangar: stored)
             case final delta?)
           Row(
@@ -249,6 +311,8 @@ class DetailPanel extends StatelessWidget {
               Flexible(child: DeltaText(delta, s: s)),
             ],
           ),
+        if (here != null)
+          s.txt('${l.sell} +${fmtNum(here.price)}', color: Colors.white70),
       ],
       if (mods.isNotEmpty) ...[
         const SizedBox(height: 4),

@@ -363,5 +363,9 @@
   "hintConfirm": "నిర్ధారించు",
   "hintHold": "నొక్కి ఉంచు",
   "hintArea": "విభాగం",
-  "hintScroll": "స్క్రోల్"
+  "hintScroll": "స్క్రోల్",
+  "missingCredits": "{amount} క్రెడిట్లు తక్కువ",
+  "newBadge": "కొత్త",
+  "skinOwned": "మీ సొంతం",
+  "skinActive": "యాక్టివ్"
 }

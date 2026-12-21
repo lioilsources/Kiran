@@ -1332,4 +1332,18 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get hintScroll => 'اسکرول';
+
+  @override
+  String missingCredits(String amount) {
+    return '$amount کریڈٹس کم ہیں';
+  }
+
+  @override
+  String get newBadge => 'نیا';
+
+  @override
+  String get skinOwned => 'ملکیت میں';
+
+  @override
+  String get skinActive => 'فعال';
 }

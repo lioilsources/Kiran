@@ -1298,6 +1298,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hintScroll => '滚动';
+
+  @override
+  String missingCredits(String amount) {
+    return '还差 $amount 点数';
+  }
+
+  @override
+  String get newBadge => '新';
+
+  @override
+  String get skinOwned => '已拥有';
+
+  @override
+  String get skinActive => '使用中';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2581,4 +2595,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hintScroll => '捲動';
+
+  @override
+  String missingCredits(String amount) {
+    return '還差 $amount 點數';
+  }
+
+  @override
+  String get newBadge => '新';
+
+  @override
+  String get skinOwned => '已擁有';
+
+  @override
+  String get skinActive => '使用中';
 }

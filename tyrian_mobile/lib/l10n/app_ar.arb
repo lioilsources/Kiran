@@ -363,5 +363,9 @@
   "hintConfirm": "تأكيد",
   "hintHold": "اضغط مطولًا",
   "hintArea": "القسم",
-  "hintScroll": "تمرير"
+  "hintScroll": "تمرير",
+  "missingCredits": "ينقصك {amount} رصيد",
+  "newBadge": "جديد",
+  "skinOwned": "مملوك",
+  "skinActive": "نشط"
 }

@@ -363,5 +363,9 @@
   "hintConfirm": "Potvrdi",
   "hintHold": "drži",
   "hintArea": "Odjeljak",
-  "hintScroll": "Pomakni"
+  "hintScroll": "Pomakni",
+  "missingCredits": "Nedostaje {amount} kredita",
+  "newBadge": "NOVO",
+  "skinOwned": "U vlasništvu",
+  "skinActive": "Aktivno"
 }

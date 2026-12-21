@@ -2386,6 +2386,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scroll'**
   String get hintScroll;
+
+  /// ComCenter: the price is out of reach; amount is a formatted number
+  ///
+  /// In en, this message translates to:
+  /// **'Missing {amount} credits'**
+  String missingCredits(String amount);
+
+  /// ComCenter: tag on a mod won since the last visit. As short as possible
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get newBadge;
+
+  /// ComCenter: the skin under the cursor is owned
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get skinOwned;
+
+  /// ComCenter and main menu: the skin in use
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get skinActive;
 }
 
 class _AppLocalizationsDelegate

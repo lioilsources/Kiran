@@ -1339,4 +1339,18 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get hintScroll => 'Pomakni';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Nedostaje $amount kredita';
+  }
+
+  @override
+  String get newBadge => 'NOVO';
+
+  @override
+  String get skinOwned => 'U vlasništvu';
+
+  @override
+  String get skinActive => 'Aktivno';
 }

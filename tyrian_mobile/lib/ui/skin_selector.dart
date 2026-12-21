@@ -988,6 +988,9 @@ class SkinShopSectionState extends State<SkinShopSection> {
 
   int get cardCount => _skins.length;
 
+  /// The skin under the cursor.
+  SkinInfo get focusedSkin => _skins[padFocusIndex];
+
   /// Show the cursor at [index], or hide it with null.
   void setPadFocus(int? index) {
     if (!mounted) return;

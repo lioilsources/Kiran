@@ -1323,4 +1323,18 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get hintScroll => 'Cuộn';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Thiếu $amount tín dụng';
+  }
+
+  @override
+  String get newBadge => 'MỚI';
+
+  @override
+  String get skinOwned => 'Đã sở hữu';
+
+  @override
+  String get skinActive => 'Đang dùng';
 }

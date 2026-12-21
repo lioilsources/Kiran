@@ -363,5 +363,9 @@
   "hintConfirm": "Potvrdiť",
   "hintHold": "podržať",
   "hintArea": "Oblasť",
-  "hintScroll": "Posun"
+  "hintScroll": "Posun",
+  "missingCredits": "Chýba {amount} kreditov",
+  "newBadge": "NOVÉ",
+  "skinOwned": "Vlastníš",
+  "skinActive": "Aktívny"
 }

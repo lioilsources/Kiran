@@ -1342,4 +1342,18 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hintScroll => 'Posun';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Chýba $amount kreditov';
+  }
+
+  @override
+  String get newBadge => 'NOVÉ';
+
+  @override
+  String get skinOwned => 'Vlastníš';
+
+  @override
+  String get skinActive => 'Aktívny';
 }

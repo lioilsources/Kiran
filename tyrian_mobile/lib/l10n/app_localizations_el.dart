@@ -1352,4 +1352,18 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get hintScroll => 'Κύλιση';
+
+  @override
+  String missingCredits(String amount) {
+    return 'Λείπουν $amount μονάδες';
+  }
+
+  @override
+  String get newBadge => 'ΝΕΟ';
+
+  @override
+  String get skinOwned => 'Αποκτημένο';
+
+  @override
+  String get skinActive => 'Ενεργό';
 }

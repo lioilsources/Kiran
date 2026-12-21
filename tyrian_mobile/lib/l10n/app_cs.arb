@@ -367,5 +367,9 @@
   "hintConfirm": "Potvrdit",
   "hintHold": "podržet",
   "hintArea": "Oblast",
-  "hintScroll": "Posun"
+  "hintScroll": "Posun",
+  "missingCredits": "Chybí {amount} kreditů",
+  "newBadge": "NOVÉ",
+  "skinOwned": "Vlastníš",
+  "skinActive": "Aktivní"
 }

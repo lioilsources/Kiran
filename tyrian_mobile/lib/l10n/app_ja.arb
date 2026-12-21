@@ -363,5 +363,9 @@
   "hintConfirm": "決定",
   "hintHold": "長押し",
   "hintArea": "エリア",
-  "hintScroll": "スクロール"
+  "hintScroll": "スクロール",
+  "missingCredits": "あと{amount}クレジット不足",
+  "newBadge": "新着",
+  "skinOwned": "所有済み",
+  "skinActive": "使用中"
 }
