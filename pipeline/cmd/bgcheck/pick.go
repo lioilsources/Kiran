@@ -25,6 +25,7 @@ type Candidate struct {
 	Cover   float64  `json:"cover"`
 	Clash   float64  `json:"clash"`
 	MedianL float64  `json:"medianL"`
+	Centre  float64  `json:"centre"`
 	Edges   float64  `json:"edges"`
 	Score   float64  `json:"score"`
 	Fails   []string `json:"fails,omitempty"`
@@ -56,7 +57,7 @@ type LevelReport struct {
 }
 
 func measure(sl bgcheck.Slot, t bgcheck.Tile, e bgcheck.Enemy) Candidate {
-	c := Candidate{Seam: t.Seam(), Cover: t.Coverage(), Clash: t.Clash(e), MedianL: t.MedianL()}
+	c := Candidate{Seam: t.Seam(), Cover: t.Coverage(), Clash: t.Clash(e), MedianL: t.MedianL(), Centre: t.CentreRatio()}
 	if sl.Layer == 0 {
 		c.Horizon, c.Stripe, c.Edges = t.Horizon(), t.Stripe(), t.Edges()
 	}
@@ -77,6 +78,10 @@ func measure(sl bgcheck.Slot, t bgcheck.Tile, e bgcheck.Enemy) Candidate {
 	if sl.Layer == 0 && c.Clash > bgcheck.ClashMax {
 		c.Fails = append(c.Fails, "clash")
 	}
+	// The middle of the field is always the sparser part (owner, 21 Dec).
+	if sl.Layer > 0 && c.Cover > 0.01 && c.Centre > 0.9 {
+		c.Fails = append(c.Fails, "centre")
+	}
 	dev := 0.0
 	if sl.Target > 0 {
 		dev = math.Abs(c.Cover-sl.Target) / sl.Target
@@ -85,13 +90,16 @@ func measure(sl bgcheck.Slot, t bgcheck.Tile, e bgcheck.Enemy) Candidate {
 	if sl.Layer > 0 {
 		seam *= 0.2
 	}
-	c.Score = 100*c.Clash + 50*dev + seam + 0.5*(c.Horizon+c.Stripe) + 25*float64(len(c.Fails))
+	c.Score = 100*c.Clash + 50*dev + 20*c.Centre + seam + 0.5*(c.Horizon+c.Stripe) + 25*float64(len(c.Fails))
 	return c
 }
 
 // overlayBrightness caps each overlay's brightness (95th percentile, 0..255)
 // so dust, haze and debris stay behind the ships.
 var overlayBrightness = map[int]float64{1: 150, 2: 170, 3: 130}
+
+// centreThin is how much of an overlay's alpha the middle of the field loses.
+var centreThin = map[int]float64{1: 0.85, 2: 0.8, 3: 0.9}
 
 // finish is what the bake adds to postprocess.BakeBackground for set V: the
 // enemies' hue moved out of the background, overlays capped in brightness
@@ -100,13 +108,49 @@ func finish(img image.Image, sl bgcheck.Slot, e bgcheck.Enemy, opaque bool) imag
 	if e.Sat >= 0.25 {
 		img = postprocess.AvoidHue(img, e.Hue, 35)
 	}
+	if opaque {
+		img = postprocess.CalmCentre(img, 0.55)
+	}
 	if !opaque {
 		img = postprocess.CapBrightness(img, overlayBrightness[sl.Layer])
 		if sl.Target > 0 {
 			img, _ = postprocess.FitCoverage(img, sl.Target)
 		}
+		img = postprocess.ThinCentre(img, centreThin[sl.Layer])
 	}
 	return img
+}
+
+// darkLimit is the brightness (0..255, before the game's 60 % dim) under
+// which a background reads 32 L* darker than the enemies; 0 when the
+// enemies are too dark for that to help.
+func darkLimit(e bgcheck.Enemy) float64 {
+	l := e.Lab[0] - 32
+	if l < 8 {
+		return 0
+	}
+	y := math.Pow((l+16)/116, 3)
+	v := 1.055*math.Pow(y, 1/2.4) - 0.055
+	return math.Min(255, v*255/bgcheck.Dim)
+}
+
+// levelNames are the tiles a level draws: the first tile of each layer
+// (what the composite checks), then the rest of its scenes.
+func levelNames(z int) []string {
+	g := bgcheck.TierOf(z + 1)
+	return []string{
+		fmt.Sprintf("layer_0_z%d_a", z), fmt.Sprintf("layer_1_z%d_a", z),
+		fmt.Sprintf("layer_2_d%d_1", g), fmt.Sprintf("layer_3_d%d_1", g),
+		fmt.Sprintf("layer_0_z%d_b", z), fmt.Sprintf("layer_0_z%d_c", z),
+		fmt.Sprintf("layer_1_z%d_b", z), fmt.Sprintf("layer_1_z%d_c", z),
+	}
+}
+
+func clashTrigger(sl bgcheck.Slot) float64 {
+	if sl.Layer == 0 {
+		return bgcheck.ClashMax
+	}
+	return 0.35
 }
 
 func pick(args []string) error {
@@ -161,6 +205,13 @@ func pick(args []string) error {
 			baked, opaque := postprocess.BakeBackground(img, fmt.Sprintf("layer_%d", sl.Layer), def.PaletteDescription, true)
 			baked = finish(baked, sl, enemy, opaque)
 			t := bgcheck.Reduce(baked)
+			// Hue alone cannot part a one-colour skin from its enemies
+			// (luftrausers is sepia on sepia): there the background steps
+			// down in brightness, well below the enemies (Prompts/39 §3.4).
+			if lim := darkLimit(enemy); lim > 0 && t.Clash(enemy) > clashTrigger(sl) {
+				baked = postprocess.CapBrightness(baked, lim)
+				t = bgcheck.Reduce(baked)
+			}
 			c := measure(sl, t, enemy)
 			c.Src = f
 			c.V = strings.TrimSuffix(filepath.Base(f)[len(sl.Name)+1:], ".jpg")
@@ -202,6 +253,28 @@ func pick(args []string) error {
 				m := postprocess.MatchEdgeTone(im, target)
 				bakedImg[name] = m
 				picked[name] = bgcheck.Reduce(m)
+			}
+		}
+	}
+	// A level whose layers mix into the enemies' colour, though no single
+	// tile does, steps all of its tiles down in brightness.
+	if lim := darkLimit(enemy); lim > 0 {
+		for z := 0; z < bgcheck.Levels; z++ {
+			names := levelNames(z)
+			var ls []bgcheck.Tile
+			for _, n := range names[:4] {
+				if t, ok := picked[n]; ok {
+					ls = append(ls, t)
+				}
+			}
+			if len(ls) == 0 || bgcheck.Composite(ls).Clash(enemy) <= bgcheck.ClashMax {
+				continue
+			}
+			for _, n := range names {
+				if im, ok := bakedImg[n]; ok {
+					bakedImg[n] = postprocess.CapBrightness(im, lim)
+					picked[n] = bgcheck.Reduce(bakedImg[n])
+				}
 			}
 		}
 	}

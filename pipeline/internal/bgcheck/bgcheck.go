@@ -410,3 +410,28 @@ func Composite(layers []Tile) Tile {
 	}
 	return out
 }
+
+// CentreRatio is how dense the middle third of a tile is next to its outer
+// thirds (coverage over coverage). Below 1 the middle is the sparser part.
+func (t Tile) CentreRatio() float64 {
+	var mid, out, nm, no float64
+	for y := 0; y < t.H; y++ {
+		for x := 0; x < t.W; x++ {
+			c := 0.0
+			if t.Alpha[y*t.W+x] > coverAlpha {
+				c = 1
+			}
+			if x >= t.W/3 && x < 2*t.W/3 {
+				mid += c
+				nm++
+			} else {
+				out += c
+				no++
+			}
+		}
+	}
+	if out == 0 {
+		return 0
+	}
+	return (mid / nm) / (out / no)
+}

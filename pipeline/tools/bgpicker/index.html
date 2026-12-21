@@ -51,7 +51,7 @@ textarea{width:100%;min-height:70px;background:var(--panel);color:var(--text);bo
 </style></head><body>
 <div class="wrap intro">
 <h1>Kirian pozadí levelů · sada V</h1>
-<p>Každý level má <b>tři scény</b> oblohy a mlhoviny, prach a trosky <b>houstnou po stupních</b>. Náhled hraje pás tak, jak ho kreslí nový renderer: dlaždice nastojato, prolnutí 12 %, rychlosti a 60% ztlumení ze hry. Předvybraná je varianta automatiky, měň jen to, co se ti nelíbí. Výběr se ukládá sám.</p>
+<p>Každý level má <b>tři scény</b> oblohy a mlhoviny, prach a trosky <b>houstnou po stupních</b>. Náhled hraje pás tak, jak ho kreslí nový renderer: dlaždice nastojato, prolnutí 12 %, rychlosti a 60% ztlumení ze hry. Předvybraná je varianta automatiky, měň jen to, co se ti nelíbí. Výběr se ukládá sám. „Střed“ je hustota prostřední třetiny vůči krajům, pod 1 je střed řidší.</p>
 <p><a href="old.html">Starší sady S1–S3</a></p>
 </div>
 <div class="dock"><div class="wrap">
@@ -152,7 +152,7 @@ function renderRun() {
 
 function nums(c, r) {
   const bad = k => (c.fails || []).includes(k) ? "x" : "";
-  const cov = r.target ? `<i class="${bad("cover")}">hust ${Math.round(c.cover * 100)}/${Math.round(r.target * 100)}%</i><br>` : "";
+  const cov = r.target ? `<i class="${bad("cover")}">hust ${Math.round(c.cover * 100)}/${Math.round(r.target * 100)}%</i> · <i class="${bad("centre")}">střed ${(c.centre ?? 0).toFixed(1)}</i><br>` : "";
   return `<span class="n"><i class="${bad("seam")}">šev ${c.seam.toFixed(0)}</i> · <i>jas ${c.medianL.toFixed(0)}</i><br>${cov}<i class="${bad("clash")}">kolize ${Math.round(c.clash * 100)}%</i>${c.horizon ? `<br><i class="${bad("horizon")}">hor ${c.horizon.toFixed(0)}</i> · <i class="${bad("stripe")}">pás ${c.stripe.toFixed(0)}</i>` : ""}</span>`;
 }
 

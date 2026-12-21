@@ -130,7 +130,7 @@ var coldDangerMood = [bgcheck.Levels]string{
 const bgV2Base = `Seamless tileable {{.SceneNoun}} background for a vertical scrolling shooter, seen straight down from high above: a top-down map view with no horizon, no sky line and no perspective.
 This scene: {{.SceneDesc}}. Render it within the setting above.
 Colours: {{.PaletteDescription}}. The ground uses the darker and less saturated of these, so that everything flying over it stands out; {{.EnemyColours}} appear nowhere in it, because those are the enemies' colours.
-Layer: the opaque base plate, filling the whole frame edge to edge, soft and slightly unfocused. {{.Detail}}
+Layer: the opaque base plate, filling the whole frame edge to edge, soft and slightly unfocused. {{.Detail}} The middle third of the width is always the calmest part: the detail sits toward the left and right edges.
 Style: {{.StyleKeywords}}.{{if .BgTechnique}}
 {{.BgTechnique}}{{end}}
 Base palette: {{.BackgroundMood}}. Palette shift: {{.DangerMood}}.
@@ -143,7 +143,7 @@ Layer: {{.Form}}. How much: {{.Amount}}.
 Every element is drawn in the darker, quieter colours of this palette: {{.PaletteDescription}}; {{.EnemyColours}} appear nowhere, because those are the enemies' colours. Dim and soft, never as bright as a spaceship.
 ` + isolatedOnBlack + `.
 Style: {{.StyleKeywords}}. Palette shift: {{.DangerMood}}.
-Must tile seamlessly top to bottom: the top edge continues the bottom edge exactly. Spread evenly over the frame, never in one straight line down the middle.
+Must tile seamlessly top to bottom: the top edge continues the bottom edge exactly. Keep the middle third of the width nearly empty: the elements gather toward the left and right edges, never in a line down the middle.
 No ships, no vehicles, no projectiles, no laser beams, no characters, no UI, no text.
 Tall portrait format.`
 

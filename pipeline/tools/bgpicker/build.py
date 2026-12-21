@@ -36,14 +36,14 @@ for skin in skins:
     entry = {"enemy": rep["enemy"], "levels": rep["levels"], "joins": rep["joins"], "layers": {}}
     for layer in range(4):
         slots = [s for s in rep["slots"] if s["Layer"] == layer]
-        cols = 1 + max(len(s["candidates"]) for s in slots)
+        cols = 1 + max(len(s["candidates"] or []) for s in slots)
         sheet = Image.new("RGBA", (cols * W, len(slots) * H), (0, 0, 0, 0))
         rows = []
         for r, s in enumerate(slots):
             sp = shipped(skin, layer, s["Level"], s["Tier"])
             if sp:
                 sheet.paste(tile(sp), (0, r * H))
-            for c in s["candidates"]:
+            for c in s["candidates"] or []:
                 k = int(c["v"][1:])
                 cp = f"{picks}/{skin}/cand/{s['Name']}_{c['v']}.webp"
                 if os.path.exists(cp):
@@ -51,7 +51,7 @@ for skin in skins:
             rows.append({
                 "name": s["Name"], "level": s["Level"], "tier": s["Tier"], "index": s["Index"],
                 "target": s["Target"], "pick": s["pick"], "pass": s["pass"], "shipped": bool(sp),
-                "cands": [{k: c.get(k) for k in ("v", "seam", "horizon", "stripe", "cover", "clash", "medianL", "fails")} for c in s["candidates"]],
+                "cands": [{k: c.get(k) for k in ("v", "seam", "horizon", "stripe", "cover", "clash", "medianL", "centre", "fails")} for c in s["candidates"] or []],
             })
         sheet.save(f"{site}/sheets/v_{skin}_L{layer}.webp", "WEBP", quality=72, method=5)
         entry["layers"][str(layer)] = {"cols": cols, "rows": rows}
