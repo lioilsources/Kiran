@@ -24,15 +24,45 @@ const kTelemetryAppVersion = '3.11.0';
 /// Product line: 3 is `main`, 2 is `release/2.9.x`.
 const kTelemetryLine = '3';
 
+/// `app_open.day_index` stops here: day 400 and later all read 400.
+const kTelemetryMaxDayIndex = 400;
+
+/// Largest `app_open.install_week` ([TelemetryCalendar.week]; year ~2160).
+const kTelemetryMaxWeek = 10000;
+
+/// Calendar ids for the `day_first` / `week_first` / `month_first` flags of
+/// `app_open`, the same as ol1n_telemetry 0.3 counts them: a day is the
+/// device's local calendar day since 1970-01-01, weeks start on Monday.
+abstract final class TelemetryCalendar {
+  /// Monday-based week of a [day]. 1970-01-01 was a Thursday, so day 4
+  /// (Monday 1970-01-05) starts week 1.
+  static int week(int day) => (day + 3) ~/ 7;
+
+  /// Month of a [day], as `year * 12 + month - 1`.
+  static int month(int day) {
+    final d = DateTime.fromMillisecondsSinceEpoch(
+      day * Duration.millisecondsPerDay,
+      isUtc: true,
+    );
+    return d.year * 12 + d.month - 1;
+  }
+}
+
 sealed class TelemetryProp {
   const TelemetryProp();
   bool accepts(Object? value);
+
+  /// An optional property may be left out of an event.
+  bool get optional => false;
 }
 
 /// A whole number in `0..max`.
 final class IntProp extends TelemetryProp {
   final int max;
-  const IntProp([this.max = 1000000000]);
+  @override
+  final bool optional;
+  const IntProp([this.max = 1000000000]) : optional = false;
+  const IntProp.optional(this.max) : optional = true;
   @override
   bool accepts(Object? value) => value is int && value >= 0 && value <= max;
 }
@@ -69,49 +99,49 @@ abstract final class TelemetryBands {
   static String session(int n) => n <= 1
       ? '1'
       : n == 2
-          ? '2'
-          : n <= 5
-              ? '3-5'
-              : n <= 10
-                  ? '6-10'
-                  : '11+';
+      ? '2'
+      : n <= 5
+      ? '3-5'
+      : n <= 10
+      ? '6-10'
+      : '11+';
 
   /// Days since install; `pre` for a pilot who played before measuring began.
   static String daysSince(int d, {bool legacy = false}) => legacy
       ? 'pre'
       : d <= 0
-          ? '0'
-          : d == 1
-              ? '1'
-              : d <= 6
-                  ? '2-6'
-                  : d <= 29
-                      ? '7-29'
-                      : '30+';
+      ? '0'
+      : d == 1
+      ? '1'
+      : d <= 6
+      ? '2-6'
+      : d <= 29
+      ? '7-29'
+      : '30+';
 
   static String creditsOf(int c) => c <= 0
       ? '0'
       : c < 1000
-          ? '1-999'
-          : c < 10000
-              ? '1k-10k'
-              : c < 100000
-                  ? '10k-100k'
-                  : c < 1000000
-                      ? '100k-1m'
-                      : '1m+';
+      ? '1-999'
+      : c < 10000
+      ? '1k-10k'
+      : c < 100000
+      ? '10k-100k'
+      : c < 1000000
+      ? '100k-1m'
+      : '1m+';
 
   static String dpsOf(double v) => v < 100
       ? '0-99'
       : v < 300
-          ? '100-299'
-          : v < 1000
-              ? '300-999'
-              : v < 3000
-                  ? '1k-3k'
-                  : v < 10000
-                      ? '3k-10k'
-                      : '10k+';
+      ? '100-299'
+      : v < 1000
+      ? '300-999'
+      : v < 3000
+      ? '1k-3k'
+      : v < 10000
+      ? '3k-10k'
+      : '10k+';
 }
 
 abstract final class TelemetryDictionary {
@@ -128,14 +158,22 @@ abstract final class TelemetryDictionary {
       telemetryLocaleId(l.toString()),
   };
 
-  static final Set<String> difficulties = {for (final c in Challenge.values) c.id};
+  static final Set<String> difficulties = {
+    for (final c in Challenge.values) c.id,
+  };
 
   /// Sent with every event.
   static final Map<String, TelemetryProp> common = {
     'app_version': const EnumProp({kTelemetryAppVersion}),
     'line': const EnumProp({kTelemetryLine}),
-    'platform':
-        const EnumProp({'ios', 'android', 'macos', 'windows', 'linux', 'other'}),
+    'platform': const EnumProp({
+      'ios',
+      'android',
+      'macos',
+      'windows',
+      'linux',
+      'other',
+    }),
     'lang': EnumProp(languages),
     'skin': EnumProp(skins),
     'input': const EnumProp({'touch', 'mouse', 'pad', 'keyboard', 'none'}),
@@ -158,10 +196,13 @@ abstract final class TelemetryDictionary {
       'start': const EnumProp({'cold', 'resume'}),
       'session_band_first': const BoolProp(),
       'days_band_first': const BoolProp(),
+      'day_first': const BoolProp(),
+      'week_first': const BoolProp(),
+      'month_first': const BoolProp(),
+      'install_week': const IntProp.optional(kTelemetryMaxWeek),
+      'day_index': const IntProp.optional(kTelemetryMaxDayIndex),
     },
-    'menu_ready': {
-      'ms': _ms,
-    },
+    'menu_ready': {'ms': _ms},
     'skin_tap': {
       'target': EnumProp(skins),
       'owned': const BoolProp(),
@@ -201,8 +242,13 @@ abstract final class TelemetryDictionary {
     'sector_end': {
       'index': _index,
       'level': _index,
-      'result':
-          const EnumProp({'completed', 'death', 'menu', 'background', 'quit'}),
+      'result': const EnumProp({
+        'completed',
+        'death',
+        'menu',
+        'background',
+        'quit',
+      }),
       'secs': _secs,
       'part': const IntProp(3),
       'cause': const EnumProp({'none', 'shot', 'ram', 'asteroid', 'other'}),
@@ -211,8 +257,15 @@ abstract final class TelemetryDictionary {
     },
     'session_pause': {
       'active_secs': _secs,
-      'screen': const EnumProp(
-          {'menu', 'comcenter', 'map', 'result', 'game', 'pause', 'game_over'}),
+      'screen': const EnumProp({
+        'menu',
+        'comcenter',
+        'map',
+        'result',
+        'game',
+        'pause',
+        'game_over',
+      }),
       'index': _index,
       'sectors': _count,
       'deaths': _count,
@@ -224,10 +277,12 @@ abstract final class TelemetryDictionary {
   static bool valid(String event, Map<String, Object?> props) {
     final own = events[event];
     if (own == null) return false;
-    if (props.length != own.length + common.length) return false;
     for (final e in props.entries) {
       final p = own[e.key] ?? common[e.key];
       if (p == null || !p.accepts(e.value)) return false;
+    }
+    for (final e in {...common, ...own}.entries) {
+      if (!e.value.optional && !props.containsKey(e.key)) return false;
     }
     return true;
   }
