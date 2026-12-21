@@ -165,7 +165,7 @@ abstract final class TelemetryDictionary {
     'skin_tap': {
       'target': EnumProp(skins),
       'owned': const BoolProp(),
-      'result': const EnumProp({'play', 'purchase'}),
+      'result': const EnumProp({'play', 'select', 'purchase'}),
       'load_ms': _ms,
       'where': const EnumProp({'menu', 'pause'}),
     },

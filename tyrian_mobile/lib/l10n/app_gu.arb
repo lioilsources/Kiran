@@ -367,5 +367,10 @@
   "missingCredits": "{amount} ક્રેડિટ ઓછી છે",
   "newBadge": "નવું",
   "skinOwned": "તમારું છે",
-  "skinActive": "સક્રિય"
+  "skinActive": "સક્રિય",
+  "modeEndless": "અનંત",
+  "changeSkin": "સ્કિન બદલો",
+  "hintApplyResume": "વાપરો અને ચાલુ રાખો",
+  "hintBack": "પાછા",
+  "hintMode": "મોડ"
 }

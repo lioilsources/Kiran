@@ -1325,4 +1325,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get skinActive => 'ใช้งานอยู่';
+
+  @override
+  String get modeEndless => 'ไม่สิ้นสุด';
+
+  @override
+  String get changeSkin => 'เปลี่ยนสกิน';
+
+  @override
+  String get hintApplyResume => 'ใช้แล้วบินต่อ';
+
+  @override
+  String get hintBack => 'กลับ';
+
+  @override
+  String get hintMode => 'โหมด';
 }

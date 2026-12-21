@@ -1365,4 +1365,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get skinActive => 'Активен';
+
+  @override
+  String get modeEndless => 'БЕСКОНЕЧНЫЙ';
+
+  @override
+  String get changeSkin => 'СМЕНИТЬ СКИН';
+
+  @override
+  String get hintApplyResume => 'Применить и лететь дальше';
+
+  @override
+  String get hintBack => 'Назад';
+
+  @override
+  String get hintMode => 'Режим';
 }

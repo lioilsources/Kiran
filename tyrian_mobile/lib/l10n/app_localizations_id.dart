@@ -1360,4 +1360,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get skinActive => 'Aktif';
+
+  @override
+  String get modeEndless => 'TANPA AKHIR';
+
+  @override
+  String get changeSkin => 'GANTI SKIN';
+
+  @override
+  String get hintApplyResume => 'Pakai dan lanjut';
+
+  @override
+  String get hintBack => 'Kembali';
+
+  @override
+  String get hintMode => 'Mode';
 }

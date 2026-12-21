@@ -367,5 +367,10 @@
   "missingCredits": "Lipsesc {amount} credite",
   "newBadge": "NOU",
   "skinOwned": "Deținut",
-  "skinActive": "Activ"
+  "skinActive": "Activ",
+  "modeEndless": "INFINIT",
+  "changeSkin": "SCHIMBĂ SKINUL",
+  "hintApplyResume": "Folosește și continuă",
+  "hintBack": "Înapoi",
+  "hintMode": "Mod"
 }

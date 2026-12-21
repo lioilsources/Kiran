@@ -367,5 +367,10 @@
   "missingCredits": "{amount} క్రెడిట్లు తక్కువ",
   "newBadge": "కొత్త",
   "skinOwned": "మీ సొంతం",
-  "skinActive": "యాక్టివ్"
+  "skinActive": "యాక్టివ్",
+  "modeEndless": "అనంతం",
+  "changeSkin": "స్కిన్ మార్చు",
+  "hintApplyResume": "వాడి కొనసాగించు",
+  "hintBack": "వెనుకకు",
+  "hintMode": "మోడ్"
 }

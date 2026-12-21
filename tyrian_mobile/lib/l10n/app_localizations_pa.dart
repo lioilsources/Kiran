@@ -1345,4 +1345,19 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get skinActive => 'ਸਰਗਰਮ';
+
+  @override
+  String get modeEndless => 'ਬੇਅੰਤ';
+
+  @override
+  String get changeSkin => 'ਸਕਿਨ ਬਦਲੋ';
+
+  @override
+  String get hintApplyResume => 'ਵਰਤੋ ਅਤੇ ਜਾਰੀ ਰੱਖੋ';
+
+  @override
+  String get hintBack => 'ਪਿੱਛੇ';
+
+  @override
+  String get hintMode => 'ਮੋਡ';
 }

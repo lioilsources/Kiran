@@ -367,5 +367,10 @@
   "missingCredits": "Nedostaje {amount} kredita",
   "newBadge": "NOVO",
   "skinOwned": "U vlasništvu",
-  "skinActive": "Aktivno"
+  "skinActive": "Aktivno",
+  "modeEndless": "BESKRAJNO",
+  "changeSkin": "PROMIJENI SKIN",
+  "hintApplyResume": "Koristi i nastavi",
+  "hintBack": "Natrag",
+  "hintMode": "Način"
 }

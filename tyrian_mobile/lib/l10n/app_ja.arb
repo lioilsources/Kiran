@@ -367,5 +367,10 @@
   "missingCredits": "あと{amount}クレジット不足",
   "newBadge": "新着",
   "skinOwned": "所有済み",
-  "skinActive": "使用中"
+  "skinActive": "使用中",
+  "modeEndless": "エンドレス",
+  "changeSkin": "スキン変更",
+  "hintApplyResume": "適用して続ける",
+  "hintBack": "戻る",
+  "hintMode": "モード"
 }

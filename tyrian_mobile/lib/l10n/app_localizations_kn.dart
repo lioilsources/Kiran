@@ -1353,4 +1353,19 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get skinActive => 'ಸಕ್ರಿಯ';
+
+  @override
+  String get modeEndless => 'ಅಂತ್ಯವಿಲ್ಲದ';
+
+  @override
+  String get changeSkin => 'ಸ್ಕಿನ್ ಬದಲಿಸಿ';
+
+  @override
+  String get hintApplyResume => 'ಬಳಸಿ ಮುಂದುವರಿಸಿ';
+
+  @override
+  String get hintBack => 'ಹಿಂದೆ';
+
+  @override
+  String get hintMode => 'ಮೋಡ್';
 }

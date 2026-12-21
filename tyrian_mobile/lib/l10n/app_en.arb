@@ -1065,5 +1065,25 @@
   "skinActive": "Active",
   "@skinActive": {
     "description": "ComCenter and main menu: the skin in use"
+  },
+  "modeEndless": "ENDLESS",
+  "@modeEndless": {
+    "description": "Main menu: the endless mode, beside CAMPAIGN and ARENA"
+  },
+  "changeSkin": "CHANGE SKIN",
+  "@changeSkin": {
+    "description": "Title of the skin picker in the pause and on the campaign map"
+  },
+  "hintApplyResume": "Use it and fly on",
+  "@hintApplyResume": {
+    "description": "Pause skin picker: the confirm button uses the skin and resumes the flight"
+  },
+  "hintBack": "Back",
+  "@hintBack": {
+    "description": "What the back button does. One short word"
+  },
+  "hintMode": "Mode",
+  "@hintMode": {
+    "description": "Main menu: what LB and RB switch. One short word"
   }
 }

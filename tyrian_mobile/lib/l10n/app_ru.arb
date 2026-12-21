@@ -367,5 +367,10 @@
   "missingCredits": "Не хватает {amount} кредитов",
   "newBadge": "НОВОЕ",
   "skinOwned": "Куплено",
-  "skinActive": "Активен"
+  "skinActive": "Активен",
+  "modeEndless": "БЕСКОНЕЧНЫЙ",
+  "changeSkin": "СМЕНИТЬ СКИН",
+  "hintApplyResume": "Применить и лететь дальше",
+  "hintBack": "Назад",
+  "hintMode": "Режим"
 }

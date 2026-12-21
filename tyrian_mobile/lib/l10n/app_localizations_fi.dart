@@ -1357,4 +1357,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get skinActive => 'Käytössä';
+
+  @override
+  String get modeEndless => 'LOPUTON';
+
+  @override
+  String get changeSkin => 'VAIHDA SKINI';
+
+  @override
+  String get hintApplyResume => 'Käytä ja jatka';
+
+  @override
+  String get hintBack => 'Takaisin';
+
+  @override
+  String get hintMode => 'Tila';
 }

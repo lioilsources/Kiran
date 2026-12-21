@@ -1316,4 +1316,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get skinActive => '사용 중';
+
+  @override
+  String get modeEndless => '무한';
+
+  @override
+  String get changeSkin => '스킨 변경';
+
+  @override
+  String get hintApplyResume => '적용하고 계속';
+
+  @override
+  String get hintBack => '뒤로';
+
+  @override
+  String get hintMode => '모드';
 }

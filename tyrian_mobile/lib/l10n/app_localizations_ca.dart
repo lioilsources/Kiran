@@ -1364,4 +1364,19 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get skinActive => 'Actiu';
+
+  @override
+  String get modeEndless => 'INFINIT';
+
+  @override
+  String get changeSkin => 'CANVIA LA SKIN';
+
+  @override
+  String get hintApplyResume => 'Usa i continua';
+
+  @override
+  String get hintBack => 'Enrere';
+
+  @override
+  String get hintMode => 'Mode';
 }

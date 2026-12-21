@@ -1349,4 +1349,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get skinActive => 'Aktivní';
+
+  @override
+  String get modeEndless => 'NEKONEČNÁ';
+
+  @override
+  String get changeSkin => 'ZMĚNIT SKIN';
+
+  @override
+  String get hintApplyResume => 'Použít a pokračovat';
+
+  @override
+  String get hintBack => 'Zpět';
+
+  @override
+  String get hintMode => 'Režim';
 }

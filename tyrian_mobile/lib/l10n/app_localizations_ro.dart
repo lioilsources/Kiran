@@ -1369,4 +1369,19 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get skinActive => 'Activ';
+
+  @override
+  String get modeEndless => 'INFINIT';
+
+  @override
+  String get changeSkin => 'SCHIMBĂ SKINUL';
+
+  @override
+  String get hintApplyResume => 'Folosește și continuă';
+
+  @override
+  String get hintBack => 'Înapoi';
+
+  @override
+  String get hintMode => 'Mod';
 }

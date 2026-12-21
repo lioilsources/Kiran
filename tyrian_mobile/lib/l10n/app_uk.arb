@@ -367,5 +367,10 @@
   "missingCredits": "Бракує {amount} кредитів",
   "newBadge": "НОВЕ",
   "skinOwned": "Придбано",
-  "skinActive": "Активний"
+  "skinActive": "Активний",
+  "modeEndless": "НЕСКІНЧЕННИЙ",
+  "changeSkin": "ЗМІНИТИ СКІН",
+  "hintApplyResume": "Застосувати й летіти далі",
+  "hintBack": "Назад",
+  "hintMode": "Режим"
 }

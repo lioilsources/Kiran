@@ -1354,4 +1354,19 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get skinActive => 'Aktiv';
+
+  @override
+  String get modeEndless => 'ENDELØS';
+
+  @override
+  String get changeSkin => 'SKIFT SKIN';
+
+  @override
+  String get hintApplyResume => 'Brug og flyv videre';
+
+  @override
+  String get hintBack => 'Tilbage';
+
+  @override
+  String get hintMode => 'Tilstand';
 }

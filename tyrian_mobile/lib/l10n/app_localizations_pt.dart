@@ -1367,6 +1367,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get skinActive => 'Ativo';
+
+  @override
+  String get modeEndless => 'INFINITO';
+
+  @override
+  String get changeSkin => 'TROCAR SKIN';
+
+  @override
+  String get hintApplyResume => 'Usar e continuar';
+
+  @override
+  String get hintBack => 'Voltar';
+
+  @override
+  String get hintMode => 'Modo';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -2715,4 +2730,19 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get skinActive => 'Ativo';
+
+  @override
+  String get modeEndless => 'INFINITO';
+
+  @override
+  String get changeSkin => 'MUDAR SKIN';
+
+  @override
+  String get hintApplyResume => 'Usar e continuar';
+
+  @override
+  String get hintBack => 'Voltar';
+
+  @override
+  String get hintMode => 'Modo';
 }

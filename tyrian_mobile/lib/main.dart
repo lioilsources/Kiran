@@ -34,6 +34,7 @@ import 'ui/com_center.dart';
 import 'ui/format.dart';
 import 'ui/join_dialog.dart';
 import 'ui/osd_panel.dart';
+import 'ui/main_menu.dart';
 import 'ui/skin_selector.dart';
 import 'services/achievement_service.dart';
 import 'services/asset_library.dart';
@@ -975,15 +976,31 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           if (_game.isLoaded &&
               _screen == _ScreenState.mainMenu &&
               !_showArenaSetup)
-            SkinSelector(
-                showQuit: true,
-                onPlay: () {
-                  _game.refreshSprites();
-                  _startAsAutoHost();
-                },
-                onCampaign: webDemo ? null : _startCampaign,
-                onArena:
-                    !webDemo && _game.sigilsAvailable ? _openArena : null),
+            Builder(builder: (context) {
+              // A controller turns a phone, and the menu with it.
+              MediaQuery.sizeOf(context);
+              final campaign = webDemo ? null : _startCampaign;
+              final arena =
+                  !webDemo && _game.sigilsAvailable ? _openArena : null;
+              void play() {
+                _game.refreshSprites();
+                _startAsAutoHost();
+              }
+
+              return platform.fullControls
+                  ? MainMenu(
+                      onEndless: play,
+                      onCampaign: campaign,
+                      onArena: arena,
+                      onSkinChanged: _game.refreshSprites,
+                    )
+                  : SkinSelector(
+                      showQuit: true,
+                      onPlay: play,
+                      onCampaign: campaign,
+                      onArena: arena,
+                    );
+            }),
 
           // Game screen overlays
           if (_game.isLoaded && _screen == _ScreenState.game) ...[

@@ -367,5 +367,10 @@
   "missingCredits": "{amount} credits tekort",
   "newBadge": "NIEUW",
   "skinOwned": "In bezit",
-  "skinActive": "Actief"
+  "skinActive": "Actief",
+  "modeEndless": "EINDELOOS",
+  "changeSkin": "SKIN WISSELEN",
+  "hintApplyResume": "Gebruiken en verder",
+  "hintBack": "Terug",
+  "hintMode": "Modus"
 }

@@ -367,5 +367,10 @@
   "missingCredits": "Chýba {amount} kreditov",
   "newBadge": "NOVÉ",
   "skinOwned": "Vlastníš",
-  "skinActive": "Aktívny"
+  "skinActive": "Aktívny",
+  "modeEndless": "NEKONEČNÁ",
+  "changeSkin": "ZMENIŤ SKIN",
+  "hintApplyResume": "Použiť a pokračovať",
+  "hintBack": "Späť",
+  "hintMode": "Režim"
 }

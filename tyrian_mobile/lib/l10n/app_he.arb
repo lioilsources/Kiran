@@ -367,5 +367,10 @@
   "missingCredits": "חסרים {amount} קרדיטים",
   "newBadge": "חדש",
   "skinOwned": "בבעלותך",
-  "skinActive": "פעיל"
+  "skinActive": "פעיל",
+  "modeEndless": "אינסופי",
+  "changeSkin": "החלפת סקין",
+  "hintApplyResume": "השתמש והמשך",
+  "hintBack": "חזרה",
+  "hintMode": "מצב"
 }

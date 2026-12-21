@@ -367,5 +367,10 @@
   "missingCredits": "Kurang {amount} kredit",
   "newBadge": "BARU",
   "skinOwned": "Dimiliki",
-  "skinActive": "Aktif"
+  "skinActive": "Aktif",
+  "modeEndless": "TANPA HENTI",
+  "changeSkin": "TUKAR SKIN",
+  "hintApplyResume": "Guna dan teruskan",
+  "hintBack": "Kembali",
+  "hintMode": "Mod"
 }

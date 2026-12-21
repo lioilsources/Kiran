@@ -367,5 +367,10 @@
   "missingCredits": "還差 {amount} 點數",
   "newBadge": "新",
   "skinOwned": "已擁有",
-  "skinActive": "使用中"
+  "skinActive": "使用中",
+  "modeEndless": "無盡",
+  "changeSkin": "更換外觀",
+  "hintApplyResume": "使用並繼續",
+  "hintBack": "返回",
+  "hintMode": "模式"
 }

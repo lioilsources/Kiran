@@ -1340,4 +1340,19 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get skinActive => 'સક્રિય';
+
+  @override
+  String get modeEndless => 'અનંત';
+
+  @override
+  String get changeSkin => 'સ્કિન બદલો';
+
+  @override
+  String get hintApplyResume => 'વાપરો અને ચાલુ રાખો';
+
+  @override
+  String get hintBack => 'પાછા';
+
+  @override
+  String get hintMode => 'મોડ';
 }

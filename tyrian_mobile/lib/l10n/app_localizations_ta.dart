@@ -1365,4 +1365,19 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get skinActive => 'செயலில்';
+
+  @override
+  String get modeEndless => 'முடிவற்றது';
+
+  @override
+  String get changeSkin => 'ஸ்கின் மாற்று';
+
+  @override
+  String get hintApplyResume => 'பயன்படுத்தி தொடர்';
+
+  @override
+  String get hintBack => 'பின்';
+
+  @override
+  String get hintMode => 'பயன்முறை';
 }

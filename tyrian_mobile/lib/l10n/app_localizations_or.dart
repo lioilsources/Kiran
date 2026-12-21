@@ -1334,4 +1334,19 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get skinActive => 'ସକ୍ରିୟ';
+
+  @override
+  String get modeEndless => 'ଅନନ୍ତ';
+
+  @override
+  String get changeSkin => 'ସ୍କିନ୍ ବଦଳାନ୍ତୁ';
+
+  @override
+  String get hintApplyResume => 'ବ୍ୟବହାର କରି ଆଗକୁ ବଢ଼ନ୍ତୁ';
+
+  @override
+  String get hintBack => 'ପଛକୁ';
+
+  @override
+  String get hintMode => 'ମୋଡ୍';
 }

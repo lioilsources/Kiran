@@ -1342,4 +1342,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get skinActive => 'সক্রিয়';
+
+  @override
+  String get modeEndless => 'অন্তহীন';
+
+  @override
+  String get changeSkin => 'স্কিন বদলান';
+
+  @override
+  String get hintApplyResume => 'ব্যবহার করে চালিয়ে যান';
+
+  @override
+  String get hintBack => 'ফিরে যান';
+
+  @override
+  String get hintMode => 'মোড';
 }

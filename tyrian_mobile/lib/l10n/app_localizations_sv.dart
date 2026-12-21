@@ -1361,4 +1361,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get skinActive => 'Aktiv';
+
+  @override
+  String get modeEndless => 'ÄNDLÖS';
+
+  @override
+  String get changeSkin => 'BYT SKIN';
+
+  @override
+  String get hintApplyResume => 'Använd och fortsätt';
+
+  @override
+  String get hintBack => 'Tillbaka';
+
+  @override
+  String get hintMode => 'Läge';
 }

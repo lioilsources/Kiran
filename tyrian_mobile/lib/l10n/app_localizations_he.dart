@@ -1336,4 +1336,19 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get skinActive => 'פעיל';
+
+  @override
+  String get modeEndless => 'אינסופי';
+
+  @override
+  String get changeSkin => 'החלפת סקין';
+
+  @override
+  String get hintApplyResume => 'השתמש והמשך';
+
+  @override
+  String get hintBack => 'חזרה';
+
+  @override
+  String get hintMode => 'מצב';
 }

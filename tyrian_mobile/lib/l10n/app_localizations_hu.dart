@@ -1359,4 +1359,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get skinActive => 'Aktív';
+
+  @override
+  String get modeEndless => 'VÉGTELEN';
+
+  @override
+  String get changeSkin => 'SKIN CSERÉJE';
+
+  @override
+  String get hintApplyResume => 'Használat és folytatás';
+
+  @override
+  String get hintBack => 'Vissza';
+
+  @override
+  String get hintMode => 'Mód';
 }

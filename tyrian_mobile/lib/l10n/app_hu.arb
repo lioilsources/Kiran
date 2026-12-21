@@ -367,5 +367,10 @@
   "missingCredits": "Hiányzik {amount} kredit",
   "newBadge": "ÚJ",
   "skinOwned": "Megvan",
-  "skinActive": "Aktív"
+  "skinActive": "Aktív",
+  "modeEndless": "VÉGTELEN",
+  "changeSkin": "SKIN CSERÉJE",
+  "hintApplyResume": "Használat és folytatás",
+  "hintBack": "Vissza",
+  "hintMode": "Mód"
 }

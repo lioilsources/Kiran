@@ -367,5 +367,10 @@
   "missingCredits": "{amount} ക്രെഡിറ്റ് കുറവാണ്",
   "newBadge": "പുതിയത്",
   "skinOwned": "സ്വന്തം",
-  "skinActive": "സജീവം"
+  "skinActive": "സജീവം",
+  "modeEndless": "അനന്തം",
+  "changeSkin": "സ്കിൻ മാറ്റുക",
+  "hintApplyResume": "ഉപയോഗിച്ച് തുടരുക",
+  "hintBack": "തിരികെ",
+  "hintMode": "മോഡ്"
 }

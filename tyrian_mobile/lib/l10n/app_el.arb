@@ -367,5 +367,10 @@
   "missingCredits": "Λείπουν {amount} μονάδες",
   "newBadge": "ΝΕΟ",
   "skinOwned": "Αποκτημένο",
-  "skinActive": "Ενεργό"
+  "skinActive": "Ενεργό",
+  "modeEndless": "ΑΤΕΛΕΙΩΤΟ",
+  "changeSkin": "ΑΛΛΑΓΗ SKIN",
+  "hintApplyResume": "Χρήση και συνέχεια",
+  "hintBack": "Πίσω",
+  "hintMode": "Λειτουργία"
 }

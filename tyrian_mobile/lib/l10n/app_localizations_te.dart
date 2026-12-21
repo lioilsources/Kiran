@@ -1351,4 +1351,19 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get skinActive => 'యాక్టివ్';
+
+  @override
+  String get modeEndless => 'అనంతం';
+
+  @override
+  String get changeSkin => 'స్కిన్ మార్చు';
+
+  @override
+  String get hintApplyResume => 'వాడి కొనసాగించు';
+
+  @override
+  String get hintBack => 'వెనుకకు';
+
+  @override
+  String get hintMode => 'మోడ్';
 }

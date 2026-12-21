@@ -367,5 +367,10 @@
   "missingCredits": "Thiếu {amount} tín dụng",
   "newBadge": "MỚI",
   "skinOwned": "Đã sở hữu",
-  "skinActive": "Đang dùng"
+  "skinActive": "Đang dùng",
+  "modeEndless": "VÔ TẬN",
+  "changeSkin": "ĐỔI SKIN",
+  "hintApplyResume": "Dùng và bay tiếp",
+  "hintBack": "Quay lại",
+  "hintMode": "Chế độ"
 }

@@ -1353,4 +1353,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get skinActive => 'نشط';
+
+  @override
+  String get modeEndless => 'بلا نهاية';
+
+  @override
+  String get changeSkin => 'تغيير المظهر';
+
+  @override
+  String get hintApplyResume => 'استخدم وتابع';
+
+  @override
+  String get hintBack => 'رجوع';
+
+  @override
+  String get hintMode => 'الوضع';
 }

@@ -1337,4 +1337,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get skinActive => 'Đang dùng';
+
+  @override
+  String get modeEndless => 'VÔ TẬN';
+
+  @override
+  String get changeSkin => 'ĐỔI SKIN';
+
+  @override
+  String get hintApplyResume => 'Dùng và bay tiếp';
+
+  @override
+  String get hintBack => 'Quay lại';
+
+  @override
+  String get hintMode => 'Chế độ';
 }

@@ -147,6 +147,25 @@ class CcStyle {
     child: txt(k, color: color, bold: true),
   );
 
+  /// What the buttons do, in one line or two.
+  Widget hints(Iterable<(String, String)> hints, {String? more}) => Text.rich(
+    TextSpan(
+      children: [
+        for (final (k, what) in hints) ...[
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: keyCap(k, Colors.white),
+          ),
+          TextSpan(text: ' $what    '),
+        ],
+        if (more != null) TextSpan(text: more),
+      ],
+    ),
+    maxLines: 2,
+    overflow: TextOverflow.ellipsis,
+    style: const TextStyle(color: Colors.white70, fontSize: text),
+  );
+
   /// An action with an optional second line (a price, a rack).
   Widget action(
     String label, {
