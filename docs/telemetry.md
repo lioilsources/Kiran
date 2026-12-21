@@ -134,10 +134,17 @@ Cold start, or a new session after more than 30 minutes in the background.
 | `start` | enum | `cold`, `resume` |
 | `session_band_first` | bool | the first session of this install in its `session_band` (counted on the device) |
 | `days_band_first` | bool | the first session of this install in its `days_band` (counted on the device) |
+| `day_first` | bool | the first `app_open` of this install on its local day (DAU) |
+| `week_first` | bool | the first `app_open` of this install in its local week, Monday to Sunday (WAU) |
+| `month_first` | bool | the first `app_open` of this install in its local month (MAU) |
+| `install_week` | int, optional | install week, Monday-based weeks since 1970 (week 1 starts 1970-01-05); only with `day_first` and never for pilots from before measuring |
+| `day_index` | int, optional | days since install, 0–400; same condition as `install_week` |
 
 `session_band_first` and `days_band_first` give exact counts of installs
 that reached their 2nd, 3rd, 6th and 11th session and day 1, 2, 7 and 30,
-without any id.
+without any id. `day_first`, `week_first` and `month_first` give daily,
+weekly and monthly active installs, and `install_week` with `day_index`
+weekly cohort retention (ol1n_telemetry 0.3 pulse, LIVEOPS §6.2 and D10).
 
 ### `menu_ready`
 

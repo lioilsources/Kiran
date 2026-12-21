@@ -23,15 +23,44 @@ const kTelemetryAppVersion = '2.10.8';
 /// Product line: 3 is `main`, 2 is `release/2.9.x`.
 const kTelemetryLine = '2';
 
+/// `app_open.day_index` stops here: day 400 and later all read 400.
+const kTelemetryMaxDayIndex = 400;
+
+/// Largest `app_open.install_week` ([TelemetryCalendar.week]; year ~2160).
+const kTelemetryMaxWeek = 10000;
+
+/// Calendar ids for the `day_first` / `week_first` / `month_first` flags of
+/// `app_open`, the same as ol1n_telemetry 0.3 counts them: a day is the
+/// device's local calendar day since 1970-01-01, weeks start on Monday.
+abstract final class TelemetryCalendar {
+  /// Monday-based week of a [day]. 1970-01-01 was a Thursday, so day 4
+  /// (Monday 1970-01-05) starts week 1.
+  static int week(int day) => (day + 3) ~/ 7;
+
+  /// Month of a [day], as `year * 12 + month - 1`.
+  static int month(int day) {
+    final d = DateTime.fromMillisecondsSinceEpoch(
+        day * Duration.millisecondsPerDay,
+        isUtc: true);
+    return d.year * 12 + d.month - 1;
+  }
+}
+
 sealed class TelemetryProp {
   const TelemetryProp();
   bool accepts(Object? value);
+
+  /// An optional property may be left out of an event.
+  bool get optional => false;
 }
 
 /// A whole number in `0..max`.
 final class IntProp extends TelemetryProp {
   final int max;
-  const IntProp([this.max = 1000000000]);
+  @override
+  final bool optional;
+  const IntProp([this.max = 1000000000]) : optional = false;
+  const IntProp.optional(this.max) : optional = true;
   @override
   bool accepts(Object? value) => value is int && value >= 0 && value <= max;
 }
@@ -157,6 +186,11 @@ abstract final class TelemetryDictionary {
       'start': const EnumProp({'cold', 'resume'}),
       'session_band_first': const BoolProp(),
       'days_band_first': const BoolProp(),
+      'day_first': const BoolProp(),
+      'week_first': const BoolProp(),
+      'month_first': const BoolProp(),
+      'install_week': const IntProp.optional(kTelemetryMaxWeek),
+      'day_index': const IntProp.optional(kTelemetryMaxDayIndex),
     },
     'menu_ready': {
       'ms': _ms,
@@ -232,10 +266,12 @@ abstract final class TelemetryDictionary {
   static bool valid(String event, Map<String, Object?> props) {
     final own = events[event];
     if (own == null) return false;
-    if (props.length != own.length + common.length) return false;
     for (final e in props.entries) {
       final p = own[e.key] ?? common[e.key];
       if (p == null || !p.accepts(e.value)) return false;
+    }
+    for (final e in {...common, ...own}.entries) {
+      if (!e.value.optional && !props.containsKey(e.key)) return false;
     }
     return true;
   }
