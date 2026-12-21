@@ -2270,22 +2270,46 @@ class TyrianGame extends FlameGame
   /// Messages shown in the last moment, so a new one lines up under them
   /// instead of on top (a pickup right after the sector title, say).
   final List<FloatText> _messages = [];
+  final Map<FloatText, int> _messageRowOf = {};
 
+  /// A message stays in its row until it is gone, and rows run down the
+  /// screen: on a turned (landscape) camera game +Y is screen right, which
+  /// laid the rows side by side into one long, unreadable line.
   void showMessage(String msg, {double fontSize = 18, double duration = 2.0}) {
-    _messages.removeWhere((m) => m.isRemoved || m.age > _messageStackAge);
-    final row = _messages.length.clamp(0, _messageRows - 1);
+    _messages.removeWhere((m) {
+      final gone = m.isRemoved || m.age >= m.duration;
+      if (gone) _messageRowOf.remove(m);
+      return gone;
+    });
+    final taken = _messageRowOf.values.toSet();
+    var row = 0;
+    while (taken.contains(row)) {
+      row++;
+    }
+    if (row >= _messageRows) {
+      // Every row is in use: the oldest message makes room.
+      final oldest = _messages.removeAt(0);
+      row = _messageRowOf.remove(oldest)!;
+      oldest.removeFromParent();
+    }
+    final (dx, dy) = platform.screenToGame(0, row * _messageRowHeight);
     final text = FloatText(
       text: msg,
       color: const Color(0xFF00FFFF),
       palette: KidPalette.sky,
       fontSize: fontSize,
       duration: duration,
-      position: Vector2(config.gameWidth / 2,
-          config.gameHeight * 0.3 + row * _messageRowHeight),
+      position: Vector2(config.gameWidth / 2 + dx,
+          config.gameHeight * 0.3 + dy),
     );
     _messages.add(text);
+    _messageRowOf[text] = row;
     world.add(text);
   }
+
+  /// The messages still on screen, oldest first.
+  @visibleForTesting
+  List<FloatText> get messageTexts => List.unmodifiable(_messages);
 
   /// The texts of the messages still on screen, oldest first.
   @visibleForTesting
@@ -2294,9 +2318,10 @@ class TyrianGame extends FlameGame
           if (!m.isRemoved) m.text,
       ];
 
-  static const _messageStackAge = 0.8; // s a message still holds its row
   static const _messageRows = 4;
-  static const double _messageRowHeight = 26;
+
+  /// A bubble line of the default 18 px stands about 30 px tall.
+  static const double _messageRowHeight = 34;
 
   /// The perimeter's name and its level, as a new round begins — then the
   /// tutor: the round's goal and whatever lesson is due.

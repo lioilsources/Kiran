@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tyrian_mobile/game/platform_config.dart' as platform;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tyrian_mobile/entities/collectable.dart';
 import 'package:tyrian_mobile/entities/vessel.dart';
@@ -32,11 +33,12 @@ void main() {
   });
 
   String pick(CollType t, {int value = 0}) {
-    final before = game.recentMessages.length;
+    final before = game.messageTexts.lastOrNull;
     Collectable(caption: '', cType: t, value: value).applyEffect(v, game);
-    final shown = game.recentMessages;
-    expect(shown.length, before + 1, reason: '$t says what it did');
-    return shown.last;
+    // Four rows at most: a new message, not a longer list.
+    final shown = game.messageTexts.lastOrNull;
+    expect(shown, isNot(same(before)), reason: '$t says what it did');
+    return shown!.text;
   }
 
   test('every pickup explains itself', () {
@@ -81,5 +83,37 @@ void main() {
     game.showMessage('B');
     game.showMessage('C');
     expect(game.recentMessages, ['A', 'B', 'C']);
+  });
+
+  for (final landscape in [false, true]) {
+    test('the rows run down the screen ${landscape ? 'turned' : 'upright'}',
+        () {
+      platform.mobileOverride = true;
+      platform.mobileLandscape = landscape;
+      addTearDown(() {
+        platform.mobileOverride = null;
+        platform.mobileLandscape = false;
+      });
+      game.showMessage('SECTOR ONE', duration: 3);
+      game.showMessage('LEVEL 1', fontSize: 14, duration: 3);
+      final [a, b] = game.messageTexts;
+      final (sx, sy) = platform.gameToScreen(
+          b.position.x - a.position.x, b.position.y - a.position.y);
+      expect(sx, 0);
+      expect(sy, greaterThanOrEqualTo(30));
+    });
+  }
+
+  test('a row stays taken while its message shows; a fifth makes room', () {
+    for (final t in ['A', 'B', 'C', 'D']) {
+      game.showMessage(t, duration: 3);
+    }
+    expect({for (final m in game.messageTexts) m.position.clone()},
+        hasLength(4));
+    game.showMessage('E');
+    expect(game.recentMessages, ['B', 'C', 'D', 'E']);
+    // E takes the row A left, no other.
+    expect({for (final m in game.messageTexts) m.position.clone()},
+        hasLength(4));
   });
 }
