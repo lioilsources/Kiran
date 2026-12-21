@@ -19,8 +19,21 @@ import '../services/asset_library.dart';
 import '../services/comcenter_gate.dart';
 import '../systems/dps_preview.dart';
 import '../systems/mods/hull_spec.dart';
+import '../systems/mods/mod_rack.dart';
 import '../systems/mods/mod_spec.dart';
 import '../systems/mods/mods_state.dart';
+import '../systems/weapon_family.dart';
+import 'comcenter/canvas.dart';
+import 'comcenter/cc_style.dart';
+import 'comcenter/detail_panel.dart';
+import 'comcenter/full_layout.dart';
+import 'comcenter/hangar_controller.dart';
+import 'comcenter/loadout_panel.dart';
+import 'comcenter/rack_text.dart';
+import 'comcenter/ship_panel.dart';
+import 'comcenter/stats_panel.dart';
+import 'comcenter/vault_strip.dart';
+import 'comcenter/weapon_look.dart';
 import 'hangar_panel.dart';
 import 'loadout_cursor.dart';
 import 'ui_theme.dart';
@@ -93,30 +106,11 @@ class _SellCell extends _Cell {
   const _SellCell();
 }
 
-/// Weapon family of a [DevType], from its sprite key — the big and small
-/// variant of a weapon share one (bubble, vulcan, laser).
-enum _Family { bubble, vulcan, blaster, star, laser }
-
-_Family? _familyOf(DevType t) => switch (t.imgName) {
-  'bubble' => _Family.bubble,
-  'vulcan' => _Family.vulcan,
-  'blaster' => _Family.blaster,
-  'starg' => _Family.star,
-  'laser' => _Family.laser,
-  _ => null,
-};
-
-const _familyColors = {
-  _Family.bubble: Color(0xFF4FA8FF),
-  _Family.vulcan: Color(0xFFFF8A3D),
-  _Family.blaster: Color(0xFFB66DFF),
-  _Family.star: Color(0xFFFFD84A),
-  _Family.laser: Color(0xFF3DF2FF),
-};
-
 class _ComCenterScreenState extends State<ComCenterScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin
+    implements LoadoutHost {
   TyrianGame get game => widget.game;
+  @override
   Vessel get vessel => game.vessel;
   AppLocalizations get _l => context.l10n;
 
@@ -140,10 +134,41 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   final GlobalKey<SkinShopSectionState> _skinShopKey =
       GlobalKey<SkinShopSectionState>();
   bool _inSkins = false;
-  static const _skinColumns = 5;
+  static const _skinColumns = 2;
 
-  bool get _twoColumn =>
-      platform.isDesktop && MediaQuery.sizeOf(context).width >= 900;
+  /// The canvas layout: a desktop window large enough to read it.
+  bool get _wide =>
+      platform.isDesktop &&
+      ComCenterCanvas.fits(MediaQuery.sizeOf(context));
+
+  /// The HANGAR's rules and selection. Here and not in the panels, so it
+  /// outlives a change of layout.
+  late final HangarController _hangar = HangarController(
+    () => game.vessel,
+    onShipChanged: () {
+      if (mounted) setState(() {});
+      game.saveProgress();
+    },
+  )..addListener(_rebuild);
+
+  void _rebuild() {
+    if (mounted) setState(() {});
+  }
+
+  /// What the description shows: the last thing pointed at.
+  CcDetail _detail = const GunDetail(WeaponSlot.frontGun);
+
+  /// The description follows the cursor through the loadout.
+  void _describeCursor() {
+    if (_inSkins || _cursor.region != LoadoutRegion.loadout) return;
+    final slot = _rows[_cursor.row];
+    final cells = _cells(slot);
+    final cell = _cursor.cell < cells.length ? cells[_cursor.cell] : null;
+    _detail = GunDetail(
+      slot,
+      cell is _ChipCell ? cell.type : _selected(slot),
+    );
+  }
 
   /// The pad cursor and button hints show on desktop, and on a phone once
   /// a controller is the thing in the player's hands.
@@ -208,6 +233,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   @override
   void dispose() {
     TelemetryProbe.comCenterClosed();
+    _hangar.dispose();
     _bgAnim.dispose();
     _pollTimer?.cancel();
     _focusNode.dispose();
@@ -218,15 +244,18 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   // ── Loadout model ──
 
   /// The catalogue shown in a weapon row, locked tiers included.
-  List<DevType> _catalogue(WeaponSlot slot) =>
+  @override
+  List<DevType> catalogue(WeaponSlot slot) =>
       slot == WeaponSlot.frontGun ? DevType.frontWeapons : DevType.sideWeapons;
 
   /// Tier i is offered once the score passed wepLevScores[i - 1] — the same
   /// rule as the old `sublist(0, nextWeaponLevel + 1)`.
-  bool _unlocked(int index) => index <= vessel.nextWeaponLevel;
+  @override
+  bool unlocked(int index) => index <= vessel.nextWeaponLevel;
 
   /// Score that unlocks catalogue tier [index] (index ≥ 1).
-  int _unlockScore(int index) =>
+  @override
+  int unlockScore(int index) =>
       Vessel.wepLevScores[(index - 1).clamp(0, Vessel.wepLevScores.length - 1)];
 
   /// The chip the buttons act on: a pending purchase, else the fitted weapon.
@@ -242,10 +271,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     if (slot == WeaponSlot.generator) {
       return vessel.getDevice(slot) == null ? const [] : const [_ActionCell()];
     }
-    final cat = _catalogue(slot);
+    final cat = catalogue(slot);
     final cells = <_Cell>[
       for (var i = 0; i < cat.length; i++)
-        if (_unlocked(i)) _ChipCell(cat[i]),
+        if (unlocked(i)) _ChipCell(cat[i]),
     ];
     if (_selected(slot) != null) cells.add(const _ActionCell());
     if (_pending[slot] == null && vessel.getDevice(slot) != null) {
@@ -284,6 +313,27 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     };
   }
 
+  @override
+  DevType? pending(WeaponSlot slot) => _pending[slot];
+
+  @override
+  bool chipFocused(WeaponSlot slot, DevType type) =>
+      _cellFocused(slot, _ChipCell(type));
+
+  @override
+  bool actionFocused(WeaponSlot slot) =>
+      _cellFocused(slot, const _ActionCell());
+
+  @override
+  bool sellFocused(WeaponSlot slot) => _cellFocused(slot, const _SellCell());
+
+  @override
+  bool padRow(WeaponSlot slot) =>
+      LastInput.pad &&
+      !_inSkins &&
+      _cursor.region == LoadoutRegion.loadout &&
+      _rows[_cursor.row] == slot;
+
   bool _bottomFocused(String action) {
     if (!_padUi || _inSkins) return false;
     if (_cursor.region != LoadoutRegion.bottomBar) return false;
@@ -293,14 +343,16 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   // ── Actions ──
 
-  void _tapChip(WeaponSlot slot, int index) {
-    final type = _catalogue(slot)[index];
-    if (!_unlocked(index)) {
+  @override
+  void tapChip(WeaponSlot slot, int index) {
+    final type = catalogue(slot)[index];
+    setState(() => _detail = GunDetail(slot, type));
+    if (!unlocked(index)) {
       TelemetryProbe.comCenterAction(ComCenterAction.unavailable);
       final now = DateTime.now();
       if (now.difference(_lastLockedToast) > const Duration(seconds: 2)) {
         _lastLockedToast = now;
-        game.showMessage(_l.unlocksAt(fmtNum(_unlockScore(index))));
+        game.showMessage(_l.unlocksAt(fmtNum(unlockScore(index))));
       }
       return;
     }
@@ -320,7 +372,8 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     });
   }
 
-  void _activateAction(WeaponSlot slot) {
+  @override
+  void activateAction(WeaponSlot slot) {
     final pending = _pending[slot];
     if (pending != null) {
       _buy(pending, slot);
@@ -357,7 +410,8 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   /// Sell the fitted weapon. The slot stays empty even when the hangar holds
   /// something for it: switching is the player's call.
-  void _sellSlot(WeaponSlot slot) {
+  @override
+  void sellSlot(WeaponSlot slot) {
     final gained = vessel.sellFitted(slot);
     if (gained == 0) return;
     TelemetryProbe.comCenterAction(ComCenterAction.sell);
@@ -413,7 +467,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       if (delta > 0) setState(() => _leaveSkins(toBottom: true));
       return;
     }
-    setState(() => _cursor.moveRow(delta, _cellCounts, _bottomActions.length));
+    setState(() {
+      _cursor.moveRow(delta, _cellCounts, _bottomActions.length);
+      _describeCursor();
+    });
   }
 
   void _cycleRow(int delta) {
@@ -421,7 +478,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       setState(() => _leaveSkins(toBottom: true));
       return;
     }
-    setState(() => _cursor.cycle(delta, _cellCounts, _bottomActions.length));
+    setState(() {
+      _cursor.cycle(delta, _cellCounts, _bottomActions.length);
+      _describeCursor();
+    });
   }
 
   void _moveCell(int delta) {
@@ -437,12 +497,13 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       return;
     }
     var moved = false;
-    setState(
-      () => moved = _cursor.moveCell(delta, _cellCounts, _bottomActions.length),
-    );
+    setState(() {
+      moved = _cursor.moveCell(delta, _cellCounts, _bottomActions.length);
+      _describeCursor();
+    });
     if (!moved &&
         delta > 0 &&
-        _twoColumn &&
+        _wide &&
         _cursor.region == LoadoutRegion.loadout) {
       setState(_enterSkins);
     }
@@ -471,11 +532,11 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     if (cells.isEmpty) return;
     switch (cells[_cursor.cell.clamp(0, cells.length - 1)]) {
       case _ChipCell(:final type):
-        _tapChip(slot, _catalogue(slot).indexOf(type));
+        tapChip(slot, catalogue(slot).indexOf(type));
       case _ActionCell():
-        _activateAction(slot);
+        activateAction(slot);
       case _SellCell():
-        _sellSlot(slot);
+        sellSlot(slot);
     }
     setState(() => _cursor.clamp(_cells(slot).length));
   }
@@ -485,7 +546,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   void _sellShortcut() {
     if (_inSkins || _cursor.region != LoadoutRegion.loadout) return;
     final slot = _rows[_cursor.row];
-    _sellSlot(slot);
+    sellSlot(slot);
     setState(() => _cursor.clamp(_cells(slot).length));
   }
 
@@ -617,60 +678,12 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         children: [
           _SkinBackground(phase: _bgPhase, theme: _theme),
           SafeArea(
-            child: Column(
+            child: _wide ? _buildWide() : Column(
               children: [
                 _buildHeader(),
-                if (_twoColumn)
-                  // Two columns: ship + loadout on the left, the skin picker
-                  // filling the right. A desktop window narrowed below that
-                  // falls back to the one-column phone layout.
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        SizedBox(
-                          width: 600,
-                          child: SingleChildScrollView(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (_cheatsEnabled) _buildCheatBar(),
-                                _sectionHeader(_l.sectionStats),
-                                _buildStats(),
-                                _sectionHeader(_l.sectionLoadout),
-                                _buildLoadout(),
-                                _sectionHeader(_l.sectionHangar),
-                                _buildHangar(),
-                              ],
-                            ),
-                          ),
-                        ),
-                        Container(width: 1, color: _theme.accent.withAlpha(30)),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _sectionHeader(_l.skins),
-                              Expanded(
-                                child: SingleChildScrollView(
-                                  padding: const EdgeInsets.all(12),
-                                  child: SkinShopSection(
-                                    key: _skinShopKey,
-                                    crossAxisCount: _skinColumns,
-                                    onSkinChanged: _onSkinChanged,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                else
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: Column(
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           if (_cheatsEnabled) _buildCheatBar(),
@@ -700,6 +713,267 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       ),
     );
   }
+
+  // ── The wide layout (Prompts/38) ──
+
+  Widget _buildWide() {
+    final s = CcStyle(_theme);
+    return FullLayout(
+      s: s,
+      header: _wideHeader(s),
+      stats: StatsPanel(v: vessel, s: s),
+      loadout: (actionWidth, icons) => LoadoutPanel(
+        host: this,
+        s: s,
+        labelWidth: 62,
+        actionWidth: actionWidth,
+        icons: icons,
+      ),
+      hangar: ShipPanel(
+        c: _hangar,
+        s: s,
+        info: HullInfo(c: _hangar, s: s, onBrowse: _browseHull),
+        selected: switch (_detail) {
+          RackDetail(:final rack) => rack,
+          _ => null,
+        },
+        onSocket: (r) {
+          _hangar.filter = r;
+          setState(() => _detail = RackDetail(r));
+        },
+      ),
+      detail: DetailPanel(
+        detail: _detail,
+        host: this,
+        c: _hangar,
+        s: s,
+        onFit: _fitMod,
+      ),
+      vault: VaultStrip(
+        c: _hangar,
+        s: s,
+        selected: switch (_detail) {
+          ModDetail(:final mod) => mod,
+          _ => null,
+        },
+        onMod: (i) => setState(() => _detail = ModDetail(i)),
+        onForge: _forge,
+      ),
+      skins: SingleChildScrollView(
+        child: SkinShopSection(
+          key: _skinShopKey,
+          crossAxisCount: _skinColumns,
+          dense: true,
+          onSkinChanged: _onSkinChanged,
+        ),
+      ),
+      bottom: _wideBottom(s),
+      overlay: _cheatsEnabled ? _buildCheatBar() : null,
+    );
+  }
+
+  void _browseHull(int delta) {
+    final spilled = _hangar.browseHull(delta);
+    if (spilled > 0) _toast(_l.modsSpilled(spilled));
+  }
+
+  void _fitMod(ModInstance i, RackKind r) {
+    final why = _hangar.fit(i, r);
+    if (why != null) return _toast(refusalText(why, _l));
+    setState(() => _detail = RackDetail(r));
+  }
+
+  void _forge() {
+    final made = _hangar.forge();
+    if (made == null) return;
+    _toast('+ ${made.spec?.name ?? ''}');
+    setState(() => _detail = ModDetail(made));
+  }
+
+  void _toggleCheats() {
+    setState(() => _cheatsEnabled = !_cheatsEnabled);
+    game.showMessage(_cheatsEnabled ? _l.cheatsEnabled : _l.cheatsDisabled);
+  }
+
+  Widget _wideHeader(CcStyle s) {
+    final icon = AssetLibrary.instance.getIcon('icon_credit');
+    return Row(
+      children: [
+        Flexible(
+          flex: 6,
+          child: GestureDetector(
+            onLongPress: _toggleCheats,
+            child: s.txt(
+              _l.commandCenter,
+              size: CcStyle.title,
+              bold: true,
+              color: s.accent,
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Flexible(
+          flex: 3,
+          child: s.txt(
+            game.challenge.localizedLabel(_l),
+            color: game.challenge.isHidden
+                ? Colors.purpleAccent
+                : Colors.white60,
+            bold: true,
+          ),
+        ),
+        const SizedBox(width: 12),
+        SizedBox(width: 150, child: _buildPilotName(hintSize: 15)),
+        const SizedBox(width: 12),
+        if (game.isCoop && game.vessel2 != null)
+          Flexible(
+            child: s.txt(
+              'P2: ${game.vessel2!.pilotName}',
+              color: const Color(0xFF00FF80),
+            ),
+          )
+        else if (game.coopRole == CoopRole.host && game.hostIp != null)
+          Flexible(child: s.txt('IP: ${game.hostIp}', color: Colors.white60)),
+        const Spacer(),
+        if (_showCreditDelta)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: s.txt(
+              _creditDelta >= 0
+                  ? '+${fmtNum(_creditDelta)}'
+                  : fmtNum(_creditDelta),
+              bold: true,
+              color: _creditDelta >= 0 ? _theme.success : _theme.danger,
+            ),
+          ),
+        if (icon != null)
+          SizedBox.square(
+            dimension: 18,
+            child: CustomPaint(painter: SpritePainter(icon)),
+          ),
+        const SizedBox(width: 5),
+        CreditsWave(
+          value: vessel.credit,
+          textAlign: TextAlign.left,
+          style: s.style(
+            color: _theme.upgrade,
+            size: CcStyle.label,
+            bold: true,
+          ),
+        ),
+        const SizedBox(width: 14),
+        Flexible(
+          flex: 4,
+          child: s.txt(
+            _l.pointsValue(fmtNum(vessel.score)),
+            size: CcStyle.label,
+          ),
+        ),
+        const SizedBox(width: 6),
+      ],
+    );
+  }
+
+  Widget _wideBottom(CcStyle s) {
+    Widget small(String label, String action, Color c, VoidCallback onTap) =>
+        Padding(
+          padding: const EdgeInsetsDirectional.only(end: 8),
+          child: GestureDetector(
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(maxWidth: 170),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+              decoration: s.frame(
+                c.withAlpha(170),
+                fill: s.theme.surfaceDark.withAlpha(150),
+                focused: _bottomFocused(action),
+              ),
+              child: s.txt(label, color: c, size: CcStyle.label, bold: true),
+            ),
+          ),
+        );
+    final actions = _bottomActions;
+    final ink = _theme.accent.computeLuminance() > 0.35
+        ? Colors.black
+        : Colors.white;
+    return Row(
+      children: [
+        Expanded(
+          child: ValueListenableBuilder<InputDevice>(
+            valueListenable: LastInput.device,
+            builder: (context, device, _) => Text(
+              [
+                device == InputDevice.pad
+                    ? _l.padControlsHint
+                    : _l.keysControlsHint,
+                if (swapHintVisible(vessel))
+                  _l.swapHint
+                else if (swapHintMouseVisible(vessel))
+                  _l.swapHintMouse,
+              ].join('   ·   '),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: CcStyle.text,
+                height: 1.1,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        if (game.coopRole == CoopRole.host && game.vessel2 == null)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 220),
+              child: s.txt(
+                _l.hostingAs(vessel.pilotName),
+                color: Colors.white60,
+              ),
+            ),
+          ),
+        if (actions.contains('host'))
+          small(_l.host, 'host', s.accent, () {
+            widget.onHost!();
+            setState(() {});
+          }),
+        if (actions.contains('join'))
+          small(_l.join, 'join', _theme.upgrade, widget.onJoin!),
+        GestureDetector(
+          key: const ValueKey('launch'),
+          onTap: widget.onStart,
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: 380),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+            decoration: s.frame(
+              _theme.accent,
+              fill: _theme.accent,
+              focused: _bottomFocused('start'),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _startKey(ink, size: CcStyle.text),
+                Flexible(
+                  child: s.txt(
+                    _startLabel,
+                    color: ink,
+                    size: CcStyle.button,
+                    bold: true,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  String get _startLabel => game.mode == GameMode.campaign
+      ? _l.launchMission
+      : (game.currentSectorIndex == 0 ? _l.startMission : _l.continueMission);
 
   /// Section label — a short accent bar and near-white caps.
   Widget _sectionHeader(String label) {
@@ -768,14 +1042,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                     children: [
                       // Long-press the title to toggle the hidden cheats panel.
                       GestureDetector(
-                        onLongPress: () {
-                          setState(() => _cheatsEnabled = !_cheatsEnabled);
-                          game.showMessage(
-                            _cheatsEnabled
-                                ? _l.cheatsEnabled
-                                : _l.cheatsDisabled,
-                          );
-                        },
+                        onLongPress: _toggleCheats,
                         child: Text(
                           _l.commandCenter,
                           style: _theme.styled(
@@ -902,14 +1169,14 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     );
   }
 
-  Widget _buildPilotName() {
+  Widget _buildPilotName({double hintSize = 13}) {
     return TextField(
       controller: _pilotController,
       textAlign: TextAlign.end,
       style: const TextStyle(color: Colors.white, fontSize: 15),
       decoration: InputDecoration(
         hintText: _l.pilot,
-        hintStyle: TextStyle(color: _theme.accentDim, fontSize: 13),
+        hintStyle: TextStyle(color: _theme.accentDim, fontSize: hintSize),
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(vertical: 4),
         enabledBorder: UnderlineInputBorder(
@@ -1107,7 +1374,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     final progress = ((vessel.score - prev) / span).clamp(0.0, 1.0);
     final front = DevType.frontWeapons[nextIndex];
     final side = DevType.sideWeapons[nextIndex];
-    final families = {_familyOf(front), _familyOf(side)}.whereType<_Family>();
+    final families = {WeaponLook.familyOf(front), WeaponLook.familyOf(side)}.whereType<WeaponFamily>();
     return [
       const SizedBox(height: 5),
       Row(
@@ -1121,13 +1388,13 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                 children: [
                   Text('${_l.nextWeapon} ', style: _labelStyle(_theme.upgrade)),
                   for (final f in families) ...[
-                    _familyIcon(f == _familyOf(front) ? front : side, 14),
+                    _familyIcon(f == WeaponLook.familyOf(front) ? front : side, 14),
                     const SizedBox(width: 3),
                     Text(
-                      _familyName(f),
+                      WeaponLook.familyName(f, _l),
                       style: _theme.styled(
                         TextStyle(
-                          color: _familyColors[f],
+                          color: WeaponLook.familyColor(f),
                           fontSize: _fs(9),
                           fontWeight: FontWeight.bold,
                         ),
@@ -1170,17 +1437,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   // ── LOADOUT ──
 
-  String _familyName(_Family f) => switch (f) {
-    _Family.bubble => _l.familyBubble,
-    _Family.vulcan => _l.familyVulcan,
-    _Family.blaster => _l.familyBlaster,
-    _Family.star => _l.familyStar,
-    _Family.laser => _l.familyLaser,
-  };
-
   String? _familyLabel(DevType? t) {
-    final f = t == null ? null : _familyOf(t);
-    return f == null ? null : _familyName(f);
+    final f = t == null ? null : WeaponLook.familyOf(t);
+    return f == null ? null : WeaponLook.familyName(f, _l);
   }
 
   Widget _familyIcon(DevType t, double size) {
@@ -1192,7 +1451,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
           ? Icon(
               Icons.circle,
               size: size * 0.6,
-              color: _familyColors[_familyOf(t)],
+              color: WeaponLook.colorOf(t),
             )
           : CustomPaint(painter: SpritePainter(sprite)),
     );
@@ -1247,7 +1506,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   );
 
   Widget _buildWeaponRow(String label, WeaponSlot slot) {
-    final cat = _catalogue(slot);
+    final cat = catalogue(slot);
     final fitted = vessel.getDevice(slot);
     final pending = _pending[slot];
     final starved = _starved;
@@ -1293,10 +1552,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     required bool pending,
     required bool starved,
   }) {
-    final type = _catalogue(slot)[index];
-    final family = _familyOf(type);
-    final famColor = _familyColors[family] ?? _theme.accent;
-    final unlocked = _unlocked(index);
+    final type = catalogue(slot)[index];
+    final family = WeaponLook.familyOf(type);
+    final famColor = WeaponLook.colorOf(type) ?? _theme.accent;
+    final unlocked = this.unlocked(index);
     final owned = fitted ?? hangar;
     final affordable = vessel.credit >= type.price;
     final focused = _cellFocused(slot, _ChipCell(type));
@@ -1309,7 +1568,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     final String sub;
     Color subColor = Colors.white60;
     if (!unlocked) {
-      sub = _l.pointsValue(fmtNum(_unlockScore(index)));
+      sub = _l.pointsValue(fmtNum(unlockScore(index)));
     } else if (owned != null) {
       sub = _l.levelShort(owned.level);
       subColor = fitted != null ? Colors.white : Colors.white70;
@@ -1338,7 +1597,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     }
 
     return GestureDetector(
-      onTap: () => _tapChip(slot, index),
+      onTap: () => tapChip(slot, index),
       child: Opacity(
         opacity: unlocked ? 1.0 : 0.35,
         child: Container(
@@ -1369,7 +1628,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        family == null ? type.name : _familyName(family),
+                        family == null ? type.name : WeaponLook.familyName(family, _l),
                         maxLines: 1,
                         style: _theme.styled(
                           TextStyle(
@@ -1514,7 +1773,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         _button(
           label: '${_l.sell}\n${fmtNum(fitted.price)}',
           color: _theme.danger,
-          onTap: () => _sellSlot(slot),
+          onTap: () => sellSlot(slot),
           focused: _cellFocused(slot, const _SellCell()),
           hint: _padHint('X'),
         ),
@@ -1618,15 +1877,11 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   /// HANGAR + VAULT (Prompts/27 §6). The panel owns its own state; a change
   /// there rebuilds the stats above and saves the run.
   Widget _buildHangar() => HangarPanel(
-    vessel: vessel,
+    controller: _hangar,
     theme: _theme,
     fs: _fs,
     sectionHeader: _sectionHeader,
     toast: _toast,
-    onChanged: () {
-      setState(() {});
-      game.saveProgress();
-    },
   );
 
   Widget _buildShipPreview() {
@@ -1818,7 +2073,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   /// The button that launches from anywhere, drawn on the launch button: the
   /// three lines printed on an Xbox Menu and a PlayStation Options button, or
   /// ESC for the keyboard. Nothing under a finger.
-  Widget _startKey(Color color) => ValueListenableBuilder<InputDevice>(
+  Widget _startKey(Color color, {double size = 12}) => ValueListenableBuilder<InputDevice>(
     valueListenable: LastInput.device,
     builder: (context, device, _) {
       if (!platform.padCapable ||
@@ -1839,7 +2094,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                 'ESC',
                 style: TextStyle(
                   color: color,
-                  fontSize: 12,
+                  fontSize: size,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -1859,9 +2114,6 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   );
 
   Widget _buildBottomBar() {
-    final label = game.mode == GameMode.campaign
-        ? _l.launchMission
-        : (game.currentSectorIndex == 0 ? _l.startMission : _l.continueMission);
     final showJoin =
         widget.onJoin != null &&
         game.coopRole != CoopRole.client &&
@@ -1968,7 +2220,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
                 const SizedBox(width: 12),
               ],
               // The start button draws its own pad focus on this line.
-              Expanded(child: _buildStartButton(label)),
+              Expanded(child: _buildStartButton(_startLabel)),
             ],
           ),
         ],

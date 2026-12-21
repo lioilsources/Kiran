@@ -1,0 +1,292 @@
+import 'package:flutter/material.dart';
+
+import '../../entities/vessel.dart';
+import '../../l10n/l10n.dart';
+import '../../services/asset_library.dart';
+import '../../systems/dev_type.dart';
+import '../../systems/device.dart';
+import '../../systems/dps_preview.dart';
+import '../../systems/mods/mod_rack.dart';
+import '../../systems/mods/mod_spec.dart';
+import '../format.dart';
+import '../mod_text.dart';
+import '../skin_painter.dart';
+import 'cc_style.dart';
+import 'hangar_controller.dart';
+import 'loadout_panel.dart' show DeltaText, LoadoutHost;
+import 'rack_text.dart';
+import 'weapon_look.dart';
+
+/// The thing the player last pointed at.
+sealed class CcDetail {
+  const CcDetail();
+}
+
+/// A loadout row; [type] is the chip, null for the generator or a bare slot.
+class GunDetail extends CcDetail {
+  final WeaponSlot slot;
+  final DevType? type;
+  const GunDetail(this.slot, [this.type]);
+}
+
+class ModDetail extends CcDetail {
+  final ModInstance mod;
+  const ModDetail(this.mod);
+}
+
+class RackDetail extends CcDetail {
+  final RackKind rack;
+  const RackDetail(this.rack);
+}
+
+/// The description beside the ship, with the actions a mouse needs under it.
+class DetailPanel extends StatelessWidget {
+  final CcDetail detail;
+  final LoadoutHost host;
+  final HangarController c;
+  final CcStyle s;
+  final void Function(ModInstance, RackKind) onFit;
+
+  const DetailPanel({
+    super.key,
+    required this.detail,
+    required this.host,
+    required this.c,
+    required this.s,
+    required this.onFit,
+  });
+
+  Vessel get v => host.vessel;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final (text, actions) = switch (detail) {
+      GunDetail(slot: WeaponSlot.generator) => (_generator(l), <Widget>[]),
+      GunDetail(:final slot, :final type) => (_gun(l, slot, type), <Widget>[]),
+      ModDetail(:final mod) => (_mod(l, mod), _modActions(l, mod)),
+      RackDetail(:final rack) => (_rack(l, rack), <Widget>[]),
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: text,
+            ),
+          ),
+        ),
+        if (actions.isNotEmpty)
+          SizedBox(
+            height: 50,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, a) in actions.indexed) ...[
+                  if (i > 0) const SizedBox(width: 5),
+                  Expanded(child: a),
+                ],
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  List<Widget> _generator(AppLocalizations l) {
+    final d = v.getDevice(WeaponSlot.generator);
+    if (d == null) return [s.txt('—')];
+    final load = v.generatorLoad;
+    return [
+      s.txt(d.name, size: CcStyle.title, bold: true, color: s.theme.upgrade),
+      _level(l, d),
+      s.txt('${l.hudGen} ${v.genMax.round()}'),
+      s.txt(
+        '${l.power} ${load.round()} %${load > 100 ? ' · ${l.overload}' : ''}',
+        color: load > 100 ? s.theme.danger : Colors.white,
+      ),
+      if (d.level < Device.maxLevel) _price(d.price),
+    ];
+  }
+
+  Widget _level(AppLocalizations l, Device d) =>
+      s.txt('${l.levelShort(d.level)} / ${Device.maxLevel}');
+
+  Widget _price(int price) {
+    final icon = AssetLibrary.instance.getIcon('icon_credit');
+    return Row(
+      children: [
+        if (icon != null) ...[
+          SizedBox.square(
+            dimension: 16,
+            child: CustomPaint(painter: SpritePainter(icon)),
+          ),
+          const SizedBox(width: 5),
+        ],
+        Flexible(
+          child: s.txt(
+            fmtNum(price),
+            color: v.credit >= price ? s.theme.upgrade : s.theme.danger,
+          ),
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _gun(AppLocalizations l, WeaponSlot slot, DevType? chip) {
+    final fitted = v.getDevice(slot);
+    final type = chip ?? (fitted == null ? null : DevType.byName(fitted.name));
+    if (type == null) return [s.txt('—')];
+    final here = fitted?.name == type.name ? fitted : null;
+    final stored = v.hangarEntry(type.name, slot);
+    final d = here ?? stored ?? Device.fromType(type, slot);
+    final index = host.catalogue(slot).indexWhere((t) => t.name == type.name);
+    final open = index >= 0 && host.unlocked(index);
+    final preview = DpsPreview(v);
+    String hit(Device d) {
+      final b = preview.breakdown(d);
+      return '${fmtNum(b.damage)} × ${b.rate.toStringAsFixed(1)}/s';
+    }
+
+    final rack = slot == WeaponSlot.frontGun ? RackKind.front : RackKind.side;
+    final mods = [
+      for (final i in v.racks[rack]!.fitted)
+        if (i.spec case final m?) m,
+    ];
+    return [
+      s.txt(
+        type.name,
+        size: CcStyle.title,
+        bold: true,
+        color: WeaponLook.colorOf(type) ?? s.accent,
+        lines: 2,
+      ),
+      if (!open)
+        s.txt(
+          l.unlocksAt(fmtNum(host.unlockScore(index))),
+          color: s.theme.danger,
+          lines: 2,
+        )
+      else if (here != null || stored != null)
+        _level(l, d),
+      const SizedBox(height: 4),
+      s.txt(hit(d)),
+      s.txt(
+        '${l.power} ${d.pwrNeed.round()} / ${v.genMax.round()}',
+        color: v.canPower(d) ? Colors.white : s.theme.danger,
+      ),
+      if (open) ...[
+        const SizedBox(height: 4),
+        if (here != null && here.level < Device.maxLevel) ...[
+          s.txt(
+            '${l.levelShort(here.level + 1)}  '
+            '${hit(DpsPreview.nextLevel(here))}',
+            color: s.theme.success,
+          ),
+          _price(here.price),
+        ] else if (here == null && stored == null)
+          _price(type.price),
+        if (preview.chip(slot, type, fitted: here, hangar: stored)
+            case final delta?)
+          Row(
+            children: [
+              s.txt('${l.dps} '),
+              Flexible(child: DeltaText(delta, s: s)),
+            ],
+          ),
+      ],
+      if (mods.isNotEmpty) ...[
+        const SizedBox(height: 4),
+        for (final m in mods)
+          s.txt(
+            m.name,
+            color: m.worksWith(WeaponLook.familyOf(type))
+                ? ModText.colorOf(m)
+                : Colors.white38,
+          ),
+      ],
+    ];
+  }
+
+  List<Widget> _mod(AppLocalizations l, ModInstance i) {
+    final spec = i.spec!;
+    final color = ModText.colorOf(spec);
+    final rarity = ModText.rarity(spec.rarity, l);
+    return [
+      s.txt(spec.name, size: CcStyle.title, bold: true, color: color),
+      s.txt(spec.curse ? '$rarity · ${l.curse}' : rarity, color: color),
+      const SizedBox(height: 4),
+      for (final x in ModText.effectLines(spec.effects, l))
+        s.txt('· $x', lines: 2),
+      if (spec.families case final f?)
+        s.txt(
+          l.modNeeds(ModText.families(f)),
+          color: s.theme.upgrade,
+          lines: 3,
+        ),
+    ];
+  }
+
+  List<Widget> _modActions(AppLocalizations l, ModInstance i) => [
+    for (final r in RackKind.values)
+      if (i.spec!.fitsRack(r))
+        s.action(
+          l.modFit,
+          sub: rackLabel(r, l).toUpperCase(),
+          color: s.theme.success,
+          onTap: v.racks[r]!.refusal(i.spec!) == null
+              ? () => onFit(i, r)
+              : null,
+        ),
+    s.action(
+      l.modForge,
+      sub: '${c.forgeSet.length}/3',
+      color: s.theme.upgrade,
+      onTap: () => c.toggleForge(i),
+    ),
+  ];
+
+  List<Widget> _rack(AppLocalizations l, RackKind r) {
+    final rack = v.racks[r]!;
+    return [
+      s.heading(
+        '${rackLabel(r, l).toUpperCase()} '
+        '${rack.fitted.length}/${rack.sockets}',
+      ),
+      const SizedBox(height: 4),
+      for (final i in rack.fitted) ...[
+        Row(
+          children: [
+            Expanded(
+              child: s.txt(
+                i.spec!.name,
+                size: CcStyle.label,
+                bold: true,
+                color: ModText.colorOf(i.spec!),
+              ),
+            ),
+            SizedBox(
+              width: 110,
+              height: 34,
+              child: s.action(
+                l.modUnfit,
+                color: s.theme.danger,
+                onTap: () => c.unfit(i),
+              ),
+            ),
+          ],
+        ),
+        for (final x in ModText.effectLines(i.spec!.effects, l))
+          s.txt('· $x', lines: 2),
+        const SizedBox(height: 6),
+      ],
+      if (!rack.isFull)
+        s.txt(
+          '${l.sectionVault} ${c.vaultFor(r).length}',
+          color: s.theme.upgrade,
+        ),
+    ];
+  }
+}

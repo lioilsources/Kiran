@@ -718,6 +718,10 @@ class SkinCard extends StatelessWidget {
   final bool allBuying;
   final VoidCallback? onBuyAll;
 
+  /// On the ComCenter's canvas (Prompts/38): nothing under 14 units, and the
+  /// name without its year on up to two lines.
+  final bool dense;
+
   const SkinCard({
     super.key,
     required this.skin,
@@ -731,6 +735,7 @@ class SkinCard extends StatelessWidget {
     this.allOffer,
     this.allBuying = false,
     this.onBuyAll,
+    this.dense = false,
   });
 
   @override
@@ -787,7 +792,9 @@ class SkinCard extends StatelessWidget {
             ),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 8),
+              padding: dense
+                  ? const EdgeInsets.symmetric(horizontal: 3, vertical: 3)
+                  : const EdgeInsets.symmetric(vertical: 8),
               decoration: BoxDecoration(
                 border: Border(
                   top: BorderSide(
@@ -800,14 +807,17 @@ class SkinCard extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    skin.name,
+                    dense ? skin.name.split(' (').first : skin.name,
                     textAlign: TextAlign.center,
+                    maxLines: dense ? 2 : null,
+                    overflow: dense ? TextOverflow.ellipsis : null,
                     style: TextStyle(
                       color: highlighted ? Colors.cyanAccent : Colors.white70,
-                      fontSize: 13,
+                      fontSize: dense ? 14 : 13,
+                      height: dense ? 1.1 : null,
                       fontWeight:
                           highlighted ? FontWeight.bold : FontWeight.normal,
-                      letterSpacing: 1,
+                      letterSpacing: dense ? 0 : 1,
                     ),
                   ),
                   if (!unlocked)
@@ -816,9 +826,10 @@ class SkinCard extends StatelessWidget {
                       child: Text(
                         price ?? context.l10n.locked,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        maxLines: dense ? 1 : null,
+                        style: TextStyle(
                           color: Colors.amberAccent,
-                          fontSize: 11,
+                          fontSize: dense ? 14 : 11,
                           letterSpacing: 1,
                         ),
                       ),
@@ -847,8 +858,14 @@ class SkinsAllChip extends StatelessWidget {
   final bool buying;
   final VoidCallback? onTap;
 
+  final double fontSize;
+
   const SkinsAllChip(
-      {super.key, required this.offer, required this.buying, this.onTap});
+      {super.key,
+      required this.offer,
+      required this.buying,
+      this.onTap,
+      this.fontSize = 10});
 
   static const _color = Colors.cyanAccent;
 
@@ -886,9 +903,9 @@ class SkinsAllChip extends StatelessWidget {
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   color: _color,
-                  fontSize: 10,
+                  fontSize: fontSize,
                   letterSpacing: 1,
                 ),
               ),
@@ -902,7 +919,9 @@ class SkinsAllChip extends StatelessWidget {
 class SkinsAllCredit extends StatelessWidget {
   final SkinsAllOffer? offer;
 
-  const SkinsAllCredit({super.key, required this.offer});
+  final double fontSize;
+
+  const SkinsAllCredit({super.key, required this.offer, this.fontSize = 11});
 
   @override
   Widget build(BuildContext context) {
@@ -915,7 +934,7 @@ class SkinsAllCredit extends StatelessWidget {
         textAlign: TextAlign.center,
         style: TextStyle(
           color: Colors.cyanAccent.withAlpha(180),
-          fontSize: 11,
+          fontSize: fontSize,
           letterSpacing: 1,
         ),
       ),
@@ -932,10 +951,14 @@ class SkinShopSection extends StatefulWidget {
   final int crossAxisCount;
   final ValueChanged<String> onSkinChanged;
 
+  /// Two narrow columns on the ComCenter's canvas, see [SkinCard.dense].
+  final bool dense;
+
   const SkinShopSection({
     super.key,
     required this.crossAxisCount,
     required this.onSkinChanged,
+    this.dense = false,
   });
 
   @override
@@ -1076,15 +1099,29 @@ class SkinShopSectionState extends State<SkinShopSection> {
   Widget build(BuildContext context) {
     final store = SkinStoreService.instance;
     final active = AssetLibrary.instance.skinId;
+    final dense = widget.dense;
     return Column(
       children: [
+        // A narrow card has no room for the offer, so it stands once on top.
+        if (dense && store.skinsAllOffer != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: SkinsAllChip(
+              offer: store.skinsAllOffer!,
+              buying: store.bundlePending,
+              onTap: store.buyAllSkins,
+              fontSize: 14,
+            ),
+          ),
         GridView.count(
           crossAxisCount: widget.crossAxisCount,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: widget.crossAxisCount >= 4 ? 1.0 : 0.85,
+          mainAxisSpacing: dense ? 8 : 12,
+          crossAxisSpacing: dense ? 8 : 12,
+          childAspectRatio: dense
+              ? 0.7
+              : (widget.crossAxisCount >= 4 ? 1.0 : 0.85),
           children: [
             for (final (i, skin) in _skins.indexed)
               SkinCard(
@@ -1096,24 +1133,28 @@ class SkinShopSectionState extends State<SkinShopSection> {
                 unlocked: store.isUnlocked(skin.id),
                 buying: store.pendingSkinId == skin.id,
                 price: store.priceFor(skin.id),
-                allOffer: store.skinsAllOffer,
+                allOffer: dense ? null : store.skinsAllOffer,
                 allBuying: store.bundlePending,
                 onBuyAll: store.buyAllSkins,
+                dense: dense,
                 onTap: () => _select(skin.id),
               ),
           ],
         ),
-        SkinsAllCredit(offer: store.skinsAllOffer),
+        SkinsAllCredit(
+          offer: store.skinsAllOffer,
+          fontSize: dense ? 14 : 11,
+        ),
         const PassButton(),
         if (store.supported)
           TextButton(
             onPressed: store.restore,
             child: Text(
               context.l10n.restorePurchases,
-              style: const TextStyle(
+              style: TextStyle(
                 color: Colors.white38,
-                fontSize: 12,
-                letterSpacing: 2,
+                fontSize: dense ? 14 : 12,
+                letterSpacing: dense ? 0 : 2,
               ),
             ),
           ),
