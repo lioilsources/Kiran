@@ -135,12 +135,12 @@ Style: {{.StyleKeywords}}.{{if .BgTechnique}}
 {{.BgTechnique}}{{end}}
 Base palette: {{.BackgroundMood}}. Palette shift: {{.DangerMood}}.
 Even lighting across the whole frame: the top edge is exactly as bright as the bottom edge and continues it, so the image tiles top to bottom.
-No single straight river, road or beam running the full height. No ships, no aircraft, no vehicles, no projectiles, no laser beams, no characters, no UI, no text.
+The place is empty and abandoned: only terrain, water, rock, plants, craters and old ruins, nothing that moves or flies, nobody there. No single straight river, road or beam running the full height. No text.
 Tall portrait format.`
 
 const bgV2Overlay = `Seamless tileable overlay layer for a vertical scrolling {{.SceneNoun}} shooter, seen straight down.
 Layer: {{.Form}}. How much: {{.Amount}}.
-Every element is drawn in the darker, quieter colours of this palette: {{.PaletteDescription}}; {{.EnemyColours}} appear nowhere, because those are the enemies' colours. Dim and soft, never as bright as a spaceship.
+Matte, unlit matter only: nothing glows, no lightning, no light streaks. Every element is drawn in the darker, quieter colours of this palette: {{.PaletteDescription}}; {{.EnemyColours}} appear nowhere, because those are the enemies' colours. Dim and soft, never as bright as a spaceship.
 ` + isolatedOnBlack + `.
 Style: {{.StyleKeywords}}. Palette shift: {{.DangerMood}}.
 Must tile seamlessly top to bottom: the top edge continues the bottom edge exactly. Keep the middle third of the width nearly empty: the elements gather toward the left and right edges, never in a line down the middle.

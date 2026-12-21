@@ -51,13 +51,22 @@ func CapBrightness(src image.Image, limit float64) *image.NRGBA {
 	}
 	sort.Float64s(lum)
 	top := lum[len(lum)*95/100]
-	if top <= limit {
-		return img
+	k := 1.0
+	if top > limit {
+		k = limit / top
 	}
-	k := limit / top
+	// The few pixels still brighter than the limit are thin glowing lines
+	// (lightning, streaks) that read as shots in flight: a soft knee keeps
+	// their shape but only a quarter of their glow above the limit.
 	for i := 0; i < len(img.Pix); i += 4 {
+		p := img.Pix[i : i+3]
+		mx := math.Max(float64(p[0]), math.Max(float64(p[1]), float64(p[2]))) * k
+		f := k
+		if mx > limit {
+			f = k * (limit + (mx-limit)*0.25) / mx
+		}
 		for c := 0; c < 3; c++ {
-			img.Pix[i+c] = clamp8(float64(img.Pix[i+c]) * k)
+			p[c] = clamp8(float64(p[c]) * f)
 		}
 	}
 	return img
