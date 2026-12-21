@@ -247,16 +247,38 @@ void main() {
       );
     }
 
-    testWidgets('Y opens the skins, B returns to the map', (tester) async {
+    SkinShopSectionState grid(WidgetTester tester) =>
+        tester.state(find.byType(SkinShopSection));
+
+    testWidgets('the skins stand beside the map, a fifth of the width', (
+      tester,
+    ) async {
+      await map(tester);
+      final side = tester.getRect(find.byType(SkinShopSection));
+      expect(side.left, greaterThan(1280 * 0.75));
+      expect(grid(tester).hasPadFocus, isFalse);
+    });
+
+    testWidgets('Y or right takes the cursor to the skins, B back', (
+      tester,
+    ) async {
       await map(tester);
       await press(tester, 'y');
-      expect(find.byType(SkinShopSection), findsOneWidget);
+      expect(grid(tester).hasPadFocus, isTrue);
       await press(tester, 'b');
-      expect(find.byType(SkinShopSection), findsNothing);
-      expect(launches, isEmpty);
+      expect(grid(tester).hasPadFocus, isFalse);
       expect(backs, 0);
+      await press(tester, 'dr');
+      expect(grid(tester).hasPadFocus, isTrue);
+      // Left from the first column returns to the map; the cursor opens on
+      // the skin in use, Kiran, in the second.
+      await press(tester, 'dl');
+      expect(grid(tester).hasPadFocus, isTrue);
+      await press(tester, 'dl');
+      expect(grid(tester).hasPadFocus, isFalse);
       await press(tester, 'b');
       expect(backs, 1);
+      expect(launches, isEmpty);
     });
 
     testWidgets('A on the skin in use returns and launches nothing', (
@@ -265,9 +287,38 @@ void main() {
       await map(tester);
       await press(tester, 'y');
       await press(tester, 'a');
-      expect(find.byType(SkinShopSection), findsNothing);
+      expect(grid(tester).hasPadFocus, isFalse);
       expect(launches, isEmpty);
     });
+
+    for (final (size, phone) in [
+      (const Size(1280, 720), false),
+      (const Size(1920, 1080), false),
+      (const Size(844, 390), true),
+      (const Size(667, 375), true),
+    ]) {
+      testWidgets('the map and its skins fit $size', (tester) async {
+        if (phone) {
+          platform.mobileOverride = true;
+          platform.mobileLandscape = true;
+        }
+        for (final lang in ['en', 'cs', 'de', 'ru', 'ja']) {
+          launches.clear();
+          await show(
+            tester,
+            CampaignMapScreen(
+              game: TyrianGame()..campaign = CampaignState(),
+              onLaunch: launches.add,
+              onBack: () {},
+            ),
+            size: size,
+            locale: Locale(lang),
+          );
+          expect(find.byType(SkinShopSection), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: lang);
+        }
+      });
+    }
 
     testWidgets('a phone without a controller has no Y and no hints', (
       tester,
@@ -275,7 +326,9 @@ void main() {
       platform.mobileOverride = true;
       messenger.setMockMethodCallHandler(channel, (_) async => []);
       await map(tester, size: const Size(390, 844));
-      expect(find.byIcon(Icons.palette), findsNothing);
+      expect(find.byType(SkinShopSection), findsNothing);
+      await press(tester, 'y');
+      expect(find.byType(SkinShopSection), findsNothing);
     });
   });
 

@@ -1042,6 +1042,9 @@ class SkinShopSectionState extends State<SkinShopSection> {
   /// Where the cursor sits (or would sit), regardless of whether it is shown.
   int get padFocusIndex => _padFocus ?? 0;
 
+  /// The pad's cursor is on the grid.
+  bool get hasPadFocus => _padFocus != null;
+
   int get cardCount => _skins.length;
 
   /// A skin is loading; nothing should start meanwhile.

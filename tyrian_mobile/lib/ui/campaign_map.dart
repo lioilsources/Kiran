@@ -64,25 +64,32 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
 
   final GamepadInput _gamepad = GamepadInput();
   Timer? _pollTimer;
-  bool _prevUp = false, _prevDown = false;
+  bool _prevUp = false, _prevDown = false, _prevRight = true;
   // Start true so a button still held from the last mission is not a press.
   bool _prevConfirm = true, _prevBack = true, _prevSkin = true;
 
-  /// Y: the skins over the map (Prompts/38 §4.2).
+  /// The skins stand beside the map, as in the ComCenter (Prompts/38 §4.2):
+  /// the map takes 80 % of a wide screen, the skins the rest. Right or Y
+  /// takes the cursor over to them, left from the first column, B or Y back.
   bool _choosing = false;
   final _shop = GlobalKey<SkinShopSectionState>();
+  final _skinScroll = ScrollController();
   late final StickRepeater _shopStick = StickRepeater(_moveInSkins);
-  static const _skinColumns = 4;
+  int _skinColumns = 2;
+
+  /// A wide screen with a controller or a mouse: the map and its skins.
+  bool _wide(Size size) =>
+      platform.fullControls && size.width > size.height && size.width >= 600;
 
   void _openSkins() {
+    if (!_wide(MediaQuery.sizeOf(context))) return;
     setState(() => _choosing = true);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _shop.currentState?.focusActive();
-    });
+    _shop.currentState?.focusActive();
   }
 
   void _closeSkins() {
     if (_shop.currentState?.switching ?? false) return;
+    _shop.currentState?.setPadFocus(null);
     setState(() => _choosing = false);
   }
 
@@ -90,7 +97,8 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
     final shop = _shop.currentState;
     if (shop == null || shop.switching) return;
     final col = shop.padFocusIndex % _skinColumns;
-    if ((dx < 0 && col == 0) || (dx > 0 && col == _skinColumns - 1)) return;
+    if (dx < 0 && col == 0) return _closeSkins();
+    if (dx > 0 && col == _skinColumns - 1) return;
     shop.movePadFocus(dx + dy * _skinColumns);
   }
 
@@ -123,6 +131,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
     _pollTimer?.cancel();
     _shopStick.dispose();
     _scroll.dispose();
+    _skinScroll.dispose();
     _focusNode.dispose();
     super.dispose();
   }
@@ -190,10 +199,13 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
       _prevConfirm = confirm;
       _prevBack = back;
       _prevSkin = skin;
+      _prevRight = right;
       return;
     }
     if (skin && !_prevSkin && platform.fullControls) _openSkins();
+    if (right && !_prevRight) _openSkins();
     _prevSkin = skin;
+    _prevRight = right;
     // Up the screen is forward along the route.
     if (up && !_prevUp) _moveFocus(1);
     if (down && !_prevDown) _moveFocus(-1);
@@ -227,7 +239,10 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
       }
       return KeyEventResult.handled;
     }
-    if (k == LogicalKeyboardKey.keyY && platform.fullControls) {
+    if ((k == LogicalKeyboardKey.keyY ||
+            k == LogicalKeyboardKey.arrowRight ||
+            k == LogicalKeyboardKey.keyD) &&
+        platform.fullControls) {
       _openSkins();
       return KeyEventResult.handled;
     }
@@ -271,7 +286,29 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
               child: CampaignBackdrop(nodeIndex: _focus),
             ),
             SafeArea(
-              child: Column(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final map = _buildMap(state);
+                  if (!_wide(box.biggest)) return map;
+                  final side = (box.maxWidth * 0.2).clamp(170.0, 360.0);
+                  _skinColumns = side >= 230 ? 2 : 1;
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: map),
+                      SizedBox(width: side, child: _buildSkins()),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMap(CampaignState state) => Column(
             children: [
               _buildHeader(state),
               Expanded(
@@ -301,64 +338,50 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
               ),
               _buildBriefing(state),
             ],
-          ),
-            ),
-            if (_choosing) Positioned.fill(child: _buildSkins()),
-          ],
-        ),
-      ),
-    );
-  }
+          );
 
   Widget _buildSkins() {
     final s = CcStyle(_theme);
-    return ColoredBox(
-      color: Colors.black.withAlpha(225),
-      child: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(child: s.heading(context.l10n.changeSkin)),
-                      IconButton(
-                        onPressed: _closeSkins,
-                        icon: Icon(Icons.close, color: s.accent),
-                      ),
-                    ],
-                  ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: SkinShopSection(
-                        key: _shop,
-                        crossAxisCount: _skinColumns,
-                        dense: true,
-                        inMenu: true,
-                        onSkinChanged: (id) {
-                          widget.game.refreshSprites();
-                          setState(() {
-                            _theme = UiTheme.forSkin(id);
-                            _choosing = false;
-                          });
-                        },
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  _hints([
-                    ('A', 'ENTER', context.l10n.hintConfirm),
-                    ('B', 'ESC', context.l10n.hintBack),
-                  ]),
-                ],
+    final pad = _choosing;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(0, 6, 6, 6),
+      padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+      decoration: BoxDecoration(
+        color: _theme.surfaceDark.withAlpha(215),
+        border: Border.all(
+          color: pad ? _theme.accent : _theme.accent.withAlpha(70),
+          width: pad ? 2 : 1,
+        ),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          s.heading(context.l10n.skins),
+          const SizedBox(height: 6),
+          Expanded(
+            child: SingleChildScrollView(
+              controller: _skinScroll,
+              child: SkinShopSection(
+                key: _shop,
+                crossAxisCount: _skinColumns,
+                dense: true,
+                inMenu: true,
+                onSkinChanged: (id) {
+                  widget.game.refreshSprites();
+                  setState(() => _theme = UiTheme.forSkin(id));
+                },
               ),
             ),
           ),
-        ),
+          if (pad) ...[
+            const SizedBox(height: 6),
+            _hints([
+              ('A', 'ENTER', context.l10n.hintConfirm),
+              ('B', 'ESC', context.l10n.hintBack),
+            ]),
+          ],
+        ],
       ),
     );
   }
@@ -411,11 +434,6 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
                 ('Y', 'Y', l.skins),
                 ('B', 'ESC', l.mainMenu),
               ]),
-            ),
-            IconButton(
-              onPressed: _openSkins,
-              icon: Icon(Icons.palette, color: _theme.accent),
-              tooltip: l.changeSkin,
             ),
           ],
           Text(
