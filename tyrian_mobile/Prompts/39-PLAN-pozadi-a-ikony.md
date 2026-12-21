@@ -1,6 +1,6 @@
 # Plán 39: Pozadí s variantami a rostoucí hustotou, výrazné ikony v ComCenter (zadání pro Opus)
 
-Stav 2026-12-21, ověřeno na `main` (`bb2ff36a`, verze 3.11.0). **Jen linie 3.x**, všech 24 skinů. Do `release/2.9.x` se neportuje nic, dokud vlastník neřekne jinak (§9, otázka 1).
+Stav 2026-12-21, ověřeno na `main` (`bb2ff36a`, verze 3.11.0) a na `release/2.9.x` (verze 2.10.8). **Obě linie** (rozhodnutí vlastníka, §9): vyvíjí se na `main` pro všech 24 skinů, potom se pozadí a ikony zbraní přenesou do 2.x pro jejích 14 skinů (§5, fáze 7). Ikony modů jsou jen ve 3.x, linie 2.x mody nemá.
 
 Zdroj: zadání vlastníka v §2. Čísla v §1 jsou změřená na dnešních assetech skripty v `pipeline/tools/bgcheck/`.
 
@@ -78,11 +78,26 @@ Dalších 5 skinů má 10 až 25 % aspoň v jedné zóně (star_fox, river_raid,
 | Zadání ikon modů | **není v `main`**. Leží necommitnuté v hlavním checkoutu na větvi `feat/mod-icons` (`assets.go`, `prompts.go`, `prompts_test.go`, `cmd/variantsheet`). Viz §9, otázka 3 | `git diff` v hlavním checkoutu |
 | Pickery | „Kirian ikony módů“ (novější) a „Kirian ikony modů“, kolekce `modpicks` | `list_artifacts` |
 
+### Linie 2.x (`release/2.9.x`, verze v obchodech)
+
+| Oblast | Stav |
+|---|---|
+| Skiny | 14: asteroids, blazing_lazers, default, galaga, geometry_wars, gradius_v, ikaruga, luftrausers, nex_machina, nuclear_throne, river_raid, rtype, space_invaders, tyrian_dos |
+| Pozadí | starší sada než na `main`: 271 souborů, 16,3 MB, stejné názvy `layer_<i>_z<Z>.webp` |
+| Renderer | `parallax_bg.dart` a `bg_zones.dart` existují, stejné rychlosti a 60 % krytí. **Dvě kopie téže dlaždice pod sebou, bez zrcadlení i bez prolnutí**: kde obrázek sám nenavazuje, je ostrý šev. Duel tu není |
+| Hra | na výšku, pole je vysoké podle telefonu, takže styk dlaždic je na obrazovce skoro pořád |
+| Levely | stejné části (`_parts`), kampaň není |
+| ComCenter | čip zbraně kreslí sprite střely ve **14 px** (`_familyIcon` v `lib/ui/com_center.dart`). Mody, trezor a sockety nejsou |
+| Pipeline | `bakebg` ani `seam.go` tu nejsou. Assety se pečou z `main` a do 2.x se kopírují |
+| Velikost | assety 143 MB, AAB buildu 120 má 150 MB. Základní modul na Google Play smí mít nejvýš 200 MB ke stažení |
+
 ## 2. Zadání vlastníka (doslova, 2026-12-21)
 
 > Pozadí v Kirianu není dokonalé, přidej víc variant pro každou vrstvu/level s tím, že s nárůstem levelu se zahušťuje. Prompty podle názvu levelu jsou ok - nízký přelet, kaňon, přistávací plocha, outer space apod. Uprav artefakt. Použij L40S která se teď fláká. Dodělej taky items a bullets v ComCenter jsou nevýrazné - všechny skiny. Pozadí by mělo mít jinou barvu než enemies, jinak se ztrácí. Pozor na přechody, bottom a top pozadí nesmí mít hard přechod, vypadá to blbě.
 
-Výklad: „items“ jsou ikony modů (trezor, sockety), „bullets“ jsou střely na čipech zbraní. Střely přímo ve hře se nemění (§9, otázka 4).
+Výklad: „items“ jsou ikony modů (trezor, sockety), „bullets“ jsou střely na čipech zbraní. Střely přímo ve hře se nemění.
+
+Na otázky 1 až 4 z §9 vlastník odpověděl tentýž den: „1 b 2 a 3 a 4 a“.
 
 ## 3. Návrh: pozadí
 
@@ -102,6 +117,8 @@ U vrstev 2 a 3 se pořadí míchá podle indexu sektoru (stejný sektor, stejné
 Soubory: `layer_0_z<Z>_<a|b|c>.webp`, `layer_1_z<Z>_<a|b|c>.webp`, `layer_2_d<G>_<n>.webp`, `layer_3_d<G>_<n>.webp`. Pásy popisuje `backgrounds/strips.json` (píše ho `bakebg`), aby hra nehádala, co existuje. Kde nový soubor nebo `strips.json` chybí, platí dnešní řetěz (`layer_<i>_z<Z>.webp` → `layer_<i>.webp` → `.png`) jako pás o jedné dlaždici. Díky tomu jde renderer vydat dřív než nové obrázky a skiny se dají doplňovat po jednom.
 
 Velikost: 70 obrázků na skin místo 28, podle dnešních průměrů asi 6,2 MB na skin, tedy **asi 150 MB místo 61 MB**. Rozpočet je **110 MB**. Když se nevejde, sniž kvalitu WebP u vrstev 2 a 3 (jsou rychlé a ztlumené), pak uber čtvrtou variantu trosek. Scény oblohy neubírej, jsou nejlevnější (0,9 MB na skin).
+
+Linie 2.x má vlastní, přísnější rozpočet: **40 MB** na pozadí 14 skinů (dnes 16,3 MB), protože AAB už má 150 MB ze 200. Renderer je v obou liniích stejný, liší se jen data ve `strips.json`: obloha zůstává na 3 scénách na level, mlhovina má 2 varianty na level, prach 2 a trosky 3 na stupeň. Zbytek dorovnej nižší kvalitou WebP nebo rozlišením 384 × 768 u vrstev 2 a 3 (renderer měří šířku obrázku, jiné rozlišení mu nevadí).
 
 ### 3.2 Scény podle názvu levelu
 
@@ -193,11 +210,12 @@ Nový list `ui/weapon_icons.webp` + `.json` na skin, stejný formát jako ikony 
 - Motiv: střela dané rodiny **v letu**, ve stylu skinu, jedna tučná silueta přes 70 až 85 % buňky, 2 až 3 plné barvy s tmavým obrysem, žádné tenké linky, žádný rámeček v obrázku. Hlavní barva je barva rodiny z `WeaponLook`, aby čip a ikona říkaly totéž.
 - Kreslení: nový widget ikony zbraně, **40 px** v plném plátně (čip vysoký 56) a **30 px** v kompaktním (čip 44), na destičce v barvě rodiny.
 - Záloha: skin bez listu ukáže dnešní sprite střely, ale ve stejné velikosti a na stejné destičce.
+- Linie 2.x: stejný list, kreslí ho `_familyIcon` (dnes 14 px). Velikost zvol podle výšky čipu ve 2.x, nejméně 28 px.
 - Rozsah: 6 ikon × 3 pokusy × 24 skinů = 432 obrázků.
 
 ### 4.2 Mody
 
-Všech 55 ikon znovu, ve všech 24 skinech, s jinými pravidly:
+Jen linie 3.x. Všech 55 ikon znovu, ve všech 24 skinech, s jinými pravidly:
 
 - **Silueta:** jeden předmět na ikonu, pro každý mod jiný. Tabulku motivů (55 řádků) odvoď z `ModSpec` (`lib/systems/mods/mod_spec.dart`: id, název, účinek) a dej ji do repa vedle zadání. Kruh, prstenec, zaměřovač a HUD rámeček v zadání výslovně zakaž, dnes je má většina ikon.
 - **Barva podle racku:** `RackKind` (front, side, gen, hull) určuje hlavní barvu ikony, čtyři barvy z palety skinu. Jednobarevné skiny rozliší racky jasem a tvarem. Rámeček karty dál patří raritě.
@@ -209,7 +227,7 @@ Všech 55 ikon znovu, ve všech 24 skinech, s jinými pravidly:
 
 ## 5. Fáze
 
-Každá fáze má vlastní větev z `origin/main`, PR a bránu (`flutter analyze --no-fatal-infos`, `flutter test`, u pipeline `go test ./...`). Vlastní PR se zelenou bránou a CI merguj sám. Po fázích 1, 4 a 6 pošli build testerům (Steam beta, TestFlight, Firebase), na to se neptej. Do obchodů ani na Steam `default` nic nejde bez slova vlastníka.
+Každá fáze má vlastní větev z `origin/main`, PR a bránu (`flutter analyze --no-fatal-infos`, `flutter test`, u pipeline `go test ./...`). Vlastní PR se zelenou bránou a CI merguj sám. Po fázích 1, 4, 6 a 7 pošli build testerům (Steam beta, TestFlight, Firebase), na to se neptej. Do obchodů ani na Steam `default` nic nejde bez slova vlastníka.
 
 | Fáze | Co | Hotovo, když |
 |---|---|---|
@@ -220,8 +238,11 @@ Každá fáze má vlastní větev z `origin/main`, PR a bránu (`flutter analyze
 | 4 | Výběr vlastníka, zapečení, rozpočet velikosti, obrázky z hry po levelech | `bgcheck` zelený na zapečených assetech, součet pod 110 MB |
 | 5 | Ikony zbraní: pipeline, list, widget, záloha | testy §6, obrázky ComCenter ve 3 skinech |
 | 6 | Ikony modů: tabulka motivů, dávka, `iconcheck`, picker, velikosti v UI | `iconcheck` bez páru nad mezí ve všech skinech |
+| 7 | Port do 2.x: renderer pásů (bez duelu), `densityFor` a tónování podle skinu, pozadí 14 skinů v rozpočtu 40 MB, list ikon zbraní a `_familyIcon`. PR do `release/2.9.x`, verze 2.11.0 | brána na 2.x zelená, AAB nejvýš 175 MB, build u testerů. Do obchodů až na slovo vlastníka |
 
 Fáze 1 a 5 jsou jen kód a nečekají na generování, dají se dělat, zatímco běží dávky.
+
+Fáze 0 začíná převzetím zadání ikon modů (rozhodnutí 3): v hlavním checkoutu `git diff -- pipeline/cmd/variantsheet pipeline/internal/generator`, výstup ve worktree přes `git apply`, pak `go test ./...` a samostatný commit. Hlavní checkout se nemění a nic se v něm necommituje.
 
 ## 6. Testy a meze
 
@@ -248,6 +269,8 @@ Fáze 1 a 5 jsou jen kód a nečekají na generování, dají se dělat, zatímc
 - Zadání: „bright“ bez barvy znamená pro model bílou, „neutral“ znamená šedou (viz komentáře v `assets.go`). Barvu vždy jmenuj u prvku.
 - Klíčování: ikona na purpurovém pozadí může přijít o purpurové části (`mod_aegis`), u nových ikon purpurovou z palety vynech.
 - Dvě souběžné `flutter test` se perou, pouštěj jednu.
+- Linie 2.x: `com_center.dart` se od `main` liší o stovky řádků, nepřenášej celé soubory UI, jen logiku. Nové texty nepřidávej (2.x má 15 jazyků). Tag `v2.*` spustí i Steam Deploy, ten běh zruš, Steam nese 3.x. Velikost ověř na hotovém AAB, ne odhadem.
+- Vydání 2.11.0 má zároveň posunout `ol1n_pass` v `pubspec.yaml` na `e50d21d` (paywall ukazuje „Aktivuji Pass…“, dokud se nákup ověřuje).
 - Síťové pády CI (Maven 429, ENOTFOUND) nejsou chyba kódu: `gh run rerun <id> --failed`.
 
 ## 8. Co plán neřeší
@@ -256,12 +279,12 @@ Hudbu, zvuky, shadery, nové skiny, pozadí ComCenter a hlavy bossů (plán 38),
 
 ## 9. Otázky pro vlastníka
 
-Před fází 0 (bez odpovědi platí první volba):
+Rozhodnuto 2026-12-21 (vlastník: „1 b 2 a 3 a 4 a“):
 
-1. Linie: **a)** jen 3.x **b)** pozadí a ikony i do 2.x.
-2. Ikony zbraní: **a)** nové kreslené ikony rodin (§4.1) **b)** jen zvětšit a podsvítit dnešní střelu.
-3. Zadání ikon modů leží necommitnuté v hlavním checkoutu: **a)** převzít ho do PR beze změny checkoutu **b)** napsat znovu.
-4. „Items a bullets“: **a)** ikony modů a střely na čipech v ComCenter **b)** i střely přímo ve hře.
+1. Linie: **obě**, 3.x i 2.x (druhá možnost byla jen 3.x).
+2. Ikony zbraní: nové kreslené ikony rodin podle §4.1 (druhá možnost byla jen zvětšit dnešní střelu).
+3. Zadání ikon modů z hlavního checkoutu se převezme do PR, checkout se nemění.
+4. „Items a bullets“ jsou ikony modů a střely na čipech v ComCenter. Střely přímo ve hře se nemění.
 
 Po pilotu (fáze 0):
 
@@ -269,3 +292,4 @@ Po pilotu (fáze 0):
 6. Hustota na levelu 7: **a)** dobrá **b)** hustší **c)** řidší.
 7. Rozpočet 110 MB na pozadí (dnes 61 MB): **a)** ano **b)** držet dnešní velikost, méně variant.
 8. Tři pilotní skiny: je kolize barev pryč i okem? Který skin ne?
+9. Linie 2.x dostane kvůli limitu Google Play méně variant (rozpočet 40 MB, §3.1): **a)** ano **b)** stejně variant jako 3.x a velikost řešit zvláštním balíčkem assetů.
