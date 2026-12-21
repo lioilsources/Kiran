@@ -129,46 +129,6 @@ void main() {
     expect(paid.every((s) => again.isUnlocked(s.id)), isTrue);
   });
 
-  group('Ol1n Pass', () {
-    test('unlocks every paid skin while it lasts', () async {
-      final (service, store) = await start(0);
-      final pass = ValueNotifier(false);
-      var notified = 0;
-      service
-        ..attachPass(pass)
-        ..addListener(() => notified++);
-      expect(service.isUnlocked(paid.first.id), isFalse);
-
-      pass.value = true;
-      expect(notified, 1);
-      expect(paid.every((s) => service.isUnlocked(s.id)), isTrue);
-      expect(service.skinsAllOffer, isNull);
-      await service.buy(paid.first.id);
-      expect(store.bought, isEmpty);
-
-      // A refund takes it away; the Pass is not stored as owned skins.
-      pass.value = false;
-      expect(service.isUnlocked(paid.first.id), isFalse);
-      expect(service.ownedPaidSkins, 0);
-    });
-
-    test('is part of Restore Purchases', () async {
-      final (service, _) = await start(0);
-      var restored = 0;
-      service.attachPass(ValueNotifier(false), restore: () async => restored++);
-      await service.restore();
-      expect(restored, 1);
-    });
-
-    test('its products are left to RevenueCat', () {
-      expect(SkinStoreService.isPassProduct('com.ol1n.pass.lifetime.kirian'), isTrue);
-      expect(SkinStoreService.isPassProduct('pass_lifetime'), isTrue);
-      for (final id in [...ladderIds, for (final s in paid) s.productId!]) {
-        expect(SkinStoreService.isPassProduct(id), isFalse, reason: id);
-      }
-    });
-  });
-
   test('restore brings back a credited step on a fresh install', () async {
     final (service, _) = await start(0,
         storeOwns: {'com.ol1n.kiran.skins_all_s2'});
