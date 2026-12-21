@@ -269,6 +269,19 @@ class TyrianGame extends FlameGame
       ? Campaign.levelForNode(index)
       : Sector.levelForIndex(index);
 
+  /// Which part of its level a sector index plays (0 for the first): the
+  /// earlier indices of the same level before it. Picks the scene the
+  /// background opens on, so part II of a level does not fly over part I's
+  /// sky again (Prompts/39 §3.1).
+  int partForIndex(int index) {
+    final level = levelForIndex(index);
+    var part = 0;
+    for (var j = index - 1; j >= 0 && levelForIndex(j) == level; j--) {
+      part++;
+    }
+    return part;
+  }
+
   int zoneForIndex(int index) => mode == GameMode.training
       ? BgZones.forLevel(arena.level)
       : BgZones.forLevel(levelForIndex(index));
