@@ -111,6 +111,9 @@ void main() {
         'start': 'cold',
         'session_band_first': true,
         'days_band_first': true,
+        'day_first': true,
+        'week_first': true,
+        'month_first': true,
       };
       expect(TelemetryDictionary.valid('app_open', props), isTrue);
       for (var i = 0; i < 20; i++) {
@@ -442,6 +445,63 @@ void main() {
       ]);
     });
 
+    test('app_open carries the pulse flags and the install cohort', () async {
+      Map<String, Object?> open() {
+        final e = TelemetryService.instance.queued
+            .lastWhere((e) => e.name == 'app_open');
+        return {
+          for (final k in const [
+            'day_first',
+            'week_first',
+            'month_first',
+            'install_week',
+            'day_index',
+          ])
+            k: e.props[k],
+        };
+      }
+
+      final seen = <Map<String, Object?>>[];
+      // Mon 30 Nov, same day, Tue 1 Dec, Sun 6 Dec, Mon 7 Dec.
+      for (final at in [
+        DateTime(2026, 11, 30, 9),
+        DateTime(2026, 11, 30, 21),
+        DateTime(2026, 12, 1, 8),
+        DateTime(2026, 12, 6, 23),
+        DateTime(2026, 12, 7, 0, 30),
+      ]) {
+        clock = at;
+        final t = await start(resetPrefs: seen.isEmpty);
+        t.track('app_open', {'start': 'cold'});
+        seen.add(open());
+      }
+      // Monday 30 Nov 2026 is local day 20787, week 2970.
+      Map<String, Object?> row(bool d, bool w, bool m, [int? day]) => {
+            'day_first': d,
+            'week_first': w,
+            'month_first': m,
+            'install_week': day == null ? null : 2970,
+            'day_index': day,
+          };
+      expect(seen, [
+        row(true, true, true, 0),
+        row(false, false, false),
+        row(true, false, true, 1),
+        row(true, false, false, 6),
+        row(true, true, false, 7),
+      ]);
+    });
+
+    test('a pilot from before measuring gets the flags but no cohort', () async {
+      clock = DateTime(2026, 11, 30, 9);
+      final t = await start(prefs: {'game_state': '{}'});
+      t.track('app_open', {'start': 'cold'});
+      final p = t.queued.lastWhere((e) => e.name == 'app_open').props;
+      expect(p['day_first'], isTrue);
+      expect(p.containsKey('install_week'), isFalse);
+      expect(p.containsKey('day_index'), isFalse);
+    });
+
     test('session_pause reports foreground time, sectors and deaths', () async {
       final t = await start();
       t.sectorStarted(_sector(0));
@@ -470,6 +530,7 @@ void main() {
         'telemetry_legacy',
         'telemetry_sessions',
         'telemetry_days_band',
+        'telemetry_last_open_day',
       });
       for (final k in prefs.getKeys()) {
         expect('${prefs.get(k)}', isNot(contains(t.sessionId)), reason: k);
