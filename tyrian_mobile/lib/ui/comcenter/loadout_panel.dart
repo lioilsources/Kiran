@@ -10,6 +10,7 @@ import '../format.dart';
 import '../skin_painter.dart';
 import 'cc_style.dart';
 import 'shake.dart';
+import 'weapon_icon.dart';
 import 'weapon_look.dart';
 
 /// What can be done with the weapon a row points at.
@@ -219,7 +220,12 @@ class LoadoutPanel extends StatelessWidget {
         ? c.withAlpha(150)
         : Colors.white24;
 
-    final sprite = AssetLibrary.instance.getSprite(type.imgName);
+    final icon = WeaponIcon(
+      id: WeaponLook.familyOf(type)?.name,
+      fallback: type.imgName,
+      color: c,
+      size: s.compact ? 30 : 40,
+    );
     final held = fitted == null ? 0.0 : host.sellProgress(slot);
     return s.cursor(
       left: host.chipFocused(slot, type),
@@ -245,13 +251,8 @@ class LoadoutPanel extends StatelessWidget {
                 if (!unlocked && !s.compact) ...[
                   const Icon(Icons.lock, size: 18, color: Colors.white70),
                   const SizedBox(width: 4),
-                ] else if (unlocked && icons && sprite != null) ...[
-                  SizedBox.square(
-                    dimension: 18,
-                    child: CustomPaint(
-                      painter: SpritePainter(sprite, fit: true),
-                    ),
-                  ),
+                ] else if (unlocked && icons && icon.drawable) ...[
+                  icon,
                   const SizedBox(width: 4),
                 ],
                 Expanded(
@@ -304,7 +305,15 @@ class LoadoutPanel extends StatelessWidget {
           decoration: s.frame(c.withAlpha(150), fill: c.withAlpha(35)),
           child: Row(
             children: [
-              if (icon != null) ...[
+              if (AssetLibrary.instance.weaponIcon('gen') != null) ...[
+                WeaponIcon(
+                  id: 'gen',
+                  fallback: null,
+                  color: c,
+                  size: s.compact ? 30 : 40,
+                ),
+                const SizedBox(width: 8),
+              ] else if (icon != null) ...[
                 SizedBox.square(
                   dimension: 24,
                   child: CustomPaint(painter: SpritePainter(icon)),

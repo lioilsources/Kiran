@@ -40,6 +40,7 @@ class AssetLibrary {
   /// instead. See _ShipPreviewPainter in ui/com_center.dart.
   int _generation = 0;
   int get generation => _generation;
+
   /// The parallax strips of the resident zone: per layer, its tiles in strip
   /// order (Prompts/39 §3.1). A skin without `backgrounds/strips.json` gets one
   /// tile per layer, the same file the game drew before strips existed.
@@ -88,6 +89,10 @@ class AssetLibrary {
   /// pipeline/cmd/modicons). Keyed by ModSpec.id. A skin without its own
   /// sheet borrows default's, so the hangar never mixes icons and text.
   final Map<String, Sprite> _modIcons = {};
+
+  /// Weapon family icons for the loadout chips (`ui/weapon_icons.webp` +
+  /// `.json`, same format), keyed by WeaponFamily name plus `gen`.
+  final Map<String, Sprite> _weaponIcons = {};
 
   /// Voronoi fragment metadata per sprite name.
   /// Key = sprite name (e.g. "falcon1"), Value = list of FragmentInfo.
@@ -291,7 +296,9 @@ class AssetLibrary {
     if (_bgRetired.isEmpty) return;
     final gone = <String>[];
     for (final k in _bgRetired) {
-      final img = Flame.images.containsKey(k) ? Flame.images.fromCache(k) : null;
+      final img = Flame.images.containsKey(k)
+          ? Flame.images.fromCache(k)
+          : null;
       if (img == null || !inUse.contains(img)) gone.add(k);
     }
     for (final k in gone) {
@@ -329,7 +336,11 @@ class AssetLibrary {
   /// [_stripKeys] without the library, for tests.
   @visibleForTesting
   static List<String> stripKeysFor(
-      Map<String, dynamic>? meta, String skin, int i, int zone) {
+    Map<String, dynamic>? meta,
+    String skin,
+    int i,
+    int zone,
+  ) {
     final layers = meta?['layers'];
     if (layers is! List || i >= layers.length) return const [];
     final layer = layers[i];
@@ -353,10 +364,10 @@ class AssetLibrary {
 
   /// Where layer [i] of art [zone] may live, best first.
   List<String> _layerKeys(int i, int zone) => [
-        'skins/$_skinId/backgrounds/layer_${i}_z$zone.webp',
-        'skins/$_skinId/backgrounds/layer_$i.webp',
-        'skins/$_skinId/backgrounds/layer_$i.png',
-      ];
+    'skins/$_skinId/backgrounds/layer_${i}_z$zone.webp',
+    'skins/$_skinId/backgrounds/layer_$i.webp',
+    'skins/$_skinId/backgrounds/layer_$i.png',
+  ];
 
   /// A private copy of art [zone]'s layers for a menu that shows a zone the
   /// game is not in. Outside Flame's cache and [bgStrips], so browsing zones
@@ -365,12 +376,16 @@ class AssetLibrary {
     final layers = <ui.Image>[];
     _stripsMeta ??= await _loadStripsMeta();
     for (int i = 0; i < 4; i++) {
-      for (final key in [..._stripKeys(i, zone).take(1), ..._layerKeys(i, zone)]) {
+      for (final key in [
+        ..._stripKeys(i, zone).take(1),
+        ..._layerKeys(i, zone),
+      ]) {
         if (!await _assetExists(key)) continue;
         try {
           final data = await rootBundle.load('assets/$key');
-          final codec =
-              await ui.instantiateImageCodec(data.buffer.asUint8List());
+          final codec = await ui.instantiateImageCodec(
+            data.buffer.asUint8List(),
+          );
           layers.add((await codec.getNextFrame()).image);
           codec.dispose();
           break;
@@ -408,9 +423,22 @@ class AssetLibrary {
   }
 
   Future<void> _loadModIcons() async {
-    _modIcons.clear();
-    for (final skin in {_skinId, 'default'}) {
-      final base = 'skins/$skin/ui/mod_icons';
+    await _loadIconSheet('mod_icons', _modIcons);
+    // A skin without weapon icons keeps its own shot sprites rather than
+    // borrowing default's drawings in a style that is not its own.
+    await _loadIconSheet('weapon_icons', _weaponIcons, borrow: false);
+  }
+
+  /// Loads one icon sheet of the skin, or of default when the skin has none
+  /// and [borrow] allows it.
+  Future<void> _loadIconSheet(
+    String name,
+    Map<String, Sprite> into, {
+    bool borrow = true,
+  }) async {
+    into.clear();
+    for (final skin in {_skinId, if (borrow) 'default'}) {
+      final base = 'skins/$skin/ui/$name';
       if (!await _assetExists('$base.json') ||
           !await _assetExists('$base.webp')) {
         continue;
@@ -425,7 +453,7 @@ class AssetLibrary {
         final icons = meta['icons'] as Map<String, dynamic>;
         for (final e in icons.entries) {
           final i = e.value as int;
-          _modIcons[e.key] = Sprite(
+          into[e.key] = Sprite(
             image,
             srcPosition: Vector2((i % cols) * cell, (i ~/ cols) * cell),
             srcSize: Vector2.all(cell),
@@ -433,11 +461,18 @@ class AssetLibrary {
         }
         return;
       } catch (e) {
-        print('Mod icon sheet failed [$skin]: $e');
-        _modIcons.clear();
+        print('Icon sheet failed [$skin/$name]: $e');
+        into.clear();
       }
     }
   }
+
+  /// The loadout icon of a weapon family (`bubble`, …, `gen`), or null.
+  Sprite? weaponIcon(String id) => _weaponIcons[id];
+
+  @visibleForTesting
+  void debugSetWeaponIcon(String id, Sprite? sprite) =>
+      sprite == null ? _weaponIcons.remove(id) : _weaponIcons[id] = sprite;
 
   /// The icon of mod [id] in this skin, or null to fall back to its name.
   Sprite? modIcon(String id) => _modIcons[id];
@@ -540,9 +575,13 @@ class AssetLibrary {
     final img = await _tryLoadImage('skins/$skinId/boss_loop.webp');
     if (img == null) return null;
     try {
-      final j = jsonDecode(
-              await rootBundle.loadString('assets/skins/$skinId/boss_loop.json'))
-          as Map<String, dynamic>;
+      final j =
+          jsonDecode(
+                await rootBundle.loadString(
+                  'assets/skins/$skinId/boss_loop.json',
+                ),
+              )
+              as Map<String, dynamic>;
       return BossLoop.fromJson(img, j);
     } catch (e) {
       print('Boss loop load failed: $e');
