@@ -1,0 +1,346 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kirian pozadí levelů</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticky dock with skin switcher; a run strip of seven animated zone composites; one large in-game composite beside per-layer variant pickers. */
+:root {
+  --void: #070a12;
+  --panel: #0f1422;
+  --line: #232c40;
+  --text: #e1e8f5;
+  --dim: #8a96ae;
+  --pick: #3df2a5;
+  --ship: #ffd23f;
+  --display: "Silkscreen", "Courier New", monospace;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+body { background: var(--void); color: var(--text); font-family: var(--body); font-size: 15px; line-height: 1.5; margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-sizing: border-box; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 4vw, 32px); margin: 0; letter-spacing: .04em; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 16px; margin: 0; letter-spacing: .03em; }
+h2 code { font: 500 12px var(--mono); color: var(--dim); margin-left: 8px; letter-spacing: 0; }
+.intro { padding-block: 24px 12px; display: grid; gap: 8px; }
+.intro p { margin: 0; color: var(--dim); max-width: 75ch; }
+.intro b { color: var(--text); }
+
+.dock { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
+.dock .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-block: 10px; }
+select, .btn { background: var(--void); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font: 600 14px var(--body); cursor: pointer; }
+.btn[aria-pressed="true"] { border-color: var(--pick); color: var(--pick); }
+.status { font-size: 13px; color: var(--dim); }
+.status.ok { color: var(--pick); } .status.err { color: #ff7a59; }
+.spacer { flex: 1; }
+.progress { font: 500 13px var(--mono); color: var(--dim); }
+:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+
+.run { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding-block: 8px 18px; }
+.zone { display: grid; gap: 4px; background: none; border: 2px solid transparent; border-radius: 8px; padding: 3px; color: var(--dim); cursor: pointer; font: 500 11px var(--mono); text-align: left; min-width: 0; }
+.zone canvas { width: 100%; aspect-ratio: 1 / 2; border-radius: 5px; display: block; background: #000; }
+.zone[aria-pressed="true"] { border-color: var(--pick); color: var(--text); }
+.zone span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.stage { display: grid; grid-template-columns: minmax(240px, 340px) minmax(0, 1fr); gap: 22px; align-items: start; padding-bottom: 60px; }
+.preview { position: sticky; top: 72px; display: grid; gap: 8px; }
+.preview canvas { width: 100%; aspect-ratio: 1 / 2; border-radius: 10px; background: #000; display: block; border: 1px solid var(--line); }
+.toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+.toggles .btn { font-size: 12px; padding: 4px 8px; }
+.hint { font-size: 12px; color: var(--dim); margin: 0; }
+.layers { display: grid; gap: 16px; min-width: 0; }
+.layer { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+.layer p { margin: 0; font-size: 13px; color: var(--dim); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.tile { display: grid; gap: 4px; justify-items: center; min-width: 0; }
+.tile button { width: 100%; aspect-ratio: 1 / 2; border-radius: 6px; border: 3px solid transparent; padding: 0; cursor: pointer; background-color: #000; background-repeat: no-repeat; }
+.tile button[aria-pressed="true"] { border-color: var(--pick); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pick) 30%, transparent); }
+.tile-meta { display: grid; justify-items: center; gap: 2px; }
+.tile .meta { font: 500 12px var(--mono); color: var(--dim); display: flex; gap: 6px; align-items: center; }
+.tag { font: 500 10px var(--mono); border: 1px solid var(--ship); color: var(--ship); border-radius: 99px; padding: 0 6px; }
+.tag.new { border-color: #7aa7ff; color: #7aa7ff; }
+.tag.s1 { border-color: #ff9ff3; color: #ff9ff3; }
+.seam { font: 500 11px var(--mono); color: var(--dim); }
+.seam.bad { color: #ff7a59; }
+.foot { display: grid; gap: 8px; }
+.foot textarea { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: 14px var(--body); min-height: 64px; resize: vertical; }
+.foot label { font-size: 13px; color: var(--dim); }
+.donerow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .run { grid-template-columns: repeat(7, 74px); overflow-x: auto; }
+  .stage { grid-template-columns: 1fr; }
+  .preview { position: static; max-width: 300px; margin: 0 auto; width: 100%; }
+}
+</style>
+
+<div class="dock"><div class="wrap">
+  <select id="skin" aria-label="Skin"></select>
+  <button class="btn" id="prev" aria-label="Předchozí skin">◀</button>
+  <button class="btn" id="next" aria-label="Další skin">▶</button>
+  <span class="progress" id="progress"></span>
+  <span id="status" class="status">Načítám…</span>
+  <span class="spacer"></span>
+  <button class="btn" id="copy">Zkopírovat výběr</button>
+</div></div>
+
+<div class="wrap">
+  <header class="intro">
+    <h1>Pozadí levelů</h1>
+    <p>Hra skládá každý level ze <b>čtyř vrstev najednou</b>: každá zóna může mít vlastní kombinaci všech čtyř vrstev: obloha (0), mlhovina (1), prach (2) a trosky (3). Obloha a mlhovina mají pro každou zónu vlastní obrázky, prach a trosky sdílejí jednu sadu variant, ze které si každá zóna vybere svou. Každá vrstva má ve hře 60 % krytí a vlastní rychlost posunu, stejně jako tady. Nahoře je celý run po zónách. Vyber zónu a pod ní klikáním skládej vrstvy. <span class="tag">ve hře</span> označuje, co je teď ve hře, <span class="tag new">B</span> je nová sada s tématem éry.</p>
+    <p><span class="tag s1">S1</span> je nejnovější sada z FLUX.1-schnell: prompty bez gradientu a horizontu, a po postprocessu, který prolne spodní okraj do horního a u vrstvy 0 srovná přechod shora dolů. <b>šev</b> pod variantami oblohy (vrstva 0) je rozdíl barev mezi horním a dolním okrajem: 0 znamená, že navazuje dokonale, <span class="seam bad">červeně</span> nad 12, kde je přechod ve hře vidět. U vrstev 1–3 se neměří, řídké objekty na černé by dávaly náhodná čísla.</p>
+    <p><span class="tag s1">S2</span> je oprava 27 oblohy (vrstva 0) z S1, kde byl šev nad 12: stejný model, zadání s rovnoměrným světlem, ze 4 pokusů ten s nejmenším švem. Teď mají všechny šev do 12. Pozor: šev je jen o okrajích. Některé S2 mají v obrázku lodě nebo laserové paprsky (galaga z3, z4, z6, gradius_v z6, river_raid z3, z6, rtype z3, z6, twinbee z6), jiné horizont uprostřed a fantasy_zone z0 je skoro bílé.</p>
+    <p><span class="tag s1">S3</span> je nová obloha pro všech 168 zón: zadání jako satelitní mapa povrchu shora, bez zmínky o střílečce a lodích, ze 4 pokusů vybraný ten bez švu, horizontu a širokého svislého pruhu. Tenké čáry automatika nechytá, ty posuď okem.</p>
+    <p><span class="tag s1">S4</span> je druhý pokus pro 12 desek, kde S3 neprošlo automatickou kontrolou: stejné zadání, jiné 4 pokusy. Prošlo 7. Podle čísel je S4 lepší u blazing_lazers z0, z1, z3, z4 a z6, gradius_v z4, thunder_force z3, tyrian_dos z4 a zaxxon z4. U river_raid z1, z2 a z4 vychází lépe S3. Obě verze tam ale mají svislý pás, nejspíš kvůli řece v zadání.</p>
+  </header>
+  <div class="run" id="run"></div>
+  <div class="stage">
+    <div class="preview">
+      <canvas id="big" width="340" height="680" aria-label="Náhled zóny ve hře"></canvas>
+      <div class="toggles" id="toggles"></div>
+      <p class="hint" id="zonehint"></p>
+    </div>
+    <div class="layers">
+      <div id="pickers" class="layers"></div>
+      <div class="foot">
+        <label for="note">Poznámka k tomuto skinu (co přegenerovat, čeho víc, čeho méně)</label>
+        <textarea id="note" placeholder="Třeba: zóna 5 málo kouře, vrstva 3 moc hustá…"></textarea>
+        <div class="donerow">
+          <button class="btn" id="done" aria-pressed="false">Skin hotový ✓</button>
+          <span class="hint">Neoznačené vrstvy zůstanou tak, jak jsou ve hře.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ZONES = ["Okraj", "Těžební pás", "Hranice tělesa", "Hlídkový koridor", "Nízký přelet", "Průmysl", "Neznámo"];
+const LAYER = [
+  { name: "Vrstva 0 · obloha", desc: "Neprůhledný základ, nejpomalejší." },
+  { name: "Vrstva 1 · mlhovina", desc: "Svítící oblaka; černá je průhledná." },
+  { name: "Vrstva 2 · prach", desc: "Varianty jsou společné, každá zóna si vybere svou." },
+  { name: "Vrstva 3 · trosky", desc: "Nejbližší a nejrychlejší. Varianty jsou společné, každá zóna si vybere svou." },
+];
+const SPEEDS = [0.5, 1.0, 2.0, 3.5];      // ParallaxBackground._speeds
+const GAME_W = 600, PAD = 16, FPS = 40;   // game_config.dart
+const $ = id => document.getElementById(id);
+
+let MAN = null, VER = "";
+let skins = [], skinId = null, zone = 0;
+let picks = {};            // skin -> {l0..l3:{z0:tag..}, note, done}; an older l2/l3 string means every zone
+let docs = null;
+const sheets = {};         // `${skin}_L${n}` -> Image
+let show = [true, true, true, true];
+
+function rowName(layer, z) { return layer < 2 ? `layer_${layer}_z${z}` : `layer_${layer}`; }
+function shipped(s, layer, z) { return MAN[s].shipped[rowName(layer, z)]; }
+function chosen(s, layer, z) {
+  const p = picks[s] || {};
+  const l = p["l" + layer];
+  const v = typeof l === "string" ? l : (l || {})["z" + z];
+  return v || shipped(s, layer, z);
+}
+function cell(s, layer, z, tag) {
+  const L = MAN[s].layers[layer];
+  const row = layer < 2 ? z : 0;
+  const col = L.rows[rowName(layer, z)].indexOf(tag);
+  return { row, col: Math.max(col, 0), cols: L.cols, rows: layer < 2 ? 7 : 1 };
+}
+function sheet(s, layer) {
+  const k = `${s}_L${layer}`;
+  if (!sheets[k]) { const im = new Image(); im.src = `sheets/${k}.webp?v=${VER}`; sheets[k] = im; }
+  return sheets[k];
+}
+
+// ---- canvases: each layer at 60% over a dim starfield, scrolled at game speed
+const views = [];
+function makeView(canvas, zFn) {
+  const stars = Array.from({ length: 40 }, () => [Math.random(), Math.random(), Math.random()]);
+  const v = { canvas, zFn, off: [0, 0, 0, 0], stars };
+  views.push(v); return v;
+}
+function drawView(v, dt) {
+  const c = v.canvas, g = c.getContext("2d");
+  const W = c.width, H = c.height, u = W / GAME_W;
+  g.globalAlpha = 1; g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#9fb3d9";
+  for (const st of v.stars) { st[1] = (st[1] + dt * (0.02 + st[2] * 0.05)) % 1; g.fillRect(st[0] * W, st[1] * H, 1 + st[2] * u * 2, 1 + st[2] * u * 2); }
+  if (!skinId) return;
+  const z = v.zFn();
+  for (let L = 0; L < 4; L++) {
+    const im = sheet(skinId, L);
+    const lw = (GAME_W + 2 * PAD) * u, lh = lw * 2;
+    v.off[L] = (v.off[L] + SPEEDS[L] * FPS * dt * u) % lh;
+    if (!show[L] || !im.complete || !im.naturalWidth) continue;
+    const ce = cell(skinId, L, z, chosen(skinId, L, z));
+    const sw = im.naturalWidth / ce.cols, sh = im.naturalHeight / ce.rows;
+    g.globalAlpha = 0.6;
+    for (const y of [v.off[L] - lh, v.off[L]]) g.drawImage(im, ce.col * sw, ce.row * sh, sw, sh, -PAD * u, y, lw, lh);
+  }
+  g.globalAlpha = 1;
+}
+let last = performance.now(), paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(t) {
+  const dt = paused ? 0 : Math.min(0.1, (t - last) / 1000); last = t;
+  for (const v of views) drawView(v, dt);
+  requestAnimationFrame(loop);
+}
+
+function fitCanvas(c) {
+  const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  if (r.width) { c.width = Math.round(r.width * d); c.height = c.width * 2; }
+}
+
+// ---- UI
+function renderRun() {
+  const run = $("run"); run.textContent = ""; views.length = 0;
+  ZONES.forEach((n, z) => {
+    const b = document.createElement("button"); b.className = "zone";
+    b.setAttribute("aria-pressed", String(z === zone));
+    b.setAttribute("aria-label", `Zóna ${z + 1}: ${n}`);
+    const c = document.createElement("canvas"); c.width = 90; c.height = 180;
+    const s = document.createElement("span"); s.textContent = `${z + 1} · ${n}`;
+    b.append(c, s); b.onclick = () => { zone = z; renderRun(); renderPickers(); };
+    run.append(b); makeView(c, () => z);
+  });
+  const big = $("big"); fitCanvas(big); makeView(big, () => zone);
+  $("zonehint").textContent = `Zóna ${zone + 1} · ${ZONES[zone]}`;
+}
+
+function tileFor(layer, tag) {
+  const s = skinId, ce = cell(s, layer, zone, tag);
+  const t = document.createElement("div"); t.className = "tile";
+  const b = document.createElement("button");
+  b.style.backgroundImage = `url(sheets/${s}_L${layer}.webp?v=${VER})`;
+  b.style.backgroundSize = `${ce.cols * 100}% ${ce.rows * 100}%`;
+  b.style.backgroundPosition = `${ce.cols > 1 ? ce.col / (ce.cols - 1) * 100 : 0}% ${ce.rows > 1 ? ce.row / (ce.rows - 1) * 100 : 0}%`;
+  const on = chosen(s, layer, zone) === tag;
+  b.setAttribute("aria-pressed", String(on));
+  b.setAttribute("aria-label", `${LAYER[layer].name}, varianta ${tag}`);
+  b.onclick = () => setPick(layer, tag);
+  const m = document.createElement("div"); m.className = "meta";
+  const n = document.createElement("span"); n.textContent = tag; m.append(n);
+  if (shipped(s, layer, zone) === tag) { const x = document.createElement("span"); x.className = "tag"; x.textContent = "ve hře"; m.append(x); }
+  else if (tag[0] === "B") { const x = document.createElement("span"); x.className = "tag new"; x.textContent = "B"; m.append(x); }
+  else if (tag[0] === "S") { const x = document.createElement("span"); x.className = "tag s1"; x.textContent = "schnell"; m.append(x); }
+  const gaps = (MAN[s].layers[layer].gaps || {})[rowName(layer, zone)];
+  const wrap = document.createElement("div"); wrap.className = "tile-meta";
+  wrap.append(m);
+  if (layer === 0 && gaps && gaps[tag] != null) {
+    const g = document.createElement("div"); g.className = "seam" + (gaps[tag] > 12 ? " bad" : "");
+    g.textContent = `šev ${gaps[tag]}`; g.title = "Rozdíl barev mezi horním a dolním okrajem";
+    wrap.append(g);
+  }
+  t.append(b, wrap); return t;
+}
+
+function renderPickers() {
+  const host = $("pickers"); host.textContent = "";
+  for (let L = 0; L < 4; L++) {
+    const sec = document.createElement("section"); sec.className = "layer";
+    const h = document.createElement("h2"); h.textContent = LAYER[L].name;
+    const code = document.createElement("code"); code.textContent = `zóna ${zone + 1}`; h.append(code);
+    const p = document.createElement("p"); p.textContent = LAYER[L].desc;
+    const g = document.createElement("div"); g.className = "tiles";
+    for (const tag of MAN[skinId].layers[L].rows[rowName(L, zone)]) if (tag !== "_") g.append(tileFor(L, tag));
+    sec.append(h, p, g); host.append(sec);
+  }
+  const p = picks[skinId] || {};
+  $("note").value = p.note || "";
+  $("done").setAttribute("aria-pressed", String(!!p.done));
+  renderToggles(); renderProgress();
+}
+
+function renderToggles() {
+  const host = $("toggles"); host.textContent = "";
+  ["0 obloha", "1 mlhovina", "2 prach", "3 trosky"].forEach((n, L) => {
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = n;
+    b.setAttribute("aria-pressed", String(show[L])); b.title = "Zobrazit nebo skrýt vrstvu";
+    b.onclick = () => { show[L] = !show[L]; renderToggles(); };
+    host.append(b);
+  });
+  const pb = document.createElement("button"); pb.className = "btn"; pb.textContent = paused ? "▶ pohyb" : "❚❚ pauza";
+  pb.onclick = () => { paused = !paused; renderToggles(); };
+  host.append(pb);
+}
+
+function renderProgress() {
+  const n = skins.filter(s => picks[s] && picks[s].done).length;
+  $("progress").textContent = `${n}/${skins.length} hotovo`;
+  for (const o of $("skin").options) o.textContent = (picks[o.value] && picks[o.value].done ? "✓ " : "") + o.value;
+}
+
+function setPick(layer, tag) {
+  const p = picks[skinId] = picks[skinId] || {};
+  const k = "l" + layer;
+  // A whole-run pick saved before zones were independent seeds every zone.
+  const base = typeof p[k] === "string" ? Object.fromEntries(ZONES.map((_, z) => ["z" + z, p[k]])) : p[k];
+  p[k] = { ...(base || {}), ["z" + zone]: tag };
+  renderPickers(); save(skinId);
+}
+
+const timers = {};
+function save(s) {
+  try { localStorage.setItem("kirian-bg-picks", JSON.stringify(picks)); } catch {}
+  if (!docs) { setStatus("Ukládá se jen v tomto prohlížeči. Pošli výběr tlačítkem Zkopírovat.", ""); return; }
+  setStatus("Ukládám…", "");
+  clearTimeout(timers[s]);
+  timers[s] = setTimeout(async () => {
+    try { await docs.doc(s).set({ ...picks[s], updatedAt: new Date().toISOString() }); setStatus("Uloženo, Claude to uvidí.", "ok"); }
+    catch (e) { setStatus("Uložit se nepodařilo (" + (e && e.code || "chyba") + "). Použij Zkopírovat výběr.", "err"); }
+  }, 600);
+}
+function setStatus(t, c) { const s = $("status"); s.textContent = t; s.className = "status " + c; }
+
+function selectSkin(s) {
+  skinId = s; $("skin").value = s;
+  try { localStorage.setItem("kirian-bg-skin", s); } catch {}
+  for (let L = 0; L < 4; L++) sheet(s, L);
+  renderRun(); renderPickers();
+}
+
+$("skin").onchange = e => selectSkin(e.target.value);
+$("prev").onclick = () => selectSkin(skins[(skins.indexOf(skinId) + skins.length - 1) % skins.length]);
+$("next").onclick = () => selectSkin(skins[(skins.indexOf(skinId) + 1) % skins.length]);
+$("note").oninput = e => { (picks[skinId] = picks[skinId] || {}).note = e.target.value; save(skinId); };
+$("done").onclick = () => { const p = picks[skinId] = picks[skinId] || {}; p.done = !p.done; renderPickers(); save(skinId); };
+$("copy").onclick = () => {
+  const lines = [];
+  for (const s of skins) {
+    const p = picks[s]; if (!p) continue;
+    const z = k => typeof p[k] === "string" ? p[k] : Object.entries(p[k] || {}).map(([a, b]) => `${a}=${b}`).join(" ");
+    lines.push(`${s}${p.done ? " ✓" : ""}: L0 ${z("l0") || "-"} | L1 ${z("l1") || "-"} | L2 ${z("l2") || "-"} | L3 ${z("l3") || "-"}${p.note ? " | " + p.note : ""}`);
+  }
+  const text = lines.join("\n") || "nic nevybráno";
+  const done = () => setStatus("Zkopírováno, vlož to do chatu.", "ok");
+  try { navigator.clipboard.writeText(text).then(done, () => setStatus(text, "")); } catch { setStatus(text, ""); }
+};
+addEventListener("resize", () => { const b = $("big"); fitCanvas(b); });
+
+(async () => {
+  const r = await fetch("manifest.json"); MAN = await r.json();
+  VER = MAN._v || ""; delete MAN._v;
+  skins = Object.keys(MAN).sort();
+  for (const s of skins) { const o = document.createElement("option"); o.value = s; o.textContent = s; $("skin").append(o); }
+  try { const l = JSON.parse(localStorage.getItem("kirian-bg-picks") || "null"); if (l) picks = l; } catch {}
+  let first = skins[0];
+  try { const l = localStorage.getItem("kirian-bg-skin"); if (l && MAN[l]) first = l; } catch {}
+  selectSkin(first);
+  requestAnimationFrame(loop);
+
+  const db = window.claude ? await window.claude.use("db") : null;
+  if (!db) { setStatus("Ukládá se jen v tomto prohlížeči. Pošli výběr tlačítkem Zkopírovat.", ""); return; }
+  docs = db.collection("bgpicks");
+  try {
+    const snap = await docs.get();
+    // Stored docs come back read-only; edits to them would be dropped without an error.
+    for (const d of snap.docs) picks[d.id] = JSON.parse(JSON.stringify(d.data()));
+    renderPickers();
+    setStatus("Připraveno. Výběr se ukládá sám.", "ok");
+  } catch (e) { setStatus("Uložený výběr se nenačetl (" + (e && e.code || "chyba") + ").", "err"); }
+})();
+</script>
+
+</body></html>

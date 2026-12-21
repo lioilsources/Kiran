@@ -52,6 +52,13 @@ Style: {{.StyleKeywords}}. Color palette: {{.PaletteDescription}}.
 Menacing and imposing. Drawn large and highly detailed, centered and filling the frame edge-to-edge with only a few pixels of margin — never small or distant. Sharp readable details. No text, no UI.
 The background is one flat solid pure magenta (#FF00FF) color: no gradient, no vignette, no glow or shadow in the background, no scene.`,
 
+	"mod_icon": `{{.ArtDirective}}
+A single game ITEM ICON for a ship upgrade module called {{.ModName}}: {{.ModDirective}}.
+{{.RarityDirective}}
+One single object, seen straight on, centred and filling about 80% of the frame, with a silhouette unlike a circle. Drawn as bold flat shapes with a thick dark outline, two or three flat colours, the main colour {{.RackColour}}. It must read at 32 pixels: no thin lines, no tiny detail. Not a round badge: no ring, no circle frame, no crosshair, no HUD frame around it. No text, no letters, no numbers, no border, no card, no spaceship, no scene.
+Style: {{.StyleKeywords}}. Color palette: {{.PaletteDescription}}.
+The background is one flat solid pure magenta (#FF00FF) color: no gradient, no vignette, no glow or shadow in the background.`,
+
 	"explosion": `Explosion animation sprite sheet, 8 frames horizontal row on a flat, uniform solid-color background.
 Style: {{.StyleKeywords}}. {{.ExplosionStyle}}
 Starts small bright flash, expands outward, fades to particles/smoke.
@@ -162,6 +169,12 @@ overhead view, bird's eye view, directly above, orthographic top-down, no perspe
 menacing, imposing, detailed, sharp clean lineart, large, centered, fills frame,
 {{.StyleKeywords}}, {{.PaletteDescription}},
 flat solid color background, no text, no UI, no spaceship, no cockpit, no engine flame, no humans, no 3d render, no voxel`,
+
+	"mod_icon": ponyQuality + `, game item icon, upgrade module emblem, {{.ModDirective}},
+{{.RarityDirective}}
+single symbol, front view, flat, centered, bold silhouette, readable at small size,
+{{.StyleKeywords}}, {{.PaletteDescription}},
+flat solid magenta background, no text, no letters, no frame, no border, no spaceship, no humans, no 3d render, no voxel`,
 
 	"explosion": ponyQuality + `, anime style explosion effect, sprite sheet, 8 frames in one horizontal row, flat solid background,
 {{.StyleKeywords}}, {{.PaletteDescription}},

@@ -182,3 +182,36 @@ func TestBuildPromptCreature(t *testing.T) {
 		t.Errorf("got %d creature assets, want %d", n, len(creatureSpecs))
 	}
 }
+
+func TestBuildPromptModIcon(t *testing.T) {
+	s, _ := skin.GetSkin("default")
+	n := 0
+	for _, a := range AssetsForSkin(s) {
+		if a.AssetType != "mod_icon" {
+			continue
+		}
+		n++
+		for _, wf := range []string{"flux", "pony"} {
+			prompt, err := BuildPromptForWorkflow(a.Prompt(), s, a.ExtraVars, wf)
+			if err != nil {
+				t.Fatalf("%s/%s: %v", a.Name, wf, err)
+			}
+			if !strings.Contains(prompt, a.ExtraVars["ModDirective"]) || strings.Contains(prompt, "<no value>") {
+				t.Errorf("%s/%s: bad prompt", a.Name, wf)
+			}
+		}
+	}
+	if n != len(modIconSpecs) {
+		t.Errorf("got %d mod icons, want %d", n, len(modIconSpecs))
+	}
+	seen := map[string]bool{}
+	for _, m := range modIconSpecs {
+		if seen[m.id] {
+			t.Errorf("duplicate mod icon id %s", m.id)
+		}
+		seen[m.id] = true
+		if modIconRarity[m.rarity] == "" {
+			t.Errorf("%s: unknown rarity %q", m.id, m.rarity)
+		}
+	}
+}

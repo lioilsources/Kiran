@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kirian pozadí levelů</title>
+<meta name="claude:search" content="Výběr pozadí pro vertikální střílečku Kirian: pro každý skin a level se přehrává skutečný posuvný pás vrstev pozadí a pod ním se vybírá varianta každé dlaždice. Tmavá pixelová stránka s náhledem, pruhem celého běhu přes sedm levelů a čísly z měření.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--void:#070a12;--panel:#0f1422;--line:#232c40;--text:#e1e8f5;--dim:#8a96ae;--pick:#3df2a5;--bad:#ff6b5a;--display:"Silkscreen","Courier New",monospace;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--void);color:var(--text);font:15px/1.5 var(--body);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px}
+h1{font:400 clamp(22px,4vw,32px)/1.1 var(--display);margin:0}
+h2{font:400 16px var(--display);margin:0 0 8px}
+.intro{padding-block:20px 10px;display:grid;gap:6px}
+.intro p{margin:0;color:var(--dim);max-width:75ch}
+.intro b{color:var(--text)}
+a{color:var(--pick)}
+.dock{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.dock .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px}
+select,.btn{background:var(--void);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:600 15px var(--body);cursor:pointer;min-height:44px}
+.btn[aria-pressed=true]{border-color:var(--pick);color:var(--pick)}
+.btn:focus-visible,select:focus-visible{outline:2px solid var(--pick)}
+.status{font-size:13px;color:var(--dim)}
+.status.ok{color:var(--pick)}.status.err{color:var(--bad)}
+.stage{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;padding-block:16px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+#big{width:100%;aspect-ratio:1/2;background:#000;border:1px solid var(--line);border-radius:6px;display:block}
+.facts{font:500 13px var(--mono);color:var(--dim);margin-top:8px;display:grid;gap:2px}
+.run{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.run figure{margin:0;cursor:pointer}
+.run canvas{width:100%;aspect-ratio:1/2;background:#000;border:1px solid var(--line);border-radius:4px;display:block}
+.run figure.on canvas{border-color:var(--pick)}
+.run figcaption{font:500 12px var(--mono);color:var(--dim);text-align:center}
+.layer{margin-top:18px}
+.layer h2 code{font:500 12px var(--mono);color:var(--dim);margin-left:8px}
+.row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;align-items:flex-start}
+.row .lab{flex:none;width:64px;font:500 12px var(--mono);color:var(--dim);padding-top:4px}
+.cell{flex:none;width:112px;border:2px solid transparent;border-radius:6px;padding:2px;background:none;color:inherit;cursor:pointer;text-align:left;font:inherit}
+.cell.ship{cursor:default;opacity:.8}
+.cell[aria-pressed=true]{border-color:var(--pick)}
+.cell canvas{width:100%;aspect-ratio:1/2;display:block;background:#000;border-radius:3px}
+.cell .n{font:500 11px/1.35 var(--mono);color:var(--dim);display:block;margin-top:2px}
+.cell .n i{font-style:normal}
+.cell .n .x{color:var(--bad)}
+.cell .t{font:600 12px var(--body)}
+.auto{color:var(--pick);font-size:11px}
+textarea{width:100%;min-height:70px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;font:16px var(--body)}
+.foot{padding-block:20px 40px;display:grid;gap:10px}
+.icons img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#1a1f2e}
+@media(prefers-reduced-motion:reduce){#big,.run canvas{animation:none}}
+</style></head><body>
+<div class="wrap intro">
+<h1>Kirian pozadí levelů · sada V</h1>
+<p>Každý level má <b>tři scény</b> oblohy a mlhoviny, prach a trosky <b>houstnou po stupních</b>. Náhled hraje pás tak, jak ho kreslí nový renderer: dlaždice nastojato, prolnutí 12 %, rychlosti a 60% ztlumení ze hry. Předvybraná je varianta automatiky, měň jen to, co se ti nelíbí. Výběr se ukládá sám. „Střed“ je hustota prostřední třetiny vůči krajům, pod 1 je střed řidší.</p>
+<p><a href="old.html">Starší sady S1–S3</a></p>
+</div>
+<div class="dock"><div class="wrap">
+<select id="skin" aria-label="Skin"></select>
+<select id="level" aria-label="Level"></select>
+<button class="btn" id="foes" aria-pressed="true">Nepřátelé</button>
+<button class="btn" id="copy">Zkopírovat výběr</button>
+<button class="btn" id="done" aria-pressed="false">Skin hotový</button>
+<span class="status" id="status">Načítám…</span>
+</div></div>
+<div class="wrap">
+<div class="stage">
+<div><canvas id="big" width="320" height="640"></canvas><div class="facts" id="facts"></div></div>
+<div><h2>Celý run</h2><div class="run" id="run"></div><div id="layers"></div></div>
+</div>
+<section class="icons" id="icons" hidden><h2>Ikony v ComCenter · pilot</h2><div id="iconlist"></div></section>
+<div class="foot"><label for="note">Poznámka ke skinu</label><textarea id="note"></textarea></div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const W = 192, H = 384, OV = 0.12, DIM = 0.6, SPEEDS = [0.5, 1, 2, 3.5], GAME_W = 632, PX_S = 40;
+const LEVELS = ["System Perimeter", "Inner Zone", "Planet Perimeter", "Planet Patrol", "Planet Orbit", "Industry Zone", "Deep Core"];
+const TAGS = ["a", "b", "c"];
+const tierOf = l => l <= 2 ? 0 : l <= 4 ? 1 : l <= 6 ? 2 : 3;
+let MAN = {}, skins = [], skin = "", level = 1, docs = null, picks = {}, foes = true;
+const sheets = {}, feathered = {}, enemyImgs = {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function sheet(s, L) {
+  const k = s + L;
+  if (!sheets[k]) { const im = new Image(); im.src = `sheets/v_${s}_L${L}.webp`; im.onload = () => { renderLayers(); }; im.onerror = () => status("List " + im.src + " se nenačetl.", "err"); sheets[k] = im; }
+  return sheets[k];
+}
+function rowsOf(L) { return MAN[skin].layers[String(L)].rows; }
+function pickOf(r) { return (picks[skin] && picks[skin].p && picks[skin].p[r.name]) || r.pick; }
+
+// One tile, cut from its sheet and feathered once (layer 0: bottom edge only).
+function tile(L, r, v) {
+  const key = `${skin}|${L}|${r.name}|${v}`;
+  if (feathered[key]) return feathered[key];
+  const sh = sheet(skin, L);
+  if (!sh.complete || !sh.naturalWidth || !v) return null;
+  const rows = rowsOf(L), ri = rows.indexOf(r), col = v === "ship" ? 0 : +v.slice(1);
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  g.drawImage(sh, col * W, ri * H, W, H, 0, 0, W, H);
+  const f = H * OV, gr = g.createLinearGradient(0, 0, 0, H);
+  if (L > 0) { gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(OV, "#000"); } else gr.addColorStop(0, "#000");
+  gr.addColorStop(1 - OV, "#000"); gr.addColorStop(1, "rgba(0,0,0,0)");
+  g.globalCompositeOperation = "destination-in"; g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  return feathered[key] = c;
+}
+
+// The strip of one layer at one level: scenes a,b,c for layers 0-1, the tier pool for 2-3.
+function strip(L, lv) {
+  const rows = rowsOf(L);
+  if (L < 2) return TAGS.map(t => rows.find(r => r.name === `layer_${L}_z${lv - 1}_${t}`)).filter(Boolean);
+  return rows.filter(r => r.tier === tierOf(lv));
+}
+
+function draw(cv, lv, t, withFoes) {
+  const g = cv.getContext("2d"), cw = cv.width, ch = cv.height, s = cw / W, th = H * s, pitch = th * (1 - OV);
+  g.globalAlpha = 1; g.fillStyle = "#000"; g.fillRect(0, 0, cw, ch);
+  for (let L = 0; L < 4; L++) {
+    const st = strip(L, lv); if (!st.length) continue;
+    const off = (t * SPEEDS[L] * PX_S * cw / GAME_W) % (pitch * st.length);
+    // Tile k sits at y = ch - th + off - k*pitch; draw bottom to top so the upper tile's feather lies over the lower one.
+    g.globalAlpha = L === 0 ? 1 : DIM;
+    for (let k = -1; k < st.length * 2 + 4; k++) {
+      const y = ch - th + off - k * pitch;
+      if (y > ch || y + th < 0) continue;
+      const r = st[((k % st.length) + st.length) % st.length], im = tile(L, r, pickOf(r));
+      if (im) g.drawImage(im, 0, y, cw, th);
+    }
+    if (L === 0) { g.globalAlpha = 1 - DIM; g.fillStyle = "#000"; g.fillRect(0, 0, cw, ch); }
+  }
+  g.globalAlpha = 1;
+  if (withFoes) drawFoes(g, cw, ch, t);
+}
+
+function drawFoes(g, cw, ch, t) {
+  const ims = enemyImgs[skin] || []; if (!ims.length) return;
+  const sz = cw * 0.13;
+  for (let i = 0; i < 5; i++) {
+    const im = ims[i % Math.max(1, ims.length - 1)];
+    const x = cw * (0.15 + 0.7 * ((i * 0.37 + Math.sin(t * 0.6 + i)) % 1 + 1) % 1), y = ((t * 45 + i * ch / 5) % (ch + sz)) - sz;
+    if (im.complete) g.drawImage(im, x - sz / 2, y, sz, sz);
+    const b = ims[ims.length - 1];
+    if (b.complete) for (let j = 1; j < 4; j++) g.drawImage(b, x - sz * 0.15, y + sz + j * sz * 0.9 + (t * 90 % (sz * 0.9)), sz * 0.3, sz * 0.3);
+  }
+}
+
+function renderRun() {
+  $("run").innerHTML = LEVELS.map((n, i) => `<figure data-l="${i + 1}" class="${i + 1 === level ? "on" : ""}"><canvas width="96" height="192"></canvas><figcaption>${i + 1}</figcaption></figure>`).join("");
+  for (const f of $("run").children) f.onclick = () => setLevel(+f.dataset.l);
+}
+
+function nums(c, r) {
+  const bad = k => (c.fails || []).includes(k) ? "x" : "";
+  const cov = r.target ? `<i class="${bad("cover")}">hust ${Math.round(c.cover * 100)}/${Math.round(r.target * 100)}%</i> · <i class="${bad("centre")}">střed ${(c.centre ?? 0).toFixed(1)}</i><br>` : "";
+  return `<span class="n"><i class="${bad("seam")}">šev ${c.seam.toFixed(0)}</i> · <i>jas ${c.medianL.toFixed(0)}</i><br>${cov}<i class="${bad("clash")}">kolize ${Math.round(c.clash * 100)}%</i>${c.horizon ? `<br><i class="${bad("horizon")}">hor ${c.horizon.toFixed(0)}</i> · <i class="${bad("stripe")}">pás ${c.stripe.toFixed(0)}</i>` : ""}</span>`;
+}
+
+function renderLayers() {
+  if (!MAN[skin]) return;
+  const names = ["Obloha", "Mlhovina", "Prach", "Trosky"];
+  let html = "";
+  for (let L = 0; L < 4; L++) {
+    const rows = strip(L, level);
+    const sub = L < 2 ? `level ${level} · ${LEVELS[level - 1]}` : `stupeň hustoty ${tierOf(level) + 1} z 4`;
+    html += `<div class="layer"><h2>${names[L]}<code>${esc(sub)}</code></h2>`;
+    for (const r of rows) {
+      const cur = pickOf(r);
+      html += `<div class="row"><span class="lab">${L < 2 ? "scéna " + TAGS[r.index] : "var " + (r.index + 1)}${r.pass ? "" : '<br><span class="x" style="color:var(--bad)">mimo meze</span>'}</span>`;
+      if (r.shipped) html += `<div class="cell ship"><canvas data-l="${L}" data-r="${esc(r.name)}" data-v="ship" width="${W}" height="${H}"></canvas><span class="t">ve hře</span></div>`;
+      for (const c of r.cands) html += `<button class="cell" aria-pressed="${c.v === cur}" data-l="${L}" data-r="${esc(r.name)}" data-v="${esc(c.v)}"><canvas data-l="${L}" data-r="${esc(r.name)}" data-v="${esc(c.v)}" width="${W}" height="${H}"></canvas><span class="t">${esc(c.v)}${c.v === r.pick ? ' <span class="auto">auto</span>' : ""}</span>${nums(c, r)}</button>`;
+      html += `</div>`;
+    }
+    html += `</div>`;
+  }
+  $("layers").innerHTML = html;
+  for (const cv of $("layers").querySelectorAll("canvas")) {
+    const L = +cv.dataset.l, sh = sheet(skin, L); if (!sh.complete || !sh.naturalWidth) continue;
+    const rows = rowsOf(L), ri = rows.findIndex(r => r.name === cv.dataset.r), col = cv.dataset.v === "ship" ? 0 : +cv.dataset.v.slice(1);
+    const g = cv.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.globalAlpha = L ? 1 : 1;
+    g.drawImage(sh, col * W, ri * H, W, H, 0, 0, W, H);
+  }
+  for (const b of $("layers").querySelectorAll("button.cell")) b.onclick = () => choose(b.dataset.r, b.dataset.v);
+  const p = picks[skin] || {};
+  $("done").setAttribute("aria-pressed", !!p.done);
+  if (document.activeElement !== $("note")) $("note").value = p.note || "";
+  const lr = (MAN[skin].levels || []).find(x => x.Level === level);
+  $("facts").innerHTML = `<span>nepřátelé: ${esc(MAN[skin].enemy)}</span>` + (lr ? `<span>kolize levelu ${Math.round(lr.clash * 100)} % (mez 15)</span><span>pokrytí překryvů ${Math.round(lr.cover * 100)} %</span>` : "");
+}
+
+function choose(name, v) {
+  const p = picks[skin] = picks[skin] || {}; p.p = p.p || {};
+  p.p[name] = v; renderLayers(); save();
+}
+
+const timers = {};
+function save() {
+  const s = skin;
+  try { localStorage.setItem("kirian-bg-v2", JSON.stringify(picks)); } catch {}
+  if (!docs) { status("Ukládá se jen v tomto prohlížeči. Pošli výběr tlačítkem Zkopírovat.", ""); return; }
+  status("Ukládám…", "");
+  clearTimeout(timers[s]);
+  timers[s] = setTimeout(async () => {
+    try { await docs.doc("v2_" + s).set({ ...picks[s], updatedAt: new Date().toISOString() }); status("Uloženo, Claude to uvidí.", "ok"); }
+    catch (e) { status("Uložit se nepodařilo (" + (e && e.code || "chyba") + "). Použij Zkopírovat výběr.", "err"); }
+  }, 600);
+}
+function status(t, c) { const s = $("status"); s.textContent = t; s.className = "status " + c; }
+
+function setLevel(l) { level = l; $("level").value = l; renderRun(); renderLayers(); }
+function setSkin(s) {
+  skin = s; $("skin").value = s;
+  try { localStorage.setItem("kirian-bg-v2-skin", s); } catch {}
+  for (let L = 0; L < 4; L++) sheet(s, L);
+  if (!enemyImgs[s]) enemyImgs[s] = (MAN[s].enemies || []).map(src => { const i = new Image(); i.src = src; return i; });
+  renderIcons(); setLevel(level);
+}
+function renderIcons() {
+  const ic = (MAN[skin] && MAN[skin].icons) || [];
+  $("icons").hidden = !ic.length;
+  $("iconlist").innerHTML = ic.map(src => `<img src="${esc(src)}" alt="Ikony pro ${esc(skin)}">`).join("");
+}
+
+$("skin").onchange = e => setSkin(e.target.value);
+$("level").onchange = e => setLevel(+e.target.value);
+$("level").innerHTML = LEVELS.map((n, i) => `<option value="${i + 1}">${i + 1} · ${n}</option>`).join("");
+$("foes").onclick = () => { foes = !foes; $("foes").setAttribute("aria-pressed", foes); };
+$("note").oninput = e => { (picks[skin] = picks[skin] || {}).note = e.target.value; save(); };
+$("done").onclick = () => { const p = picks[skin] = picks[skin] || {}; p.done = !p.done; renderLayers(); save(); };
+$("copy").onclick = () => {
+  const lines = skins.filter(s => picks[s]).map(s => {
+    const p = picks[s], ch = Object.entries(p.p || {}).map(([a, b]) => `${a}=${b}`).join(" ");
+    return `${s}${p.done ? " ✓" : ""}: ${ch || "auto"}${p.note ? " | " + p.note : ""}`;
+  });
+  const text = lines.join("\n") || "nic nezměněno, platí auto";
+  try { navigator.clipboard.writeText(text).then(() => status("Zkopírováno, vlož to do chatu.", "ok"), () => status(text, "")); } catch { status(text, ""); }
+};
+
+const t0 = performance.now(), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(now) {
+  const t = still ? 0 : (now - t0) / 1000;
+  if (MAN[skin]) {
+    const big = $("big"); draw(big, level, t, foes);
+    $("run").querySelectorAll("canvas").forEach((c, i) => draw(c, i + 1, t, false));
+  }
+  requestAnimationFrame(loop);
+}
+
+(async () => {
+  try { MAN = await (await fetch("manifest_v.json")).json(); } catch { status("Manifest se nenačetl.", "err"); return; }
+  skins = Object.keys(MAN).sort();
+  $("skin").innerHTML = skins.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+  try { const l = JSON.parse(localStorage.getItem("kirian-bg-v2") || "null"); if (l) picks = l; } catch {}
+  let first = skins[0];
+  try { const l = localStorage.getItem("kirian-bg-v2-skin"); if (l && MAN[l]) first = l; } catch {}
+  setSkin(first);
+  requestAnimationFrame(loop);
+  const db = window.claude ? await window.claude.use("db") : null;
+  if (!db) { status("Ukládá se jen v tomto prohlížeči. Pošli výběr tlačítkem Zkopírovat.", ""); return; }
+  docs = db.collection("bgpicks");
+  try {
+    const snap = await docs.get();
+    for (const d of snap.docs) if (d.id.startsWith("v2_")) picks[d.id.slice(3)] = JSON.parse(JSON.stringify(d.data()));
+    renderLayers(); status("Připraveno. Výběr se ukládá sám.", "ok");
+  } catch (e) { status("Uložený výběr se nenačetl (" + (e && e.code || "chyba") + ").", "err"); }
+})();
+}
+</script>
+</body></html>
