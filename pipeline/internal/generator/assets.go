@@ -69,6 +69,75 @@ var creatureSpecs = []struct{ id, directive string }{
 	{"beholder", "A floating eye tyrant: a huge round fleshy body with one enormous central eye and a wide fanged mouth, ten stalked smaller eyes radiating outward in a ring, short leathery wings"},
 }
 
+// modIconSpecs are the hangar icons, one per mod in lib/systems/mods/mod_spec.dart
+// (keep the ids in step with kMods). Each directive says what the mod does as a
+// single symbol; rarity only decides how ornate the emblem is, because the game
+// frames the icon in the rarity colour itself.
+var modIconSpecs = []struct{ id, name, rarity, directive string }{
+	{"double", "DOUBLE", "common", "two identical bright energy bolts flying side by side, parallel"},
+	{"triple", "TRIPLE", "rare", "three energy bolts fanning out from one point"},
+	{"hydra", "HYDRA", "mythic", "five energy bolts fanning out from one root like the necks of a hydra"},
+	{"salvo", "SALVO", "rare", "a burst of four energy bolts fired one behind another in a line"},
+	{"wide", "WIDE", "common", "one energy bolt between two outward-curving arrows, a widening beam"},
+	{"crossfire", "CROSSFIRE", "rare", "two energy bolts crossing each other to form an X"},
+	{"rearguard", "REARGUARD", "mythic", "an energy bolt pointing backwards over a small shield"},
+	{"orbit", "ORBIT", "mythic", "an energy bolt circling around a ring like a moon"},
+	{"rate", "RATE", "common", "a stopwatch with one lightning bolt, meaning faster firing"},
+	{"rate_plus", "RATE+", "rare", "a stopwatch with two lightning bolts, meaning much faster firing"},
+	{"overdrive", "OVERDRIVE", "mythic", "an overheated gun mechanism glowing white-hot, venting flame"},
+	{"heavy", "HEAVY", "common", "one massive heavy cannon shell, thick and weighty"},
+	{"heavy_plus", "HEAVY+", "rare", "two massive heavy cannon shells side by side, even bigger"},
+	{"crit", "CRIT", "common", "a bullseye target with a bright star spark at its centre"},
+	{"crit_plus", "CRIT+", "rare", "a bullseye target exploding in a star burst"},
+	{"deadeye", "DEADEYE", "mythic", "a sniper eye inside a crosshair, a glowing pupil locked forward"},
+	{"pierce", "PIERCE", "rare", "an arrow passing through a stack of three plates"},
+	{"lance", "LANCE", "mythic", "a long lance piercing a long row of plates"},
+	{"homing", "HOMING", "common", "a missile curving along a dotted arc toward a target marker"},
+	{"seeker", "SEEKER", "rare", "a missile with a sensor eye, locking onto a target marker"},
+	{"swift", "SWIFT", "common", "a winged bolt with speed lines streaming behind it"},
+	{"fork", "FORK", "rare", "one energy bolt splitting into two at a fork"},
+	{"chain", "CHAIN", "mythic", "lightning leaping between three linked nodes like chain links"},
+	{"split", "SPLIT", "rare", "a shell cracking open and bursting into several fragments"},
+	{"bounce", "BOUNCE", "rare", "an energy bolt rebounding off a wall along a sharp arc"},
+	{"pinball", "PINBALL", "mythic", "a round pinball bumper with ricochet lines flying off it"},
+	{"frost", "FROST", "rare", "a crystalline snowflake"},
+	{"bigshot", "BIGSHOT", "common", "one huge swollen glowing energy orb"},
+	{"furnace", "FURNACE", "rare", "a furnace mouth full of fire and embers, a dangerous bargain"},
+	{"coil", "COIL", "common", "a single copper coil like a small tesla coil, with a spark"},
+	{"coil_plus", "COIL+", "rare", "two tesla coils with an electric arc between them"},
+	{"reactor", "REACTOR", "mythic", "a radiant reactor core floating inside a containment ring"},
+	{"cell", "CELL", "common", "a battery cell with one charge bar"},
+	{"cell_plus", "CELL+", "rare", "a large battery with a full set of charge bars"},
+	{"surge", "SURGE", "rare", "a capacitor discharging a crackling lightning arc"},
+	{"siphon", "SIPHON", "rare", "a tube drawing a glowing droplet of energy into a vial"},
+	{"flux", "FLUX", "mythic", "an endless swirling loop of energy, an infinity vortex"},
+	{"plate", "PLATE", "common", "a single riveted armour plate"},
+	{"aegis", "AEGIS", "common", "a round shield with a simple emblem"},
+	{"regen", "REGEN", "rare", "a cross sprouting new growth, circled by two arrows"},
+	{"leech", "LEECH", "rare", "a fanged leech mouth draining a drop"},
+	{"magnet", "MAGNET", "common", "a horseshoe magnet pulling in a coin"},
+	{"magnet_plus", "MAGNET+", "rare", "a big horseshoe magnet with wide field lines pulling in many coins"},
+	{"reflect", "REFLECT", "rare", "a mirror shield deflecting an incoming bolt"},
+	{"mirror", "MIRROR", "mythic", "an ornate mirror throwing a bolt back, doubled"},
+	{"ghost", "GHOST", "rare", "a translucent ghostly spaceship silhouette, fading out"},
+	{"nova", "NOVA", "mythic", "a star going nova, a ring of light bursting outward"},
+	{"afterburn", "AFTERBURN", "common", "an engine nozzle with a long flame trail"},
+	{"scavenger", "SCAVENGER", "common", "a grabbing claw holding a piece of scrap"},
+	{"bounty", "BOUNTY", "rare", "a heavy bag of credits marked with a star"},
+	{"satellite", "SATELLITE", "mythic", "a small orbiting satellite drone with a dish"},
+	{"timewarp", "TIMEWARP", "mythic", "an hourglass wrapped in swirling clockwork"},
+	{"gambler", "GAMBLER", "mythic", "a pair of dice with a spark between them"},
+	{"glass", "GLASS", "rare", "a cannon made of cracked glass, powerful and fragile"},
+	{"anchor", "ANCHOR", "rare", "a heavy anchor on a chain, weighing everything down"},
+}
+
+// modIconRarity is how ornate each rarity's emblem is drawn.
+var modIconRarity = map[string]string{
+	"common": "Plain and simple: matte material, one restrained accent, no ornament.",
+	"rare":   "Refined: polished material and a bright glowing accent.",
+	"mythic": "Legendary: ornate and radiant, elaborate detail and a blazing glow.",
+}
+
 var bulletSpecs = []struct{ name, directive string }{
 	{"laser", "Laser beam projectile, thin vertical line with intense glow core"},
 	{"bubble", "Energy bubble projectile, round glowing orb with translucent shell"},
@@ -279,6 +348,17 @@ func AssetsForSkin(s skin.SkinDef) []AssetSpec {
 			AspectRatio: "1:1",
 			Resolution:  "1k",
 			ExtraVars:   map[string]string{"CreatureDirective": c.directive},
+		})
+	}
+
+	for _, m := range modIconSpecs {
+		specs = append(specs, AssetSpec{
+			Name:        "mod_" + m.id,
+			AssetType:   "mod_icon",
+			OutputDir:   "ui",
+			AspectRatio: "1:1",
+			Resolution:  "1k",
+			ExtraVars:   map[string]string{"ModName": m.name, "ModDirective": m.directive, "RarityDirective": modIconRarity[m.rarity]},
 		})
 	}
 
