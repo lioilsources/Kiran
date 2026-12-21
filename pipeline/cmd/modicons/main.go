@@ -1,5 +1,6 @@
 // Command modicons packs one skin's picked mod icons into the sheet the
-// hangar draws from: ui/mod_icons.webp plus ui/mod_icons.json.
+// hangar draws from: ui/mod_icons.webp plus ui/mod_icons.json. With
+// -name weapon_icons it packs the loadout's weapon family icons the same way.
 //
 // The source directory holds one render per mod, named after ModSpec.id
 // (double.png, rate_plus.jpg, ...), on a flat magenta background. Each icon
@@ -36,6 +37,7 @@ func main() {
 	cell := flag.Int("cell", 128, "cell size in pixels")
 	cols := flag.Int("cols", 8, "cells per row")
 	pad := flag.Int("pad", 6, "transparent margin inside each cell")
+	sheetName := flag.String("name", "mod_icons", "sheet name: mod_icons (hangar vault) or weapon_icons (loadout chips)")
 	keyMode := flag.String("key", "flood", "background key: flood (KeySprite, like the variant sheets) or none")
 	flag.Parse()
 	if *src == "" || *out == "" {
@@ -92,11 +94,11 @@ func main() {
 	if err := os.MkdirAll(*out, 0o755); err != nil {
 		fail(err)
 	}
-	pngPath := filepath.Join(*out, "mod_icons.png")
+	pngPath := filepath.Join(*out, *sheetName+".png")
 	if err := writePNG(pngPath, sheet); err != nil {
 		fail(err)
 	}
-	webpPath := filepath.Join(*out, "mod_icons.webp")
+	webpPath := filepath.Join(*out, *sheetName+".webp")
 	// Same encoder the atlas uses; exact alpha keeps the keyed edges clean.
 	cmd := exec.Command("cwebp", "-quiet", "-q", "90", "-alpha_q", "100", "-exact", pngPath, "-o", webpPath)
 	cmd.Stderr = os.Stderr
@@ -106,7 +108,7 @@ func main() {
 	os.Remove(pngPath)
 
 	meta, _ := json.MarshalIndent(map[string]any{"cell": *cell, "cols": *cols, "icons": index}, "", "  ")
-	if err := os.WriteFile(filepath.Join(*out, "mod_icons.json"), append(meta, '\n'), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(*out, *sheetName+".json"), append(meta, '\n'), 0o644); err != nil {
 		fail(err)
 	}
 	fmt.Printf("[%s] %d icons → %s (%dx%d)\n", *skinID, len(ids), webpPath, sheet.Bounds().Dx(), sheet.Bounds().Dy())
