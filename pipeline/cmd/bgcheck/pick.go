@@ -208,7 +208,9 @@ func pick(args []string) error {
 	for name, im := range bakedImg {
 		save := func() error { return postprocess.SaveOverlayWebP(filepath.Join(dir, "baked", name+".webp"), im) }
 		if bakedOpaque[name] {
-			save = func() error { return postprocess.SaveBackgroundWebP(filepath.Join(dir, "baked", name+".webp"), im, true) }
+			save = func() error {
+				return postprocess.SaveBackgroundWebP(filepath.Join(dir, "baked", name+".webp"), im, true)
+			}
 		}
 		if err := save(); err != nil {
 			return err
