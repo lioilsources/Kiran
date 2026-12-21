@@ -43,7 +43,8 @@ jobs:
         id: version
         shell: bash
         working-directory: tyrian_mobile
-        run: echo "v=$(grep '^version:' pubspec.yaml | sed -E 's/^version: ([0-9.]+).*/\1/')" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "v=$(grep '^version:' pubspec.yaml | sed -E 's/^version: ([0-9.]+).*/\1/')" >> "$GITHUB_OUTPUT"
 
       # No TELEMETRY_* defines: the TapFun build sends nothing anywhere.
       - name: Build Windows (release, TapFun)
