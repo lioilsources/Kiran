@@ -129,10 +129,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   final LoadoutCursor _cursor = LoadoutCursor();
 
-  /// The wide layout's two cursors. The hangar joins its zones with phase 3
-  /// of Prompts/38. The skins' grid owns its focus, scroll and buy rules.
+  /// The wide layout's two cursors. The hangar's live in [_hangar]; the
+  /// skins' grid owns its focus, scroll and buy rules.
   late final ZoneCursor _zones = ZoneCursor(
-    zones: const [CcZone.loadout, CcZone.skins, CcZone.bar],
+    zones: CcZone.values,
     chipsIn: (row) => _rows[row] == WeaponSlot.generator
         ? 1
         : catalogue(_rows[row]).length,
@@ -212,7 +212,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   bool _prevLeft = false, _prevRight = false;
   // True until the first poll: a button still held from the flight is no press.
   bool _prevConfirm = true, _prevStart = true, _prevBack = true;
-  bool _prevSell = true, _prevToStart = true;
+  bool _prevSell = true, _prevToStart = true, _prevY = true;
   bool _prevLb = true, _prevRb = true;
   final FocusNode _focusNode = FocusNode();
   final FocusNode _pilotFocus = FocusNode();
@@ -402,12 +402,20 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         sellSlot(slot);
     }
     setState(() {
-      _zones.pointAt(
+      _pointLoadout(
         _rows.indexOf(slot),
         t == null ? _zones.chip : catalogue(slot).indexOf(t),
       );
       _describeZone();
     });
+  }
+
+  /// A tap in the loadout brings the cursor there.
+  void _pointLoadout(int row, int chip) {
+    final before = _zones.zone;
+    _zones.pointAt(row, chip);
+    if (before == CcZone.hangar) _leaveHangar();
+    if (before == CcZone.skins) _skinShopKey.currentState?.setPadFocus(null);
   }
 
   /// The cursor starts on the gun that flies, so its buttons upgrade it.
@@ -421,12 +429,21 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   void _describeZone() {
     if (_zones.zone == CcZone.loadout) {
       _detail = GunDetail(_zoneSlot, _zoneType);
+    } else if (_zones.zone == CcZone.hangar) {
+      _detail = const HangarDetail();
     }
   }
 
   void _moveLeft(int dx, int dy) {
     _cancelSell();
     if (_zones.zone == CcZone.skins) return _moveInSkins(dx, dy);
+    if (_zones.zone == CcZone.hangar) {
+      if (_hangar.moveSpot(dx, dy)) return;
+      if (dy < 0) return _changeZone(() => _zones.enter(CcZone.loadout));
+      if (dy > 0) return _zoneStart();
+      if (dx > 0) _changeZone(() => _zones.enter(CcZone.skins));
+      return;
+    }
     _changeZone(() {
       if (dx != 0 && _zones.zone == CcZone.loadout) _pending[_zoneSlot] = null;
       _zones.move(dx, dy, barCount: _bottomActions.length);
@@ -434,6 +451,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   }
 
   void _moveRight(int delta) {
+    if (_zones.zone == CcZone.hangar) return _hangar.moveItem(delta);
     if (_zones.zone != CcZone.loadout) return;
     _cancelSell();
     setState(() => _zones.moveAction(delta, actionsFor(_zoneSlot).length));
@@ -453,7 +471,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   }
 
   /// Run [move] and hand the skins' grid its cursor when the zone changed.
-  void _changeZone(VoidCallback move) {
+  void _changeZone(VoidCallback move, {bool selectSpot = true}) {
     final before = _zones.zone;
     _cancelSell();
     setState(() {
@@ -461,9 +479,17 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       _describeZone();
     });
     if (_zones.zone == before) return;
+    if (before == CcZone.hangar) _leaveHangar();
+    if (_zones.zone == CcZone.hangar && selectSpot) _hangar.enter();
     final shop = _skinShopKey.currentState;
     if (_zones.zone == CcZone.skins) shop?.setPadFocus(shop.padFocusIndex);
     if (before == CcZone.skins) shop?.setPadFocus(null);
+  }
+
+  /// On the bar the description still speaks of the last weapon.
+  void _leaveHangar() {
+    _hangar.leave();
+    if (_detail is HangarDetail) _detail = GunDetail(_zoneSlot, _zoneType);
   }
 
   void _cycleZone(int delta) => _changeZone(() {
@@ -502,7 +528,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
           tapChip(_zoneSlot, _zones.chip); // locked: says when it opens
         }
       case CcZone.hangar:
-        break;
+        _confirmHangar();
     }
   }
 
@@ -524,7 +550,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     final type = catalogue(slot)[index];
     setState(() {
       _detail = GunDetail(slot, type);
-      if (_wide) _zones.pointAt(_rows.indexOf(slot), index);
+      if (_wide) _pointLoadout(_rows.indexOf(slot), index);
     });
     if (!unlocked(index)) {
       TelemetryProbe.comCenterAction(ComCenterAction.unavailable);
@@ -751,7 +777,11 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         _confirmZone();
       }
     }
-    if (gp.buttonX && !_prevSell) _holdSell(withA: false);
+    if (gp.buttonX && !_prevSell) {
+      _zones.zone == CcZone.hangar ? _unfitSpot() : _holdSell(withA: false);
+    }
+    if (gp.buttonY && !_prevY) _markForForge();
+    _prevY = gp.buttonY;
     if (gp.buttonB && !_prevToStart) _zoneStart();
     if (gp.leftShoulder && !_prevLb) _cycleZone(-1);
     if (gp.rightShoulder && !_prevRb) _cycleZone(1);
@@ -784,6 +814,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         widget.onStart();
       case LogicalKeyboardKey.delete || LogicalKeyboardKey.backspace:
         if (_zones.zone == CcZone.loadout) sellSlot(_zoneSlot);
+        if (_zones.zone == CcZone.hangar) _unfitSpot();
+      case LogicalKeyboardKey.keyF:
+        _markForForge();
       default:
         return false;
     }
@@ -926,6 +959,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   Widget _buildWide() {
     final s = CcStyle(_theme);
+    final inHangar = _padUi && _zones.zone == CcZone.hangar;
     return FullLayout(
       s: s,
       zone: _padUi ? _zones.zone : null,
@@ -942,14 +976,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         c: _hangar,
         s: s,
         info: HullInfo(c: _hangar, s: s, onBrowse: _browseHull),
-        selected: switch (_detail) {
-          RackDetail(:final rack) => rack,
-          _ => null,
-        },
-        onSocket: (r) {
-          _hangar.filter = r;
-          setState(() => _detail = RackDetail(r));
-        },
+        active: inHangar,
+        letter: LastInput.pad,
+        onSpot: (spot) => _useHangar(() => _hangar.select(spot)),
       ),
       detail: DetailPanel(
         detail: _detail,
@@ -957,15 +986,15 @@ class _ComCenterScreenState extends State<ComCenterScreen>
         c: _hangar,
         s: s,
         onFit: _fitMod,
+        onFly: _flyHull,
+        pad: inHangar && LastInput.pad,
       ),
       vault: VaultStrip(
         c: _hangar,
         s: s,
-        selected: switch (_detail) {
-          ModDetail(:final mod) => mod,
-          _ => null,
-        },
-        onMod: (i) => setState(() => _detail = ModDetail(i)),
+        active: inHangar,
+        letter: LastInput.pad,
+        onItem: (i) => _useHangar(() => _hangar.pointItem(i)),
         onForge: _forge,
       ),
       skins: SingleChildScrollView(
@@ -989,15 +1018,54 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   void _fitMod(ModInstance i, RackKind r) {
     final why = _hangar.fit(i, r);
-    if (why != null) return _toast(refusalText(why, _l));
-    setState(() => _detail = RackDetail(r));
+    if (why != null) _toast(refusalText(why, _l));
+  }
+
+  void _flyHull(HullSpec h) {
+    final spilled = _hangar.fly(h);
+    if (spilled > 0) _toast(_l.modsSpilled(spilled));
+  }
+
+  /// A tap in the hangar brings the cursors there; unlike the pad's way in,
+  /// it selects no socket the player did not touch.
+  void _useHangar(VoidCallback change) {
+    if (_zones.zone != CcZone.hangar) {
+      _changeZone(() => _zones.enter(CcZone.hangar), selectSpot: false);
+    }
+    change();
+  }
+
+  /// A in the hangar: fit the mod, fly the hull, or forge.
+  void _confirmHangar() {
+    switch (_hangar.current) {
+      case ModItem(:final mod):
+        final r =
+            _hangar.spot?.rack ??
+            RackKind.values.firstWhere(
+              (r) => _hangar.refusal(mod, r) == null,
+              orElse: () => RackKind.values.firstWhere(mod.spec!.fitsRack),
+            );
+        _fitMod(mod, r);
+      case HullItem(:final hull):
+        _flyHull(hull);
+      case ForgeItem():
+        if (_hangar.canForge) _forge();
+    }
+  }
+
+  void _markForForge() {
+    if (_zones.zone != CcZone.hangar) return;
+    if (_hangar.current case ModItem(:final mod)) _hangar.markForForge(mod);
+  }
+
+  void _unfitSpot() {
+    if (_hangar.inSpot case final mod?) _hangar.unfit(mod);
   }
 
   void _forge() {
     final made = _hangar.forge();
     if (made == null) return;
     _toast('+ ${made.spec?.name ?? ''}');
-    setState(() => _detail = ModDetail(made));
   }
 
   void _toggleCheats() {
@@ -1182,7 +1250,16 @@ class _ComCenterScreenState extends State<ComCenterScreen>
           if (pad) ('R', _l.hintScroll),
           confirm,
         ],
-        CcZone.hangar || CcZone.bar => [(select, _l.hintAction), confirm],
+        CcZone.hangar => [
+          (select, _l.sectionHangar),
+          (pad ? 'R' : 'Q E', _l.sectionVault),
+          (confirm.$1, _l.modFit),
+          if (!_hangar.showsHulls) ...[
+            (pad ? 'X' : 'DEL', _l.modUnfit),
+            (pad ? 'Y' : 'F', _l.modForge),
+          ],
+        ],
+        CcZone.bar => [(select, _l.hintAction), confirm],
       },
       (pad ? 'LB/RB' : 'TAB', _l.hintArea),
     ];

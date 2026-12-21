@@ -8,6 +8,9 @@ import 'package:tyrian_mobile/input/last_input.dart';
 import 'package:tyrian_mobile/l10n/l10n.dart';
 import 'package:tyrian_mobile/systems/dev_type.dart';
 import 'package:tyrian_mobile/systems/device.dart';
+import 'package:tyrian_mobile/systems/mods/hull_spec.dart';
+import 'package:tyrian_mobile/systems/mods/mod_rack.dart';
+import 'package:tyrian_mobile/systems/mods/mod_spec.dart';
 import 'package:tyrian_mobile/systems/mods/mods_state.dart';
 import 'package:tyrian_mobile/ui/com_center.dart';
 import 'package:tyrian_mobile/ui/comcenter/full_layout.dart';
@@ -149,7 +152,7 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    await hold(tester, {'ly': 1.0}, 900);
+    await hold(tester, {'ly': 1.0}, 1600);
     expect(zone(tester), CcZone.bar);
   });
 
@@ -158,6 +161,8 @@ void main() {
   ) async {
     await open(tester);
     expect(zone(tester), CcZone.loadout);
+    await press(tester, 'rb');
+    expect(zone(tester), CcZone.hangar);
     await press(tester, 'rb');
     expect(zone(tester), CcZone.skins);
     await press(tester, 'b');
@@ -172,7 +177,9 @@ void main() {
 
   testWidgets('Start launches from the skins', (tester) async {
     await open(tester);
-    await press(tester, 'rb');
+    await press(tester, 'lb');
+    await press(tester, 'lb');
+    expect(zone(tester), CcZone.skins);
     await press(tester, 'start');
     expect(launches, 1);
   });
@@ -197,6 +204,104 @@ void main() {
     await press(tester, 'a');
     expect(v.credit, 123456789);
     await wait(tester, 3000);
+  });
+
+  group('hangar', () {
+    final vault = ModsState.instance;
+    void stock(List<String> ids) {
+      for (final (i, id) in ids.indexed) {
+        vault.vault.add(ModInstance('u$i', id));
+      }
+    }
+
+    List<String> rack(Vessel v, RackKind r) => [
+      for (final i in v.racks[r]!.fitted) i.modId,
+    ];
+
+    testWidgets('left a socket, right a mod, A fits, X takes it off', (
+      tester,
+    ) async {
+      stock(['hydra', 'triple']);
+      final v = await open(tester);
+      await press(tester, 'rb');
+      await hold(tester, {'rx': 1.0}, 60);
+      await press(tester, 'a');
+      expect(rack(v, RackKind.front), ['triple']);
+      // The socket is taken: the next A swaps.
+      await press(tester, 'a');
+      expect(rack(v, RackKind.front), ['hydra']);
+      expect(vault.vault.single.modId, 'triple');
+      await press(tester, 'x');
+      expect(rack(v, RackKind.front), isEmpty);
+      expect(vault.vault, hasLength(2));
+      await wait(tester, 3000);
+    });
+
+    testWidgets('a swap keeps the other socket where it was', (tester) async {
+      stock(['double', 'triple', 'hydra']);
+      final v = await open(tester);
+      v.fitMod(vault.vault.removeAt(0), RackKind.front);
+      v.fitMod(vault.vault.removeAt(0), RackKind.front);
+      await press(tester, 'rb');
+      await press(tester, 'a');
+      expect(rack(v, RackKind.front), ['hydra', 'triple']);
+      await wait(tester, 3000);
+    });
+
+    testWidgets('the ship offers hulls; a locked one stays on the ground', (
+      tester,
+    ) async {
+      vault.unlockedHulls.add('dart');
+      final v = await open(tester);
+      await press(tester, 'rb');
+      await press(tester, 'dd');
+      expect(find.byKey(const ValueKey('hull_dart')), findsOneWidget);
+      final from = kHulls.indexWhere((h) => h.id == 'falcon');
+      Future<void> to(String id) async {
+        final n = kHulls.indexWhere((h) => h.id == id) - from;
+        await hold(tester, {'rx': -1.0}, 1200);
+        for (var i = 0; i < from + n; i++) {
+          await hold(tester, {'rx': 1.0}, 60);
+        }
+      }
+
+      await to('colossus');
+      await press(tester, 'a');
+      expect(v.hull.id, 'falcon');
+      await to('dart');
+      expect(v.hull.id, 'falcon', reason: 'looking changes nothing');
+      await press(tester, 'a');
+      expect(v.hull.id, 'dart');
+      await wait(tester, 3000);
+    });
+
+    testWidgets('Y marks three, A on the forge makes one', (tester) async {
+      final three = kMods
+          .where(
+            (m) => m.rarity == ModRarity.common && m.fitsRack(RackKind.front),
+          )
+          .take(3);
+      stock([for (final m in three) m.id]);
+      await open(tester);
+      await press(tester, 'rb');
+      for (var i = 0; i < 3; i++) {
+        await press(tester, 'y');
+        await hold(tester, {'rx': 1.0}, 60);
+      }
+      await press(tester, 'a');
+      expect(vault.vault.single.spec!.rarity, ModRarity.rare);
+      await wait(tester, 3000);
+    });
+
+    testWidgets('leaving shows the whole vault again', (tester) async {
+      stock(['triple', kMods.firstWhere((m) => m.fitsRack(RackKind.gen)).id]);
+      await open(tester);
+      expect(find.text('VAULT 2'), findsOneWidget);
+      await press(tester, 'rb');
+      expect(find.text('VAULT 1'), findsWidgets);
+      await press(tester, 'lb');
+      expect(find.text('VAULT 2'), findsOneWidget);
+    });
   });
 
   testWidgets('keys: E and Enter sell; letters go to the pilot name', (

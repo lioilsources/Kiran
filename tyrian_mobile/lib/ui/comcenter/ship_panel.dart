@@ -9,6 +9,7 @@ import '../mod_text.dart';
 import 'cc_style.dart';
 import 'hangar_controller.dart';
 import 'rack_text.dart';
+import 'ship_spots.dart';
 
 /// The ship drawn large with its sockets where they belong: FRONT over the
 /// nose, SIDE beside the hull, HULL low left, GEN low right.
@@ -16,9 +17,9 @@ class ShipPanel extends StatelessWidget {
   final HangarController c;
   final CcStyle s;
 
-  /// The rack whose sockets are selected, and the tap that selects one.
-  final RackKind? selected;
-  final ValueChanged<RackKind> onSocket;
+  /// The zone's cursor is here, held by a pad ([letter]) or not.
+  final bool active, letter;
+  final ValueChanged<HangarSpot> onSpot;
 
   /// The hull's description, top left; the HULL sockets reach in under it.
   final Widget info;
@@ -27,146 +28,122 @@ class ShipPanel extends StatelessWidget {
     super.key,
     required this.c,
     required this.s,
-    required this.selected,
-    required this.onSocket,
+    required this.active,
+    required this.letter,
+    required this.onSpot,
     required this.info,
   });
 
-  static const _side = 60.0, _gap = 6.0, _infoWidth = 210.0;
+  static const _infoWidth = 210.0;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     return LayoutBuilder(
       builder: (context, box) {
-        final w = box.maxWidth, h = box.maxHeight;
-        int n(RackKind r) => c.vessel.racks[r]!.sockets;
-        const shipTop = _side + _gap;
-        final shipH = h - shipTop;
-        final half = (w - _infoWidth) / 2;
-        final cx = _infoWidth + half;
-        // Two GEN sockets stand side by side right of the ship.
-        final reach = math.min(
-          shipH * 0.55,
-          half - n(RackKind.gen) * (_side + _gap) + _gap,
+        final w = box.maxWidth;
+        final spots = c.spots = ShipSpots(
+          box.biggest,
+          (r) => c.vessel.racks[r]!.sockets,
+          lead: _infoWidth,
         );
-        final lowY = h - _side;
-        final midY = shipTop + math.max(0.0, (shipH - _side * 2 - _gap) * 0.35);
-        final frontW = n(RackKind.front) * (_side + _gap) - _gap;
+        final side = spots.side;
+        Rect? last(RackKind r) =>
+            spots.rects[HangarSpot(r, c.vessel.racks[r]!.sockets - 1)];
+        final sideRect = spots.rects[const HangarSpot(RackKind.side, 0)];
+        final hullRect = last(RackKind.hull);
         Widget label(RackKind r) =>
             s.txt(rackLabel(r, l).toUpperCase(), color: Colors.white70);
-        Widget after(RackKind r, double socketRight, double y) => Positioned(
-          left: socketRight + 8,
-          width: math.max(0, w - socketRight - 8),
-          top: y,
+        Widget after(RackKind r, double dy) => Positioned(
+          left: last(r)!.right + 8,
+          width: math.max(0, w - last(r)!.right - 8),
+          top: last(r)!.top + dy,
           child: Align(alignment: Alignment.centerLeft, child: label(r)),
         );
-        final hullLeft =
-            cx - reach - _side - (n(RackKind.hull) - 1) * (_side + _gap);
         return Stack(
+          clipBehavior: Clip.none,
           children: [
             Positioned(left: 0, top: 0, width: _infoWidth, child: info),
-            Positioned(
-              left: cx - reach,
-              width: reach * 2,
-              top: shipTop,
-              height: shipH,
-              child: Opacity(
-                opacity: c.isUnlocked(c.browsed) ? 1 : 0.35,
-                child: CustomPaint(painter: HullPainter(c.browsed, fill: true)),
+            Positioned.fromRect(
+              rect: spots.ship,
+              child: s.cursor(
+                left: active && c.spot == const HangarSpot.ship(),
+                letter: letter,
+                GestureDetector(
+                  key: const ValueKey('ship'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => onSpot(const HangarSpot.ship()),
+                  child: Opacity(
+                    opacity: c.isUnlocked(c.browsed) ? 1 : 0.35,
+                    child: CustomPaint(
+                      size: Size.infinite,
+                      painter: HullPainter(c.browsed, fill: true),
+                    ),
+                  ),
+                ),
               ),
             ),
-            for (var i = 0; i < n(RackKind.front); i++)
+            if (last(RackKind.front) != null) after(RackKind.front, 4),
+            if (last(RackKind.gen) != null) after(RackKind.gen, side / 2 - 9),
+            // Under the socket: beside it the hull's text stands.
+            if (sideRect != null)
               Positioned(
-                left: cx - frontW / 2 + i * (_side + _gap),
-                top: 0,
-                child: _socket(RackKind.front, i),
-              ),
-            after(RackKind.front, cx + frontW / 2, 4),
-            if (n(RackKind.side) > 0) ...[
-              // Under the socket: beside it the hull's text stands.
-              Positioned(
-                left: cx - reach - _side - 10,
-                width: _side + 20,
-                top: midY + _side + 1,
+                left: sideRect.left - 10,
+                width: side + 20,
+                top: sideRect.bottom + 1,
                 child: Center(child: label(RackKind.side)),
               ),
-              Positioned(
-                left: cx - reach - _side,
-                top: midY,
-                child: _socket(RackKind.side, 0),
-              ),
-            ],
-            if (n(RackKind.side) > 1)
-              Positioned(
-                left: cx + reach,
-                top: midY,
-                child: _socket(RackKind.side, 1),
-              ),
-            if (n(RackKind.hull) > 0)
+            if (hullRect != null)
               Positioned(
                 left: 0,
-                width: math.max(0, hullLeft - 8),
-                top: lowY + _side / 2 - 9,
+                width: math.max(0, hullRect.left - 8),
+                top: hullRect.center.dy - 9,
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: label(RackKind.hull),
                 ),
               ),
-            for (var i = 0; i < n(RackKind.hull); i++)
-              Positioned(
-                left: cx - reach - _side - i * (_side + _gap),
-                top: lowY,
-                child: _socket(RackKind.hull, i),
-              ),
-            for (var i = 0; i < n(RackKind.gen); i++)
-              Positioned(
-                left: cx + reach + i * (_side + _gap),
-                top: lowY,
-                child: _socket(RackKind.gen, i),
-              ),
-            if (n(RackKind.gen) > 0)
-              after(
-                RackKind.gen,
-                cx + reach + n(RackKind.gen) * (_side + _gap) - _gap,
-                lowY + _side / 2 - 9,
-              ),
+            for (final MapEntry(key: spot, value: rect) in spots.rects.entries)
+              if (spot.rack != null)
+                Positioned.fromRect(rect: rect, child: _socket(spot)),
           ],
         );
       },
     );
   }
 
-  Widget _socket(RackKind r, int i) {
+  Widget _socket(HangarSpot spot) {
+    final r = spot.rack!, i = spot.index;
     final rack = c.vessel.racks[r]!;
     final mod = i < rack.fitted.length ? rack.fitted[i] : null;
     final spec = mod?.spec;
     final color = spec == null ? Colors.white54 : ModText.colorOf(spec);
-    final on = selected == r;
-    return GestureDetector(
-      key: ValueKey('socket_${r.name}_$i'),
-      behavior: HitTestBehavior.opaque,
-      onTap: () => onSocket(r),
-      child: Opacity(
-        // A gun mod that does nothing for the gun in its slot.
-        opacity: mod == null || c.worksHere(mod, r) ? 1 : 0.45,
-        child: Container(
-          width: _side,
-          height: _side,
-          alignment: Alignment.center,
-          decoration: s.frame(
-            on ? s.accent : color,
-            fill: spec == null ? Colors.black45 : color.withAlpha(50),
-            width: spec == null && !on ? 1 : 2,
+    return s.cursor(
+      left: active && c.spot == spot,
+      letter: letter,
+      GestureDetector(
+        key: ValueKey('socket_${r.name}_$i'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => onSpot(spot),
+        child: Opacity(
+          // A gun mod that does nothing for the gun in its slot.
+          opacity: mod == null || c.worksHere(mod, r) ? 1 : 0.45,
+          child: Container(
+            alignment: Alignment.center,
+            decoration: s.frame(
+              color,
+              fill: spec == null ? Colors.black45 : color.withAlpha(50),
+              width: spec == null ? 1 : 2,
+            ),
+            child: spec == null
+                // How many mods in the vault would go in here.
+                ? s.txt(
+                    '+${c.vaultFor(r).length}',
+                    size: CcStyle.label,
+                    bold: true,
+                  )
+                : ModIcon(spec, s: s, size: 50),
           ),
-          child: spec == null
-              // How many mods in the vault would go in here.
-              ? s.txt(
-                  '+${c.vaultFor(r).length}',
-                  size: CcStyle.label,
-                  bold: true,
-                )
-              : ModIcon(spec, s: s, size: _side - 10),
         ),
       ),
     );

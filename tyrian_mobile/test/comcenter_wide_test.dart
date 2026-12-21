@@ -241,7 +241,7 @@ void main() {
     await tester.pump();
     // The description follows the cursor, which starts on the fitted Vulcan.
     expect(find.text(DevType.smallVulcan.name), findsOneWidget);
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 4; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
       await tester.pump(const Duration(milliseconds: 200));
     }
