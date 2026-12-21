@@ -1,0 +1,27 @@
+Kalıcı geliştirmeli bir arcade uzay nişancı oyunu. Ölmek sana gövdeye mal olur, ilerlemene asla: her silahı, krediyi ve puanı koru, Sektör 1'e dön ve daha derine in. Yirmi dört kaplama tüm oyunu baştan yaratır: gemiler, düşmanlar, arka planlar, arayüz, ses. Hepsi dahil.
+===
+[h2]Ölüm bir aksilik, son değil[/h2]
+Tek bir savaş gemisiyle bitmeyen bir düşman koridorunda, her seferinde altmış saniyelik bir sektör uçarak ilerle. Gemini kaybetmek oyunu bitirmez. Kazandığın her silahı, her krediyi, her puanı korur ve Sektör 1'e dönerek bir öncekinden daha derine inersin. İlerleme kalıcıdır. Sadece gövden sıfırlanır.
+
+[h2]İki uçuş biçimi[/h2]
+[b]Sonsuz koşu.[/b] Altı bölgeye yayılmış, elle tasarlanmış on sekiz sektör; her biri kendi formasyonları ve ritmi olan sıkı bir altmış saniyelik senaryo. Sonrasında bir üretici devralır ve hiç durmaz; zorluk tavansız yükselir, her beşinci seviyede bir boss seni bekler.
+
+[b]Kampanya.[/b] Yirmi düğüm, dört boss, sıfırdan başlayan kendi ilerlemesi ve kendi kaydı. Her düğüm geçmen gereken bir görev ve isteğe bağlı görevler sunar: hasar almadan bitir, donanımını koru, süre dolmadan tamamla. Bosslar seçilmez, inşa edilir: her biri aynı çekirdeğin üzerine yeni bir parça ekler, bu yüzden sonuncusu ilkinin dört katıdır.
+
+[h2]Elementlerle yok oluş[/h2]
+Düşmanlar onları öldüren silaha göre ölür. Baloncuk tabancaları onları suya dönüştürüp patlatır. Toplar onları ağır ve soğuk düşen buz parçalarına ayırır. Yıldız tabancaları yükselen alevler ve savrulan közler bırakır. Lazerler bir şimşek pırıltısıyla boşalır. Blasterlar onları macenta bir plazma novasına çökertir. Her öldürme bir bakışta okunur.
+
+[h2]Savaş gemini kur[/h2]
+Sektörler arasında Com Center senin: ön silahlar, yan silahlar, jeneratörler, gövde ve kalkanlar, hepsi yirmi beş seviyeye kadar geliştirilebilir. Güç sınırlıdır; daha ağır bir silah yetişemeyen bir jeneratörü tüketir, bu yüzden her donanım bir alışveriş listesi değil, bir tercihtir.
+
+[h2]Bir oyunda yirmi dört oyun[/h2]
+Her kaplama her şeyi baştan yaratır: gemiler, düşmanlar, arka planlar, arayüz, ses ve müzik. Tek renkli istilacılar, vektör tel kafes, neon ızgara, krom filo, sepya it dalaşı, çorak piksel. Mobilde bunların çoğu ücretli ekler. Burada hepsi kutuda: tek fiyat, uygulama içi satın alma yok, reklam yok, abonelik yok, parayla açılacak hiçbir şey yok.
+
+[h2]Yerel eşli oyun[/h2]
+Yerel ağ üzerinden otomatik keşifle iki oyuncu. Hesap yok, sunucu yok, internet yok. Bir makine sunucu olur, diğeri katılır ve aynı sektörü birlikte uçarsınız.
+
+[h2]Hissi doğru olsun diye[/h2]
+GPU gölgelendiricileri parlama, tarama çizgileri, vinyet ve renk sapmasını yönetir. Düşmanlar kendi sprite'larından kesilmiş, fiziğe dayalı parçalara ayrılır. PC'de aksiyon yatay ekranda yana doğru akar; dikey (tate) mod yoktur. Oyun kumandası veya klavyeyle, pencerede veya tam ekranda; Windows, macOS, Linux ya da Steam Deck'te oyna.
+
+[hr][/hr]
+Kirian, geliştiricinin bir arkadaşının yazdığı bir oyunun yeniden yapımıdır; orijinal kaynak koddan, onun onayıyla yeniden inşa edildi.

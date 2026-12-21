@@ -1,0 +1,27 @@
+Tembak-tembakan luar angkasa ala arkade dengan upgrade permanen. Mati hanya merenggut lambung kapal, bukan progres: simpan semua senjata, kredit, dan poin, kembali ke Sektor 1, lalu terobos lebih jauh. 24 skin mengubah seluruh game: kapal, musuh, latar, antarmuka, suara. Semuanya termasuk.
+===
+[h2]Mati itu kemunduran, bukan akhir[/h2]
+Terbangkan satu kapal tempur melintasi koridor musuh yang tak berujung, satu sektor enam puluh detik demi satu sektor. Kehilangan kapal tidak mengakhiri permainan. Kamu menyimpan setiap senjata, setiap kredit, setiap poin yang sudah didapat, lalu kembali ke Sektor 1 untuk menerobos lebih jauh dari sebelumnya. Progres itu permanen. Hanya lambung kapalmu yang direset.
+
+[h2]Dua cara terbang[/h2]
+[b]Mode tanpa akhir.[/b] Delapan belas sektor rancangan tangan di enam zona, masing-masing naskah enam puluh detik yang padat dengan formasi dan ritmenya sendiri. Setelah itu generator mengambil alih dan tak pernah berhenti, tingkat kesulitan naik tanpa batas, dan bos menunggu di setiap level kelima.
+
+[b]Kampanye.[/b] Dua puluh node, empat bos, progres sendiri dari nol dan save sendiri. Setiap node punya tugas yang wajib diselesaikan dan tugas opsional: terbang tanpa terkena serangan, pertahankan perlengkapan, selesaikan sebelum waktu habis. Bos-bosnya dirakit, bukan dipilih: masing-masing menumbuhkan bagian baru di inti yang sama, jadi bos terakhir empat kali lipat bos pertama.
+
+[h2]Kehancuran elemental[/h2]
+Musuh mati sesuai senjata yang membunuhnya. Senapan gelembung memecahkan mereka menjadi air. Meriam menghancurkan mereka menjadi es yang jatuh berat dan dingin. Senapan bintang membakar mereka dengan api yang membubung dan bara yang melayang. Laser melepaskan kilatan petir. Blaster meruntuhkan mereka ke dalam nova plasma magenta. Setiap kill terbaca dalam sekejap.
+
+[h2]Rakit kapal tempurmu[/h2]
+Di antara sektor, Com Center milikmu: senjata depan, senjata samping, generator, lambung, dan perisai, semuanya bisa di-upgrade hingga dua puluh lima level. Daya itu terbatas: senjata yang lebih berat menguras generator yang tak sanggup mengimbangi, jadi setiap perlengkapan adalah pertukaran, bukan daftar belanja.
+
+[h2]Dua puluh empat game dalam satu[/h2]
+Setiap skin mengubah semuanya: kapal, musuh, latar, antarmuka, suara, dan musik. Penyerbu monokrom, wireframe vektor, grid neon, armada krom, pertempuran udara sepia, piksel tanah tandus. Di ponsel sebagian besar adalah tambahan berbayar. Di sini semuanya sudah termasuk: satu harga, tanpa pembelian dalam aplikasi, tanpa iklan, tanpa langganan, tidak ada yang perlu dibuka dengan uang.
+
+[h2]Co-op lokal[/h2]
+Dua pemain lewat jaringan lokal dengan penemuan otomatis. Tanpa akun, tanpa server, tanpa internet. Satu perangkat menjadi host, yang lain bergabung, dan kalian terbang di sektor yang sama bersama-sama.
+
+[h2]Dibuat agar terasa pas[/h2]
+Shader GPU menghadirkan bloom, scanline, vignette, dan aberasi kromatik. Musuh hancur menjadi kepingan berbasis fisika yang dipotong dari sprite mereka sendiri. Di PC aksi berjalan menyamping di layar lanskap; tidak ada mode vertikal (tate). Mainkan dengan kontroler atau keyboard, mode jendela atau layar penuh, di Windows, macOS, Linux, atau Steam Deck.
+
+[hr][/hr]
+Kirian adalah remake dari game buatan seorang teman sang pengembang, dibangun ulang dari kode sumber aslinya dengan restunya.
