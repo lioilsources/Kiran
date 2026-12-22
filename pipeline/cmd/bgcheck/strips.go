@@ -131,8 +131,12 @@ func checkSkin(skinDir string, sf stripsFile) (fails, warn []string) {
 				ls = append(ls, t)
 			}
 		}
-		if c := bgcheck.Composite(ls).Clash(enemy); c > bgcheck.ClashMax {
+		c := bgcheck.Composite(ls).Clash(enemy)
+		switch {
+		case c > clashLimit(enemy):
 			fails = append(fails, fmt.Sprintf("%s: level %d clashes with the enemies on %.0f %%", skin, z+1, c*100))
+		case c > bgcheck.ClashMax:
+			warn = append(warn, fmt.Sprintf("level %d clash %.0f %% (dark enemies, limit %.0f %%)", z+1, c*100, clashLimit(enemy)*100))
 		}
 		scenes := sf.Layers[0].Levels[z]
 		for i := 0; i+1 < len(scenes); i++ {
@@ -167,6 +171,16 @@ func checkSkin(skinDir string, sf stripsFile) (fails, warn []string) {
 		prev = c
 	}
 	return fails, warn
+}
+
+// clashLimit is ClashMax, or 25 % for a skin whose enemies are dark: only
+// a black screen would part them from the ground by brightness, and colour
+// (pick's Enrich) cannot reach the darkest pixels.
+func clashLimit(e bgcheck.Enemy) float64 {
+	if e.Lab[0] < 40 {
+		return 0.25
+	}
+	return bgcheck.ClashMax
 }
 
 func dirSize(dir string) int64 {

@@ -119,3 +119,22 @@ func hsvToRgb(h, s, v float64) (r, g, b float64) {
 	}
 	return (r + m) * 255, (g + m) * 255, (b + m) * 255
 }
+
+// Enrich gives a background colour where its enemies are dark and grey or
+// dark and red: at the same brightness a dark sprite still stands out from a
+// saturated ground. Saturation is multiplied by f and lifted to at least
+// minSat; pixels too grey to have a hue of their own take hue.
+func Enrich(src image.Image, f, minSat, hue float64) *image.NRGBA {
+	img := toNRGBA(src)
+	for i := 0; i < len(img.Pix); i += 4 {
+		p := img.Pix[i : i+3]
+		h, s, v := rgbToHsv(float64(p[0]), float64(p[1]), float64(p[2]))
+		if s < 0.08 {
+			h = hue
+		}
+		s = math.Min(1, math.Max(s*f, minSat))
+		r, g, b := hsvToRgb(h, s, v)
+		p[0], p[1], p[2] = clamp8(r), clamp8(g), clamp8(b)
+	}
+	return img
+}

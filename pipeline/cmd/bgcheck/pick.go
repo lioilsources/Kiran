@@ -289,15 +289,61 @@ func pick(args []string) error {
 			}
 		}
 	}
-	for name, im := range bakedImg {
-		save := func() error { return postprocess.SaveOverlayWebP(filepath.Join(dir, "baked", name+".webp"), im) }
+	// save writes a baked tile and measures it again as the game will load
+	// it: WebP's compression takes some colour away, and a level that
+	// passed in memory can clash once on disk.
+	save := func(name string) error {
+		path := filepath.Join(dir, "baked", name+".webp")
+		var err error
 		if bakedOpaque[name] {
-			save = func() error {
-				return postprocess.SaveBackgroundWebP(filepath.Join(dir, "baked", name+".webp"), im, true)
-			}
+			err = postprocess.SaveBackgroundWebP(path, bakedImg[name], true)
+		} else {
+			err = postprocess.SaveOverlayWebP(path, bakedImg[name])
 		}
-		if err := save(); err != nil {
+		if err != nil {
 			return err
+		}
+		img, err := bgcheck.Load(path)
+		if err != nil {
+			return err
+		}
+		picked[name] = bgcheck.Reduce(img)
+		return nil
+	}
+	for name := range bakedImg {
+		if err := save(name); err != nil {
+			return err
+		}
+	}
+	// Dark enemies cannot be parted from the ground by brightness without
+	// a black screen: give the level's tiles colour instead, step by step,
+	// until the level stops clashing on disk.
+	if darkLimit(enemy) == 0 {
+		hue := 200.0
+		if enemy.Sat >= 0.25 {
+			hue = math.Mod(enemy.Hue+180, 360)
+		}
+		for z := 0; z < bgcheck.Levels; z++ {
+			names := levelNames(z)
+			for _, step := range [][2]float64{{1.6, 0.3}, {2.2, 0.45}, {3, 0.6}, {4, 0.8}} {
+				var ls []bgcheck.Tile
+				for _, n := range names[:4] {
+					if t, ok := picked[n]; ok {
+						ls = append(ls, t)
+					}
+				}
+				if len(ls) == 0 || bgcheck.Composite(ls).Clash(enemy) <= bgcheck.ClashMax {
+					break
+				}
+				for _, n := range names {
+					if im, ok := bakedImg[n]; ok {
+						bakedImg[n] = postprocess.Enrich(im, step[0], step[1], hue)
+						if err := save(n); err != nil {
+							return err
+						}
+					}
+				}
+			}
 		}
 	}
 	for z := 0; z < bgcheck.Levels; z++ {
