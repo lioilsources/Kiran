@@ -383,7 +383,12 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           _showComCenter = false;
         });
         _game.startGame();
-        if (boss) _game.previewBoss();
+        if (boss) {
+          _game.previewBoss();
+          // A duel is one on one: the boss take keeps no early wave that
+          // would still be spawning when the doors close.
+          _game.currentSector?.fleets.removeWhere((f) => f.bossSpec == null);
+        }
         _game.promo = PromoDirector(_game);
         await _game.promo!.start();
       }

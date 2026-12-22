@@ -7,6 +7,7 @@ import 'dart:ui' as ui;
 import 'package:flame/components.dart' show Vector2;
 
 import '../entities/boss.dart';
+import 'duel_space.dart';
 import '../entities/hostile.dart';
 import '../entities/ship_frame.dart';
 import '../entities/vessel.dart';
@@ -505,7 +506,24 @@ class PromoDirector {
     // a player does in the duel: the ship weaves, the guns stay on the boss.
     // Too close and the boss rams the ship, which no amount of hull refills.
     final boss = _bossCentre();
-    if (boss == null) {
+    // The duel's doors hold the stick: the director flies the turn.
+    if (game.duel.inputLocked) {
+      v.fire = false;
+      return;
+    }
+    if (game.duel.geometry && boss != null) {
+      // The duel as a player sees it: boss up top, the ship low and a
+      // little to one side of it, weaving, guns on the boss.
+      final (bu, _) = gameToDuel(boss.x, boss.y);
+      final u = (bu + 0.14 * math.sin(t * 0.7) + 0.06 * math.sin(t * 1.9))
+          .clamp(0.12, 0.88)
+          .toDouble();
+      final dv = 0.80 + 0.05 * math.sin(t * 1.1 + who);
+      final p = duelToGame(u, dv);
+      v.adjustPosition(p.x, p.y);
+      v.targetHeading =
+          ShipFrame.headingOf(boss.x - v.position.x, boss.y - v.position.y);
+    } else if (boss == null) {
       v.adjustPosition(x, y);
       v.targetHeading = 0;
     } else {
