@@ -156,8 +156,11 @@ function nums(c, r) {
   return `<span class="n"><i class="${bad("seam")}">šev ${c.seam.toFixed(0)}</i> · <i>jas ${c.medianL.toFixed(0)}</i><br>${cov}<i class="${bad("clash")}">kolize ${Math.round(c.clash * 100)}%</i>${c.horizon ? `<br><i class="${bad("horizon")}">hor ${c.horizon.toFixed(0)}</i> · <i class="${bad("stripe")}">pás ${c.stripe.toFixed(0)}</i>` : ""}</span>`;
 }
 
+const hasBg = s => !!(MAN[s] && MAN[s].layers && MAN[s].layers["0"]);
+
 function renderLayers() {
   if (!MAN[skin]) return;
+  if (!hasBg(skin)) { $("layers").innerHTML = "<p>Pozadí tohoto skinu se ještě generuje. Níž jsou ikony.</p>"; $("facts").textContent = ""; return; }
   const names = ["Obloha", "Mlhovina", "Prach", "Trosky"];
   let html = "";
   for (let L = 0; L < 4; L++) {
@@ -239,7 +242,7 @@ $("copy").onclick = () => {
 const t0 = performance.now(), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function loop(now) {
   const t = still ? 0 : (now - t0) / 1000;
-  if (MAN[skin]) {
+  if (hasBg(skin)) {
     const big = $("big"); draw(big, level, t, foes);
     $("run").querySelectorAll("canvas").forEach((c, i) => draw(c, i + 1, t, false));
   }

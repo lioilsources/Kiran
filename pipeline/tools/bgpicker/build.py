@@ -63,6 +63,8 @@ for skin in skins:
         im.save(f"{site}/enemies/{skin}_{i}.png")
         sprites.append(f"enemies/{skin}_{i}.png")
     entry["enemies"] = sprites
+    if man.get(skin, {}).get("icons"):
+        entry["icons"] = man[skin]["icons"]
     man[skin] = entry
     print(skin, "ok")
 json.dump(man, open(mp, "w"), separators=(",", ":"))

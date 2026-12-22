@@ -96,6 +96,8 @@ func measure(sl bgcheck.Slot, t bgcheck.Tile, e bgcheck.Enemy) Candidate {
 
 // overlayBrightness caps each overlay's brightness (95th percentile, 0..255)
 // so dust, haze and debris stay behind the ships.
+const baseBrightness = 170.0
+
 var overlayBrightness = map[int]float64{1: 150, 2: 170, 3: 130}
 
 // centreThin is how much of an overlay's alpha the middle of the field loses.
@@ -110,13 +112,18 @@ func finish(img image.Image, sl bgcheck.Slot, e bgcheck.Enemy, opaque bool) imag
 	}
 	if opaque {
 		img = postprocess.CalmCentre(img, 0.55)
+		// The ground stays under the things that fly over it; its few
+		// glowing streaks keep their shape but lose most of their glare.
+		img = postprocess.CapBrightness(img, baseBrightness)
 	}
 	if !opaque {
 		img = postprocess.CapBrightness(img, overlayBrightness[sl.Layer])
+		// Thin the middle first, then fit the tier's coverage, so the
+		// density the tier promises is what the player sees.
+		img = postprocess.ThinCentre(img, centreThin[sl.Layer])
 		if sl.Target > 0 {
 			img, _ = postprocess.FitCoverage(img, sl.Target)
 		}
-		img = postprocess.ThinCentre(img, centreThin[sl.Layer])
 	}
 	return img
 }
@@ -233,29 +240,6 @@ func pick(args []string) error {
 		}
 		rep.Slots = append(rep.Slots, sr)
 	}
-	// Scenes of one level meet at one tone (Prompts/39 §3.5 b).
-	for z := 0; z < bgcheck.Levels; z++ {
-		var sum [3]float64
-		n := 0.0
-		for _, t := range bgcheck.SceneTags {
-			if im, ok := bakedImg[fmt.Sprintf("layer_0_z%d_%s", z, t)]; ok {
-				top, bot := postprocess.EdgeTone(im)
-				for c := 0; c < 3; c++ {
-					sum[c] += top[c] + bot[c]
-				}
-				n += 2
-			}
-		}
-		for _, t := range bgcheck.SceneTags {
-			name := fmt.Sprintf("layer_0_z%d_%s", z, t)
-			if im, ok := bakedImg[name]; ok {
-				target := [3]float64{sum[0] / n, sum[1] / n, sum[2] / n}
-				m := postprocess.MatchEdgeTone(im, target)
-				bakedImg[name] = m
-				picked[name] = bgcheck.Reduce(m)
-			}
-		}
-	}
 	// A level whose layers mix into the enemies' colour, though no single
 	// tile does, steps all of its tiles down in brightness.
 	if lim := darkLimit(enemy); lim > 0 {
@@ -278,15 +262,88 @@ func pick(args []string) error {
 			}
 		}
 	}
-	for name, im := range bakedImg {
-		save := func() error { return postprocess.SaveOverlayWebP(filepath.Join(dir, "baked", name+".webp"), im) }
-		if bakedOpaque[name] {
-			save = func() error {
-				return postprocess.SaveBackgroundWebP(filepath.Join(dir, "baked", name+".webp"), im, true)
+	// Scenes of one level meet at one tone (Prompts/39 §3.5 b), after any
+	// darkening, which scales each tile by its own brightest part. Two
+	// rounds, since easing toward mid-height leaves a little of the gap.
+	for round := 0; round < 2; round++ {
+		for z := 0; z < bgcheck.Levels; z++ {
+			var sum [3]float64
+			n := 0.0
+			for _, t := range bgcheck.SceneTags {
+				if im, ok := bakedImg[fmt.Sprintf("layer_0_z%d_%s", z, t)]; ok {
+					top, bot := postprocess.EdgeTone(im)
+					for c := 0; c < 3; c++ {
+						sum[c] += top[c] + bot[c]
+					}
+					n += 2
+				}
+			}
+			for _, t := range bgcheck.SceneTags {
+				name := fmt.Sprintf("layer_0_z%d_%s", z, t)
+				if im, ok := bakedImg[name]; ok {
+					target := [3]float64{sum[0] / n, sum[1] / n, sum[2] / n}
+					m := postprocess.MatchEdgeTone(im, target)
+					bakedImg[name] = m
+					picked[name] = bgcheck.Reduce(m)
+				}
 			}
 		}
-		if err := save(); err != nil {
+	}
+	// save writes a baked tile and measures it again as the game will load
+	// it: WebP's compression takes some colour away, and a level that
+	// passed in memory can clash once on disk.
+	save := func(name string) error {
+		path := filepath.Join(dir, "baked", name+".webp")
+		var err error
+		if bakedOpaque[name] {
+			err = postprocess.SaveBackgroundWebP(path, bakedImg[name], true)
+		} else {
+			err = postprocess.SaveOverlayWebP(path, bakedImg[name])
+		}
+		if err != nil {
 			return err
+		}
+		img, err := bgcheck.Load(path)
+		if err != nil {
+			return err
+		}
+		picked[name] = bgcheck.Reduce(img)
+		return nil
+	}
+	for name := range bakedImg {
+		if err := save(name); err != nil {
+			return err
+		}
+	}
+	// Dark enemies cannot be parted from the ground by brightness without
+	// a black screen: give the level's tiles colour instead, step by step,
+	// until the level stops clashing on disk.
+	if darkLimit(enemy) == 0 {
+		hue := 200.0
+		if enemy.Sat >= 0.25 {
+			hue = math.Mod(enemy.Hue+180, 360)
+		}
+		for z := 0; z < bgcheck.Levels; z++ {
+			names := levelNames(z)
+			for _, step := range [][2]float64{{1.6, 0.3}, {2.2, 0.45}, {3, 0.6}, {4, 0.8}} {
+				var ls []bgcheck.Tile
+				for _, n := range names[:4] {
+					if t, ok := picked[n]; ok {
+						ls = append(ls, t)
+					}
+				}
+				if len(ls) == 0 || bgcheck.Composite(ls).Clash(enemy) <= bgcheck.ClashMax {
+					break
+				}
+				for _, n := range names {
+					if im, ok := bakedImg[n]; ok {
+						bakedImg[n] = postprocess.Enrich(im, step[0], step[1], hue)
+						if err := save(n); err != nil {
+							return err
+						}
+					}
+				}
+			}
 		}
 	}
 	for z := 0; z < bgcheck.Levels; z++ {
@@ -334,5 +391,3 @@ func pick(args []string) error {
 	}
 	return nil
 }
-
-func strips(args []string) error { return fmt.Errorf("strips: not implemented yet") }
