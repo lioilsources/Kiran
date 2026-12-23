@@ -19,7 +19,7 @@ jobs:
     # Everything below must leave a self-hosted Mac as it found it: no sudo, no
     # xcode-select -s, keychain/profile/API key removed in "Clean up signing".
     runs-on: ${{ fromJSON(vars.IOS_RUNNER || '"xcode-27"') }}
-    timeout-minutes: 90
+    timeout-minutes: 150
 
     steps:
       # Self-hosted only: Xcode through DEVELOPER_DIR, never xcode-select -s. The runner's
