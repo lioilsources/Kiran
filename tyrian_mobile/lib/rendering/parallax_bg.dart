@@ -218,6 +218,28 @@ class ParallaxBackground extends Component with HasGameReference<TyrianGame> {
     verts.dispose();
   }
 
+  /// The rows of the turned frame, bottom first: tile index and top edge.
+  /// Tile 0's top is [anchor]; tile m sits above tile m-1 and is
+  /// [heightOf] (m) tall. Rows cover [lo]..[hi]. Tile 0 may itself lie
+  /// below [hi] (its lane has scrolled), so the climb starts from the anchor
+  /// and not from the last row placed.
+  @visibleForTesting
+  static List<(int, double)> turnedRows(
+      double anchor, double Function(int m) heightOf, double lo, double hi) {
+    final rows = <(int, double)>[];
+    var y = anchor;
+    for (var m = 0; y < hi; m--) {
+      rows.insert(0, (m, y));
+      y += heightOf(m) * (1 - overlap);
+    }
+    y = anchor;
+    for (var m = 1; y > lo; m++) {
+      y -= heightOf(m) * (1 - overlap);
+      rows.add((m, y));
+    }
+    return rows;
+  }
+
   /// The duel's frame (Prompts/30 §8.3): the layers turned about the field's
   /// centre with the ship. Upright, the field is as wide as it is long, so
   /// each layer is enlarged to span it in one piece; mid-turn the corners are
@@ -238,17 +260,14 @@ class ParallaxBackground extends Component with HasGameReference<TyrianGame> {
       final n = l.tiles.length;
       ui.Image at(int m) => l.tiles[((m % n) + n) % n].image;
       double hOf(int m) => at(m).height * _scaleOf(at(m)) * enlarge;
-      final rows = <(ui.Image, double)>[];
-      var y = h / 2 + (l.tiles.first.top - h / 2) * enlarge;
-      for (var m = 0; y < h / 2 + r; m--) {
-        rows.insert(0, (at(m), y));
-        y += hOf(m) * (1 - overlap);
-      }
-      y = rows.last.$2;
-      for (var m = 1; y > h / 2 - r; m++) {
-        y -= hOf(m) * (1 - overlap);
-        rows.add((at(m), y));
-      }
+      final rows = [
+        for (final (m, y) in turnedRows(
+            h / 2 + (l.tiles.first.top - h / 2) * enlarge,
+            hOf,
+            h / 2 - r,
+            h / 2 + r))
+          (at(m), y),
+      ];
       final tileW = (w + 2 * _pad) * enlarge;
       final x0 = w / 2 - tileW / 2;
       final cols = ((r - w / 2) / tileW).ceil() + 1;
