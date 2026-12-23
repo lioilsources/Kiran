@@ -63,7 +63,13 @@ class PromoDirector {
   static const int filmW = platform.promoPortrait ? 1080 : 1920;
   static const int filmH = platform.promoPortrait ? 1920 : 1080;
 
-  static const double step = 1 / 60;
+  /// `PROMO_SLOW=n`: the world runs n times finer, film still at 30 fps —
+  /// slow motion straight from the game, no frame blending.
+  static final int slow =
+      int.tryParse(const String.fromEnvironment('PROMO_SLOW')) ?? 1;
+  static final double step = 1 / 60 / slow;
+  static final double filmFrom =
+      double.tryParse(const String.fromEnvironment('PROMO_FILM_FROM')) ?? 0;
 
   final TyrianGame game;
 
@@ -631,11 +637,16 @@ class PromoDirector {
 
   Future<void> _shootAndAdvance() async {
     try {
-      await _shoot('${_root.path}/frame_${_frame.toString().padLeft(5, '0')}.png');
-      _frame++;
-      if (_frame % 15 == 0) _crowd.add([_frame, _crowdNow()]);
-      if (_frame % 60 == 0) _report();
-      if (sigilScene) _logSigil();
+      // `PROMO_FILM_FROM=s`: the world plays from the start, the camera
+      // rolls only from s seconds of game time on.
+      if (_t >= filmFrom) {
+        await _shoot(
+            '${_root.path}/frame_${_frame.toString().padLeft(5, '0')}.png');
+        _frame++;
+        if (_frame % 15 == 0) _crowd.add([_frame, _crowdNow()]);
+        if (_frame % 60 == 0) _report();
+        if (sigilScene) _logSigil();
+      }
       if (_modPlan.length > 1) {
         _sinceMods += step * 2;
         if (_sinceMods >= _modEvery) {
