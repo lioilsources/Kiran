@@ -1,0 +1,76 @@
+# The Windows build for the TapFun cloud service (docs/TAPFUN.md): the full
+# game with --dart-define=TAPFUN=true, packed as Kirian-tapfun-<version>.zip
+# with one folder, Kirian\Kirian.exe. Run by hand; the ZIP is a workflow
+# artifact. Nothing is uploaded to TapFun or Steam: Olin uploads the ZIP
+# through TapFun's own form.
+#
+# Once a build has been checked on a clean Windows, the same steps can join
+# the tag release as one more asset.
+name: TapFun Build
+
+on:
+  workflow_dispatch:
+  # A PR that touches the TapFun build builds it too, so the ZIP can be
+  # tried before the workflow is on main.
+  pull_request:
+    paths:
+      - '.github/workflows/tapfun.yml'
+      - 'tyrian_mobile/tool/package_tapfun.ps1'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build TapFun ZIP
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.x'
+          channel: stable
+          cache: true
+
+      - run: flutter config --enable-windows-desktop
+
+      - name: Install dependencies
+        working-directory: tyrian_mobile
+        run: flutter pub get
+
+      - name: Version
+        id: version
+        shell: bash
+        working-directory: tyrian_mobile
+        run: |
+          echo "v=$(grep '^version:' pubspec.yaml | sed -E 's/^version: ([0-9.]+).*/\1/')" >> "$GITHUB_OUTPUT"
+
+      # The skin fonts ship inside this build only (it may not download them).
+      # Other builds keep fetching them, so their bundles and tests stay as
+      # they were.
+      - name: Bundle skin fonts
+        shell: bash
+        working-directory: tyrian_mobile
+        run: |
+          # \r?: the Windows checkout may have CRLF line ends.
+          sed -i -E 's#^(    - assets/skins/default/ui/\r?)$#    - assets/google_fonts/\n\1#' pubspec.yaml
+          grep -qE '^    - assets/google_fonts/' pubspec.yaml
+
+      # No TELEMETRY_* defines: the TapFun build sends nothing anywhere.
+      - name: Build Windows (release, TapFun)
+        working-directory: tyrian_mobile
+        run: flutter build windows --release --dart-define=TAPFUN=true
+        env:
+          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
+
+      - name: Package
+        working-directory: tyrian_mobile
+        shell: pwsh
+        run: ./tool/package_tapfun.ps1 -Version ${{ steps.version.outputs.v }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kirian-tapfun-${{ steps.version.outputs.v }}
+          path: tyrian_mobile/build/tapfun/Kirian-tapfun-${{ steps.version.outputs.v }}.zip
+          if-no-files-found: error

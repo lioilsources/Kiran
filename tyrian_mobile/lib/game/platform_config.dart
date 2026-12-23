@@ -20,6 +20,12 @@ final String osVersion = kIsWeb ? '' : Platform.operatingSystemVersion;
 /// entitlement, so anything that needs an App Store identity stays off there.
 const bool steamBuild = bool.fromEnvironment('STEAM_BUILD');
 
+/// The Windows build for the TapFun cloud service (`--dart-define=TAPFUN=true`,
+/// docs/TAPFUN.md). The game runs on their server and streams to a browser,
+/// so it stays offline: no LAN co-op, no font downloads, no telemetry, and
+/// always fullscreen. Everything else plays as on Steam.
+const bool tapfunBuild = bool.fromEnvironment('TAPFUN');
+
 /// A phone or tablet (not the web build).
 bool get isMobile => mobileOverride ?? (isIOS || isAndroid);
 
