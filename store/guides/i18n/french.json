@@ -1,0 +1,641 @@
+{
+  "tts_lang": "fr",
+  "voices": {
+    "jax": {
+      "voice": "custom:kirian-jax",
+      "engine": "chatterbox"
+    },
+    "mira": {
+      "voice": "custom:kirian-mira",
+      "engine": "chatterbox"
+    }
+  },
+  "series": "KIRIAN : LE GUIDE DE TERRAIN",
+  "ui": {
+    "episode": "ÉPISODE {n}",
+    "on_steam": "DISPONIBLE SUR STEAM",
+    "platforms": "PC  ·  MAC  ·  LINUX  ·  STEAM DECK",
+    "next": "À SUIVRE : {next}"
+  },
+  "episodes": {
+    "sigils": {
+      "title": "SIGILS : LES BASES",
+      "tagline": "DESSINE TES COUPS",
+      "tag": "SIGILS",
+      "layer": "MANETTE : LE STICK DROIT DESSINE, LES GÂCHETTES HAUTES CHOISISSENT LA COUCHE",
+      "next": "SIGILS HULL",
+      "intro": [
+        "Bienvenue dans le Guide de terrain de Kirian ! Moi, c'est Jax.",
+        "Et moi, Mira. Prends une manette : le stick droit ne vise pas, il dessine. Ces dessins, ce sont des sigils."
+      ],
+      "items": {
+        "sidestep": {
+          "how": "SANS BOUTON",
+          "what": "Te déplace : esquives, dashs, loopings",
+          "tag": "COUCHE 1  ·  POSITION",
+          "lines": [
+            "Aucun bouton enfoncé : c'est la couche Hull.",
+            "Les sigils Hull bougent ton vaisseau. Ici, un Sidestep."
+          ]
+        },
+        "volley": {
+          "how": "MAINTIENS LB",
+          "what": "Frappe plus fort : rayons, mines, tempêtes",
+          "tag": "COUCHE 2  ·  ATTAQUE",
+          "lines": [
+            "Maintiens LB, et tu dessines des Arms.",
+            "Les sigils Arms, ce sont des attaques. Volley : cinq rayons chargés."
+          ]
+        },
+        "warden": {
+          "how": "MAINTIENS RB",
+          "what": "Ton escadrille : ailiers, gardiens",
+          "tag": "COUCHE 3  ·  DÉFENSE",
+          "lines": [
+            "Maintiens RB pour la couche Wing.",
+            "Wing appelle des alliés. Ce Warden bloque les tirs pour toi."
+          ]
+        },
+        "loop": {
+          "how": "CERCLE = TOUT AUTOUR",
+          "what": "Vers l'avant on attaque, vers l'arrière on se couvre",
+          "tag": "LA RÈGLE",
+          "lines": [
+            "Tu remarques un truc ?",
+            "Même forme, même idée, dans chaque couche. Un cercle, c'est tout autour."
+          ]
+        },
+        "storm": {
+          "how": "LA BARRE SOUS LE PAD",
+          "what": "Plus le sigil est gros, plus il coûte",
+          "tag": "LE COÛT",
+          "lines": [
+            "Chaque sigil coûte de la charge.",
+            "Bats-toi bien, la barre se remplit. Et là, lâche un truc énorme."
+          ]
+        }
+      },
+      "outro": [
+        "Voilà les bases. Prochain épisode : les sigils Hull, un par un.",
+        "Kirian est sur Steam, Steam Deck compris. On se retrouve sur le terrain."
+      ]
+    },
+    "hull": {
+      "title": "SIGILS HULL",
+      "tagline": "BOUGE COMME UN PRO",
+      "tag": "HULL  ·  SANS BOUTON",
+      "layer": "AUCUNE GÂCHETTE + DESSINE AVEC LE STICK DROIT",
+      "next": "SIGILS ARMS",
+      "intro": [
+        "Guide de terrain, épisode deux. Les sigils Hull.",
+        "Aucun bouton, tu dessines, c'est tout. Ils bougent ton vaisseau, et les meilleurs te rendent intouchable."
+      ],
+      "items": {
+        "hop": {
+          "how": "PICHENETTE",
+          "what": "Un petit saut dans le sens du geste",
+          "lines": [
+            "Hop ! Une pichenette, rien de plus.",
+            "L'esquive la moins chère du jeu."
+          ]
+        },
+        "sidestep": {
+          "how": "LIGNE EN TRAVERS",
+          "what": "Une longue glissade à travers l'écran",
+          "lines": [
+            "Sidestep, une ligne en travers.",
+            "La moitié de l'écran en une demi-seconde."
+          ]
+        },
+        "strike": {
+          "how": "LIGNE VERS L'AVANT",
+          "what": "Fonce avec trois tirs lourds",
+          "lines": [
+            "Strike, de l'arrière vers l'avant !",
+            "Tu fonces, trois tirs lourds, et tu ressors."
+          ]
+        },
+        "retreat": {
+          "how": "LIGNE VERS L'ARRIÈRE",
+          "what": "Recule sous un tir de couverture",
+          "lines": [
+            "Retreat, de l'avant vers l'arrière.",
+            "Tu recules, et les canons continuent de parler."
+          ]
+        },
+        "dash": {
+          "how": "DIAGONALE",
+          "what": "Intouchable à mi-course",
+          "lines": [
+            "Dash, d'un coin à l'autre.",
+            "Droit à travers leurs tirs. Intouchable à mi-chemin."
+          ]
+        },
+        "roll": {
+          "how": "QUART DE TOUR",
+          "what": "Un tonneau, intouchable",
+          "lines": [
+            "Roll, un quart de tour.",
+            "Un tonneau. Les balles passent à travers."
+          ]
+        },
+        "shadow": {
+          "how": "DEMI-CERCLE PAR-DESSUS",
+          "what": "Colle-toi sous un ennemi, sans arrêter de tirer",
+          "lines": [
+            "Shadow, demi-cercle par-dessus.",
+            "Il te colle sous l'ennemi le plus proche, et tu continues de tirer."
+          ]
+        },
+        "echo": {
+          "how": "DEMI-CERCLE PAR-DESSOUS",
+          "what": "Un fantôme rejoue tes deux dernières secondes",
+          "lines": [
+            "Echo, demi-cercle par-dessous.",
+            "Un vaisseau fantôme rejoue tes deux dernières secondes. Deux fois plus de canons."
+          ]
+        },
+        "loop": {
+          "how": "CERCLE COMPLET",
+          "what": "Looping par-dessus, les tirs passent dessous",
+          "lines": [
+            "Loop ! Un cercle complet.",
+            "Hop, par-dessus. Leurs tirs passent en dessous."
+          ]
+        },
+        "slalom": {
+          "how": "ZIGZAG",
+          "what": "Une courbe en S, tir en éventail",
+          "lines": [
+            "Slalom : dessine un Z.",
+            "Une courbe en S à travers l'écran, en arrosant en éventail."
+          ]
+        },
+        "corkscrew": {
+          "how": "DEUX CERCLES",
+          "what": "Vrille en avant, tire tout autour",
+          "lines": [
+            "Et Corkscrew, deux cercles complets !",
+            "Tu vrilles en avant, tu tires partout, et rien ne te touche."
+          ]
+        }
+      },
+      "outro": [
+        "Voilà pour Hull. La prochaine fois : les sigils Arms.",
+        "Kirian, sur Steam. Allez, danse."
+      ]
+    },
+    "arms": {
+      "title": "SIGILS ARMS",
+      "tagline": "FRAPPE PLUS FORT",
+      "tag": "ARMS  ·  MAINTIENS LB",
+      "layer": "MAINTIENS LB + DESSINE AVEC LE STICK DROIT",
+      "next": "SIGILS WING",
+      "intro": [
+        "Bienvenue dans le Guide de terrain de Kirian. Moi, c'est Jax.",
+        "Et moi, Mira. Aujourd'hui, les sigils Arms : maintiens LB, dessine au stick droit, et tes canons font un truc nouveau."
+      ],
+      "items": {
+        "snapshot": {
+          "how": "PICHENETTE",
+          "what": "Un tir lourd dans le sens du geste",
+          "lines": [
+            "Snapshot ! Une pichenette, c'est tout.",
+            "Un tir lourd, pile là où tu vises."
+          ]
+        },
+        "broadside": {
+          "how": "LIGNE EN TRAVERS",
+          "what": "Une salve des deux flancs",
+          "lines": [
+            "Broadside : une ligne bien droite en travers.",
+            "Les deux flancs ouvrent le feu. Parfait contre les nuées latérales."
+          ]
+        },
+        "volley": {
+          "how": "LIGNE VERS L'AVANT",
+          "what": "Cinq rayons chargés vers l'avant",
+          "lines": [
+            "Volley, de l'arrière vers l'avant.",
+            "Cinq rayons chargés droit devant. Ça fait fondre les boss."
+          ]
+        },
+        "caltrop": {
+          "how": "LIGNE VERS L'ARRIÈRE",
+          "what": "Une mine qui avale les tirs, puis explose",
+          "lines": [
+            "Caltrop, de l'avant vers l'arrière.",
+            "Une mine qui mange les balles, puis qui explose."
+          ]
+        },
+        "frenzy": {
+          "how": "QUART DE TOUR",
+          "what": "Les canons tirent plus vite pendant trois secondes",
+          "lines": [
+            "Frenzy, un quart de tour.",
+            "Des canons plus rapides pendant trois secondes. Garde-le pour une nouvelle vague."
+          ]
+        },
+        "stasis": {
+          "how": "DEMI-CERCLE PAR-DESSUS",
+          "what": "Ennemis et tirs au ralenti, moitié moins vite",
+          "lines": [
+            "Stasis ! Demi-cercle par-dessus.",
+            "Tout tourne à moitié moins vite. Respire, vise, esquive."
+          ]
+        },
+        "halo": {
+          "how": "DEMI-CERCLE PAR-DESSOUS",
+          "what": "Bouclier rechargé 4x plus vite, rien ne passe",
+          "lines": [
+            "Halo, demi-cercle par-dessous.",
+            "Rien ne passe, et le bouclier se recharge quatre fois plus vite."
+          ]
+        },
+        "radial": {
+          "how": "CERCLE COMPLET",
+          "what": "Un anneau de seize tirs",
+          "lines": [
+            "Radial : un cercle complet.",
+            "Seize tirs en anneau. Encerclé ? Plus pour longtemps."
+          ]
+        },
+        "storm": {
+          "how": "DEUX CERCLES",
+          "what": "Tous les canons à fond, gratuitement",
+          "lines": [
+            "Et le gros morceau. Storm, deux cercles complets !",
+            "Tous les canons à fond, gratuitement. Regarde-moi ça !"
+          ]
+        }
+      },
+      "outro": [
+        "Voilà pour Arms. La prochaine fois : les sigils Wing, ton escadrille.",
+        "Kirian est sur Steam. Prends une manette et va dessiner le chaos."
+      ]
+    },
+    "wing": {
+      "title": "SIGILS WING",
+      "tagline": "TON ESCADRILLE",
+      "tag": "WING  ·  MAINTIENS RB",
+      "layer": "MAINTIENS RB + DESSINE AVEC LE STICK DROIT",
+      "next": "MODS : FORME DU TIR",
+      "intro": [
+        "Guide de terrain, épisode quatre. Les sigils Wing.",
+        "Maintiens RB et dessine. T'es pas seul là-haut : ils appellent et commandent ton escadrille."
+      ],
+      "items": {
+        "wingman": {
+          "how": "LIGNE EN TRAVERS",
+          "what": "Un ailier sur le flanc dessiné",
+          "lines": [
+            "Wingman ! Une ligne en travers.",
+            "Un ailier arrive du côté où tu as dessiné."
+          ]
+        },
+        "hunter": {
+          "how": "LIGNE VERS L'AVANT",
+          "what": "Part devant et choisit ses cibles",
+          "lines": [
+            "Hunter, de l'arrière vers l'avant.",
+            "Il part devant et dégomme des cibles pour toi."
+          ]
+        },
+        "warden": {
+          "how": "LIGNE VERS L'ARRIÈRE",
+          "what": "Prend les tirs qui t'étaient destinés",
+          "lines": [
+            "Warden, de l'avant vers l'arrière.",
+            "Ton garde du corps. Il encaisse les tirs à ta place."
+          ]
+        },
+        "ping": {
+          "how": "PICHENETTE",
+          "what": "Les alliés tirent là où tu pointes",
+          "lines": [
+            "Ping, une simple pichenette.",
+            "Tous tes alliés concentrent le feu là où tu pointes."
+          ]
+        },
+        "formation": {
+          "how": "QUART DE TOUR",
+          "what": "Alterne large et en pointe",
+          "lines": [
+            "Formation, un quart de tour.",
+            "Large pour couvrir l'écran, en pointe pour percer."
+          ]
+        },
+        "whirl": {
+          "how": "CERCLE COMPLET",
+          "what": "Les alliés tournent autour de toi et avalent les tirs",
+          "lines": [
+            "Whirl, un cercle complet.",
+            "Tes alliés tournent autour de toi et avalent les tirs."
+          ]
+        },
+        "sacrifice": {
+          "how": "DEMI-CERCLE PAR-DESSOUS",
+          "what": "Ils plongent, explosent, rendent la charge",
+          "lines": [
+            "Et Sacrifice, demi-cercle par-dessous.",
+            "Ils plongent, ils explosent, et tu récupères ta charge."
+          ]
+        }
+      },
+      "outro": [
+        "Et voilà les trois couches. La suite : les mods, à commencer par la forme du tir.",
+        "Kirian est sur Steam. Viens avec des potes. Ou dessine-les."
+      ]
+    },
+    "mods_fire": {
+      "title": "MODS : FORME DU TIR",
+      "tagline": "PLUS DE BALLES, PLUS D'ANGLES",
+      "tag": "MOD",
+      "layer": "ÉQUIPE LES MODS AU HANGAR : AVANT, CÔTÉ, GÉNÉRATEUR, COQUE",
+      "next": "MODS : EFFETS DE TIR",
+      "intro": [
+        "Guide de terrain, épisode cinq. Les mods !",
+        "Tu les trouves en partie et tu les équipes au hangar. D'abord : ceux qui changent la forme de ton tir."
+      ],
+      "items": {
+        "double": {
+          "how": "TOUTE ARME  ·  COMMUN",
+          "what": "Deux flux parallèles",
+          "lines": [
+            "Double : le classique.",
+            "Deux flux au lieu d'un. Et ça se cumule."
+          ]
+        },
+        "triple": {
+          "how": "TOUTE ARME  ·  RARE",
+          "what": "Un éventail de trois tirs",
+          "lines": [
+            "Triple !",
+            "Un éventail à trois branches. Les grosses vagues ont trouvé leur maître."
+          ]
+        },
+        "hydra": {
+          "how": "TOUTE ARME  ·  MYTHIQUE",
+          "what": "Un éventail de cinq tirs",
+          "lines": [
+            "Hydra. Mythique.",
+            "Cinq têtes, cinq tirs, tout l'écran couvert."
+          ]
+        },
+        "salvo": {
+          "how": "TOUTE ARME  ·  RARE",
+          "what": "Deux tirs par pression",
+          "lines": [
+            "Salvo.",
+            "Chaque pression tire deux fois. Cumule-le pour plus."
+          ]
+        },
+        "wide": {
+          "how": "LASER  ·  COMMUN",
+          "what": "Un rayon de plus, plus de dégâts",
+          "lines": [
+            "Wide, réservé aux lasers.",
+            "Un deuxième rayon et vingt pour cent de mordant en plus."
+          ]
+        },
+        "crossfire": {
+          "how": "ARMES LATÉRALES  ·  RARE",
+          "what": "Les tirs latéraux se croisent devant",
+          "lines": [
+            "Crossfire, sur les armes latérales.",
+            "Les deux ailes visent vers l'intérieur. Tout ce qui est devant y passe."
+          ]
+        },
+        "rearguard": {
+          "how": "ARMES LATÉRALES  ·  MYTHIQUE",
+          "what": "Chaque tir latéral part aussi vers l'arrière",
+          "lines": [
+            "Rearguard !",
+            "Les armes latérales tirent aussi vers l'arrière. Personne ne passe en douce."
+          ]
+        },
+        "orbit": {
+          "how": "BULLES  ·  MYTHIQUE",
+          "what": "Les bulles tournent autour du vaisseau",
+          "lines": [
+            "Orbit, uniquement pour les bulles.",
+            "Tes bulles tournent autour du vaisseau comme un bouclier vivant."
+          ]
+        }
+      },
+      "outro": [
+        "La prochaine fois : les effets de tir. Critiques, chaînes et rebonds.",
+        "Kirian est sur Steam. Chaque équipement est un compromis."
+      ]
+    },
+    "mods_shots": {
+      "title": "MODS : EFFETS DE TIR",
+      "tagline": "CE QUE FAIT CHAQUE TIR",
+      "tag": "MOD",
+      "layer": "LES MODS RARES ET MYTHIQUES TOMBENT DES BOSS",
+      "next": "MODS : ÉNERGIE ET COQUE",
+      "intro": [
+        "Guide de terrain, épisode six. Les effets de tir.",
+        "Mêmes canons, balles très différentes. Allez, on les balance sur un boss."
+      ],
+      "items": {
+        "rate_plus": {
+          "how": "TOUTE ARME  ·  RARE",
+          "what": "Tire 60 % plus vite",
+          "lines": [
+            "Rate plus.",
+            "Soixante pour cent plus rapide. Simple, et toujours utile."
+          ]
+        },
+        "overdrive": {
+          "how": "TOUTE ARME  ·  MYTHIQUE",
+          "what": "Cadence doublée, tire même à crédit",
+          "lines": [
+            "Overdrive !",
+            "Cadence doublée, et ça continue de tirer même quand ton énergie est à sec."
+          ]
+        },
+        "heavy_plus": {
+          "how": "TOUTE ARME  ·  RARE",
+          "what": "Plus gros, plus lent, 50 % plus fort",
+          "lines": [
+            "Heavy plus.",
+            "Des tirs plus gros, plus lents, qui frappent moitié plus fort."
+          ]
+        },
+        "deadeye": {
+          "how": "TOUTE ARME  ·  MYTHIQUE",
+          "what": "40 % de critiques, x5 sur les boss",
+          "lines": [
+            "Deadeye. Le tueur de boss.",
+            "Quarante pour cent de critiques, et sur les boss, les critiques frappent cinq fois plus fort."
+          ]
+        },
+        "lance": {
+          "how": "TOUTE ARME  ·  MYTHIQUE",
+          "what": "Les tirs transpercent tout",
+          "lines": [
+            "Lance !",
+            "Chaque tir traverse tout ce qui est en ligne."
+          ]
+        },
+        "seeker": {
+          "how": "TOUTE ARME  ·  RARE",
+          "what": "Tête chercheuse puissante",
+          "lines": [
+            "Seeker.",
+            "Les tirs traquent leurs cibles. Viser, c'est en option."
+          ]
+        },
+        "chain": {
+          "how": "TOUTE ARME  ·  MYTHIQUE",
+          "what": "Chaque impact se divise en trois, trois fois",
+          "lines": [
+            "Chain. Regarde ça.",
+            "Chaque impact se divise en trois, et encore, trois fois. Les foules fondent."
+          ]
+        },
+        "pinball": {
+          "how": "TOUTE ARME  ·  MYTHIQUE",
+          "what": "Les tirs rebondissent trois fois",
+          "lines": [
+            "Pinball !",
+            "Les tirs rebondissent sur les bords, même en haut. Trois fois."
+          ]
+        },
+        "frost": {
+          "how": "TOUTE ARME  ·  RARE",
+          "what": "Les impacts ralentissent la cible",
+          "lines": [
+            "Frost.",
+            "Chaque impact gèle la cible pendant une seconde."
+          ]
+        },
+        "furnace": {
+          "how": "TOUTE ARME  ·  MAUDIT",
+          "what": "80 % de dégâts, énorme coût en énergie",
+          "lines": [
+            "Furnace. Un mod maudit !",
+            "Quatre-vingts pour cent de dégâts en plus, mais il dévore ton générateur."
+          ]
+        }
+      },
+      "outro": [
+        "La suite : les mods d'énergie et de coque.",
+        "Kirian, sur Steam. Va casser du boss."
+      ]
+    },
+    "mods_power": {
+      "title": "MODS : ÉNERGIE ET COQUE",
+      "tagline": "NOURRIS TES CANONS, SURVIS À LA TEMPÊTE",
+      "tag": "MOD",
+      "layer": "EMPLACEMENTS GÉNÉRATEUR ET COQUE : UN SLOT CHACUN SUR LE FALCON",
+      "intro": [
+        "Guide de terrain, épisode sept. Énergie et coque.",
+        "Les mods discrets. Jusqu'à ce que tu te fasses toucher. Alors aujourd'hui, on laisse le boss nous toucher."
+      ],
+      "items": {
+        "reactor": {
+          "how": "GÉNÉRATEUR  ·  MYTHIQUE",
+          "what": "Énergie x2,2 ; les canons trop gros tirent quand même",
+          "lines": [
+            "Reactor, le générateur mythique.",
+            "Plus du double d'énergie, et même les canons trop gros pour lui tirent."
+          ]
+        },
+        "surge": {
+          "how": "GÉNÉRATEUR  ·  RARE",
+          "what": "Plein une seconde : prochains tirs doublés",
+          "lines": [
+            "Surge.",
+            "Garde le générateur plein une seconde, et le prochain tir de chaque canon frappe double."
+          ]
+        },
+        "siphon": {
+          "how": "GÉNÉRATEUR  ·  RARE",
+          "what": "Chaque ennemi abattu recharge le générateur",
+          "lines": [
+            "Siphon.",
+            "Chaque ennemi abattu recharge ton générateur. Continue d'abattre, continue de tirer."
+          ]
+        },
+        "flux": {
+          "how": "GÉNÉRATEUR  ·  MYTHIQUE",
+          "what": "Tous les canons coûtent 40 % d'énergie en moins",
+          "lines": [
+            "Flux. Mythique, et voilà pourquoi.",
+            "Chaque canon coûte quarante pour cent d'énergie en moins. Le seul mod qui baisse le prix."
+          ]
+        },
+        "magnet_plus": {
+          "how": "COQUE  ·  RARE",
+          "what": "Tous les bonus volent vers toi",
+          "lines": [
+            "Magnet plus.",
+            "Tous les bonus de l'écran viennent à toi. Pas de détour."
+          ]
+        },
+        "mirror": {
+          "how": "COQUE  ·  MYTHIQUE",
+          "what": "60 % des tirs renvoyés, à tête chercheuse",
+          "lines": [
+            "Mirror !",
+            "Six tirs sur dix repartent direct, et ils traquent."
+          ]
+        },
+        "ghost": {
+          "how": "COQUE  ·  RARE",
+          "what": "Intouchable 1,5 s après un impact",
+          "lines": [
+            "Ghost.",
+            "Tu te fais toucher, et t'es intouchable pendant une seconde et demie."
+          ]
+        },
+        "nova": {
+          "how": "COQUE  ·  MYTHIQUE",
+          "what": "Le bouclier casse : l'écran explose",
+          "lines": [
+            "Nova. Regarde le bouclier.",
+            "Quand il casse, tout ce qui est à l'écran prend cher. Les boss aussi."
+          ]
+        },
+        "satellite": {
+          "how": "COQUE  ·  MYTHIQUE",
+          "what": "Un drone tire une copie de ton arme avant",
+          "lines": [
+            "Satellite.",
+            "Un petit drone t'accompagne et tire une copie de ton arme avant."
+          ]
+        },
+        "timewarp": {
+          "how": "COQUE  ·  MYTHIQUE",
+          "what": "Touché : les ennemis ralentissent un instant",
+          "lines": [
+            "Timewarp !",
+            "Tu te fais toucher, et les ennemis rampent. Pas toi."
+          ]
+        },
+        "gambler": {
+          "how": "COQUE  ·  MYTHIQUE",
+          "what": "Chaque tir est une arme au hasard",
+          "lines": [
+            "Gambler.",
+            "Chaque tir est une arme au hasard. Le chaos total."
+          ]
+        },
+        "glass": {
+          "how": "COQUE  ·  MAUDIT",
+          "what": "Dégâts doublés, coque divisée par deux",
+          "lines": [
+            "Et Glass. Un mod maudit.",
+            "Dégâts doublés, coque divisée par deux. Tu te sens chanceux ?"
+          ]
+        }
+      },
+      "outro": [
+        "Et voilà tout le Guide de terrain. Sept épisodes.",
+        "Kirian est sur Steam. Meurs, garde tout, et va tous les essayer."
+      ]
+    }
+  }
+}
