@@ -10,6 +10,7 @@ import '../game/game_config.dart' as config;
 import '../game/platform_config.dart' as platform;
 import '../game/tyrian_game.dart';
 import '../l10n/l10n.dart';
+import '../systems/campaign_curriculum.dart';
 import '../systems/sigils/sigil_accuracy.dart';
 import '../systems/sigils/sigil_catalog.dart';
 import '../systems/sigils/sigil_grid.dart';
@@ -117,6 +118,21 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
           ..color = hue);
 
     _sideInfo(canvas, c, caster);
+    _practice(canvas, c);
+  }
+
+  /// The campaign's gate while it is open: how many in a row so far.
+  void _practice(Canvas canvas, Offset c) {
+    final p = game.campaignTracker?.practice;
+    if (p == null || p.done || game.mode != GameMode.campaign) return;
+    _label(
+        canvas,
+        L10n.current.practiceCount(p.target.name, p.count, p.needed),
+        Offset(c.dx + radius + 10, c.dy - radius - 76),
+        14,
+        const Color(0xFFFFE070),
+        bold: true,
+        rightAligned: true);
   }
 
   /// A ship-space point on the pad, as the thumb drew it: through the frame
@@ -187,7 +203,7 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
   }
 
   void _result(Canvas canvas, Offset c, SigilReading r, SigilCaster caster) {
-    final ok = r.cast && !caster.lastDry;
+    final ok = r.cast && !caster.lastDry && !caster.lastLocked;
     final col = ok ? layerColors[r.layer]! : missColor;
     if (r.ideal.isNotEmpty) {
       final reach = SigilAccuracy.reach(r.trail);
@@ -203,7 +219,9 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
     String title, sub;
     if (r.cast) {
       title = r.spec!.name;
-      sub = caster.lastDry
+      sub = caster.lastLocked
+          ? l.sigilLocked(CampaignCurriculum.opensAfterMission(r.spec!))
+          : caster.lastDry
           ? l.sigilDry
           : (caster.lastBusy ? l.sigilBusy : '$pct · $ms');
     } else {

@@ -26,6 +26,7 @@ import 'input/gamepad_input.dart';
 import 'input/last_input.dart';
 import 'input/mouse_input.dart';
 import 'systems/campaign.dart';
+import 'systems/campaign_curriculum.dart';
 import 'systems/duel_director.dart';
 import 'systems/sector.dart';
 import 'ui/campaign_map.dart';
@@ -34,6 +35,7 @@ import 'ui/com_center.dart';
 import 'ui/format.dart';
 import 'ui/join_dialog.dart';
 import 'ui/osd_panel.dart';
+import 'ui/lesson_overlay.dart';
 import 'ui/main_menu.dart';
 import 'ui/skin_selector.dart';
 import 'services/achievement_service.dart';
@@ -859,6 +861,33 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     });
   }
 
+  /// The lesson behind the sigil task the last node failed on, or null.
+  CurriculumStep? get _missedSigil {
+    final r = _game.lastNodeResult;
+    if (r == null || r.requiredMet) return null;
+    final missed = r.objectives
+        .any((o) => o.spec.kind == ObjectiveKind.castSigil && !o.met);
+    return missed ? _game.practiceFor(r.nodeIndex) : null;
+  }
+
+  /// A sigil lesson (Prompts/40), from the result card or the map.
+  void _startLesson(CurriculumStep step) {
+    _game.suppressStartEdge();
+    _game.enterLesson(step);
+    setState(() {
+      _showCampaignResult = false;
+      _showCampaignMap = false;
+      _showComCenter = false;
+    });
+  }
+
+  /// Learned: written into the campaign, back on the map.
+  void _finishLesson() {
+    _game.leaveLesson();
+    _game.saveProgress();
+    setState(() => _showCampaignMap = true);
+  }
+
   void _launchCampaignNode(int index) {
     TelemetryService.instance.comCenterReason = 'first';
     _game.launchCampaignNode(index);
@@ -884,6 +913,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     TelemetryService.instance.comCenterExit = 'menu';
     _disposeAutoHost();
     await _game.disposeCoop();
+    // A lesson left half way waits on the map; the ship goes back first.
+    _game.leaveLesson();
     _game.abandonMission();
     if (!mounted) return;
     setState(() {
@@ -1011,6 +1042,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
             // The arena's own pause: its dials and scoreboard.
             if (_game.mode == GameMode.training &&
+                _game.lessonRun == null &&
                 _game.state == GameState.paused &&
                 !_game.grimoireOpen &&
                 !_showPauseSkinSelector)
@@ -1026,7 +1058,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               ),
 
             // Dimming overlay when paused
-            if (_game.mode != GameMode.training &&
+            if ((_game.mode != GameMode.training || _game.lessonRun != null) &&
                 _game.state == GameState.paused &&
                 !_game.grimoireOpen &&
                 !_showPauseSkinSelector)
@@ -1049,7 +1081,9 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                     : null,
               ),
 
-            if (_game.mode == GameMode.training &&
+            if (_game.lessonRun != null && _game.state == GameState.playing)
+              LessonOverlay(game: _game, onFinished: _finishLesson)
+            else if (_game.mode == GameMode.training &&
                 _game.state == GameState.playing)
               ArenaStrip(game: _game),
 
@@ -1109,6 +1143,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 game: _game,
                 onLaunch: _launchCampaignNode,
                 onBack: _quitToMainMenu,
+                onLesson: _startLesson,
               ),
 
             // Campaign end-of-node score sheet
@@ -1120,10 +1155,20 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                     (_game.campaignTracker?.creditsAtStart ?? 0),
                 unlocked: _game.lastNodeUnlock,
                 reward: _game.lastNodeReward,
-                onContinue: () => setState(() {
-                  _showCampaignResult = false;
-                  _showCampaignMap = true;
-                }),
+                newLesson: _game.lastNodeResult!.requiredMet
+                    ? _game.pendingLesson
+                    : null,
+                onLessonAgain: _missedSigil == null
+                    ? null
+                    : () => _startLesson(_missedSigil!),
+                onContinue: () {
+                  final next = _game.pendingLesson;
+                  if (next != null) return _startLesson(next);
+                  setState(() {
+                    _showCampaignResult = false;
+                    _showCampaignMap = true;
+                  });
+                },
                 onRetry: () =>
                     _launchCampaignNode(_game.lastNodeResult!.nodeIndex),
               ),

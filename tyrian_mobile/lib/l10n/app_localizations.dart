@@ -2440,6 +2440,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mode'**
   String get hintMode;
+
+  /// Required campaign task: cast the sigil just learned several times in a row, no other sigil and no failed drawing in between
+  ///
+  /// In en, this message translates to:
+  /// **'Use {name} {count} times in a row'**
+  String objSigilRow(String name, int count);
+
+  /// Result card heading: the mission earned a new sigil
+  ///
+  /// In en, this message translates to:
+  /// **'NEW SIGIL'**
+  String get newSigil;
+
+  /// Button on the campaign map that opens the sigil lesson due before the next mission
+  ///
+  /// In en, this message translates to:
+  /// **'TRAINING: {name}'**
+  String lessonStart(String name);
+
+  /// Result card button: repeat the sigil lesson after failing its task
+  ///
+  /// In en, this message translates to:
+  /// **'LESSON AGAIN'**
+  String get lessonAgain;
+
+  /// Moves the lesson's dialogue on
+  ///
+  /// In en, this message translates to:
+  /// **'NEXT'**
+  String get lessonNext;
+
+  /// Sigil pad: this sigil is still locked in the campaign
+  ///
+  /// In en, this message translates to:
+  /// **'not learned yet: after mission {mission}'**
+  String sigilLocked(int mission);
+
+  /// HUD counter of casts in a row; free: they cost no charge
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {count}/{needed} · free'**
+  String practiceCount(String name, int count, int needed);
+
+  /// The required three casts in a row were made
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: done!'**
+  String practiceDone(String name);
+
+  /// First flight with a controller; trigger is RT or LT
+  ///
+  /// In en, this message translates to:
+  /// **'Left stick flies. Hold {trigger} to keep firing'**
+  String tutFlyPad(String trigger);
+
+  /// Lesson dialogue, JAX
+  ///
+  /// In en, this message translates to:
+  /// **'Hop! A flick, nothing more.'**
+  String get guideHopJax;
+
+  /// Lesson dialogue, MIRA
+  ///
+  /// In en, this message translates to:
+  /// **'The cheapest dodge there is.'**
+  String get guideHopMira;
+
+  /// Lesson dialogue, MIRA
+  ///
+  /// In en, this message translates to:
+  /// **'Sigils cost charge. Spare generator power refills it.'**
+  String get guideCharge;
+
+  /// Lesson dialogue, JAX
+  ///
+  /// In en, this message translates to:
+  /// **'Sidestep, a line across.'**
+  String get guideSidestepJax;
+
+  /// Lesson dialogue, MIRA
+  ///
+  /// In en, this message translates to:
+  /// **'Half the screen in half a second.'**
+  String get guideSidestepMira;
+
+  /// Lesson dialogue, JAX
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn. Flick the right stick, any way you like.'**
+  String get guideDrawHop;
+
+  /// Lesson dialogue, JAX, keyboard
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn. Tap one numpad key, any direction.'**
+  String get guideDrawHopKeys;
+
+  /// Lesson dialogue, JAX
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn. Draw this line with the right stick.'**
+  String get guideDrawSidestep;
+
+  /// Lesson dialogue, JAX, keyboard
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn. Tap the three dots on the numpad, end to end.'**
+  String get guideDrawSidestepKeys;
+
+  /// Lesson dialogue, MIRA
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. Follow the line and try again.'**
+  String get guideDrawAgain;
+
+  /// Lesson dialogue, JAX: the rule
+  ///
+  /// In en, this message translates to:
+  /// **'Now for real: three in a row.'**
+  String get guideRulesRow;
+
+  /// Lesson dialogue, MIRA: the rule
+  ///
+  /// In en, this message translates to:
+  /// **'Slip, or draw another sigil in between, and you start over.'**
+  String get guideRulesReset;
+
+  /// Lesson dialogue, JAX: the rule
+  ///
+  /// In en, this message translates to:
+  /// **'The next mission wants three in a row too. No three, no way on.'**
+  String get guideRulesMission;
+
+  /// Lesson dialogue, MIRA: the rule
+  ///
+  /// In en, this message translates to:
+  /// **'Those are the rules. Until you make it, they cost no charge.'**
+  String get guideRulesFree;
+
+  /// Lesson dialogue, MIRA: the rule, second lesson on
+  ///
+  /// In en, this message translates to:
+  /// **'Same rules: here, and again in the next mission.'**
+  String get guideRulesAgain;
+
+  /// Lesson dialogue, JAX
+  ///
+  /// In en, this message translates to:
+  /// **'Go!'**
+  String get guideGo;
+
+  /// Lesson dialogue, JAX: casts in a row so far
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s {count}!'**
+  String guideHit(int count);
+
+  /// Lesson dialogue, MIRA
+  ///
+  /// In en, this message translates to:
+  /// **'A slip. Back to zero.'**
+  String get guideSlip;
+
+  /// Lesson dialogue, MIRA
+  ///
+  /// In en, this message translates to:
+  /// **'Another sigil in between. Back to zero.'**
+  String get guideOther;
+
+  /// Lesson dialogue, JAX
+  ///
+  /// In en, this message translates to:
+  /// **'Three in a row. It\'s yours now.'**
+  String get guideDoneJax;
+
+  /// Lesson dialogue, MIRA
+  ///
+  /// In en, this message translates to:
+  /// **'Same again in the next mission. See you in the field.'**
+  String get guideDoneMira;
 }
 
 class _AppLocalizationsDelegate

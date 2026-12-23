@@ -11,6 +11,7 @@ import '../input/last_input.dart';
 import '../input/stick_repeater.dart';
 import '../services/asset_library.dart';
 import '../systems/campaign.dart';
+import '../systems/campaign_curriculum.dart';
 import 'campaign_backdrop.dart';
 import 'campaign_result.dart';
 import 'comcenter/cc_style.dart';
@@ -45,11 +46,15 @@ class CampaignMapScreen extends StatefulWidget {
   final void Function(int nodeIndex) onLaunch;
   final VoidCallback onBack;
 
+  /// Opens a sigil lesson that is due before the next node.
+  final void Function(CurriculumStep step)? onLesson;
+
   const CampaignMapScreen({
     super.key,
     required this.game,
     required this.onLaunch,
     required this.onBack,
+    this.onLesson,
   });
 
   @override
@@ -159,8 +164,17 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
     }
   }
 
+  /// The lesson that has to come before the focused node, or null. Cleared
+  /// nodes can always be flown again.
+  CurriculumStep? get _lessonFirst =>
+      widget.onLesson == null || _state.isCompleted(_focus)
+          ? null
+          : widget.game.pendingLesson;
+
   void _launchFocused() {
     if (!_state.isUnlocked(_focus)) return;
+    final first = _lessonFirst;
+    if (first != null) return widget.onLesson!(first);
     widget.onLaunch(_focus);
   }
 
@@ -453,6 +467,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
     final node = kCampaignNodes[_focus];
     final open = state.isUnlocked(_focus);
     final done = state.isCompleted(_focus);
+    final lesson = _lessonFirst;
 
     return Container(
       width: double.infinity,
@@ -492,7 +507,8 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
           ),
           const SizedBox(height: 8),
           if (open)
-            ObjectiveLines.briefing(node.objectives, theme: _theme)
+            ObjectiveLines.briefing(widget.game.objectivesFor(_focus),
+                theme: _theme)
           else
             Text(
               context.l10n.nodeLockedHint,
@@ -519,7 +535,11 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
                 child: Center(
                   child: Text(
                     open
-                        ? (done ? context.l10n.flyAgain : context.l10n.launch)
+                        ? (done
+                            ? context.l10n.flyAgain
+                            : lesson != null
+                                ? context.l10n.lessonStart(lesson.spec.name)
+                                : context.l10n.launch)
                         : context.l10n.locked,
                     style: _theme.styled(TextStyle(
                       color: open ? _theme.accent : _theme.textSecondary,

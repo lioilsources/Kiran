@@ -1085,5 +1085,169 @@
   "hintMode": "Mode",
   "@hintMode": {
     "description": "Main menu: what LB and RB switch. One short word"
+  },
+  "objSigilRow": "Use {name} {count} times in a row",
+  "@objSigilRow": {
+    "description": "Required campaign task: cast the sigil just learned several times in a row, no other sigil and no failed drawing in between",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newSigil": "NEW SIGIL",
+  "@newSigil": {
+    "description": "Result card heading: the mission earned a new sigil"
+  },
+  "lessonStart": "TRAINING: {name}",
+  "@lessonStart": {
+    "description": "Button on the campaign map that opens the sigil lesson due before the next mission",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonAgain": "LESSON AGAIN",
+  "@lessonAgain": {
+    "description": "Result card button: repeat the sigil lesson after failing its task"
+  },
+  "lessonNext": "NEXT",
+  "@lessonNext": {
+    "description": "Moves the lesson's dialogue on"
+  },
+  "sigilLocked": "not learned yet: after mission {mission}",
+  "@sigilLocked": {
+    "description": "Sigil pad: this sigil is still locked in the campaign",
+    "placeholders": {
+      "mission": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceCount": "{name} {count}/{needed} · free",
+  "@practiceCount": {
+    "description": "HUD counter of casts in a row; free: they cost no charge",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceDone": "{name}: done!",
+  "@practiceDone": {
+    "description": "The required three casts in a row were made",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tutFlyPad": "Left stick flies. Hold {trigger} to keep firing",
+  "@tutFlyPad": {
+    "description": "First flight with a controller; trigger is RT or LT",
+    "placeholders": {
+      "trigger": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHopJax": "Hop! A flick, nothing more.",
+  "@guideHopJax": {
+    "description": "Lesson dialogue, JAX"
+  },
+  "guideHopMira": "The cheapest dodge there is.",
+  "@guideHopMira": {
+    "description": "Lesson dialogue, MIRA"
+  },
+  "guideCharge": "Sigils cost charge. Spare generator power refills it.",
+  "@guideCharge": {
+    "description": "Lesson dialogue, MIRA"
+  },
+  "guideSidestepJax": "Sidestep, a line across.",
+  "@guideSidestepJax": {
+    "description": "Lesson dialogue, JAX"
+  },
+  "guideSidestepMira": "Half the screen in half a second.",
+  "@guideSidestepMira": {
+    "description": "Lesson dialogue, MIRA"
+  },
+  "guideDrawHop": "Your turn. Flick the right stick, any way you like.",
+  "@guideDrawHop": {
+    "description": "Lesson dialogue, JAX"
+  },
+  "guideDrawHopKeys": "Your turn. Tap one numpad key, any direction.",
+  "@guideDrawHopKeys": {
+    "description": "Lesson dialogue, JAX, keyboard"
+  },
+  "guideDrawSidestep": "Your turn. Draw this line with the right stick.",
+  "@guideDrawSidestep": {
+    "description": "Lesson dialogue, JAX"
+  },
+  "guideDrawSidestepKeys": "Your turn. Tap the three dots on the numpad, end to end.",
+  "@guideDrawSidestepKeys": {
+    "description": "Lesson dialogue, JAX, keyboard"
+  },
+  "guideDrawAgain": "Not quite. Follow the line and try again.",
+  "@guideDrawAgain": {
+    "description": "Lesson dialogue, MIRA"
+  },
+  "guideRulesRow": "Now for real: three in a row.",
+  "@guideRulesRow": {
+    "description": "Lesson dialogue, JAX: the rule"
+  },
+  "guideRulesReset": "Slip, or draw another sigil in between, and you start over.",
+  "@guideRulesReset": {
+    "description": "Lesson dialogue, MIRA: the rule"
+  },
+  "guideRulesMission": "The next mission wants three in a row too. No three, no way on.",
+  "@guideRulesMission": {
+    "description": "Lesson dialogue, JAX: the rule"
+  },
+  "guideRulesFree": "Those are the rules. Until you make it, they cost no charge.",
+  "@guideRulesFree": {
+    "description": "Lesson dialogue, MIRA: the rule"
+  },
+  "guideRulesAgain": "Same rules: here, and again in the next mission.",
+  "@guideRulesAgain": {
+    "description": "Lesson dialogue, MIRA: the rule, second lesson on"
+  },
+  "guideGo": "Go!",
+  "@guideGo": {
+    "description": "Lesson dialogue, JAX"
+  },
+  "guideHit": "That's {count}!",
+  "@guideHit": {
+    "description": "Lesson dialogue, JAX: casts in a row so far",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideSlip": "A slip. Back to zero.",
+  "@guideSlip": {
+    "description": "Lesson dialogue, MIRA"
+  },
+  "guideOther": "Another sigil in between. Back to zero.",
+  "@guideOther": {
+    "description": "Lesson dialogue, MIRA"
+  },
+  "guideDoneJax": "Three in a row. It's yours now.",
+  "@guideDoneJax": {
+    "description": "Lesson dialogue, JAX"
+  },
+  "guideDoneMira": "Same again in the next mission. See you in the field.",
+  "@guideDoneMira": {
+    "description": "Lesson dialogue, MIRA"
   }
 }

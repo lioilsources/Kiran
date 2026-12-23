@@ -1364,4 +1364,114 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get hintMode => 'Režim';
+
+  @override
+  String objSigilRow(String name, int count) {
+    return 'Použij $name $count× za sebou';
+  }
+
+  @override
+  String get newSigil => 'NOVÝ SIGIL';
+
+  @override
+  String lessonStart(String name) {
+    return 'VÝCVIK: $name';
+  }
+
+  @override
+  String get lessonAgain => 'LEKCE ZNOVU';
+
+  @override
+  String get lessonNext => 'DÁL';
+
+  @override
+  String sigilLocked(int mission) {
+    return 'ještě neumíš: až po misi $mission';
+  }
+
+  @override
+  String practiceCount(String name, int count, int needed) {
+    return '$name $count/$needed · zdarma';
+  }
+
+  @override
+  String practiceDone(String name) {
+    return '$name: splněno!';
+  }
+
+  @override
+  String tutFlyPad(String trigger) {
+    return 'Levou páčkou letíš. Drž $trigger a střílíš bez přestání';
+  }
+
+  @override
+  String get guideHopJax => 'Hop! Jen švihnutí, nic víc.';
+
+  @override
+  String get guideHopMira => 'Levnější úhyb neexistuje.';
+
+  @override
+  String get guideCharge =>
+      'Sigily stojí náboj. Doplňuje ho přebytek generátoru.';
+
+  @override
+  String get guideSidestepJax => 'Sidestep, čára napříč.';
+
+  @override
+  String get guideSidestepMira => 'Půl obrazovky za půl vteřiny.';
+
+  @override
+  String get guideDrawHop => 'Teď ty. Švihni pravou páčkou, kam chceš.';
+
+  @override
+  String get guideDrawHopKeys =>
+      'Teď ty. Ťukni na jednu klávesu numpadu, směr je na tobě.';
+
+  @override
+  String get guideDrawSidestep => 'Teď ty. Nakresli tuhle čáru pravou páčkou.';
+
+  @override
+  String get guideDrawSidestepKeys =>
+      'Teď ty. Naťukej ty tři body na numpadu, od kraje ke kraji.';
+
+  @override
+  String get guideDrawAgain => 'Ještě ne. Drž se čáry a zkus to znovu.';
+
+  @override
+  String get guideRulesRow => 'Teď naostro: třikrát za sebou.';
+
+  @override
+  String get guideRulesReset =>
+      'Když se ti nepovede nebo nakreslíš jiný sigil, začínáš od nuly.';
+
+  @override
+  String get guideRulesMission =>
+      'Další mise chce taky tři za sebou. Bez nich tě dál nepustí.';
+
+  @override
+  String get guideRulesFree =>
+      'Taková jsou pravidla. Než to splníš, nestojí tě to náboj.';
+
+  @override
+  String get guideRulesAgain => 'Pravidla znáš: tady i v další misi.';
+
+  @override
+  String get guideGo => 'Do toho!';
+
+  @override
+  String guideHit(int count) {
+    return '$count. za sebou!';
+  }
+
+  @override
+  String get guideSlip => 'Nepovedlo se. Zpátky na nulu.';
+
+  @override
+  String get guideOther => 'Jiný sigil mezi tím. Zpátky na nulu.';
+
+  @override
+  String get guideDoneJax => 'Tři za sebou. Je tvůj.';
+
+  @override
+  String get guideDoneMira => 'V další misi totéž. Uvidíme se v poli.';
 }

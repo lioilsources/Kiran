@@ -57,7 +57,7 @@ Výklad:
 - „Pattern“ = tvar z `SigilCatalog` (švih, napříč, vpřed…).
 - „Layers“ = vrstvy HULL (pozice), ARMS (útok) a WING (obrana a společníci).
 - „Guide“ = lekce po misi: JAX a MIRA spolu mluví a sigil se kreslí na obrazovku.
-- „3× za sebou“ = tři úspěšná použití, mezi kterými se žádný pokus o sigil nepokazí. Jiné úspěšné sigily mezi tím nevadí (§3.8, otázka 1 v §8).
+- „3× za sebou“ = tři úspěšná použití těsně po sobě. Nepovedený pokus i jiný sigil mezi nimi sérii ruší (rozhodnutí 1b v §8). JAX a MIRA to v lekci výslovně řeknou.
 
 ## 3. Návrh
 
@@ -144,13 +144,14 @@ mise splněna → karta výsledku → lekce (jen se sigily) → ComCenter → ma
 
 ### 3.5 Lekce (guide)
 
-Lekci vedou **JAX a MIRA**. Trvá 30 až 60 s a má 3 kroky. Vychází z `Lesson`, jen je kratší.
+Lekci vedou **JAX a MIRA**. Trvá 30 až 60 s a má 4 kroky. Vychází z `Lesson`, jen je kratší.
 
 | Krok | Svět | Co dělá hráč | Dialog |
 |---|---|---|---|
 | Dívej se | 50 % | nic, `ArenaGhost` sigil jednou zakreslí a loď ho provede | 2 repliky sigilu z Field Guide (JAX ho pojmenuje, MIRA řekne, k čemu je) |
 | Obkresli | stojí | nakreslí tvar, stačí 1 správné čtení | 1 replika: jak ho nakreslit |
-| Naostro | 100 % | **3× za sebou** ho použije proti hrozbě, kterou právě ten sigil řeší. Nepovedený pokus počítadlo nuluje | krátké reakce na úspěch a na chybu, na konci pochvala |
+| Pravidla | stojí | potvrzuje repliky | JAX a MIRA řeknou pravidla obou bran: tři za sebou, chyba nebo jiný sigil sérii ruší, další mise chce totéž, do splnění je to zdarma. V první lekci celé, v dalších jen připomenutí |
+| Naostro | 100 % | **3× za sebou** ho použije proti hrozbě, kterou právě ten sigil řeší. Nepovedený pokus i jiný sigil počítadlo nulují | krátké reakce na úspěch a na chybu, na konci pochvala |
 
 - **Kreslení na obrazovku:** uprostřed velká mřížka 3×3. Tvar se na ní kreslí tah za tahem podle stopy ducha, potom podle hráčovy páčky. Rozšiř malíře ze `SigilGlyph` o průběh tahu. Vzhled drž podle `diagram()` z videí, ať hra a videa vypadají stejně.
 - **Dialog:** pruh dole, vlevo JAX, vpravo MIRA, jméno v jejich barvě, text se vypisuje. Replika má nejvýš 70 znaků. Pruh nesmí zakrýt loď ani mřížku.
@@ -180,7 +181,7 @@ Lekci vedou **JAX a MIRA**. Trvá 30 až 60 s a má 3 kroky. Vychází z `Lesson
 ### 3.8 Povinný úkol se sigilem
 
 - Nový druh úkolu `ObjectiveKind.castSigil` se sérií: „Použij HOP 3× za sebou“. Je `required`.
-- **Počítání:** úspěšné použití přičte 1. Nepovedený pokus o jakýkoli sigil (rozpoznávač vrátí chybu kreslení) sérii vynuluje. Jiný úspěšný sigil, zamčený tvar, „málo NÁBOJE“ a „předchozí ještě běží“ ji nenulují.
+- **Počítání:** úspěšné použití přičte 1. Nepovedený pokus (rozpoznávač vrátí chybu kreslení) i jiný sigil, který se provedl, sérii vynulují. Co se neprovedlo, ji nenuluje: zamčený tvar, „málo NÁBOJE“ a „předchozí ještě běží“.
 - **Zdarma:** dokud úkol není splněný, použití nového sigilu v jeho misi nestojí NÁBOJ. HUD to ukáže u počítadla. Brána tak nezávisí na generátoru ani na délce mise.
 - **Existuje jen tam, kde sigily jsou.** Telefon na výšku a schéma `classic` úkol nemají a kampaň tam běží jako dnes. Kdo na počítači přepne schéma na `classic`, hraje kampaň bez sigilů a bez bran. Je to stávající volba ovládání, ne chyba.
 - Vlny misí se nemění (`sector_parts.dart` a jeho test zůstávají). Test musí doložit, že každý povinný úkol jde v misi splnit: mise trvá dost dlouho na tři provedení nejdelšího sigilu toho tvaru a na jeho přípravu (WINGMAN před PINGem).
@@ -264,7 +265,7 @@ Nová videa nejsou součástí plánu. Lekce a videa ale sdílejí scénář, ta
 |---|---|
 | `test/campaign_curriculum_test.dart` | Každý tvar a systém se odemyká právě jednou. Každý sigil katalogu je na konci odemčený. Vrstva se neotevře dřív, než má aspoň jeden tvar. PING není dostupný dřív než WINGMAN. Každá mise 2 až 18 má právě jeden povinný úkol z osnovy |
 | `test/sigil_access_test.dart` | Zamčený tvar se neprovede a vrátí `locked`. LB a RB před otevřením vrstvy nedělají nic. `SigilAccess.all` se chová jako dnešní hra |
-| `test/sigil_streak_test.dart` | Série: úspěch přičte, chyba kreslení nuluje, jiný sigil, zamčený tvar, „málo NÁBOJE“ a „běží“ nenulují. Použití nového sigilu je zdarma do splnění úkolu a potom už ne |
+| `test/sigil_streak_test.dart` | Série: úspěch přičte, chyba kreslení a jiný sigil nulují, zamčený tvar, „málo NÁBOJE“ a „běží“ ne. Použití nového sigilu je zdarma do splnění úkolu a potom už ne |
 | `test/campaign_lesson_test.dart` | Kroky lekce, tři za sebou, chyba nuluje, lekce nejde přeskočit, nic nezapíše do lodi kampaně |
 | `test/campaign_save_test.dart` (rozšířit) | Uložení bez `lessons` se doplní podle `completed`. Uložení a načtení `lessons`. Nesplněná lekce drží další misi zamčenou |
 | `test/campaign_tracker_test.dart` (rozšířit) | `castSigil` je povinný jen se sigily. Bez sigilů úkol neexistuje a mise jde splnit jako dnes |
@@ -280,10 +281,22 @@ Nová videa nejsou součástí plánu. Lekce a videa ale sdílejí scénář, ta
 - Netočí nová videa.
 - Nemění nekonečnou hru, arénu ani co-op.
 
-## 8. Otevřené otázky
+## 8. Rozhodnuté otázky (vlastník, 2026-12-23)
 
-První volba je v plánu a platí i bez odpovědi.
+1. **Co znamená „za sebou“ v misi:** b) tři použití těsně po sobě, bez jiného sigilu mezi nimi. „Vysvětli v guide, že takové jsou pravidla.“ → krok „Pravidla“ v §3.5.
+2. **MEGA BLAST v misi 16:** a) stačí jednou.
+3. **Scénáře Field Guide na `main`:** a) session KirianMacBook udělá hned samostatný PR jen se `store/guides/` a `bin/guide_*.py`.
 
-1. **Co znamená „za sebou“ v misi:** a) tři úspěšná použití, mezi kterými se žádný pokus nepokazí, jiné sigily nevadí · b) tři použití těsně po sobě, bez jiného sigilu mezi nimi · c) stačí třikrát kdykoli v misi.
-2. **MEGA BLAST v misi 16:** a) stačí jednou · b) taky třikrát.
-3. **Scénáře Field Guide na `main`:** a) session KirianMacBook udělá hned samostatný PR jen se `store/guides/` a `bin/guide_*.py` · b) počkat, až půjde celá větev `feat/steam-trailer`.
+## 9. Stav
+
+| Fáze | Stav |
+|---|---|
+| 0, pilot | Hotovo v kódu. `CampaignCurriculum.steps` má jen HOP a SIDESTEP; po druhé lekci se otevře všechno a zbytek kampaně hraje jako dřív. Čeká na verdikt vlastníka |
+| 1 až 4 | Po verdiktu |
+
+Odchylky pilotu od návrhu:
+
+- Zamčený tvar pozná caster (`SigilCaster.lastLocked`), ne rozpoznávač; `SigilMiss.locked` není. Rozpoznávač se nemění a brána je opravdu na jednom místě.
+- Repliky HOPu a SIDESTEPu jsou opsané z `guides.json` ručně, nástroj `guide_to_arb.py` je ve fázi 3. Ostatní jazyky zatím ukážou angličtinu.
+- Grimoár ještě neukazuje zamčené sigily ani „Lekce znovu“ (fáze 1). Lekci jde zopakovat z karty nesplněné mise.
+- Telemetrie lekcí je ve fázi 2.
