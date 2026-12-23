@@ -49,11 +49,15 @@ var weaponIconSpecs = []struct{ id, directive, colour, bg string }{
 	{"gen", "a compact power generator: a glowing energy cell with heavy terminals and a lightning spark", "electric white and gold", "pure magenta (#FF00FF)"},
 }
 
-const weaponIconPrompt = `{{.ArtDirective}}
-A single game ICON for a weapon in the ship's loadout: {{.WeaponDirective}}.
-One single object, pointing straight up, centred and filling about 80% of the frame. Drawn as bold flat shapes with a thick dark outline, two or three flat colours, the main colour {{.WeaponColour}}. It must read at 24 pixels: no thin lines, no tiny detail. No ring, no circle frame, no badge, no text, no letters, no numbers, no border, no spaceship, no scene.
+// Flux draws what a prompt names, also after "no": the first batch asked for
+// "no ring, no circle frame, no badge" and got discs behind a third of the
+// icons, and the skin's art directive in front turned some into scenes
+// (river_raid maps, thunder_force clouds). So the prompt names only what is
+// wanted, and the skin comes in through its style keywords and palette.
+const weaponIconPrompt = `A single game ICON of one weapon shot: {{.WeaponDirective}}.
+Exactly one object, pointing straight up, centred, filling about 80% of the frame, floating alone in empty space. Drawn as bold flat shapes with a thick dark outline, two or three flat colours, the main colour {{.WeaponColour}}. Chunky enough to read at 24 pixels.
 Style: {{.StyleKeywords}}. Color palette: {{.PaletteDescription}}.
-The background is one flat solid {{.WeaponBg}} color: no gradient, no vignette, no glow or shadow in the background.`
+Everything behind the object is one flat solid {{.WeaponBg}} color, perfectly even, reaching all four edges and all four corners of the picture.`
 
 func init() {
 	compiledTemplates["weapon_icon"] = template.Must(template.New("weapon_icon").Parse(weaponIconPrompt))
