@@ -80,6 +80,36 @@ def flash(dst, portrait, colour, frames):
          '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', dst])
 
 
+SKIN = os.path.join(ROOT, 'tyrian_mobile', 'assets', 'skins', 'default')
+MUSIC = os.path.join(SKIN, 'music', 'theme_5.ogg')
+BLAST = os.path.join(SKIN, 'sfx', 'explosion_large.ogg')
+DEBRIS = os.path.join(SKIN, 'sfx', 'explosion_small.ogg')
+
+
+def mux(video, dst, deaths):
+    """The game's own theme under the montage, a big blast on every
+    break-up and a debris pop right after it."""
+    ins = ['-i', video, '-i', MUSIC]
+    mix = []
+    n = 2
+    for t in deaths:
+        for path, delay, vol in ((BLAST, t, 1.0), (DEBRIS, t + 0.3, 0.6)):
+            ins += ['-i', path]
+            ms = int(delay * 1000)
+            mix.append(f'[{n}:a]adelay={ms}|{ms},volume={vol}[s{n}]')
+            n += 1
+    dur = float(subprocess.run(
+        ['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+         '-of', 'csv=p=0', video], capture_output=True, text=True).stdout)
+    fx = ''.join(f'[s{i}]' for i in range(2, n))
+    graph = ';'.join(mix + [
+        f'[1:a]volume=0.55,afade=t=out:st={dur - 1.5:.2f}:d=1.5[m]',
+        f'[m]{fx}amix=inputs={n - 1}:normalize=0,alimiter=limit=0.9[a]'])
+    run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', graph,
+         '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac',
+         '-b:a', '192k', '-t', f'{dur:.3f}', '-movflags', '+faststart', dst])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('-alive', type=float, default=0.7, help='seconds of live boss')
@@ -99,6 +129,8 @@ def main():
         flash(os.path.join(tmp, f'w_{tag}.mp4'), portrait, 'white', 2)
         flash(os.path.join(tmp, f'k_{tag}.mp4'), portrait, 'black', 1)
         parts = []
+        deaths = []  # montage seconds where a break-up starts
+        clock = 0.0
         for s in skins:
             src = os.path.join(PROMO, f'duel_{s}.mp4')
             ev = os.path.join(PROMO, f'duel_{s}.events.json')
@@ -118,13 +150,17 @@ def main():
             clip(src, death_at, a.death, pd, portrait, u_at(track, d))
             parts += [pa, os.path.join(tmp, f'k_{tag}.mp4'), pd,
                       os.path.join(tmp, f'w_{tag}.mp4')]
+            deaths.append(clock + a.alive + 1 / FPS)
+            clock += a.alive + a.death + 3 / FPS
             print(f'{tag} {s}: death f{d}')
         lst = os.path.join(tmp, f'list_{tag}.txt')
         with open(lst, 'w') as f:
             f.writelines(f"file '{p}'\n" for p in parts)
-        dst = os.path.join(OUT, f'boss_strobe_{tag}.mp4')
+        silent = os.path.join(tmp, f'silent_{tag}.mp4')
         run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0',
-             '-i', lst, '-c', 'copy', dst])
+             '-i', lst, '-c', 'copy', silent])
+        dst = os.path.join(OUT, f'boss_strobe_{tag}.mp4')
+        mux(silent, dst, deaths)
         print('wrote', dst)
 
 
