@@ -1389,4 +1389,118 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hintMode => 'Modalità';
+
+  @override
+  String objSigilRow(String name, int count) {
+    return 'Use $name $count times in a row';
+  }
+
+  @override
+  String get newSigil => 'NEW SIGIL';
+
+  @override
+  String lessonStart(String name) {
+    return 'TRAINING: $name';
+  }
+
+  @override
+  String get lessonAgain => 'LESSON AGAIN';
+
+  @override
+  String get lessonNext => 'NEXT';
+
+  @override
+  String sigilLocked(int mission) {
+    return 'not learned yet: after mission $mission';
+  }
+
+  @override
+  String practiceCount(String name, int count, int needed) {
+    return '$name $count/$needed · free';
+  }
+
+  @override
+  String practiceDone(String name) {
+    return '$name: done!';
+  }
+
+  @override
+  String tutFlyPad(String trigger) {
+    return 'Left stick flies. Hold $trigger to keep firing';
+  }
+
+  @override
+  String get guideHopJax => 'Hop! A flick, nothing more.';
+
+  @override
+  String get guideHopMira => 'The cheapest dodge there is.';
+
+  @override
+  String get guideCharge =>
+      'Sigils cost charge. Spare generator power refills it.';
+
+  @override
+  String get guideSidestepJax => 'Sidestep, a line across.';
+
+  @override
+  String get guideSidestepMira => 'Half the screen in half a second.';
+
+  @override
+  String get guideDrawHop =>
+      'Your turn. Flick the right stick, any way you like.';
+
+  @override
+  String get guideDrawHopKeys =>
+      'Your turn. Tap one numpad key, any direction.';
+
+  @override
+  String get guideDrawSidestep =>
+      'Your turn. Draw this line with the right stick.';
+
+  @override
+  String get guideDrawSidestepKeys =>
+      'Your turn. Tap the three dots on the numpad, end to end.';
+
+  @override
+  String get guideDrawAgain => 'Not quite. Follow the line and try again.';
+
+  @override
+  String get guideRulesRow => 'Now for real: three in a row.';
+
+  @override
+  String get guideRulesReset =>
+      'Slip, or draw another sigil in between, and you start over.';
+
+  @override
+  String get guideRulesMission =>
+      'The next mission wants three in a row too. No three, no way on.';
+
+  @override
+  String get guideRulesFree =>
+      'Those are the rules. Until you make it, they cost no charge.';
+
+  @override
+  String get guideRulesAgain =>
+      'Same rules: here, and again in the next mission.';
+
+  @override
+  String get guideGo => 'Go!';
+
+  @override
+  String guideHit(int count) {
+    return 'That\'s $count!';
+  }
+
+  @override
+  String get guideSlip => 'A slip. Back to zero.';
+
+  @override
+  String get guideOther => 'Another sigil in between. Back to zero.';
+
+  @override
+  String get guideDoneJax => 'Three in a row. It\'s yours now.';
+
+  @override
+  String get guideDoneMira =>
+      'Same again in the next mission. See you in the field.';
 }

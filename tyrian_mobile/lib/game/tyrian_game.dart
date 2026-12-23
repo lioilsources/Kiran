@@ -30,7 +30,11 @@ import '../systems/sigils/sigil_catalog.dart';
 import '../systems/sigils/sigil_recognizer.dart';
 import '../systems/sigils/sigil_hints.dart';
 import '../systems/sigils/sigil_spec.dart';
+import '../systems/campaign_curriculum.dart';
+import '../systems/sigils/sigil_access.dart';
+import '../systems/sigils/sigil_streak.dart';
 import '../systems/training/arena.dart';
+import '../systems/training/campaign_lesson.dart';
 import '../systems/training/duel_drill.dart';
 import '../systems/training/arena_ghost.dart';
 import '../systems/training/lesson.dart';
@@ -283,8 +287,194 @@ class TyrianGame extends FlameGame
   }
 
   int zoneForIndex(int index) => mode == GameMode.training
-      ? BgZones.forLevel(arena.level)
+      ? BgZones.forLevel(lessonRun != null
+          ? Campaign.levelForNode(_lessonNode)
+          : arena.level)
       : BgZones.forLevel(levelForIndex(index));
+
+  // ── The campaign teaches the sigils (Prompts/40) ──
+
+  /// The lesson under way after a campaign mission, or null.
+  CampaignLesson? lessonRun;
+  Map<String, dynamic>? _lessonReturn;
+  int _lessonNode = 0;
+  double _threatIn = 0;
+
+  /// What the ship may use now. Everything, except in the campaign.
+  SigilAccess get sigilAccess {
+    final c = campaign;
+    final run = lessonRun;
+    if (run != null) {
+      return CampaignCurriculum.taught({...?c?.lessons, run.step.id});
+    }
+    if (mode != GameMode.campaign || c == null) return SigilAccess.all;
+    return CampaignCurriculum.accessFor(c.lessons);
+  }
+
+  /// The lesson the pilot has earned and not passed: the next node waits for
+  /// it. None where there are no sigils to draw.
+  CurriculumStep? get pendingLesson {
+    final c = campaign;
+    if (c == null || !sigilsAvailable) return null;
+    return CampaignCurriculum.pending(c.completed, c.lessons);
+  }
+
+  /// The sigil campaign node [index] asks for, or null.
+  CurriculumStep? practiceFor(int index) {
+    final c = campaign;
+    if (c == null || !sigilsAvailable) return null;
+    return CampaignCurriculum.practiceFor(index, c.completed, c.lessons);
+  }
+
+  /// A node's tasks as this pilot gets them: the table's, plus the sigil
+  /// just learned.
+  List<ObjectiveSpec> objectivesFor(int index) => [
+        if (practiceFor(index) case final p?) sigilRowObjective(p.kind),
+        ...kCampaignNodes[index].objectives,
+      ];
+
+  /// The mission starts: set its sigil gate.
+  void _startPractice() {
+    if (mode != GameMode.campaign) return;
+    final p = practiceFor(currentSectorIndex);
+    campaignTracker?.practice = p == null ? null : SigilStreak(p.spec);
+  }
+
+  /// Practice casts are free until the task is done, so the gate tests the
+  /// hand and not the generator.
+  bool _freeCast(SigilSpec s) {
+    final p = campaignTracker?.practice;
+    return mode == GameMode.campaign && p != null && !p.done && p.isTarget(s);
+  }
+
+  void _onSigilCast(SigilSpec s) {
+    final run = lessonRun;
+    if (run != null) {
+      if (ghost == null) run.onCast(s);
+      return;
+    }
+    if (mode != GameMode.campaign) return;
+    final p = campaignTracker?.practice;
+    if (p == null || p.done) return;
+    p.onCast(s);
+    if (p.done) {
+      showMessage(L10n.current.practiceDone(p.target.name));
+      SoundService.instance.play(SfxEvent.weaponUnlock);
+    }
+  }
+
+  /// Hooks of the player's caster outside the arena.
+  void _hookCaster() {
+    vessel.caster
+      ..onReading = _onFieldReading
+      ..onCast = _onSigilCast
+      ..freeCast = _freeCast;
+  }
+
+  /// Into the lesson for [step] with the campaign's ship, borrowed: it comes
+  /// back exactly as it went in.
+  void enterLesson(CurriculumStep step) {
+    final c = campaign;
+    if (mode != GameMode.campaign || c == null) return;
+    _lessonReturn = vessel.toSaveMap();
+    _lessonNode = currentSectorIndex;
+    lessonRun = CampaignLesson(step, firstEver: c.lessons.isEmpty);
+    mode = GameMode.training;
+    gauntlet = null;
+    lesson = null;
+    kataRun = null;
+    duelDrillRun = null;
+    duel.reset();
+    vessel.visible = true;
+    vessel.resetVessel();
+    vessel.resetPosition();
+    loadSector(0);
+    vessel.caster
+      ..meter.reset()
+      ..meter.infinite = true
+      ..onReading = _onLessonReading;
+    _threatIn = 1.0;
+    _syncLesson();
+    state = GameState.playing;
+    touchReset();
+    _startSectorMusic();
+  }
+
+  /// Out of the lesson. Passed, it is written into the campaign; left for
+  /// the menu, it waits on the map.
+  void leaveLesson() {
+    final run = lessonRun;
+    if (run == null) return;
+    lessonRun = null;
+    ghost = null;
+    _leaveMission();
+    _hookCaster();
+    vessel.caster
+      ..meter.infinite = false
+      ..meter.reset()
+      ..countOnly = false;
+    final back = _lessonReturn;
+    if (back != null) vessel.loadFromSave(back);
+    _lessonReturn = null;
+    vessel.resetVessel();
+    mode = GameMode.campaign;
+    currentSectorIndex = _lessonNode;
+    if (run.finished) {
+      campaign?.lessons.add(run.step.id);
+      SigilMastery.instance.of(run.spec.kind).learned = true;
+      SigilMastery.instance.save();
+    }
+    MusicService.instance.setPaused(false);
+    MusicService.instance.stop();
+    state = GameState.comCenter;
+  }
+
+  /// The ghost draws while the lesson says watch; tracing only counts.
+  void _syncLesson() {
+    final run = lessonRun;
+    if (run == null) return;
+    if (run.ghostPlays) {
+      ghost ??= ArenaGhost([run.spec], mirrorEvery: 0)
+        ..onDrawn = () {
+          run.onDemo();
+          _syncLesson();
+        };
+    } else if (ghost != null) {
+      ghost = null;
+      vessel.caster.recognizer.reset();
+    }
+    vessel.caster.countOnly = run.countOnly && !run.ghostPlays;
+  }
+
+  /// The overlay's press: the talk moves on.
+  void confirmLesson() {
+    lessonRun?.confirm();
+    _syncLesson();
+  }
+
+  void _onLessonReading(SigilReading r) {
+    if (ghost != null) return; // the ghost's own drawing
+    lessonRun?.onReading(r);
+    _syncLesson();
+  }
+
+  /// What the sigil is for comes at the player: a shot to hop from, a wall
+  /// to sidestep.
+  void _tickLesson(double dt) {
+    final run = lessonRun;
+    if (run == null) return;
+    vessel.caster.countOnly = run.countOnly && !run.ghostPlays;
+    if (!run.threat) return;
+    _threatIn -= dt;
+    if (_threatIn > 0) return;
+    _threatIn = 2.6;
+    final x = vessel.position.x + vessel.size.x / 2;
+    final y = max(0.0, vessel.position.y - 460);
+    final wall = run.spec.shape != null;
+    for (var i = wall ? -3 : 0; i <= (wall ? 3 : 0); i++) {
+      spawnEnemyProjectile(x + i * 26, y, 1, 1, speed: 6);
+    }
+  }
 
   // ── Training arena (Prompts/29 §3) ──
 
@@ -400,7 +590,10 @@ class TyrianGame extends FlameGame
   /// World speed the arena runs at now: a filmed take's, the lesson's
   /// step, or the dial.
   double get arenaSpeed =>
-      capture?.speed ?? lesson?.worldSpeed ?? arena.speed;
+      capture?.speed ??
+      lessonRun?.worldSpeed ??
+      lesson?.worldSpeed ??
+      arena.speed;
 
   /// Filming a lesson for the tutorial videos (Prompts/29 §6.3).
   CaptureDirector? capture;
@@ -487,6 +680,9 @@ class TyrianGame extends FlameGame
   /// Every gesture in real play: what the mastery ranks count.
   void _onFieldReading(SigilReading r) {
     final s = r.spec;
+    if (s == null && mode == GameMode.campaign) {
+      campaignTracker?.practice?.onSlip();
+    }
     if (s != null) SigilMastery.instance.of(s.kind).record(r, field: true);
     final h = SigilHints.instance.active;
     if ((h == SigilHint.hop && s?.kind == SigilKind.hop) ||
@@ -506,6 +702,7 @@ class TyrianGame extends FlameGame
       return 1;
     }
     final c = vessel.caster;
+    if (!c.enabled) return 1;
     if (c.meter.charge >= config.chargeMax) hints.offer(SigilHint.hop);
     var ahead = 0;
     for (final p in enemyProjectiles) {
@@ -513,10 +710,13 @@ class TyrianGame extends FlameGame
       final dy = vessel.position.y - p.position.y;
       if (dx.abs() < 120 && dy > 0 && dy < 260) ahead++;
     }
-    if (ahead >= 8) hints.offer(SigilHint.loop);
+    // Never a nudge toward something the campaign has not taught yet.
+    if (ahead >= 8 && c.access.allows(SigilCatalog.of(SigilKind.loop))) {
+      hints.offer(SigilHint.loop);
+    }
     final full = vessel.fire && vessel.genValue >= vessel.genMax * 0.999;
     _streamHintT = full && c.gear == 1 ? _streamHintT + realDt : 0;
-    if (_streamHintT > 1.5) hints.offer(SigilHint.stream);
+    if (_streamHintT > 1.5 && c.access.overstream) hints.offer(SigilHint.stream);
     if (hints.active == SigilHint.stream && c.gear > 1) hints.dismiss();
     final slow = hints.tick(realDt);
     // In co-op the world is shared: the hint shows, time does not slow.
@@ -594,6 +794,7 @@ class TyrianGame extends FlameGame
     v.hp = v.hpMax;
     v.shield = v.shieldMax;
     v.dmgTaken = 4;
+    if (lessonRun != null) return true;
     showMessage('K.O. ${arenaStats.knockouts}');
     return true;
   }
@@ -605,7 +806,7 @@ class TyrianGame extends FlameGame
     _gauntletKnockout = false;
     duel.reset();
     _leaveMission();
-    vessel.caster.onReading = _onFieldReading;
+    _hookCaster();
     vessel.caster.meter.infinite = false;
     vessel.caster.countOnly = false;
     ghost = null;
@@ -760,7 +961,7 @@ class TyrianGame extends FlameGame
     world.add(vessel);
     world.add(MouseReticle());
     vessel.caster.onGrimoire = openGrimoire;
-    vessel.caster.onReading = _onFieldReading;
+    _hookCaster();
 
     // Debug: screen/viewport info
     print('[LAYOUT] FlameGame.size: ${size.x} x ${size.y}');
@@ -1010,6 +1211,7 @@ class TyrianGame extends FlameGame
     _startSectorMusic();
     // After loadSector, which resets the node's counters.
     campaignTracker?.onLaunch(vessel);
+    _startPractice();
     AchievementService.instance
         .onMissionStarted(AssetLibrary.instance.skinId, isCoop: isCoop);
     TelemetryProbe.sectorStart(this);
@@ -1031,7 +1233,9 @@ class TyrianGame extends FlameGame
 
     currentSector = switch (mode) {
       GameMode.campaign => Campaign.buildNode(index, this),
-      GameMode.training => _arenaSector(),
+      GameMode.training => lessonRun != null
+          ? Sector(caption: 'LESSON', level: 1, sectorBonus: 0)
+          : _arenaSector(),
       GameMode.endless => Sector.create(index, this),
     };
     if (currentSector != null) {
@@ -1048,7 +1252,9 @@ class TyrianGame extends FlameGame
     parallaxBg.setLevel(level);
     sectorHullDamage = false;
     elapsed = 0;
-    campaignTracker?.beginNode(index, credits: vessel.credit);
+    if (lessonRun == null) {
+      campaignTracker?.beginNode(index, credits: vessel.credit);
+    }
   }
 
   /// Fire-and-forget background zone swap. Deliberately not awaited: loadSector
@@ -1164,6 +1370,7 @@ class TyrianGame extends FlameGame
         arenaStats.tick(dt);
         kataRun?.tick(dt);
         _tickDuelDrill(dt);
+        _tickLesson(dt);
         if (_kataRestart > 0) {
           _kataRestart -= dt;
           if (_kataRestart <= 0 && arena.kata != null) {
@@ -1653,6 +1860,7 @@ class TyrianGame extends FlameGame
     // The shop has just closed, so this is the loadout the node is flown with
     // — what every loadout task is graded against.
     campaignTracker?.onLaunch(vessel);
+    _startPractice();
     TelemetryProbe.sectorStart(this);
   }
 
@@ -2007,7 +2215,10 @@ class TyrianGame extends FlameGame
     // ── Gamepad P1 (takes priority over keyboard) ──
     final gp = gamepadInput.primary;
     final sigils = sigilsEnabled;
-    vessel.caster.enabled = sigils;
+    final access = sigilAccess;
+    vessel.caster
+      ..access = access
+      ..enabled = sigils && access.any;
 
     // ── Boss duel (Prompts/30 §6) ──
     if (duel.inputLocked) {

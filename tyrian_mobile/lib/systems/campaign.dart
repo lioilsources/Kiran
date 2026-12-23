@@ -6,8 +6,10 @@ import '../game/challenge.dart';
 import '../game/tyrian_game.dart';
 import '../l10n/l10n.dart';
 import '../rendering/bg_zones.dart';
+import 'campaign_curriculum.dart';
 import 'dev_type.dart';
 import 'sector.dart';
+import 'sigils/sigil_spec.dart';
 import 'weapon_family.dart';
 
 /// What an objective measures. Evaluation lives in campaign_tracker.dart;
@@ -29,6 +31,9 @@ enum ObjectiveKind {
   bossPartDestroyed,
   allBossParts,
   bossUnderTime,
+
+  /// Use the sigil just learned, [ObjectiveSpec.amount] times in a row.
+  castSigil,
 }
 
 /// One task on a campaign node. [required] tasks gate the next node; the rest
@@ -46,12 +51,17 @@ class ObjectiveSpec {
   /// Weapon this task wants in [slot], by `DevType.name`.
   final String? weaponName;
 
+  /// The sigil a [ObjectiveKind.castSigil] task wants; its shape counts in
+  /// any layer.
+  final SigilKind? sigil;
+
   const ObjectiveSpec(this.id, this.kind, this.text,
       {this.required = false,
       this.amount = 0,
       this.family,
       this.slot,
-      this.weaponName});
+      this.weaponName,
+      this.sigil});
 
   /// [text] in the player's language. [text] itself stays English: it is
   /// what the tests and logs quote.
@@ -94,6 +104,8 @@ class ObjectiveSpec {
         return l.objStripBoss;
       case 'bossfast':
         return l.objBossUnder(amount);
+      case 'sigil':
+        return l.objSigilRow(sigil!.name.toUpperCase(), amount);
     }
     return text;
   }
@@ -119,7 +131,8 @@ class ObjectiveSpec {
         amount = n,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   /// Same, as a star — a higher bar than the required count.
   const ObjectiveSpec.sweep(int n)
@@ -130,7 +143,8 @@ class ObjectiveSpec {
         amount = n,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   const ObjectiveSpec.untouched()
       : id = 'untouched',
@@ -140,7 +154,8 @@ class ObjectiveSpec {
         amount = 0,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   const ObjectiveSpec.hull(int percent)
       : id = 'hull',
@@ -150,7 +165,8 @@ class ObjectiveSpec {
         amount = percent,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   /// Kills whose final blow came from a given weapon family — the elemental
   /// death effect is the feedback, so this teaches what each gun does.
@@ -162,7 +178,8 @@ class ObjectiveSpec {
         amount = n,
         family = f,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   /// Kills landed by whatever sits in the side slots. Teaches that the side
   /// guns are doing work, not decoration.
@@ -174,7 +191,8 @@ class ObjectiveSpec {
         amount = n,
         family = null,
         slot = WeaponSlot.leftGun,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   /// Fly the node with a named gun mounted — read off the ship at launch, so
   /// it is a shopping instruction rather than something to chase mid-flight.
@@ -189,7 +207,8 @@ class ObjectiveSpec {
         amount = 0,
         family = null,
         slot = inSlot,
-        weaponName = weapon;
+        weaponName = weapon,
+        sigil = null;
 
   /// Any side gun at all, in either slot.
   const ObjectiveSpec.armSides({this.required = false})
@@ -199,7 +218,8 @@ class ObjectiveSpec {
         amount = 0,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   /// A slot upgraded to at least [level] — the shop's other half.
   const ObjectiveSpec.upgraded(WeaponSlot s, int level, String label,
@@ -210,7 +230,8 @@ class ObjectiveSpec {
         amount = level,
         family = null,
         slot = s,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   /// Pickups caught — the drops a cleared fleet leaves behind.
   const ObjectiveSpec.collect(int n)
@@ -221,7 +242,8 @@ class ObjectiveSpec {
         amount = n,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   /// Fleets wiped to the last ship, which is what makes them drop at all.
   const ObjectiveSpec.wipeFleets(int n, {this.required = false})
@@ -231,7 +253,8 @@ class ObjectiveSpec {
         amount = n,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   const ObjectiveSpec.noRam()
       : id = 'noram',
@@ -241,7 +264,8 @@ class ObjectiveSpec {
         amount = 0,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   const ObjectiveSpec.under(int seconds)
       : id = 'fast',
@@ -251,7 +275,8 @@ class ObjectiveSpec {
         amount = seconds,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   /// Shoot every bolted-on piece off the boss yourself. Pieces that die with
   /// the core do not count, so this means dismantling it first.
@@ -263,7 +288,8 @@ class ObjectiveSpec {
         amount = 0,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 
   /// Kill the boss core within [seconds] of it arriving — timed from the
   /// core's spawn, not the node's start, so the waves before it don't count.
@@ -276,8 +302,17 @@ class ObjectiveSpec {
         amount = seconds,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        sigil = null;
 }
+
+/// The curriculum's gate in a mission (Prompts/40 §3.8). Not part of the
+/// node table: it is there only for a pilot who has sigils and has just
+/// learned one (TyrianGame.objectivesFor).
+ObjectiveSpec sigilRowObjective(SigilKind k, {int times = 3}) => ObjectiveSpec(
+    'sigil', ObjectiveKind.castSigil,
+    'Use ${k.name.toUpperCase()} $times times in a row',
+    required: true, amount: times, sigil: k);
 
 class CampaignNode {
   final int index;
@@ -456,6 +491,9 @@ class CampaignState {
   final Map<int, Set<String>> stars;
   Map<String, dynamic> vessel;
 
+  /// Curriculum lessons passed (Prompts/40), by [CurriculumStep.id].
+  final Set<String> lessons;
+
   /// Fixed when the campaign is created and never changed by the menu: a
   /// run's stars and clears were earned at one challenge, and switching it
   /// halfway would make them say nothing. Saves older than this field load
@@ -467,9 +505,11 @@ class CampaignState {
     Set<int>? completed,
     Map<int, Set<String>>? stars,
     Map<String, dynamic>? vessel,
+    Set<String>? lessons,
     this.challenge = Challenge.normal,
   })  : completed = completed ?? {},
         stars = stars ?? {},
+        lessons = lessons ?? {},
         vessel = vessel ?? {};
 
   bool isUnlocked(int node) => node >= 0 && node <= currentNode;
@@ -494,10 +534,18 @@ class CampaignState {
           for (final e in stars.entries) '${e.key}': e.value.toList()..sort(),
         },
         'vessel': vessel,
+        'lessons': lessons.toList()..sort(),
         'challenge': challenge.id,
       };
 
   factory CampaignState.fromJson(Map<String, dynamic> m) => CampaignState(
+        // A save from before the curriculum locks by its progress.
+        lessons: m['lessons'] is List
+            ? {for (final v in m['lessons'] as List) v as String}
+            : CampaignCurriculum.fromProgress({
+                for (final v in (m['completed'] as List?) ?? const [])
+                  (v as num).toInt(),
+              }),
         challenge: Challenge.fromId(m['challenge'] as String?),
         currentNode: (m['currentNode'] as num?)?.toInt() ?? 0,
         completed: {

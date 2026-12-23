@@ -5,6 +5,7 @@ import 'package:flame/components.dart';
 import '../game/game_config.dart' as config;
 import '../input/pad_scheme.dart';
 import '../net/protocol.dart' show SigilSnap;
+import '../systems/sigils/sigil_access.dart';
 import '../systems/sigils/sigil_catalog.dart';
 import '../services/sound_service.dart';
 import '../services/telemetry_service.dart';
@@ -36,6 +37,13 @@ class SigilCaster {
   /// Set by the game each frame: desktop, sigil scheme, not in co-op.
   bool enabled = false;
 
+  /// What this ship may use now (Prompts/40): the campaign opens the system
+  /// piece by piece. Set by the game each frame with [enabled].
+  SigilAccess access = SigilAccess.all;
+
+  /// Sigils that cost nothing now: the campaign's practice casts.
+  bool Function(SigilSpec s)? freeCast;
+
   final SigilRecognizer recognizer = SigilRecognizer();
   final SigilMeter meter = SigilMeter();
 
@@ -63,6 +71,9 @@ class SigilCaster {
 
   /// Set when [lastReading] arrived while a sigil was running and was dropped.
   bool lastBusy = false;
+
+  /// Set when [lastReading] was a sigil not learned yet: it did nothing.
+  bool lastLocked = false;
 
   /// The arena's tracing step: gestures are read and reported, never flown.
   bool countOnly = false;
@@ -266,11 +277,11 @@ class SigilCaster {
   /// [f] is this frame's pad; ([drawX], [drawY]) its sigil stick in ship space.
   void input(PadFrame f, double drawX, double drawY, double dt) {
     if (!enabled) return;
-    focus = f.focus;
-    _updateGear(f.stream);
+    focus = f.focus && access.focus;
+    _updateGear(access.overstream ? f.stream : 0);
 
     // MEGA BLAST: both shoulders. The stick aims instead of drawing.
-    if (f.arms && f.wing) {
+    if (f.arms && f.wing && access.mega) {
       _megaHeld += dt;
       if (drawX * drawX + drawY * drawY > 0.25) {
         final l = math.sqrt(drawX * drawX + drawY * drawY);
@@ -284,14 +295,14 @@ class SigilCaster {
     } else {
       if (megaCharging) _releaseMega();
       _megaHeld = 0;
-      final layer = f.arms
+      final layer = _open(f.arms
           ? SigilLayer.arms
-          : (f.wing ? SigilLayer.wing : SigilLayer.hull);
+          : (f.wing ? SigilLayer.wing : SigilLayer.hull));
       final reading = recognizer.feed(drawX, drawY, dt, layer);
       if (reading != null) _onReading(reading);
     }
 
-    if (f.breakSigil && !_prevBreak) _break();
+    if (f.breakSigil && !_prevBreak && access.breaks) _break();
     _prevBreak = f.breakSigil;
 
     if (f.grimoire && !_prevGrimoire) onGrimoire?.call();
@@ -300,10 +311,15 @@ class SigilCaster {
     _updateSwap(f.swap, dt);
   }
 
+  /// A shoulder whose layer is still shut does nothing: the drawing reads
+  /// as if it were not held.
+  SigilLayer _open(SigilLayer l) =>
+      access.layers.contains(l) ? l : SigilLayer.hull;
+
   /// Dots typed on the keyboard (Prompts/28 §12), matched like a stroke.
   void inputDots(List<int> dots, SigilLayer layer, double time) {
     if (!enabled || megaCharging) return;
-    _onReading(recognizer.resolveDots(dots, layer, time: time));
+    _onReading(recognizer.resolveDots(dots, _open(layer), time: time));
   }
 
   void _updateGear(double t) {
@@ -317,6 +333,11 @@ class SigilCaster {
     lastReading = r;
     lastDry = false;
     lastBusy = false;
+    lastLocked = r.cast && !access.allows(r.spec!);
+    if (lastLocked) {
+      SoundService.instance.play(SfxEvent.hitShield);
+      return;
+    }
     onReading?.call(r);
     if (!r.cast) {
       SoundService.instance.play(SfxEvent.hitShield);
@@ -340,7 +361,7 @@ class SigilCaster {
 
   void _cast(SigilReading r) {
     final spec = r.spec!;
-    if (!meter.pay(spec.cost)) {
+    if (!meter.pay((freeCast?.call(spec) ?? false) ? 0 : spec.cost)) {
       lastDry = true;
       return;
     }
