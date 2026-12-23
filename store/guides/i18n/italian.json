@@ -1,0 +1,641 @@
+{
+  "tts_lang": "it",
+  "voices": {
+    "jax": {
+      "voice": "custom:kirian-jax",
+      "engine": "chatterbox"
+    },
+    "mira": {
+      "voice": "custom:kirian-mira",
+      "engine": "chatterbox"
+    }
+  },
+  "series": "GUIDA DI CAMPO DI KIRIAN",
+  "ui": {
+    "episode": "EPISODIO {n}",
+    "on_steam": "ORA SU STEAM",
+    "platforms": "PC  ·  MAC  ·  LINUX  ·  STEAM DECK",
+    "next": "PROSSIMO: {next}"
+  },
+  "episodes": {
+    "sigils": {
+      "title": "SIGILLI 101",
+      "tagline": "DISEGNA LE TUE MOSSE",
+      "tag": "SIGILLI",
+      "layer": "GAMEPAD: LO STICK DESTRO DISEGNA, I DORSALI SCELGONO IL LIVELLO",
+      "next": "SIGILLI HULL",
+      "intro": [
+        "Benvenuti alla Guida di Campo di Kirian! Sono Jax.",
+        "Io sono Mira. Prendi un gamepad: lo stick destro non mira, disegna. Quei disegni sono sigilli."
+      ],
+      "outro": [
+        "Queste sono le basi. Prossimo: i sigilli Hull, uno per uno.",
+        "Kirian è su Steam, Deck compreso. Ci vediamo sul campo."
+      ],
+      "items": {
+        "sidestep": {
+          "how": "NESSUN TASTO",
+          "what": "Ti muove: schivate, scatti, giri",
+          "tag": "LIVELLO 1  ·  POSIZIONE",
+          "lines": [
+            "Nessun tasto premuto: è il livello Hull.",
+            "I sigilli Hull muovono la nave. Ecco un sidestep."
+          ]
+        },
+        "volley": {
+          "how": "TIENI LB",
+          "what": "Colpisce più forte: raggi, mine, tempeste",
+          "tag": "LIVELLO 2  ·  ATTACCO",
+          "lines": [
+            "Tieni LB, e stai disegnando Arms.",
+            "I sigilli Arms sono attacchi. Volley: cinque raggi carichi."
+          ]
+        },
+        "warden": {
+          "how": "TIENI RB",
+          "what": "La tua squadriglia: gregari e guardiani",
+          "tag": "LIVELLO 3  ·  DIFESA",
+          "lines": [
+            "Tieni RB per il livello Wing.",
+            "Wing chiama i compagni. Questo warden blocca i colpi per te."
+          ]
+        },
+        "loop": {
+          "how": "CERCHIO = TUTTO INTORNO",
+          "what": "Davanti attacca, dietro copre",
+          "tag": "LA REGOLA",
+          "lines": [
+            "Notato uno schema?",
+            "Stessa forma, stessa idea in ogni livello. Un cerchio vuol dire tutto intorno."
+          ]
+        },
+        "storm": {
+          "how": "LA BARRA SOTTO IL PAD",
+          "what": "Sigilli più grandi costano di più",
+          "tag": "IL COSTO",
+          "lines": [
+            "Ogni sigillo costa carica.",
+            "Combatti bene e la barra si riempie. Poi spendila in qualcosa di enorme."
+          ]
+        }
+      }
+    },
+    "hull": {
+      "title": "SIGILLI HULL",
+      "tagline": "MUOVITI DA PRO",
+      "tag": "HULL  ·  NESSUN TASTO",
+      "layer": "NESSUN DORSALE + DISEGNA CON LO STICK DESTRO",
+      "next": "SIGILLI ARMS",
+      "intro": [
+        "Guida di Campo, episodio due. Sigilli Hull.",
+        "Nessun tasto, disegna e basta. Muovono la nave, e i migliori ti rendono intoccabile."
+      ],
+      "outro": [
+        "Questo è Hull. Prossimo: sigilli Arms.",
+        "Kirian, su Steam. Vai a ballare."
+      ],
+      "items": {
+        "hop": {
+          "how": "COLPETTO",
+          "what": "Un saltello dove dai il colpetto",
+          "lines": [
+            "Hop! Un colpetto, niente di più.",
+            "La schivata più economica che c'è."
+          ]
+        },
+        "sidestep": {
+          "how": "LINEA DI LATO",
+          "what": "Una lunga scivolata sullo schermo",
+          "lines": [
+            "Sidestep, una linea di lato.",
+            "Mezzo schermo in mezzo secondo."
+          ]
+        },
+        "strike": {
+          "how": "LINEA AVANTI",
+          "what": "Affondo con tre colpi pesanti",
+          "lines": [
+            "Strike, da dietro in avanti!",
+            "Affondo, tre colpi pesanti, e di nuovo fuori."
+          ]
+        },
+        "retreat": {
+          "how": "LINEA INDIETRO",
+          "what": "Ripieghi con fuoco di copertura",
+          "lines": [
+            "Retreat, da davanti a dietro.",
+            "Ripieghi, e le armi continuano a parlare."
+          ]
+        },
+        "dash": {
+          "how": "DIAGONALE",
+          "what": "Intoccabile a metà strada",
+          "lines": [
+            "Dash, da angolo ad angolo.",
+            "Dritto nel loro fuoco. Intoccabile a metà strada."
+          ]
+        },
+        "roll": {
+          "how": "QUARTO DI GIRO",
+          "what": "Un avvitamento, intoccabile",
+          "lines": [
+            "Roll, un quarto di giro.",
+            "Un avvitamento. I proiettili ti passano attraverso."
+          ]
+        },
+        "shadow": {
+          "how": "MEZZO CERCHIO SOPRA",
+          "what": "Ti aggancia sotto un nemico, fuoco continuo",
+          "lines": [
+            "Shadow, mezzo cerchio sopra.",
+            "Ti aggancia sotto il nemico più vicino e continui a sparare."
+          ]
+        },
+        "echo": {
+          "how": "MEZZO CERCHIO SOTTO",
+          "what": "Un fantasma ripete i tuoi ultimi due secondi",
+          "lines": [
+            "Echo, mezzo cerchio sotto.",
+            "Una nave ombra ripete i tuoi ultimi due secondi. Armi doppie."
+          ]
+        },
+        "loop": {
+          "how": "CERCHIO COMPLETO",
+          "what": "Un giro della morte, i colpi passano sotto",
+          "lines": [
+            "Loop! Un cerchio completo.",
+            "Su e sopra. I loro colpi ti passano sotto."
+          ]
+        },
+        "slalom": {
+          "how": "ZIGZAG",
+          "what": "Una curva a S con fuoco a ventaglio",
+          "lines": [
+            "Slalom: disegna una Z.",
+            "Una curva a S sullo schermo, sparando a ventaglio."
+          ]
+        },
+        "corkscrew": {
+          "how": "DUE CERCHI",
+          "what": "Giri in avanti, fuoco tutto intorno",
+          "lines": [
+            "E Corkscrew, due cerchi completi!",
+            "Avviti in avanti, spari ovunque, e niente ti tocca."
+          ]
+        }
+      }
+    },
+    "arms": {
+      "title": "SIGILLI ARMS",
+      "tagline": "COLPISCI PIÙ FORTE",
+      "tag": "ARMS  ·  TIENI LB",
+      "layer": "TIENI LB + DISEGNA CON LO STICK DESTRO",
+      "next": "SIGILLI WING",
+      "intro": [
+        "Benvenuti alla Guida di Campo di Kirian. Sono Jax.",
+        "E io sono Mira. Oggi, sigilli Arms: tieni LB, disegna con lo stick destro e le tue armi fanno qualcosa di nuovo."
+      ],
+      "outro": [
+        "Questo è Arms. La prossima volta: sigilli Wing, la tua squadriglia.",
+        "Kirian è su Steam. Prendi un controller e disegna un po' di caos."
+      ],
+      "items": {
+        "snapshot": {
+          "how": "COLPETTO",
+          "what": "Un colpo pesante dove dai il colpetto",
+          "lines": [
+            "Snapshot! Basta un colpetto di stick.",
+            "Un colpo pesante, esattamente dove lo indichi."
+          ]
+        },
+        "broadside": {
+          "how": "LINEA DI LATO",
+          "what": "Una salva da entrambi i fianchi",
+          "lines": [
+            "Broadside: una linea dritta di lato.",
+            "Fuoco da tutti e due i fianchi. Perfetto per gli sciami laterali."
+          ]
+        },
+        "volley": {
+          "how": "LINEA AVANTI",
+          "what": "Cinque raggi carichi in avanti",
+          "lines": [
+            "Volley, da dietro in avanti.",
+            "Cinque raggi carichi in avanti. Ecco il tuo scioglibosse."
+          ]
+        },
+        "caltrop": {
+          "how": "LINEA INDIETRO",
+          "what": "Una mina che ingoia colpi, poi esplode",
+          "lines": [
+            "Caltrop, da davanti a dietro.",
+            "Una mina che si mangia i proiettili, poi salta in aria."
+          ]
+        },
+        "frenzy": {
+          "how": "QUARTO DI GIRO",
+          "what": "Le armi sparano più veloci per tre secondi",
+          "lines": [
+            "Frenzy, un quarto di giro.",
+            "Armi più veloci per tre secondi. Usalo su un'ondata fresca."
+          ]
+        },
+        "stasis": {
+          "how": "MEZZO CERCHIO SOPRA",
+          "what": "Nemici e colpi a metà velocità",
+          "lines": [
+            "Stasis! Mezzo cerchio sopra.",
+            "Tutto rallenta a metà velocità. Respira, mira, schiva."
+          ]
+        },
+        "halo": {
+          "how": "MEZZO CERCHIO SOTTO",
+          "what": "Scudo con ricarica x4, non passa niente",
+          "lines": [
+            "Halo, mezzo cerchio sotto.",
+            "Non passa niente, e lo scudo si ricarica quattro volte più in fretta."
+          ]
+        },
+        "radial": {
+          "how": "CERCHIO COMPLETO",
+          "what": "Un anello di sedici colpi",
+          "lines": [
+            "Radial: un cerchio completo.",
+            "Sedici colpi ad anello. Circondato? Non per molto."
+          ]
+        },
+        "storm": {
+          "how": "DUE CERCHI",
+          "what": "Tutte le armi al massimo, gratis",
+          "lines": [
+            "E ora il pezzo grosso. Storm, due cerchi completi!",
+            "Tutte le armi al massimo, gratis. Guarda qua!"
+          ]
+        }
+      }
+    },
+    "wing": {
+      "title": "SIGILLI WING",
+      "tagline": "LA TUA SQUADRIGLIA",
+      "tag": "WING  ·  TIENI RB",
+      "layer": "TIENI RB + DISEGNA CON LO STICK DESTRO",
+      "next": "MOD: FORMA DEL FUOCO",
+      "intro": [
+        "Guida di Campo, episodio quattro. Sigilli Wing.",
+        "Tieni RB e disegna. Là fuori non sei solo: questi chiamano e guidano la tua squadriglia."
+      ],
+      "outro": [
+        "Ecco tutti e tre i livelli. Prossimo: le mod, a partire dalla forma del fuoco.",
+        "Kirian è su Steam. Porta gli amici. O disegnali."
+      ],
+      "items": {
+        "wingman": {
+          "how": "LINEA DI LATO",
+          "what": "Un gregario sul fianco verso cui disegni",
+          "lines": [
+            "Wingman! Una linea di lato.",
+            "Un gregario si unisce dal lato verso cui hai disegnato."
+          ]
+        },
+        "hunter": {
+          "how": "LINEA AVANTI",
+          "what": "Vola avanti e sceglie i bersagli",
+          "lines": [
+            "Hunter, da dietro in avanti.",
+            "Vola davanti e abbatte i bersagli per te."
+          ]
+        },
+        "warden": {
+          "how": "LINEA INDIETRO",
+          "what": "Prende i colpi destinati a te",
+          "lines": [
+            "Warden, da davanti a dietro.",
+            "La tua guardia del corpo. Si prende i colpi destinati a te."
+          ]
+        },
+        "ping": {
+          "how": "COLPETTO",
+          "what": "I compagni puntano dove dai il colpetto",
+          "lines": [
+            "Ping, solo un colpetto.",
+            "Tutti i compagni concentrano il fuoco dove indichi."
+          ]
+        },
+        "formation": {
+          "how": "QUARTO DI GIRO",
+          "what": "Alterna larga e a cuneo",
+          "lines": [
+            "Formation, un quarto di giro.",
+            "Larga per coprire il campo, a cuneo per sfondare."
+          ]
+        },
+        "whirl": {
+          "how": "CERCHIO COMPLETO",
+          "what": "I compagni ti girano intorno e ingoiano colpi",
+          "lines": [
+            "Whirl, un cerchio completo.",
+            "I compagni ti orbitano intorno e ingoiano il fuoco nemico."
+          ]
+        },
+        "sacrifice": {
+          "how": "MEZZO CERCHIO SOTTO",
+          "what": "Si tuffano, esplodono, ti rendono la carica",
+          "lines": [
+            "E Sacrifice, mezzo cerchio sotto.",
+            "Si tuffano ed esplodono, e tu riprendi la carica."
+          ]
+        }
+      }
+    },
+    "mods_fire": {
+      "title": "MOD: FORMA DEL FUOCO",
+      "tagline": "PIÙ PROIETTILI, PIÙ ANGOLI",
+      "tag": "MOD",
+      "layer": "MONTA LE MOD NELL'HANGAR: FRONTALE, LATERALE, GENERATORE, HULL",
+      "next": "MOD: TRUCCHI DI TIRO",
+      "intro": [
+        "Guida di Campo, episodio cinque. Le mod!",
+        "Le trovi nelle partite e le monti nell'hangar. Per prime: quelle che cambiano la forma del tuo fuoco."
+      ],
+      "outro": [
+        "La prossima volta: trucchi di tiro. Critici, catene e rimbalzi.",
+        "Kirian è su Steam. Ogni equipaggiamento è un compromesso."
+      ],
+      "items": {
+        "double": {
+          "how": "QUALSIASI ARMA  ·  COMMON",
+          "what": "Due flussi paralleli",
+          "lines": [
+            "Double: il pane quotidiano.",
+            "Due flussi invece di uno. E si accumula."
+          ]
+        },
+        "triple": {
+          "how": "QUALSIASI ARMA  ·  RARE",
+          "what": "Un ventaglio di tre colpi",
+          "lines": [
+            "Triple!",
+            "Un ventaglio a tre. Ondate larghe, siete servite."
+          ]
+        },
+        "hydra": {
+          "how": "QUALSIASI ARMA  ·  MYTHIC",
+          "what": "Un ventaglio di cinque colpi",
+          "lines": [
+            "Hydra. Mitica.",
+            "Cinque teste, cinque colpi, tutto lo schermo coperto."
+          ]
+        },
+        "salvo": {
+          "how": "QUALSIASI ARMA  ·  RARE",
+          "what": "Due colpi per pressione",
+          "lines": [
+            "Salvo.",
+            "Ogni pressione del grilletto spara due volte. Accumulala per averne di più."
+          ]
+        },
+        "wide": {
+          "how": "LASER  ·  COMMON",
+          "what": "Un raggio in più, più danno",
+          "lines": [
+            "Wide, solo per i laser.",
+            "Un secondo raggio e il venti per cento di morso in più."
+          ]
+        },
+        "crossfire": {
+          "how": "ARMI LATERALI  ·  RARE",
+          "what": "Le armi laterali si incrociano davanti",
+          "lines": [
+            "Crossfire, sulle armi laterali.",
+            "Le due ali mirano verso l'interno. Davanti non si salva niente."
+          ]
+        },
+        "rearguard": {
+          "how": "ARMI LATERALI  ·  MYTHIC",
+          "what": "Ogni colpo laterale spara anche dietro",
+          "lines": [
+            "Rearguard!",
+            "Le armi laterali sparano anche all'indietro. Non passa nessuno."
+          ]
+        },
+        "orbit": {
+          "how": "BOLLE  ·  MYTHIC",
+          "what": "Le bolle girano intorno alla nave",
+          "lines": [
+            "Orbit, solo armi a bolle.",
+            "Le tue bolle girano intorno alla nave come uno scudo vivente."
+          ]
+        }
+      }
+    },
+    "mods_shots": {
+      "title": "MOD: TRUCCHI DI TIRO",
+      "tagline": "COSA FA OGNI COLPO",
+      "tag": "MOD",
+      "layer": "LE MOD RARE E MYTHIC CADONO DAI BOSS",
+      "next": "MOD: ENERGIA E HULL",
+      "intro": [
+        "Guida di Campo, episodio sei. Trucchi di tiro.",
+        "Stesse armi, proiettili molto diversi. Tiriamoli contro un boss."
+      ],
+      "outro": [
+        "Prossimo: mod di energia e di hull.",
+        "Kirian, su Steam. Vai a distruggere un boss."
+      ],
+      "items": {
+        "rate_plus": {
+          "how": "QUALSIASI ARMA  ·  RARE",
+          "what": "Spara il 60 % più veloce",
+          "lines": [
+            "Rate plus.",
+            "Il sessanta per cento più veloce. Semplice, e sempre utile."
+          ]
+        },
+        "overdrive": {
+          "how": "QUALSIASI ARMA  ·  MYTHIC",
+          "what": "Cadenza doppia, spara anche a debito",
+          "lines": [
+            "Overdrive!",
+            "Cadenza doppia, e continua a sparare anche quando l'energia è finita."
+          ]
+        },
+        "heavy_plus": {
+          "how": "QUALSIASI ARMA  ·  RARE",
+          "what": "Più grandi, più lenti, 50 % più forti",
+          "lines": [
+            "Heavy plus.",
+            "Colpi più grandi e lenti che picchiano una volta e mezza più forte."
+          ]
+        },
+        "deadeye": {
+          "how": "QUALSIASI ARMA  ·  MYTHIC",
+          "what": "40 % di critici, x5 sui boss",
+          "lines": [
+            "Deadeye. L'ammazzaboss.",
+            "Quaranta per cento di critico, e sui boss i critici fanno cinque volte il danno."
+          ]
+        },
+        "lance": {
+          "how": "QUALSIASI ARMA  ·  MYTHIC",
+          "what": "I colpi trapassano tutto",
+          "lines": [
+            "Lance!",
+            "Ogni colpo trapassa tutto ciò che trova in linea."
+          ]
+        },
+        "seeker": {
+          "how": "QUALSIASI ARMA  ·  RARE",
+          "what": "Ricerca potente",
+          "lines": [
+            "Seeker.",
+            "I colpi inseguono i bersagli. Mirare è facoltativo."
+          ]
+        },
+        "chain": {
+          "how": "QUALSIASI ARMA  ·  MYTHIC",
+          "what": "Ogni colpo si divide in tre, tre volte",
+          "lines": [
+            "Chain. Guarda qua.",
+            "Ogni colpo si divide in tre, per tre volte. Le folle si sciolgono."
+          ]
+        },
+        "pinball": {
+          "how": "QUALSIASI ARMA  ·  MYTHIC",
+          "what": "I colpi rimbalzano tre volte",
+          "lines": [
+            "Pinball!",
+            "I colpi rimbalzano sulle pareti, anche in alto. Tre volte."
+          ]
+        },
+        "frost": {
+          "how": "QUALSIASI ARMA  ·  RARE",
+          "what": "I colpi rallentano il bersaglio",
+          "lines": [
+            "Frost.",
+            "Ogni colpo congela il bersaglio per un secondo."
+          ]
+        },
+        "furnace": {
+          "how": "QUALSIASI ARMA  ·  CURSE",
+          "what": "80 % di danno, costo di energia enorme",
+          "lines": [
+            "Furnace. Una maledizione!",
+            "L'ottanta per cento di danno in più, ma divora il generatore."
+          ]
+        }
+      }
+    },
+    "mods_power": {
+      "title": "MOD: ENERGIA E HULL",
+      "tagline": "ALIMENTA LE ARMI, SOPRAVVIVI ALLA TEMPESTA",
+      "tag": "MOD",
+      "layer": "RASTRELLIERE GENERATORE E HULL: UNO SLOT CIASCUNA SUL FALCON",
+      "intro": [
+        "Guida di Campo, episodio sette. Energia e hull.",
+        "Le mod silenziose. Finché non ti colpiscono. Quindi oggi ci facciamo colpire dal boss."
+      ],
+      "outro": [
+        "Ed ecco tutta la Guida di Campo. Sette episodi.",
+        "Kirian è su Steam. Muori, tieni tutto, e provale tutte."
+      ],
+      "items": {
+        "reactor": {
+          "how": "GENERATORE  ·  MYTHIC",
+          "what": "Energia x2,2; le armi enormi sparano comunque",
+          "lines": [
+            "Reactor, il generatore mitico.",
+            "Più del doppio dell'energia, e anche le armi troppo grandi sparano."
+          ]
+        },
+        "surge": {
+          "how": "GENERATORE  ·  RARE",
+          "what": "Pieno per un secondo: i colpi dopo fanno il doppio",
+          "lines": [
+            "Surge.",
+            "Tieni il generatore pieno per un secondo, e il prossimo colpo di ogni arma fa il doppio."
+          ]
+        },
+        "siphon": {
+          "how": "GENERATORE  ·  RARE",
+          "what": "Ogni uccisione ricarica il generatore",
+          "lines": [
+            "Siphon.",
+            "Ogni uccisione ricarica il generatore. Continua a uccidere, continua a sparare."
+          ]
+        },
+        "flux": {
+          "how": "GENERATORE  ·  MYTHIC",
+          "what": "Tutte le armi costano il 40 % in meno",
+          "lines": [
+            "Flux. Mitica, ed ecco perché.",
+            "Ogni arma costa il quaranta per cento di energia in meno. L'unica mod che abbassa il prezzo."
+          ]
+        },
+        "magnet_plus": {
+          "how": "HULL  ·  RARE",
+          "what": "Ogni oggetto vola verso di te",
+          "lines": [
+            "Magnet plus.",
+            "Ogni oggetto sullo schermo arriva da te. Niente deviazioni."
+          ]
+        },
+        "mirror": {
+          "how": "HULL  ·  MYTHIC",
+          "what": "Il 60 % dei colpi rimbalza, guidato",
+          "lines": [
+            "Mirror!",
+            "Sei colpi su dieci tornano indietro, e vanno a caccia."
+          ]
+        },
+        "ghost": {
+          "how": "HULL  ·  RARE",
+          "what": "Intoccabile per 1,5 s dopo un colpo",
+          "lines": [
+            "Ghost.",
+            "Se ti colpiscono, sei intoccabile per un secondo e mezzo."
+          ]
+        },
+        "nova": {
+          "how": "HULL  ·  MYTHIC",
+          "what": "Lo scudo si rompe: lo schermo esplode",
+          "lines": [
+            "Nova. Guarda lo scudo.",
+            "Quando si rompe, tutto sullo schermo viene colpito. Anche i boss."
+          ]
+        },
+        "satellite": {
+          "how": "HULL  ·  MYTHIC",
+          "what": "Un drone spara una copia della tua arma frontale",
+          "lines": [
+            "Satellite.",
+            "Un piccolo drone ti accompagna, sparando una copia della tua arma frontale."
+          ]
+        },
+        "timewarp": {
+          "how": "HULL  ·  MYTHIC",
+          "what": "Colpito: i nemici rallentano per un attimo",
+          "lines": [
+            "Timewarp!",
+            "Se ti colpiscono, i nemici strisciano e tu no."
+          ]
+        },
+        "gambler": {
+          "how": "HULL  ·  MYTHIC",
+          "what": "Ogni colpo è un'arma a caso",
+          "lines": [
+            "Gambler.",
+            "Ogni singolo colpo è un'arma a caso. Caos puro."
+          ]
+        },
+        "glass": {
+          "how": "HULL  ·  CURSE",
+          "what": "Danno doppio, metà scafo",
+          "lines": [
+            "E Glass. Una maledizione.",
+            "Danno doppio, metà scafo. Ti senti fortunato?"
+          ]
+        }
+      }
+    }
+  }
+}
