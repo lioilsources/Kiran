@@ -1474,4 +1474,10 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get guideDoneMira => 'V další misi totéž. Uvidíme se v poli.';
+
+  @override
+  String get newCampaign => 'NOVÁ KAMPAŇ';
+
+  @override
+  String get newCampaignConfirm => 'POSTUP SE SMAŽE. STISKNI ZNOVU';
 }

@@ -8,6 +8,7 @@ import 'package:tyrian_mobile/game/platform_config.dart' as platform;
 import 'package:tyrian_mobile/game/tyrian_game.dart';
 import 'package:tyrian_mobile/input/pad_scheme.dart';
 import 'package:tyrian_mobile/l10n/l10n.dart';
+import 'package:tyrian_mobile/services/save_service.dart';
 import 'package:tyrian_mobile/systems/sigils/sigil_catalog.dart';
 import 'package:tyrian_mobile/systems/sigils/sigil_spec.dart';
 import 'package:tyrian_mobile/systems/training/campaign_lesson.dart';
@@ -153,6 +154,19 @@ void main() {
     caster.meter.charge = 0;
     draw([1]);
     expect(caster.lastDry, isTrue, reason: 'practice is over, it costs again');
+
+    // Starting over: mission 1 without sigils again, and it is saved.
+    game.campaign!.markCompleted(1);
+    game.vessel.credit = 999;
+    await tester.runAsync(game.restartCampaign);
+    expect(game.campaign!.completed, isEmpty);
+    expect(game.campaign!.lessons, isEmpty);
+    expect((game.vessel.credit, game.currentSectorIndex), (0, 0));
+    expect(game.sigilAccess.any, isFalse);
+    await tester.runAsync(() async {
+      final saved = await SaveService.loadCampaignState();
+      expect(saved!['completed'], isEmpty);
+    });
 
     game.abandonMission();
     await tester.pumpWidget(const SizedBox());

@@ -406,5 +406,7 @@
   "guideSlip": "Nepovedlo se. Zpátky na nulu.",
   "guideOther": "Jiný sigil mezi tím. Zpátky na nulu.",
   "guideDoneJax": "Tři za sebou. Je tvůj.",
-  "guideDoneMira": "V další misi totéž. Uvidíme se v poli."
+  "guideDoneMira": "V další misi totéž. Uvidíme se v poli.",
+  "newCampaign": "NOVÁ KAMPAŇ",
+  "newCampaignConfirm": "POSTUP SE SMAŽE. STISKNI ZNOVU"
 }

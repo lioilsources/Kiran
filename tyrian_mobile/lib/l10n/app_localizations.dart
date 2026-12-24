@@ -2620,6 +2620,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Same again in the next mission. See you in the field.'**
   String get guideDoneMira;
+
+  /// Campaign map button that erases the campaign and starts over
+  ///
+  /// In en, this message translates to:
+  /// **'NEW CAMPAIGN'**
+  String get newCampaign;
+
+  /// Campaign map button that erases the campaign and starts over (second press)
+  ///
+  /// In en, this message translates to:
+  /// **'ALL PROGRESS WILL BE LOST. PRESS AGAIN'**
+  String get newCampaignConfirm;
 }
 
 class _AppLocalizationsDelegate
