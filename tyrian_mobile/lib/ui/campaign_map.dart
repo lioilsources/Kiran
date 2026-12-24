@@ -49,12 +49,16 @@ class CampaignMapScreen extends StatefulWidget {
   /// Opens a sigil lesson that is due before the next node.
   final void Function(CurriculumStep step)? onLesson;
 
+  /// Starts the campaign over from mission 1.
+  final Future<void> Function()? onRestart;
+
   const CampaignMapScreen({
     super.key,
     required this.game,
     required this.onLaunch,
     required this.onBack,
     this.onLesson,
+    this.onRestart,
   });
 
   @override
@@ -72,6 +76,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
   bool _prevUp = false, _prevDown = false, _prevRight = true;
   // Start true so a button still held from the last mission is not a press.
   bool _prevConfirm = true, _prevBack = true, _prevSkin = true;
+  bool _prevRestart = true;
 
   /// The skins stand beside the map, as in the ComCenter (Prompts/38 §4.2):
   /// the map takes 80 % of a wide screen, the skins the rest. Right or Y
@@ -134,6 +139,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
   @override
   void dispose() {
     _pollTimer?.cancel();
+    _disarm?.cancel();
     _shopStick.dispose();
     _scroll.dispose();
     _skinScroll.dispose();
@@ -170,6 +176,63 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
       widget.onLesson == null || _state.isCompleted(_focus)
           ? null
           : widget.game.pendingLesson;
+
+  /// Starting over erases the campaign, so it takes two presses: the first
+  /// arms the button for a few seconds.
+  bool _restartArmed = false;
+  Timer? _disarm;
+
+  bool get _canRestart =>
+      widget.onRestart != null && _state.completed.isNotEmpty;
+
+  Future<void> _pressRestart() async {
+    if (!_canRestart) return;
+    _disarm?.cancel();
+    if (!_restartArmed) {
+      setState(() => _restartArmed = true);
+      _disarm = Timer(const Duration(seconds: 4), () {
+        if (mounted) setState(() => _restartArmed = false);
+      });
+      return;
+    }
+    _restartArmed = false;
+    await widget.onRestart!();
+    if (!mounted) return;
+    setState(() => _focus = 0);
+    _scrollToFocus(true);
+  }
+
+  Widget _buildRestart() {
+    final col = _restartArmed ? _theme.danger : _theme.textSecondary;
+    return Align(
+      alignment: AlignmentDirectional.centerEnd,
+      child: InkWell(
+        onTap: _pressRestart,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
+          child: ValueListenableBuilder(
+            valueListenable: LastInput.device,
+            builder: (context, device, _) {
+              final key = switch (device) {
+                InputDevice.pad => '[X] ',
+                InputDevice.keyboardMouse => '[N] ',
+                InputDevice.touch => '',
+              };
+              return Text(
+                '$key${_restartArmed ? context.l10n.newCampaignConfirm : context.l10n.newCampaign}',
+                style: _theme.styled(TextStyle(
+                  color: col,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1,
+                )),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
 
   void _launchFocused() {
     if (!_state.isUnlocked(_focus)) return;
@@ -216,6 +279,9 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
       _prevRight = right;
       return;
     }
+    final restart = gp.buttonX;
+    if (restart && !_prevRestart) _pressRestart();
+    _prevRestart = restart;
     if (skin && !_prevSkin && platform.fullControls) _openSkins();
     if (right && !_prevRight) _openSkins();
     _prevSkin = skin;
@@ -258,6 +324,10 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
             k == LogicalKeyboardKey.keyD) &&
         platform.fullControls) {
       _openSkins();
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.keyN) {
+      _pressRestart();
       return KeyEventResult.handled;
     }
     if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.keyW) {
@@ -325,6 +395,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
   Widget _buildMap(CampaignState state) => Column(
             children: [
               _buildHeader(state),
+              if (_canRestart && !_choosing) _buildRestart(),
               Expanded(
                 child: LayoutBuilder(
                   builder: (_, constraints) {

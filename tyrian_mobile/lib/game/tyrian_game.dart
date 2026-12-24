@@ -1776,6 +1776,25 @@ class TyrianGame extends FlameGame
     state = GameState.comCenter;
   }
 
+  /// The campaign from mission 1 with a stock ship. The fitted mods go back to
+  /// the vault, which is the pilot's; the endless run is not touched. The
+  /// lessons start over too, so the sigils are handed out again.
+  Future<void> restartCampaign() async {
+    if (mode != GameMode.campaign) return;
+    _leaveMission();
+    final name = vessel.pilotName;
+    vessel.newGame();
+    vessel.pilotName = name;
+    unawaited(ModsState.instance.save());
+    campaign = CampaignState(
+        vessel: vessel.toSaveMap(), challenge: Challenge.selected);
+    lastNodeResult = null;
+    currentSectorIndex = 0;
+    requestZoneBackgrounds(0);
+    parallaxBg.setLevel(levelForIndex(0));
+    await _saveCampaignProgress();
+  }
+
   /// Back to the endless run. Returns whether a saved run was restored; with
   /// nothing restored the caller starts from stock via [resetForNewGame].
   Future<bool> enterEndless() async {

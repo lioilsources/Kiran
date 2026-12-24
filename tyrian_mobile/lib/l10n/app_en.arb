@@ -1249,5 +1249,9 @@
   "guideDoneMira": "Same again in the next mission. See you in the field.",
   "@guideDoneMira": {
     "description": "Lesson dialogue, MIRA"
-  }
+  },
+  "newCampaign": "NEW CAMPAIGN",
+  "@newCampaign": {"description": "Campaign map button that erases the campaign and starts over"},
+  "newCampaignConfirm": "ALL PROGRESS WILL BE LOST. PRESS AGAIN",
+  "@newCampaignConfirm": {"description": "Campaign map button that erases the campaign and starts over (second press)"}
 }

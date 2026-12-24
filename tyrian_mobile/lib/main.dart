@@ -1144,6 +1144,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 onLaunch: _launchCampaignNode,
                 onBack: _quitToMainMenu,
                 onLesson: _startLesson,
+                onRestart: _game.restartCampaign,
               ),
 
             // Campaign end-of-node score sheet

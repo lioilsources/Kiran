@@ -1485,4 +1485,10 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get guideDoneMira =>
       'Same again in the next mission. See you in the field.';
+
+  @override
+  String get newCampaign => 'NEW CAMPAIGN';
+
+  @override
+  String get newCampaignConfirm => 'ALL PROGRESS WILL BE LOST. PRESS AGAIN';
 }
