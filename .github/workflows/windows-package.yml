@@ -1,0 +1,55 @@
+# Builds the Windows package as it ships and starts it, when something that
+# makes the package changes. Pull requests otherwise never build Windows.
+name: Windows Package
+
+on:
+  pull_request:
+    paths:
+      - 'tyrian_mobile/windows/**'
+      - 'tyrian_mobile/tool/bundle_vcruntime.ps1'
+      - '.github/workflows/windows-package.yml'
+      - '.github/workflows/release-windows.yml'
+
+jobs:
+  package:
+    name: Build and start on Windows
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.x'
+          channel: stable
+          cache: true
+
+      - name: Build
+        working-directory: tyrian_mobile
+        run: |
+          flutter pub get
+          flutter build windows --release
+        env:
+          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
+
+      - name: Bundle the Visual C++ runtime
+        working-directory: tyrian_mobile
+        shell: pwsh
+        run: tool/bundle_vcruntime.ps1
+
+      - name: Start it
+        working-directory: tyrian_mobile/build/windows/x64/runner/Release
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Filter '*.exe' | Select-Object -First 1
+          $p = Start-Process $exe.FullName -WorkingDirectory $PWD -PassThru
+          Start-Sleep 20
+          if ($p.HasExited) {
+            Get-WinEvent -FilterHashtable @{LogName='Application'} -MaxEvents 20 |
+              Where-Object { $_.Message -match $exe.BaseName } | Format-List ProviderName, Message
+            throw "the game ended within 20 s, exit code $($p.ExitCode)"
+          }
+          $rt = (Get-Process -Id $p.Id).Modules | Where-Object ModuleName -match '^(msvcp|vcruntime)140'
+          $rt | ForEach-Object { "$($_.FileName)  $($_.FileVersionInfo.FileVersion)" }
+          Stop-Process -Id $p.Id -Force
+          if ($rt | Where-Object { $_.FileName -notlike "$PWD*" }) { throw 'a runtime DLL came from the system' }

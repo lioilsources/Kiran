@@ -37,6 +37,11 @@ jobs:
         env:
           CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
 
+      - name: Bundle the Visual C++ runtime
+        working-directory: tyrian_mobile
+        shell: pwsh
+        run: tool/bundle_vcruntime.ps1
+
       - name: Package as ZIP
         shell: pwsh
         run: |
