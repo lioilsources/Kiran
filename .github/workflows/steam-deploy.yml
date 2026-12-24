@@ -96,6 +96,11 @@ jobs:
         env:
           CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
 
+      - name: Bundle the Visual C++ runtime
+        working-directory: tyrian_mobile
+        shell: pwsh
+        run: tool/bundle_vcruntime.ps1
+
       - uses: actions/upload-artifact@v4
         with:
           name: steam-depot-windows
