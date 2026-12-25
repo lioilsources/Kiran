@@ -7,7 +7,7 @@ Stav 2026-12-25, k plánu 41 (§4.5). Nic se tu nemění, jen měří a navrhuje
 | # | Podezření | Výsledek |
 |---|---|---|
 | 1 | Minimum HP je na příchozí loď moc vysoké | **Vyvráceno.** Minimum nezabralo ani u nejslabšího pilota. Na level 10 přichází s palebnou silou 986, minimum odpovídá 652 |
-| 2 | HP se počítá ze síly, kterou loď nemá | **Potvrzeno.** S vyváženou lodí nevadí. S neutaženými zbraněmi nebo po výměně zbraně trvá boj 1,5× až 15× déle, než má |
+| 2 | HP se počítá ze síly, kterou loď nemá | **Potvrzeno.** S vyváženou lodí nevadí. S neutaženými zbraněmi nebo po výměně zbraně trvá boj 1,5× až 4× déle, než má (opraveno, viz konec) |
 | 3 | Rána od levelu 25 skáče | **Potvrzeno.** Na levelu 20 vydrží nejslabší pilot 4 zásahy, na 25 dva a na 30 jediný |
 
 První boss nekonečné hry (level 10) tedy tuhý jako v kampani není, pokud loď utáhne svoje zbraně.
@@ -87,6 +87,26 @@ Trup a štít rostou jen z power-upů. Kdo jich chytá málo, tomu od levelu 25 
 
 Práce na jeden malý PR: `Sector.create`, `Campaign.poweredDps`, testy. Před vydáním do obchodů stojí za to ověřit podle telemetrie, kolik hráčů na levelech 25 a výš umírá na bosse.
 
-## Otázka pro vlastníka
+## Rozhodnutí a výsledek
 
-Co s bossem nekonečné hry? a) obojí, HP podle skutečné síly i strop rány · b) jen HP · c) nechat být
+Vlastník 2026-12-25: **a)** obojí, HP podle skutečné síly i strop rány. Hotovo ve verzi 3.13.4 (`Campaign.sustainedDps`, `maxDamage` v `Sector.addBossWave`).
+
+**Oprava čísel v §2:** report dělil sílu i vytížením od zbraní, které generátor neutáhne vůbec. Ty ale nestřílí a nic neberou. Skutečná síla obou nejhorších lodí je proto vyšší a boj před úpravou byl kratší, než uvádí tabulka: 101 s místo 341 s a 67 s místo 152 s. Závěr se nemění.
+
+| Loď (boss na levelu 10, cíl 23 s) | Před | Po |
+|---|---|---|
+| Vulcan V, generátor V | 36 s | 24 s |
+| Blaster VIII, generátor VIII | 35 s | 23 s |
+| po výměně Bubble XXV za Blaster | 91 s | 23 s |
+| Laser VI, generátor III | 67 s | 23 s |
+| Blaster VIII, generátor III | 101 s | 26 s (platí minimum HP) |
+
+Zásahů do zničení lodi:
+
+| Level | slabý | úsporný | průměrný | dobrý |
+|---|---|---|---|---|
+| 25 | 2 → 4 | 3 → 4 | 5 | 9 |
+| 30 | 1 → 4 | 2 → 4 | 4 | 6 |
+| 35 | 1 → 4 | 1 → 4 | 3 → 4 | 4 |
+
+Platí pro obtížnost `normal`. Hard a Lord ránu násobí až po stropu.

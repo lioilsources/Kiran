@@ -3,6 +3,7 @@ import 'dart:math';
 import '../entities/boss.dart';
 import '../entities/vessel.dart';
 import '../game/challenge.dart';
+import '../game/game_config.dart' as config;
 import '../game/tyrian_game.dart';
 import '../l10n/l10n.dart';
 import '../rendering/bg_zones.dart';
@@ -667,7 +668,7 @@ abstract final class Campaign {
     if (boss != null) {
       Sector.addBossWave(s,
           ordinal: node.bossOrdinal!,
-          dps: max(poweredDps(game.vessel), 100.0),
+          dps: max(sustainedDps(game.vessel), 100.0),
           ttk: boss.ttk,
           hpFloor: boss.hpFloor,
           parts: boss.parts,
@@ -722,5 +723,21 @@ abstract final class Campaign {
     final s = v.satellite;
     if (s != null) total += v.effectiveDps(s);
     return total;
+  }
+
+  /// [poweredDps] cut to what the generator recharges with the trigger held:
+  /// what the ship really deals, and what a boss's HP is sized to
+  /// (Prompts/42). Guns that cannot fire at all ask for no power here.
+  static double sustainedDps(Vessel v) {
+    var guns = 0.0, need = 0.0;
+    for (final d in v.devices) {
+      if (d.slot == WeaponSlot.generator || !v.canPower(d)) continue;
+      guns += v.effectiveDps(d);
+      final p = v.planFor(d);
+      if (p.cooldown > 0) need += p.pwrNeed / p.cooldown;
+    }
+    final gen = v.genPower * config.originalFps;
+    if (need <= gen) return poweredDps(v);
+    return poweredDps(v) - guns * (1 - gen / need);
   }
 }

@@ -13,7 +13,8 @@ import 'package:tyrian_mobile/systems/sector.dart';
 
 /// The numbers of Prompts/42-REPORT-boss-nekonecne-hry.md: four pilots fly
 /// the endless run once, without dying, on the game's own waves, prices and
-/// upgrades, and meet each boss with the ship they could afford.
+/// upgrades, and meet each boss with the ship they could afford. The report's
+/// tables predate its own fix (3.13.4); run now, this shows the result.
 ///
 ///   flutter test test/endless_boss_report_test.dart --dart-define=BOSS_REPORT=true
 class Pilot {
@@ -31,13 +32,8 @@ const pilots = [
   Pilot('dobrý', 0.9, 0.75, 1.0),
 ];
 
-/// DPS the generator keeps up with a held trigger: what the guns do on
-/// paper, cut to what is recharged.
-double sustained(Vessel v) {
-  final load = v.generatorLoad / 100;
-  final d = Campaign.poweredDps(v);
-  return load > 1 ? d / load : d;
-}
+/// DPS the generator keeps up with a held trigger.
+double sustained(Vessel v) => Campaign.sustainedDps(v);
 
 /// Spends up to [budget] greedily on what adds the most sustained DPS per
 /// credit; returns what it cost.

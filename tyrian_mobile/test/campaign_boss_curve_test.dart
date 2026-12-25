@@ -11,7 +11,8 @@ import 'package:tyrian_mobile/systems/fleet.dart';
 import 'package:tyrian_mobile/systems/sector.dart';
 import 'package:tyrian_mobile/systems/training/arena.dart';
 
-/// The campaign's bosses grow by steps (Prompts/41), and nobody else's move.
+/// The campaign's bosses grow by steps (Prompts/41); the endless one is sized
+/// to the ship that meets it (Prompts/42); the arena's stays.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -88,8 +89,13 @@ void main() {
     expect(back.stars[9], {'strip'}, reason: 'boss 2 still has a part');
   });
 
-  test('the endless boss is what it was', () {
-    // HP with a weak ship, damage, cadence — taken before Prompts/41.
+  Fleet endless(int level, Vessel v) =>
+      Sector.create(Sector.firstIndexForLevel(level), gameWith(v))!
+          .fleets
+          .lastWhere((f) => f.bossSpec != null);
+
+  test('the endless boss keeps its floor, cadence and damage curve', () {
+    // HP with a weak ship, damage for a ship that can take it, cadence.
     const was = {
       10: (15000, 75, 124),
       15: (20000, 75, 118),
@@ -98,16 +104,56 @@ void main() {
       30: (35000, 446, 100),
     };
     was.forEach((level, w) {
-      final g = gameWith(stock());
-      final f = Sector.create(Sector.firstIndexForLevel(level), g)!
-          .fleets
-          .lastWhere((f) => f.bossSpec != null);
+      final f = endless(level, stock()..hpMax = 5000);
       final b = f.bossSpec!;
       expect((f.hpOverride, b.weapDamage, b.rechargeFrames), w,
           reason: 'level $level');
       expect(b.parts, isEmpty);
       expect((b.phase3Fan, b.phase3Burst, b.dives), (5, true, true));
     });
+  });
+
+  test('no endless boss kills before its third hit (Prompts/42)', () {
+    for (final level in [10, 15, 20, 25, 30, 35, 50]) {
+      for (final hull in [125, 300, 900]) {
+        final v = stock()..hpMax = hull;
+        final d = endless(level, v).bossSpec!.weapDamage;
+        expect((v.hpMax + v.shieldMax) / d, greaterThanOrEqualTo(3.0),
+            reason: 'level $level, hull $hull, shot $d');
+        expect(d, greaterThanOrEqualTo(75));
+      }
+    }
+  });
+
+  test('its HP follows the ship as it is, not the best it ever was', () {
+    // A Bubble XXV made the peak; now a fresh Blaster flies.
+    final v = stock()
+      ..fitWeapon(DevType.blaster, WeaponSlot.frontGun)
+      ..lastMaxDps = 3472;
+    final gen = v.getDevice(WeaponSlot.generator)!;
+    v.game = gameWith(v);
+    while (gen.level < 12) {
+      gen.upgrade();
+    }
+    final f = endless(10, v);
+    expect(f.hpOverride! / Campaign.sustainedDps(v), closeTo(23, 0.5));
+    expect(v.lastMaxDps, 3472, reason: 'the waves still scale off the peak');
+  });
+
+  test('guns the generator cannot keep up with count for what they deal', () {
+    final v = stock();
+    v.game = gameWith(v);
+    expect(Campaign.sustainedDps(v), Campaign.poweredDps(v),
+        reason: 'a balanced ship loses nothing');
+    v.fitWeapon(DevType.vulcanCannon, WeaponSlot.frontGun);
+    final gun = v.getDevice(WeaponSlot.frontGun)!;
+    while (gun.level < 6) {
+      gun.upgrade();
+    }
+    expect(v.generatorLoad, greaterThan(100));
+    final s = Campaign.sustainedDps(v);
+    expect(s, lessThan(Campaign.poweredDps(v)));
+    expect(s, greaterThan(0));
   });
 
   test('the arena boss is what it was', () {
