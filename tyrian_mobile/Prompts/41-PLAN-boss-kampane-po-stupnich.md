@@ -216,6 +216,6 @@ Všechny jsou rozhodnuté, viz tabulka v §2. Otevřená zůstávají čísla v 
 |---|---|
 | 0, křivka kampaně | Hotovo v kódu. Čeká na zahrání bosse 1 a 2 |
 | 1, ladění | Po hraní |
-| 2, prověření nekonečné hry | `42-REPORT-boss-nekonecne-hry.md` |
+| 2, prověření nekonečné hry | Hotovo: `42-REPORT-boss-nekonecne-hry.md`. Čeká na rozhodnutí vlastníka |
 
 Kdo měl u mise 5 hvězdu za ustřelené části, tomu ji uložení převede na hvězdu za trup, aby o ni nepřišel.
