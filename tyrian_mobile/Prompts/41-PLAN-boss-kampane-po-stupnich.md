@@ -39,6 +39,14 @@ Hráč v misi 5:
 
 Výklad: „pátý level“ je mise 5 (první boss), „companion“ je část přišroubovaná k bossovi (u bosse 1 turret).
 
+Rozhodnutí z 2026-12-25 („1 a 2 b 3 a“):
+
+| # | Otázka | Rozhodnutí |
+|---|---|---|
+| 1 | Co ze tří návrhů | Všechny tři naráz u bosse 1 a odstupňovaně u dalších (§4.2) |
+| 2 | Výpad v duelu u bosse 1 | První boss jen vznášení a přelet, výpad až od bosse 2 |
+| 3 | Vylepšení zbraní a boss | Nechat jako dnes: HP roste s palebnou silou hráče naplno |
+
 ## 3. Proč je první boss tuhý
 
 **Minimální HP je nastavené na loď, jakou hráč v misi 5 mít nemůže.** Cílová doba boje je 19 s, jenže minimum 10 000 HP odpovídá palebné síle 526. Hráč má 133 až 250.
@@ -80,7 +88,8 @@ Dnes se mezi bossy stupňuje jen počet částí, minimum HP a o pár snímků k
 | Kadence fáze 1 | 130 snímků | 124 | 118 | 106 |
 | Fáze 2 | vějíř 3 | vějíř 3 | vějíř 3 | vějíř 3 |
 | Fáze 3 | vějíř 3, bez dávky | vějíř 5, bez dávky | vějíř 5 a dávka | vějíř 5 a dávka |
-| Co je nové | souboj sám | střílí i turret | jádro kryje štít | zrychlení a kanón, plná síla |
+| Pohyby v souboji | vznášení, přelet. **Bez výpadu** | + výpad, posed | + oblet | + průlet středem |
+| Co je nové | souboj sám | střílí i turret, boss dělá výpady | jádro kryje štít | zrychlení a kanón, plná síla |
 | Dnes pro srovnání | 10 000 HP, rána 75, turret | 14 000, 75, 2 části | 18 000, 75, 3 části | 22 000, 75, 4 části |
 
 Poznámky:
@@ -89,7 +98,7 @@ Poznámky:
 - Minimum HP je cílová doba × palebná síla, se kterou hráč do mise nejspíš přijde (150, 250, 375, 470). Silnější loď dostane HP podle vzorce `dps × ttk` jako dnes.
 - Rána částí zůstává 60 % rány jádra, takže se stupňuje sama: turret u bosse 2 dá 27, u bosse 4 dá 45.
 - Boss 4 dostává dvě části naráz. Je poslední a skok má být znát.
-- Pohyby v duelu podle pořadí se nemění.
+- Pohyby v souboji se mění jen u bosse 1: nemá výpad (rozhodnutí 2). Od bosse 2 je vše jako dnes. Výpad přichází až ve fázi 2 boje, takže boss 2 ho ukáže, až když ztratí třetinu HP.
 - Čísla jsou výchozí odhad. Po prvním hraní se ladí v tabulce (§6, fáze 1).
 
 ### 4.3 Úkoly a odměny
@@ -108,10 +117,11 @@ V misi 5 hráč poprvé vstupuje do duelu a má tam povinný úkol se sigilem (R
 
 | Co | Kde | Poznámka |
 |---|---|---|
-| Tabulka `kCampaignBosses` | `lib/systems/campaign.dart` | `CampaignBoss(ordinal, ttk, hpFloor, damageMul, rechargeFrames, parts, fan3, burst)`. Jediný zdroj čísel z §4.2 |
+| Tabulka `kCampaignBosses` | `lib/systems/campaign.dart` | `CampaignBoss(ordinal, ttk, hpFloor, damageMul, rechargeFrames, parts, phase3Fan, burst, dive)`. Jediný zdroj čísel z §4.2 |
 | `Sector.addBossWave` | `lib/systems/sector.dart` | Nové volitelné parametry `damageMul = 1`, `rechargeFrames`, `phase3Fan = 5`, `phase3Burst = true`. Výchozí hodnoty dávají přesně dnešního bosse |
 | `BossSpec` | `lib/entities/boss.dart` | Nese `phase3Fan` a `phase3Burst`; `Boss._fireVolley` je čte místo pevných hodnot |
 | `Campaign.buildNode` | `campaign.dart` | Čte tabulku místo vzorců `15 + 4n` a `6000 + 4000n` |
+| Výpad | `lib/systems/duel_brain.dart`, `Boss._enterDuel` | `DuelBrain` dostane volitelnou množinu zakázaných pohybů; kampaň ji plní z tabulky (`CampaignBoss.dive == false` u bosse 1). `minOrdinal` se nemění, protože podle něj jede i aréna |
 | Části v kampani | všude, kde se pro kampaň volá `bossPartsForOrdinal` | `campaign.dart`, `campaign_tracker.dart` (`allBossParts`), náhled bosse na mapě a v ComCenteru. Kampaň čte části z tabulky; `bossPartsForOrdinal` zůstává aréně |
 | Úkoly | `kCampaignNodes` | Mise 5: `strip` → `hull(50)` |
 | Odměny | `lib/systems/mods/mod_rewards.dart` | Trojice hvězd podle toho, co mise má |
@@ -139,6 +149,7 @@ Každá fáze je jeden PR se zelenou bránou (`flutter analyze --no-fatal-infos`
 | tamtéž | Holá loď (palebná síla 133, 225 bodů) zničí jádro bosse 1 do 20 s čisté střelby a vydrží aspoň 7 zásahů. U bosse 4 vydrží 3 |
 | tamtéž | S palebnou silou, se kterou tabulka u dané mise počítá, nebo vyšší, je čistý čas na jádro roven cílové době boje. Holá loď u bosse 1 nepřekročí její 1,25násobek |
 | tamtéž | Boss nekonečné hry (level 10, 15, 20) a boss arény (0 až 4 části) mají stejné HP, ránu, kadenci i části jako před změnou |
+| `test/duel_brain_test.dart` (rozšířit) | Boss 1 kampaně nevybere výpad v žádné fázi. Boss arény se stejným pořadím ho dál má |
 | `test/campaign_nodes_test.dart` (rozšířit) | Hvězdu `strip` mají jen mise, jejichž boss má části. Limit `bossfast` je aspoň 1,3× cílová doba boje |
 | `test/composite_boss_test.dart` (upravit) | Dnes čeká `ordinal` částí; nově čte tabulku |
 | `test/mods_test.dart` (rozšířit) | Každá odměna za hvězdy u bosse je dosažitelná |
@@ -147,13 +158,9 @@ Každá fáze je jeden PR se zelenou bránou (`flutter analyze --no-fatal-infos`
 ## 8. Co plán nedělá
 
 - Nemění bosse v nekonečné hře ani v aréně.
-- Nemění pohyby bosse v duelu, vlny před bossem ani běžné nepřátele.
+- Nemění vlny před bossem ani běžné nepřátele. Z pohybů v souboji mění jen výpad u bosse 1.
 - Nemění `Challenge` ani ceny a zbraně hráče.
 
-## 9. Otázky pro vlastníka
+## 9. Otázky
 
-První volba je v plánu a platí i bez odpovědi.
-
-1. **Co z tvých tří návrhů:** a) všechny tři naráz u bosse 1 a odstupňovaně u dalších (§4.2) · b) jen nižší HP · c) jen nahý boss.
-2. **Výpad v duelu u bosse 1:** a) nechat, má varování · b) první boss jen vznášení a přelet, výpad až od bosse 2.
-3. **Vylepšení zbraní a boss:** a) nechat jako dnes, HP roste s palebnou silou hráče naplno, takže boj trvá pořád stejně · b) HP roste jen z poloviny, takže vylepšená loď má boj kratší.
+Všechny tři jsou rozhodnuté, viz tabulka v §2. Otevřená zůstávají jen čísla v §4.2: ladí se ve fázi 1 podle hraní.
