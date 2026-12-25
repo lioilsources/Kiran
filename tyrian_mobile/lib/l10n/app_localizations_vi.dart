@@ -1355,121 +1355,466 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String objSigilRow(String name, int count) {
-    return 'Use $name $count times in a row';
+    return 'Dùng $name $count lần liên tiếp';
   }
 
   @override
-  String get newSigil => 'NEW SIGIL';
+  String get newSigil => 'SIGIL MỚI';
 
   @override
   String lessonStart(String name) {
-    return 'TRAINING: $name';
+    return 'LUYỆN TẬP: $name';
   }
 
   @override
-  String get lessonAgain => 'LESSON AGAIN';
+  String get lessonAgain => 'HỌC LẠI';
 
   @override
-  String get lessonNext => 'NEXT';
+  String get lessonNext => 'TIẾP';
 
   @override
   String sigilLocked(int mission) {
-    return 'not learned yet: after mission $mission';
+    return 'chưa học: sau nhiệm vụ $mission';
   }
 
   @override
   String practiceCount(String name, int count, int needed) {
-    return '$name $count/$needed · free';
+    return '$name $count/$needed · miễn phí';
   }
 
   @override
   String practiceDone(String name) {
-    return '$name: done!';
+    return '$name: xong!';
   }
 
   @override
   String tutFlyPad(String trigger) {
-    return 'Left stick flies. Hold $trigger to keep firing';
+    return 'Cần trái để bay. Giữ $trigger để bắn liên tục';
   }
 
   @override
-  String get guideHopJax => 'Hop! A flick, nothing more.';
+  String get guideHopJax => 'Hop! Gạt một cái, thế thôi.';
 
   @override
-  String get guideHopMira => 'The cheapest dodge there is.';
+  String get guideHopMira => 'Không có cú né nào rẻ hơn.';
 
   @override
   String get guideCharge =>
-      'Sigils cost charge. Spare generator power refills it.';
+      'Sigil tốn năng lượng. Điện dư từ máy phát sẽ nạp lại.';
 
   @override
-  String get guideSidestepJax => 'Sidestep, a line across.';
+  String get guideSidestepJax => 'Sidestep, một đường ngang.';
 
   @override
-  String get guideSidestepMira => 'Half the screen in half a second.';
+  String get guideSidestepMira => 'Nửa màn hình trong nửa giây.';
 
   @override
   String get guideDrawHop =>
-      'Your turn. Flick the right stick, any way you like.';
+      'Đến lượt bạn. Gạt nhanh cần phải, hướng nào cũng được.';
 
   @override
   String get guideDrawHopKeys =>
-      'Your turn. Tap one numpad key, any direction.';
+      'Đến lượt bạn. Nhấn một phím số, hướng nào cũng được.';
 
   @override
-  String get guideDrawSidestep =>
-      'Your turn. Draw this line with the right stick.';
+  String get guideDrawAgain =>
+      'Chưa đúng rồi. Bám theo đường kẻ và thử lại nhé.';
 
   @override
-  String get guideDrawSidestepKeys =>
-      'Your turn. Tap the three dots on the numpad, end to end.';
-
-  @override
-  String get guideDrawAgain => 'Not quite. Follow the line and try again.';
-
-  @override
-  String get guideRulesRow => 'Now for real: three in a row.';
+  String get guideRulesRow => 'Giờ làm thật: ba lần liên tiếp.';
 
   @override
   String get guideRulesReset =>
-      'Slip, or draw another sigil in between, and you start over.';
+      'Vẽ hỏng hoặc chen sigil khác vào giữa là phải làm lại từ đầu.';
 
   @override
   String get guideRulesMission =>
-      'The next mission wants three in a row too. No three, no way on.';
+      'Nhiệm vụ tới cũng đòi ba lần liên tiếp. Không đủ thì khỏi đi tiếp.';
 
   @override
   String get guideRulesFree =>
-      'Those are the rules. Until you make it, they cost no charge.';
+      'Luật là vậy. Cho đến khi làm được, bạn không tốn năng lượng.';
 
   @override
   String get guideRulesAgain =>
-      'Same rules: here, and again in the next mission.';
+      'Luật như cũ: ở đây, rồi lần nữa trong nhiệm vụ tới.';
 
   @override
-  String get guideGo => 'Go!';
+  String get guideGo => 'Lên nào!';
 
   @override
   String guideHit(int count) {
-    return 'That\'s $count!';
+    return 'Lần thứ $count!';
   }
 
   @override
-  String get guideSlip => 'A slip. Back to zero.';
+  String get guideSlip => 'Hỏng rồi. Quay về số không.';
 
   @override
-  String get guideOther => 'Another sigil in between. Back to zero.';
+  String get guideOther => 'Có sigil khác chen vào. Quay về số không.';
 
   @override
-  String get guideDoneJax => 'Three in a row. It\'s yours now.';
+  String get guideDoneJax => 'Ba lần liên tiếp. Chiêu này là của bạn.';
 
   @override
   String get guideDoneMira =>
-      'Same again in the next mission. See you in the field.';
+      'Nhiệm vụ tới cũng làm y vậy. Hẹn gặp ngoài chiến trường.';
 
   @override
-  String get newCampaign => 'NEW CAMPAIGN';
+  String get newCampaign => 'CHIẾN DỊCH MỚI';
 
   @override
-  String get newCampaignConfirm => 'ALL PROGRESS WILL BE LOST. PRESS AGAIN';
+  String get newCampaignConfirm => 'TOÀN BỘ TIẾN TRÌNH SẼ MẤT. NHẤN LẦN NỮA';
+
+  @override
+  String objLayerRow(String name, int count) {
+    return 'Dùng sigil $name bất kỳ $count lần liên tiếp';
+  }
+
+  @override
+  String objPing(int count) {
+    return 'Gọi bạn đồng hành, rồi dùng PING $count lần liên tiếp';
+  }
+
+  @override
+  String objGear(int count) {
+    return 'OVERSTREAM: lên số ba $count lần';
+  }
+
+  @override
+  String objGraze(int count) {
+    return 'FOCUS: để $count viên đạn sượt qua bạn';
+  }
+
+  @override
+  String objChain(int count) {
+    return 'FLOW: nối $count sigil khác nhau';
+  }
+
+  @override
+  String get objFlowS => 'Đạt FLOW S';
+
+  @override
+  String get objMega => 'Bắn một phát MEGA BLAST';
+
+  @override
+  String objThrough(int count) {
+    return 'LOOP qua $count viên đạn trong một lần';
+  }
+
+  @override
+  String get newSkill => 'KỸ NĂNG MỚI';
+
+  @override
+  String get campaignTeaches =>
+      'Chiến dịch giờ dạy từng sigil một. Những gì bạn đã bay qua được tính là đã thuộc.';
+
+  @override
+  String get guideDrawShape => 'Đến lượt bạn. Vẽ hình này bằng cần phải.';
+
+  @override
+  String get guideDrawShapeKeys =>
+      'Đến lượt bạn. Nhấn các điểm trên phím số, từ đầu đến cuối.';
+
+  @override
+  String guideDrawHeld(String button) {
+    return 'Đến lượt bạn. Giữ $button rồi vẽ.';
+  }
+
+  @override
+  String guideArmsJax(String button) {
+    return 'Giữ $button là bạn đang vẽ Arms.';
+  }
+
+  @override
+  String get guideArmsMira =>
+      'Vẫn hình đó, vẫn ý đó. Nhưng giờ là để tấn công.';
+
+  @override
+  String guideWingJax(String button) {
+    return 'Giữ $button để vào lớp Wing.';
+  }
+
+  @override
+  String get guideWingMira =>
+      'Bạn không đơn độc đâu. Wing gọi bạn đồng hành đến.';
+
+  @override
+  String guideOverstreamJax(String button) {
+    return 'Overstream. Bóp $button trong lúc bắn.';
+  }
+
+  @override
+  String get guideOverstreamJaxKeys => 'Overstream. E lên số, Q xuống số.';
+
+  @override
+  String get guideOverstreamMira =>
+      'Hai luồng đạn, rồi ba. Máy phát lo phần năng lượng.';
+
+  @override
+  String guideFocusJax(String button) {
+    return 'Focus. Giữ $button.';
+  }
+
+  @override
+  String get guideFocusMira =>
+      'Bạn bay chậm lại và thấy hitbox. Đạn sượt qua cho năng lượng.';
+
+  @override
+  String get guideFlowJax => 'Flow. Đừng bao giờ lặp lại một sigil.';
+
+  @override
+  String get guideFlowMira =>
+      'Mỗi sigil mới nâng hạng thêm: nhiều điểm hơn, nhiều năng lượng hơn.';
+
+  @override
+  String guideBreakMira(String button) {
+    return 'Đổi ý à? $button sẽ ngắt sigil giữa chừng.';
+  }
+
+  @override
+  String guideMegaJax(String button) {
+    return 'Mega Blast. Giữ $button và chờ.';
+  }
+
+  @override
+  String get guideMegaMira =>
+      'Khiên và máy phát dồn vào một tia. Thả ra là bắn.';
+
+  @override
+  String get guideThroughJax => 'Mẹo đây: Loop thẳng qua bức tường đạn.';
+
+  @override
+  String get guideThroughMira =>
+      'Mỗi viên lướt dưới bạn trả năng lượng. Năm viên hoàn nửa Loop.';
+
+  @override
+  String get guideFirstSJax => 'Mẹo cuối: đường rẻ nhất để lên S.';
+
+  @override
+  String guideFirstSMira(String arms, String wing) {
+    return 'Gạt. $arms rồi gạt. $wing rồi gạt. Lặp lại ba vòng.';
+  }
+
+  @override
+  String get guideFinaleJax => 'Hết rồi đó. Sách phép của bạn đã đầy đủ.';
+
+  @override
+  String get guideFinaleMira =>
+      'Đấu trường và Thử thách đã mở. Đi trổ tài thôi.';
+
+  @override
+  String get guideDuelJax => 'Trùm kìa! Trận này là đấu tay đôi.';
+
+  @override
+  String get guideDuelMira => 'Giờ mũi tàu xoay được rồi. Ngắm bằng cần phải.';
+
+  @override
+  String get guideDuelMiraKeys =>
+      'Giờ mũi tàu xoay được rồi. Ngắm bằng phím mũi tên.';
+
+  @override
+  String guideDuelDraw(String button) {
+    return 'Muốn vẽ sigil, hãy giữ $button. Phía trước là hướng bạn ngắm.';
+  }
+
+  @override
+  String get guideDuelDrawKeys =>
+      'Sigil vẫn gõ như cũ. Phía trước là hướng bạn ngắm.';
+
+  @override
+  String get guideRulesNext => 'Nhiệm vụ tới cũng đòi bạn làm y như vậy.';
+
+  @override
+  String get guideRulesStar =>
+      'Trong nhiệm vụ tới, nó cho một ngôi sao, không bắt buộc.';
+
+  @override
+  String guideGoLayer(String button) {
+    return 'Lên nào! Giữ $button, sigil nào cũng được, ba lần liên tiếp.';
+  }
+
+  @override
+  String guideGoPing(String button) {
+    return 'Gọi một bạn đồng hành. Rồi $button và gạt, ba lần liên tiếp.';
+  }
+
+  @override
+  String get guideGoGear => 'Bóp hết cỡ, ba lần. Giữa các lần nhớ thả ra.';
+
+  @override
+  String get guideGoGearKeys => 'Lên số ba, ba lần. Giữa các lần nhớ xuống số.';
+
+  @override
+  String get guideGoGraze => 'Giữ nguyên, và để ba viên đạn sượt qua.';
+
+  @override
+  String get guideGoChain => 'Ba sigil khác nhau, nối liền nhau!';
+
+  @override
+  String get guideGoMega => 'Một phát là đủ. Thả đi!';
+
+  @override
+  String get guideGoThrough => 'Tường đạn tới kìa. Loop!';
+
+  @override
+  String get guideGoFirstS => 'Đến lượt bạn, lên thẳng S!';
+
+  @override
+  String get guideAlone =>
+      'Chưa có ai nghe lệnh cả. Gọi bạn đồng hành trước đã.';
+
+  @override
+  String get guideBroken => 'Chuỗi đứt rồi. Nối lại từ đầu nhé.';
+
+  @override
+  String get guideDoneSystem => 'Đúng rồi đó. Giờ nó là của bạn.';
+
+  @override
+  String get guideStrikeJax => 'Strike, từ sau ra trước!';
+
+  @override
+  String get guideStrikeMira => 'Lao vào, ba phát đạn nặng, rồi rút ra.';
+
+  @override
+  String get guideRetreatJax => 'Retreat, từ trước ra sau.';
+
+  @override
+  String get guideRetreatMira => 'Lùi lại mà súng vẫn nổ đều.';
+
+  @override
+  String get guideDashJax => 'Dash, từ góc này sang góc kia.';
+
+  @override
+  String get guideDashMira => 'Xuyên thẳng qua làn đạn. Giữa chừng bạn bất tử.';
+
+  @override
+  String get guideRollJax => 'Roll, một phần tư vòng.';
+
+  @override
+  String get guideRollMira => 'Một cú cuộn thân. Đạn cứ thế xuyên qua.';
+
+  @override
+  String get guideShadowJax => 'Shadow, nửa vòng phía trên.';
+
+  @override
+  String get guideShadowMira =>
+      'Nó giữ bạn ngay dưới địch gần nhất và bắn không ngừng.';
+
+  @override
+  String get guideEchoJax => 'Echo, nửa vòng phía dưới.';
+
+  @override
+  String get guideEchoMira =>
+      'Một tàu bóng lặp lại hai giây cuối của bạn. Hỏa lực gấp đôi.';
+
+  @override
+  String get guideLoopJax => 'Loop! Một vòng tròn trọn vẹn.';
+
+  @override
+  String get guideLoopMira =>
+      'Nhào lộn qua phía trên. Đạn địch bay bên dưới bạn.';
+
+  @override
+  String get guideSlalomJax => 'Slalom: vẽ chữ Z.';
+
+  @override
+  String get guideSlalomMira =>
+      'Lượn chữ S băng qua chiến trường, rải đạn hình quạt.';
+
+  @override
+  String get guideCorkscrewJax => 'Và Corkscrew, hai vòng tròn trọn vẹn!';
+
+  @override
+  String get guideCorkscrewMira =>
+      'Xoáy lên trước, bắn tứ phía, và không gì chạm được bạn.';
+
+  @override
+  String get guideSnapshotMira => 'Một phát đạn nặng, đúng hướng bạn gạt.';
+
+  @override
+  String get guideBroadsideMira =>
+      'Hai bên sườn cùng nổ súng. Chuyên trị bầy địch đánh ngang.';
+
+  @override
+  String get guideVolleyJax => 'Volley, từ sau ra trước.';
+
+  @override
+  String get guideVolleyMira =>
+      'Năm tia tích năng lượng bắn lên trước. Trùm cũng phải tan chảy.';
+
+  @override
+  String get guideCaltropMira => 'Quả mìn nuốt đạn, rồi nổ tung.';
+
+  @override
+  String get guideFrenzyJax => 'Frenzy, một phần tư vòng.';
+
+  @override
+  String get guideFrenzyMira =>
+      'Súng bắn nhanh hơn trong ba giây. Để dành cho đợt địch mới.';
+
+  @override
+  String get guideStasisJax => 'Stasis! Nửa vòng phía trên.';
+
+  @override
+  String get guideStasisMira => 'Mọi thứ chậm còn một nửa. Hít thở, ngắm, né.';
+
+  @override
+  String get guideHaloJax => 'Halo, nửa vòng phía dưới.';
+
+  @override
+  String get guideHaloMira => 'Không gì lọt qua, và khiên hồi nhanh gấp bốn.';
+
+  @override
+  String get guideRadialJax => 'Radial: một vòng tròn trọn vẹn.';
+
+  @override
+  String get guideRadialMira =>
+      'Mười sáu viên đạn tỏa tròn. Bị vây à? Không lâu đâu.';
+
+  @override
+  String get guideStormJax =>
+      'Và chiêu lớn đây. Storm, hai vòng tròn trọn vẹn!';
+
+  @override
+  String get guideStormMira => 'Mọi khẩu súng bắn hết cỡ, miễn phí. Nhìn kìa!';
+
+  @override
+  String get guideWingmanJax => 'Wingman! Một đường ngang.';
+
+  @override
+  String get guideWingmanMira =>
+      'Bạn vẽ về bên nào, máy bay hộ tống nhập đội ở bên đó.';
+
+  @override
+  String get guideHunterMira => 'Nó bay trước và hạ mục tiêu giúp bạn.';
+
+  @override
+  String get guideWardenMira =>
+      'Vệ sĩ của bạn. Nó đỡ những viên đạn nhắm vào bạn.';
+
+  @override
+  String get guidePingJax => 'Ping, chỉ một cú gạt.';
+
+  @override
+  String get guidePingMira =>
+      'Mọi bạn đồng hành dồn hỏa lực vào hướng bạn chỉ.';
+
+  @override
+  String get guideFormationMira =>
+      'Dàn rộng để phủ chiến trường, hình nêm để chọc thủng.';
+
+  @override
+  String get guideWhirlJax => 'Whirl, một vòng tròn trọn vẹn.';
+
+  @override
+  String get guideWhirlMira =>
+      'Bạn đồng hành bay vòng quanh bạn và nuốt đạn bay tới.';
+
+  @override
+  String get guideSacrificeJax => 'Và Sacrifice, nửa vòng phía dưới.';
+
+  @override
+  String get guideSacrificeMira =>
+      'Họ lao vào và phát nổ, còn bạn nhận lại năng lượng.';
 }

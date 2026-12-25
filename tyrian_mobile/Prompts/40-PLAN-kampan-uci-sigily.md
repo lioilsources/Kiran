@@ -291,12 +291,22 @@ Nová videa nejsou součástí plánu. Lekce a videa ale sdílejí scénář, ta
 
 | Fáze | Stav |
 |---|---|
-| 0, pilot | Hotovo v kódu. `CampaignCurriculum.steps` má jen HOP a SIDESTEP; po druhé lekci se otevře všechno a zbytek kampaně hraje jako dřív. Čeká na verdikt vlastníka |
-| 1 až 4 | Po verdiktu |
+| 0, pilot | Hotovo (3.13.0), vlastník schválil 2026-12-25 |
+| 1, celá osnova | Hotovo: 20 lekcí v `CampaignCurriculum.steps` a rozhovor před prvním soubojem (`CampaignCurriculum.duel`) |
+| 2, fronta, staré kampaně, nápověda v misi | Hotovo. **Telemetrie lekcí chybí**: nová událost mění zásady soukromí, čeká na souhlas vlastníka |
+| 3, jazyky | Hotovo: `bin/guide_to_arb.py`, všech 45 jazyků, test šířek. Portréty čekají na výběr vlastníka, do té doby barevné jmenovky |
+| 4, hlas | Čeká na číslo velikosti a souhlas vlastníka |
 
-Odchylky pilotu od návrhu:
+Odchylky od návrhu:
 
 - Zamčený tvar pozná caster (`SigilCaster.lastLocked`), ne rozpoznávač; `SigilMiss.locked` není. Rozpoznávač se nemění a brána je opravdu na jednom místě.
-- Repliky HOPu a SIDESTEPu jsou opsané z `guides.json` ručně, nástroj `guide_to_arb.py` je ve fázi 3. Ostatní jazyky zatím ukážou angličtinu.
-- Grimoár ještě neukazuje zamčené sigily ani „Lekce znovu“ (fáze 1). Lekci jde zopakovat z karty nesplněné mise.
-- Telemetrie lekcí je ve fázi 2.
+- Lekce „Souboj“ je jen rozhovor nad zastaveným světem při nástupu prvního bosse, nic se v ní neplní.
+- Útočné sigily se cvičí proti stěně střel, ne proti terčům.
+- BREAK a FLOW se otevírají spolu (`SigilAccess.flow`).
+- „Lekce znovu“ je na mapě u splněné mise (klávesa L, na ovladači LB), ne v grimoáru.
+- Triky (THROUGH, první S) jsou hvězda navíc; odměna za čistou misi počítá jen hvězdy samotné mise.
+- Sérii testuje `sigil_access_test.dart`, šířky jazyků `campaign_lesson_test.dart`.
+
+Rozehraná kampaň ze starší verze: co je odlétané, platí jako naučené. Kdo chce projít všechny lekce, začne novou kampaň.
+
+Při práci se našla chyba mimo osnovu: střela, která letí pod lodí ve fázi sigilu, má dát +6 NÁBOJE (plán 28 §6.1), ale skoro nikdy nedala, protože se cestou dovnitř už započetla jako těsné minutí. Opraveno, platí i v nekonečné hře a v aréně.

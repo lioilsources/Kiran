@@ -129,7 +129,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get difficultyLord => 'லார்டு';
 
   @override
-  String get campaign => 'பிரச்சாரம்';
+  String get campaign => 'கேம்பெயின்';
 
   @override
   String get quit => 'வெளியேறு';
@@ -598,12 +598,12 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String hullUnlockBoss(int n) {
-    return 'பிரச்சாரத் தலைவன் $n ஐ வெல்லுங்கள்';
+    return 'கேம்பெயின் தலைவன் $n ஐ வெல்லுங்கள்';
   }
 
   @override
   String get hullUnlockFinish =>
-      'பிரச்சாரத்தை முடியுங்கள் அல்லது செக்டர் 30 ஐ அடையுங்கள்';
+      'கேம்பெயினை முடியுங்கள் அல்லது செக்டர் 30 ஐ அடையுங்கள்';
 
   @override
   String get statAgility => 'AGI';
@@ -792,7 +792,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String fxGhost(String sec) {
-    return 'கலத்தில் தாக்கப்பட்ட பின் $sec s தீண்டத்தகாதது';
+    return 'கலத்தில் தாக்கப்பட்ட பின் $sec s எதுவும் தாக்காது';
   }
 
   @override
@@ -1383,121 +1383,476 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String objSigilRow(String name, int count) {
-    return 'Use $name $count times in a row';
+    return '$name-ஐத் தொடர்ந்து $count முறை பயன்படுத்து';
   }
 
   @override
-  String get newSigil => 'NEW SIGIL';
+  String get newSigil => 'புதிய சின்னம்';
 
   @override
   String lessonStart(String name) {
-    return 'TRAINING: $name';
+    return 'பயிற்சி: $name';
   }
 
   @override
-  String get lessonAgain => 'LESSON AGAIN';
+  String get lessonAgain => 'மீண்டும் பாடம்';
 
   @override
-  String get lessonNext => 'NEXT';
+  String get lessonNext => 'அடுத்து';
 
   @override
   String sigilLocked(int mission) {
-    return 'not learned yet: after mission $mission';
+    return 'இன்னும் கற்கவில்லை: பணி $mission-க்குப் பிறகு';
   }
 
   @override
   String practiceCount(String name, int count, int needed) {
-    return '$name $count/$needed · free';
+    return '$name $count/$needed · இலவசம்';
   }
 
   @override
   String practiceDone(String name) {
-    return '$name: done!';
+    return '$name: முடிந்தது!';
   }
 
   @override
   String tutFlyPad(String trigger) {
-    return 'Left stick flies. Hold $trigger to keep firing';
+    return 'இடது ஸ்டிக்கால் பறக்கவும். தொடர்ந்து சுட $trigger-ஐப் பிடிக்கவும்';
   }
 
   @override
-  String get guideHopJax => 'Hop! A flick, nothing more.';
+  String get guideHopJax => 'Hop! ஒரு சுண்டு, அவ்வளவுதான்.';
 
   @override
-  String get guideHopMira => 'The cheapest dodge there is.';
+  String get guideHopMira => 'இதைவிட மலிவாகத் தப்பிக்க முடியாது.';
 
   @override
   String get guideCharge =>
-      'Sigils cost charge. Spare generator power refills it.';
+      'சின்னங்களுக்கு சார்ஜ் செலவாகும். ஜெனரேட்டரின் உபரி சக்தி அதை நிரப்பும்.';
 
   @override
-  String get guideSidestepJax => 'Sidestep, a line across.';
+  String get guideSidestepJax => 'Sidestep, குறுக்கே ஒரு கோடு.';
 
   @override
-  String get guideSidestepMira => 'Half the screen in half a second.';
+  String get guideSidestepMira => 'அரை வினாடியில் பாதித் திரை.';
 
   @override
   String get guideDrawHop =>
-      'Your turn. Flick the right stick, any way you like.';
+      'இப்போது நீங்கள். வலது ஸ்டிக்கைச் சுண்டுங்கள், எந்தப் பக்கமும் சரி.';
 
   @override
   String get guideDrawHopKeys =>
-      'Your turn. Tap one numpad key, any direction.';
+      'இப்போது நீங்கள். எண் விசைப்பலகையில் ஒரு விசை, எந்தத் திசையும் சரி.';
 
   @override
-  String get guideDrawSidestep =>
-      'Your turn. Draw this line with the right stick.';
+  String get guideDrawAgain =>
+      'சரியாக வரவில்லை. கோட்டைப் பின்பற்றி மீண்டும் முயலுங்கள்.';
 
   @override
-  String get guideDrawSidestepKeys =>
-      'Your turn. Tap the three dots on the numpad, end to end.';
-
-  @override
-  String get guideDrawAgain => 'Not quite. Follow the line and try again.';
-
-  @override
-  String get guideRulesRow => 'Now for real: three in a row.';
+  String get guideRulesRow => 'இனி நிஜ ஆட்டம்: தொடர்ந்து மூன்று முறை.';
 
   @override
   String get guideRulesReset =>
-      'Slip, or draw another sigil in between, and you start over.';
+      'தவறினாலோ, நடுவில் வேறு சின்னம் வரைந்தாலோ, முதலிலிருந்து தொடக்கம்.';
 
   @override
   String get guideRulesMission =>
-      'The next mission wants three in a row too. No three, no way on.';
+      'அடுத்த பணியிலும் தொடர்ந்து மூன்று வேண்டும். இல்லையேல் வழி இல்லை.';
 
   @override
   String get guideRulesFree =>
-      'Those are the rules. Until you make it, they cost no charge.';
+      'இவைதான் விதிகள். சாதிக்கும் வரை சார்ஜ் செலவாகாது.';
 
   @override
-  String get guideRulesAgain =>
-      'Same rules: here, and again in the next mission.';
+  String get guideRulesAgain => 'அதே விதிகள்: இங்கும், அடுத்த பணியிலும்.';
 
   @override
-  String get guideGo => 'Go!';
+  String get guideGo => 'தொடங்குங்கள்!';
 
   @override
   String guideHit(int count) {
-    return 'That\'s $count!';
+    return '$count ஆச்சு!';
   }
 
   @override
-  String get guideSlip => 'A slip. Back to zero.';
+  String get guideSlip => 'தவறிவிட்டது. மீண்டும் பூஜ்ஜியம்.';
 
   @override
-  String get guideOther => 'Another sigil in between. Back to zero.';
+  String get guideOther => 'நடுவில் வேறு சின்னம். மீண்டும் பூஜ்ஜியம்.';
 
   @override
-  String get guideDoneJax => 'Three in a row. It\'s yours now.';
+  String get guideDoneJax => 'தொடர்ந்து மூன்று. இனி இது உங்களுடையது.';
 
   @override
-  String get guideDoneMira =>
-      'Same again in the next mission. See you in the field.';
+  String get guideDoneMira => 'அடுத்த பணியிலும் இதேதான். களத்தில் சந்திப்போம்.';
 
   @override
-  String get newCampaign => 'NEW CAMPAIGN';
+  String get newCampaign => 'புதிய கேம்பெயின்';
 
   @override
-  String get newCampaignConfirm => 'ALL PROGRESS WILL BE LOST. PRESS AGAIN';
+  String get newCampaignConfirm =>
+      'முன்னேற்றம் எல்லாம் அழியும். மீண்டும் அழுத்தவும்';
+
+  @override
+  String objLayerRow(String name, int count) {
+    return 'ஏதேனும் $name சின்னத்தைத் தொடர்ந்து $count முறை பயன்படுத்து';
+  }
+
+  @override
+  String objPing(int count) {
+    return 'ஒரு துணையை அழை, பிறகு தொடர்ந்து $count முறை PING செய்';
+  }
+
+  @override
+  String objGear(int count) {
+    return 'OVERSTREAM: $count முறை மூன்றாம் கியருக்கு மாற்று';
+  }
+
+  @override
+  String objGraze(int count) {
+    return 'FOCUS: $count சுடுதல்கள் உரசிச் செல்ல விடு';
+  }
+
+  @override
+  String objChain(int count) {
+    return 'FLOW: $count வெவ்வேறு சின்னங்களைத் தொடராக்கு';
+  }
+
+  @override
+  String get objFlowS => 'FLOW S-ஐ எட்டு';
+
+  @override
+  String get objMega => 'MEGA BLAST-ஐச் சுடு';
+
+  @override
+  String objThrough(int count) {
+    return 'ஒரே LOOP-இல் $count சுடுதல்களுக்கு மேல் பற';
+  }
+
+  @override
+  String get newSkill => 'புதிய திறன்';
+
+  @override
+  String get campaignTeaches =>
+      'கேம்பெயின் இனி சின்னங்களை ஒவ்வொன்றாகக் கற்பிக்கும். ஏற்கனவே பறந்தவை கற்றதாகவே கருதப்படும்.';
+
+  @override
+  String get guideDrawShape =>
+      'இப்போது நீங்கள். வலது ஸ்டிக்கால் இந்த வடிவத்தை வரையுங்கள்.';
+
+  @override
+  String get guideDrawShapeKeys =>
+      'இப்போது நீங்கள். எண் விசைப்பலகையில் புள்ளிகளை வரிசையாகத் தட்டுங்கள்.';
+
+  @override
+  String guideDrawHeld(String button) {
+    return 'இப்போது நீங்கள். $button-ஐப் பிடித்தபடி வரையுங்கள்.';
+  }
+
+  @override
+  String guideArmsJax(String button) {
+    return '$button-ஐப் பிடித்தால், வரைவது Arms.';
+  }
+
+  @override
+  String get guideArmsMira => 'அதே வடிவம், அதே யோசனை. இப்போது அது தாக்கும்.';
+
+  @override
+  String guideWingJax(String button) {
+    return 'Wing அடுக்குக்கு $button-ஐப் பிடியுங்கள்.';
+  }
+
+  @override
+  String get guideWingMira =>
+      'அங்கே நீங்கள் தனியாக இல்லை. Wing துணைகளை அழைக்கும்.';
+
+  @override
+  String guideOverstreamJax(String button) {
+    return 'Overstream. சுடும்போதே $button-ஐ அழுத்துங்கள்.';
+  }
+
+  @override
+  String get guideOverstreamJaxKeys =>
+      'Overstream. E கியரை ஏற்றும், Q இறக்கும்.';
+
+  @override
+  String get guideOverstreamMira =>
+      'இரண்டு ஓட்டங்கள், பிறகு மூன்று. செலவு ஜெனரேட்டருக்கு.';
+
+  @override
+  String guideFocusJax(String button) {
+    return 'Focus. $button-ஐப் பிடியுங்கள்.';
+  }
+
+  @override
+  String get guideFocusMira =>
+      'வேகம் குறையும், ஹிட்பாக்ஸ் தெரியும். உரசும் சுடுதல் சார்ஜ் தரும்.';
+
+  @override
+  String get guideFlowJax => 'Flow. ஒரே சின்னம் இருமுறை கூடாது.';
+
+  @override
+  String get guideFlowMira =>
+      'ஒவ்வொரு புதியதும் தரத்தை உயர்த்தும்: அதிக ஸ்கோர், அதிக சார்ஜ்.';
+
+  @override
+  String guideBreakMira(String button) {
+    return 'மனம் மாறியதா? $button சின்னத்தைப் பாதியில் நிறுத்தும்.';
+  }
+
+  @override
+  String guideMegaJax(String button) {
+    return 'Mega Blast. $button-ஐப் பிடித்துக் காத்திருங்கள்.';
+  }
+
+  @override
+  String get guideMegaMira =>
+      'கேடயமும் ஜெனரேட்டரும் ஒரே கதிராகும். விட்டால் பாயும்.';
+
+  @override
+  String get guideThroughJax => 'ஒரு தந்திரம்: சுடுதல் சுவருக்கு மேலேயே Loop.';
+
+  @override
+  String get guideThroughMira =>
+      'கீழே செல்லும் ஒவ்வொன்றும் சார்ஜ் தரும். ஐந்து வந்தால் பாதி Loop திரும்பும்.';
+
+  @override
+  String get guideFirstSJax => 'கடைசித் தந்திரம்: S-க்கு மிக மலிவான வழி.';
+
+  @override
+  String guideFirstSMira(String arms, String wing) {
+    return 'சுண்டு. $arms பிடித்துச் சுண்டு. $wing பிடித்துச் சுண்டு. மூன்று சுற்று.';
+  }
+
+  @override
+  String get guideFinaleJax => 'அவ்வளவுதான். உங்கள் மந்திர நூல் முழுமை.';
+
+  @override
+  String get guideFinaleMira =>
+      'அரங்கமும் சவால் ஓட்டமும் திறந்தாச்சு. போய் அசத்துங்கள்.';
+
+  @override
+  String get guideDuelJax => 'தலைவன்! இது நேருக்கு நேர் மோதல்.';
+
+  @override
+  String get guideDuelMira =>
+      'கப்பலின் மூக்கு இப்போது திரும்பும். வலது ஸ்டிக்கால் குறிவையுங்கள்.';
+
+  @override
+  String get guideDuelMiraKeys =>
+      'கப்பலின் மூக்கு இப்போது திரும்பும். அம்பு விசைகளால் குறிவையுங்கள்.';
+
+  @override
+  String guideDuelDraw(String button) {
+    return 'சின்னம் வரைய $button-ஐப் பிடியுங்கள். குறிவைக்கும் பக்கமே முன்பக்கம்.';
+  }
+
+  @override
+  String get guideDuelDrawKeys =>
+      'சின்னங்கள் முன்பு போலவே. குறிவைக்கும் பக்கமே முன்பக்கம்.';
+
+  @override
+  String get guideRulesNext => 'அடுத்த பணியிலும் இதையே செய்ய வேண்டும்.';
+
+  @override
+  String get guideRulesStar =>
+      'அடுத்த பணியில் இது நட்சத்திரத்துக்கு, கட்டாயம் இல்லை.';
+
+  @override
+  String guideGoLayer(String button) {
+    return 'தொடங்குங்கள்! $button பிடித்து ஏதேனும் மூன்று, தொடர்ந்து.';
+  }
+
+  @override
+  String guideGoPing(String button) {
+    return 'ஒரு துணையை அழையுங்கள். $button பிடித்துச் சுண்டு, தொடர்ந்து மூன்று முறை.';
+  }
+
+  @override
+  String get guideGoGear =>
+      'முழுவதும் அழுத்துங்கள், மூன்று முறை. இடையில் விடுங்கள்.';
+
+  @override
+  String get guideGoGearKeys =>
+      'மூன்றாம் கியருக்கு, மூன்று முறை. இடையில் இறக்குங்கள்.';
+
+  @override
+  String get guideGoGraze =>
+      'பிடித்தபடி, மூன்று சுடுதல்கள் உரசிச் செல்ல விடுங்கள்.';
+
+  @override
+  String get guideGoChain => 'மூன்று வெவ்வேறு சின்னங்கள், அடுத்தடுத்து!';
+
+  @override
+  String get guideGoMega => 'ஒன்று போதும். விடுங்கள்!';
+
+  @override
+  String get guideGoThrough => 'இதோ சுவர் வருகிறது. Loop!';
+
+  @override
+  String get guideGoFirstS => 'இப்போது நீங்கள், S வரைக்கும்!';
+
+  @override
+  String get guideAlone => 'கேட்க யாரும் இல்லை. முதலில் ஒரு துணையை அழையுங்கள்.';
+
+  @override
+  String get guideBroken => 'தொடர் அறுந்தது. மீண்டும் தொடங்குங்கள்.';
+
+  @override
+  String get guideDoneSystem => 'அதேதான்! இனி இது உங்களுடையது.';
+
+  @override
+  String get guideStrikeJax => 'Strike, பின்னிருந்து முன்னே!';
+
+  @override
+  String get guideStrikeMira =>
+      'முன்னே பாய்ச்சல், மூன்று கனமான சுடுதல், பிறகு திரும்பல்.';
+
+  @override
+  String get guideRetreatJax => 'Retreat, முன்னிருந்து பின்னே.';
+
+  @override
+  String get guideRetreatMira => 'பின்வாங்குங்கள், துப்பாக்கிகள் ஓயாது.';
+
+  @override
+  String get guideDashJax => 'Dash, மூலையிலிருந்து மூலைக்கு.';
+
+  @override
+  String get guideDashMira =>
+      'எதிரிச் சுடுதலின் ஊடே நேராக. பாதி வழியில் எதுவும் தொடாது.';
+
+  @override
+  String get guideRollJax => 'Roll, கால் வட்டம்.';
+
+  @override
+  String get guideRollMira => 'பேரல் ரோல். தோட்டாக்கள் ஊடுருவிப் போய்விடும்.';
+
+  @override
+  String get guideShadowJax => 'Shadow, மேல்வழியே அரை வட்டம்.';
+
+  @override
+  String get guideShadowMira =>
+      'அருகிலுள்ள எதிரியின் கீழ் நிலைநிறுத்தி, சுட்டுக்கொண்டே இருக்கும்.';
+
+  @override
+  String get guideEchoJax => 'Echo, கீழ்வழியே அரை வட்டம்.';
+
+  @override
+  String get guideEchoMira =>
+      'நிழல் கப்பல் உங்கள் கடைசி இரு வினாடிகளை மீண்டும் செய்யும். இரட்டிப்பு சுடுதல்.';
+
+  @override
+  String get guideLoopJax => 'Loop! ஒரு முழு வட்டம்.';
+
+  @override
+  String get guideLoopMira =>
+      'மேலெழுந்து தாண்டுங்கள். சுடுதல்கள் கீழே கடக்கும்.';
+
+  @override
+  String get guideSlalomJax => 'Slalom: ஒரு Z வரையுங்கள்.';
+
+  @override
+  String get guideSlalomMira =>
+      'களம் முழுதும் S-வளைவு, கூடவே விசிறிச் சுடுதல்.';
+
+  @override
+  String get guideCorkscrewJax => 'அடுத்து Corkscrew, இரண்டு முழு வட்டங்கள்!';
+
+  @override
+  String get guideCorkscrewMira =>
+      'சுழன்று முன்னேறி எங்கும் சுடும், எதுவும் உங்களைத் தொடாது.';
+
+  @override
+  String get guideSnapshotMira =>
+      'ஒரு கனமான சுடுதல், சுண்டிய திசையில் துல்லியமாக.';
+
+  @override
+  String get guideBroadsideMira =>
+      'இரு பக்கமும் சுடும். பக்கவாட்டுக் கூட்டங்களுக்கே செய்தது.';
+
+  @override
+  String get guideVolleyJax => 'Volley, பின்னிருந்து முன்னே.';
+
+  @override
+  String get guideVolleyMira =>
+      'முன்னோக்கி ஐந்து சார்ஜ் கதிர்கள். தலைவனையே உருக்கும்.';
+
+  @override
+  String get guideCaltropMira =>
+      'சுடுதல்களை விழுங்கி, பிறகு வெடிக்கும் கண்ணிவெடி.';
+
+  @override
+  String get guideFrenzyJax => 'Frenzy, கால் வட்டம்.';
+
+  @override
+  String get guideFrenzyMira =>
+      'மூன்று வினாடி அதிவேகச் சுடுதல். புதிய அலை வரும்போது பயன்படுத்துங்கள்.';
+
+  @override
+  String get guideStasisJax => 'Stasis! மேல்வழியே அரை வட்டம்.';
+
+  @override
+  String get guideStasisMira =>
+      'எல்லாம் பாதி வேகத்தில். மூச்சு விடுங்கள், குறிவையுங்கள், விலகுங்கள்.';
+
+  @override
+  String get guideHaloJax => 'Halo, கீழ்வழியே அரை வட்டம்.';
+
+  @override
+  String get guideHaloMira =>
+      'எதுவும் ஊடுருவாது, கேடயம் நான்கு மடங்கு வேகமாக நிரம்பும்.';
+
+  @override
+  String get guideRadialJax => 'Radial: ஒரு முழு வட்டம்.';
+
+  @override
+  String get guideRadialMira =>
+      'வளையமாகப் பதினாறு சுடுதல்கள். சுற்றி வளைத்தார்களா? நீடிக்காது.';
+
+  @override
+  String get guideStormJax => 'இதோ பெரியது. Storm, இரண்டு முழு வட்டங்கள்!';
+
+  @override
+  String get guideStormMira =>
+      'எல்லாத் துப்பாக்கியும் முழு வேகத்தில், இலவசமாக. பாருங்களேன்!';
+
+  @override
+  String get guideWingmanJax => 'Wingman! குறுக்கே ஒரு கோடு.';
+
+  @override
+  String get guideWingmanMira =>
+      'எந்தப் பக்கம் வரைந்தீர்களோ, அங்கே ஒரு விங்மேன் சேரும்.';
+
+  @override
+  String get guideHunterMira =>
+      'முன்னே பறந்து உங்களுக்காக இலக்குகளை வீழ்த்தும்.';
+
+  @override
+  String get guideWardenMira =>
+      'உங்கள் மெய்க்காப்பாளர். உங்களுக்கு வரும் சுடுதலை விழுங்கும்.';
+
+  @override
+  String get guidePingJax => 'Ping, ஒரு சுண்டு மட்டும்.';
+
+  @override
+  String get guidePingMira =>
+      'நீங்கள் காட்டும் இடத்தில் எல்லாத் துணைகளும் சுடும்.';
+
+  @override
+  String get guideFormationMira =>
+      'அகலம் களத்தை மூடும், ஆப்பு துளைத்துச் செல்லும்.';
+
+  @override
+  String get guideWhirlJax => 'Whirl, ஒரு முழு வட்டம்.';
+
+  @override
+  String get guideWhirlMira =>
+      'துணைகள் உங்களைச் சுற்றி வந்து, வரும் சுடுதலை விழுங்கும்.';
+
+  @override
+  String get guideSacrificeJax => 'அடுத்து Sacrifice, கீழ்வழியே அரை வட்டம்.';
+
+  @override
+  String get guideSacrificeMira =>
+      'அவை பாய்ந்து வெடிக்கும், உங்கள் சார்ஜ் திரும்பக் கிடைக்கும்.';
 }

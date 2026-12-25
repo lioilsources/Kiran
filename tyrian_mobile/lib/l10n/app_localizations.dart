@@ -2537,18 +2537,6 @@ abstract class AppLocalizations {
   /// **'Your turn. Tap one numpad key, any direction.'**
   String get guideDrawHopKeys;
 
-  /// Lesson dialogue, JAX
-  ///
-  /// In en, this message translates to:
-  /// **'Your turn. Draw this line with the right stick.'**
-  String get guideDrawSidestep;
-
-  /// Lesson dialogue, JAX, keyboard
-  ///
-  /// In en, this message translates to:
-  /// **'Your turn. Tap the three dots on the numpad, end to end.'**
-  String get guideDrawSidestepKeys;
-
   /// Lesson dialogue, MIRA
   ///
   /// In en, this message translates to:
@@ -2632,6 +2620,582 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ALL PROGRESS WILL BE LOST. PRESS AGAIN'**
   String get newCampaignConfirm;
+
+  /// Required campaign task; name is ARMS, a layer of sigils
+  ///
+  /// In en, this message translates to:
+  /// **'Use any {name} sigil {count} times in a row'**
+  String objLayerRow(String name, int count);
+
+  /// Required campaign task; PING is a sigil name
+  ///
+  /// In en, this message translates to:
+  /// **'Call a companion, then PING {count} times in a row'**
+  String objPing(int count);
+
+  /// Required campaign task; OVERSTREAM is a proper noun
+  ///
+  /// In en, this message translates to:
+  /// **'OVERSTREAM: shift to third gear {count} times'**
+  String objGear(int count);
+
+  /// Required campaign task: near misses while FOCUS is held
+  ///
+  /// In en, this message translates to:
+  /// **'FOCUS: let {count} shots graze you'**
+  String objGraze(int count);
+
+  /// Required campaign task; FLOW is a proper noun; count is 3
+  ///
+  /// In en, this message translates to:
+  /// **'FLOW: chain {count} different sigils'**
+  String objChain(int count);
+
+  /// Star task: the best chain grade
+  ///
+  /// In en, this message translates to:
+  /// **'Reach FLOW S'**
+  String get objFlowS;
+
+  /// Required campaign task
+  ///
+  /// In en, this message translates to:
+  /// **'Fire a MEGA BLAST'**
+  String get objMega;
+
+  /// Star task; LOOP is a sigil name
+  ///
+  /// In en, this message translates to:
+  /// **'LOOP over {count} shots in one go'**
+  String objThrough(int count);
+
+  /// Result card heading: the mission earned something that is not a sigil
+  ///
+  /// In en, this message translates to:
+  /// **'NEW SKILL'**
+  String get newSkill;
+
+  /// One-time note on the campaign map for a campaign begun in an older version
+  ///
+  /// In en, this message translates to:
+  /// **'The campaign now teaches sigils one by one. What you have flown counts as learned.'**
+  String get campaignTeaches;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn. Draw this shape with the right stick.'**
+  String get guideDrawShape;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn. Tap its dots on the numpad, end to end.'**
+  String get guideDrawShapeKeys;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn. Hold {button} and draw it.'**
+  String guideDrawHeld(String button);
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters. Arms is a proper noun
+  ///
+  /// In en, this message translates to:
+  /// **'Hold {button}, and you\'re drawing Arms.'**
+  String guideArmsJax(String button);
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Same shape, same idea. Now it attacks.'**
+  String get guideArmsMira;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters. Wing is a proper noun
+  ///
+  /// In en, this message translates to:
+  /// **'Hold {button} for the Wing layer.'**
+  String guideWingJax(String button);
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not alone out there. Wing calls in companions.'**
+  String get guideWingMira;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Overstream. Squeeze {button} while you fire.'**
+  String guideOverstreamJax(String button);
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Overstream. E shifts up, Q shifts down.'**
+  String get guideOverstreamJaxKeys;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Two streams, then three. Your generator pays for them.'**
+  String get guideOverstreamMira;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Focus. Hold {button}.'**
+  String guideFocusJax(String button);
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'You slow down and see your hitbox. Near misses pay charge.'**
+  String get guideFocusMira;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Flow. Never the same sigil twice.'**
+  String get guideFlowJax;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Every new one raises the grade: more score, more charge.'**
+  String get guideFlowMira;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Changed your mind? {button} breaks a sigil off.'**
+  String guideBreakMira(String button);
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Mega Blast. Hold {button} and wait.'**
+  String guideMegaJax(String button);
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Shield and generator go into one beam. Let go to fire.'**
+  String get guideMegaMira;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'A trick: Loop right over a wall of shots.'**
+  String get guideThroughJax;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Each shot under you pays charge. Five pay back half the Loop.'**
+  String get guideThroughMira;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters. S is the best grade
+  ///
+  /// In en, this message translates to:
+  /// **'Last trick: the cheapest road to S.'**
+  String get guideFirstSJax;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters. The placeholders are buttons
+  ///
+  /// In en, this message translates to:
+  /// **'Flick. {arms} and flick. {wing} and flick. Three times round.'**
+  String guideFirstSMira(String arms, String wing);
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s all of it. Your grimoire is complete.'**
+  String get guideFinaleJax;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'The arena and the gauntlet are open. Go show off.'**
+  String get guideFinaleMira;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'A boss! This one is a duel.'**
+  String get guideDuelJax;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Your nose turns now. The right stick aims it.'**
+  String get guideDuelMira;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Your nose turns now. The arrow keys aim it.'**
+  String get guideDuelMiraKeys;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'To draw a sigil, hold {button}. Forward is where you aim.'**
+  String guideDuelDraw(String button);
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Sigils type as before. Forward is where you aim.'**
+  String get guideDuelDrawKeys;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'The next mission wants the same from you.'**
+  String get guideRulesNext;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'In the next mission it\'s a star, not a must.'**
+  String get guideRulesStar;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Go! Any three with {button}, in a row.'**
+  String guideGoLayer(String button);
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Call one in. Then {button} and a flick, three in a row.'**
+  String guideGoPing(String button);
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'All the way down, three times. Let go in between.'**
+  String get guideGoGear;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Up to third gear, three times. Shift down in between.'**
+  String get guideGoGearKeys;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Hold it, and let three shots brush past.'**
+  String get guideGoGraze;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Three different ones, back to back!'**
+  String get guideGoChain;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'One is enough. Let it go!'**
+  String get guideGoMega;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Here comes the wall. Loop!'**
+  String get guideGoThrough;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn, all the way to S!'**
+  String get guideGoFirstS;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody there to hear it. Call a companion first.'**
+  String get guideAlone;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'The chain broke. Start it again.'**
+  String get guideBroken;
+
+  /// Sigil lesson, spoken by a guide; at most 70 characters
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s it. It\'s yours now.'**
+  String get guideDoneSystem;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Strike, back to front!'**
+  String get guideStrikeJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Lunge in, three heavy shots, and back out.'**
+  String get guideStrikeMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Retreat, front to back.'**
+  String get guideRetreatJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Fall back, guns still talking.'**
+  String get guideRetreatMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Dash, corner to corner.'**
+  String get guideDashJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Straight through their fire. Untouchable midway.'**
+  String get guideDashMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Roll, a quarter turn.'**
+  String get guideRollJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'A barrel roll. Bullets pass right through.'**
+  String get guideRollMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Shadow, half circle over the top.'**
+  String get guideShadowJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'It locks you under the nearest enemy and keeps you firing.'**
+  String get guideShadowMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Echo, half circle underneath.'**
+  String get guideEchoJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'A shadow ship replays your last two seconds. Double the guns.'**
+  String get guideEchoMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Loop! One full circle.'**
+  String get guideLoopJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Up and over. Their shots pass beneath you.'**
+  String get guideLoopMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Slalom: draw a Z.'**
+  String get guideSlalomJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'An S-curve across the field, spraying a fan.'**
+  String get guideSlalomMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'And Corkscrew, two full circles!'**
+  String get guideCorkscrewJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Spinning forward, firing everywhere, and nothing can touch you.'**
+  String get guideCorkscrewMira;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'One heavy shot, exactly where you flick.'**
+  String get guideSnapshotMira;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Both flanks open fire. Made for side swarms.'**
+  String get guideBroadsideMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Volley, back to front.'**
+  String get guideVolleyJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Five charged rays forward. That\'s your boss melter.'**
+  String get guideVolleyMira;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'A mine that eats bullets, then blows up.'**
+  String get guideCaltropMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Frenzy, a quarter turn.'**
+  String get guideFrenzyJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Faster guns for three seconds. Use it on a fresh wave.'**
+  String get guideFrenzyMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Stasis! Half circle over the top.'**
+  String get guideStasisJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Everything slows to half speed. Breathe, aim, dodge.'**
+  String get guideStasisMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Halo, half circle underneath.'**
+  String get guideHaloJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing gets through, and the shield refills four times faster.'**
+  String get guideHaloMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Radial: one full circle.'**
+  String get guideRadialJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Sixteen shots in a ring. Surrounded? Not for long.'**
+  String get guideRadialMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'And the big one. Storm, two full circles!'**
+  String get guideStormJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Every gun flat out, for free. Look at that!'**
+  String get guideStormMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Wingman! A line across.'**
+  String get guideWingmanJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'A wingman joins on whichever side you drew toward.'**
+  String get guideWingmanMira;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'It flies ahead and picks off targets for you.'**
+  String get guideHunterMira;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Your bodyguard. It eats the shots meant for you.'**
+  String get guideWardenMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Ping, just a flick.'**
+  String get guidePingJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Every companion focuses fire where you point.'**
+  String get guidePingMira;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Wide to cover the field, wedge to punch through.'**
+  String get guideFormationMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Whirl, a full circle.'**
+  String get guideWhirlJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'Companions orbit you and swallow incoming fire.'**
+  String get guideWhirlMira;
+
+  /// Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'And Sacrifice, half circle under.'**
+  String get guideSacrificeJax;
+
+  /// Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json
+  ///
+  /// In en, this message translates to:
+  /// **'They dive in and explode, and you get your charge back.'**
+  String get guideSacrificeMira;
 }
 
 class _AppLocalizationsDelegate

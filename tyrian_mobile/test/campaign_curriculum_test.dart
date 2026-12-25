@@ -17,21 +17,90 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  const steps = CampaignCurriculum.steps;
+  Set<String> upTo(int n) => {for (final s in steps.take(n)) s.id};
+
   test('one lesson a mission, each thing once, in order', () {
-    const steps = CampaignCurriculum.steps;
+    expect(steps.length, kCampaignNodes.length);
     expect({for (final s in steps) s.id}.length, steps.length);
-    expect({for (final s in steps) s.kind}.length, steps.length);
     for (var i = 0; i < steps.length; i++) {
       expect(steps[i].afterNode, i);
+    }
+    final shapes = [for (final s in steps) if (s.opensShape) s.kind];
+    expect(shapes.toSet().length, shapes.length);
+    final systems = [for (final s in steps) if (s.system != null) s.system];
+    expect(systems.toSet(), CampaignSystem.values.toSet());
+    expect(systems.length, CampaignSystem.values.length);
+  });
+
+  test('the layers open at the bosses, with shapes to draw in them', () {
+    for (final s in steps.where((s) => s.layer != null)) {
+      expect(kCampaignNodes[s.afterNode].isBoss, isTrue, reason: s.id);
+      expect(CampaignCurriculum.sigilsOf(s).length, greaterThan(1));
     }
   });
 
   test('mission 1 has no sigils; the end has all of them', () {
     expect(CampaignCurriculum.accessFor({}).any, isFalse);
     expect(CampaignCurriculum.accessFor({'hop'}).any, isTrue);
-    final end = CampaignCurriculum.accessFor(
-        {for (final s in CampaignCurriculum.steps) s.id});
-    expect(end, same(SigilAccess.all));
+    expect(CampaignCurriculum.accessFor(upTo(steps.length)),
+        same(SigilAccess.all));
+    // Rule by rule too, not only by the shortcut.
+    final end = CampaignCurriculum.taught(upTo(steps.length));
+    expect(SigilCatalog.all.where((s) => !end.allows(s)), isEmpty);
+    expect(end.overstream && end.focus && end.flow && end.mega, isTrue);
+  });
+
+  test('access only grows, and PING never comes before a companion', () {
+    for (var n = 1; n <= steps.length; n++) {
+      final was = CampaignCurriculum.taught(upTo(n - 1));
+      final now = CampaignCurriculum.taught(upTo(n));
+      for (final s in SigilCatalog.all) {
+        if (was.allows(s)) expect(now.allows(s), isTrue);
+      }
+      if (now.allows(SigilCatalog.of(SigilKind.ping))) {
+        expect(now.allows(SigilCatalog.of(SigilKind.wingman)), isTrue);
+      }
+    }
+  });
+
+  test('every sigil says the mission it really opens after', () {
+    for (final s in SigilCatalog.all) {
+      final m = CampaignCurriculum.opensAfterMission(s);
+      expect(CampaignCurriculum.taught(upTo(m)).allows(s), isTrue);
+      expect(CampaignCurriculum.taught(upTo(m - 1)).allows(s), isFalse,
+          reason: s.name);
+    }
+  });
+
+  test('missions 2 to 18 each have one gate; 19 and 20 a star', () {
+    for (var node = 1; node < 20; node++) {
+      final p = CampaignCurriculum.practiceFor(node, {}, upTo(node))!;
+      expect(p.required, node < 18, reason: 'mission ${node + 1}');
+      expect(p.streak().needed, p.needed);
+    }
+    expect(CampaignCurriculum.practiceFor(0, {}, {}), isNull);
+  });
+
+  test('every gate can be used by a pilot who has just learned it', () {
+    for (var n = 1; n < steps.length; n++) {
+      final s = steps[n - 1];
+      if (s.rule == null) continue;
+      final a = CampaignCurriculum.taught(upTo(n));
+      final p = s.streak();
+      final ok = switch (s.rule!) {
+        PracticeRule.shape ||
+        PracticeRule.layer ||
+        PracticeRule.ping =>
+          SigilCatalog.all.any((x) => a.allows(x) && p.isTarget(x)),
+        PracticeRule.gear => a.overstream,
+        PracticeRule.graze => a.focus,
+        PracticeRule.chain => a.flow,
+        PracticeRule.mega => a.mega,
+        PracticeRule.through => a.allows(SigilCatalog.of(SigilKind.loop)),
+      };
+      expect(ok, isTrue, reason: s.id);
+    }
   });
 
   test('a lesson is due from the clear until it is passed', () {
@@ -48,6 +117,8 @@ void main() {
     expect(CampaignCurriculum.practiceFor(1, {0}, {'hop'})!.kind, SigilKind.hop);
     expect(CampaignCurriculum.practiceFor(1, {0, 1}, {'hop'}), isNull);
     expect(CampaignCurriculum.practiceFor(0, {}, {'hop'}), isNull);
+    // A trick's star can be flown for again.
+    expect(CampaignCurriculum.practiceFor(18, {18}, {'through'})!.id, 'through');
   });
 
   group('the save', () {
@@ -60,13 +131,31 @@ void main() {
 
     test('a save from before locks by its progress', () {
       final old = CampaignState(currentNode: 1, completed: {0}).toJson()
-        ..remove('lessons');
+        ..remove('lessons')
+        ..remove('curriculum');
       expect(CampaignState.fromJson(old).lessons, {'hop'});
       final far = CampaignState(currentNode: 5, completed: {0, 1, 2, 3, 4})
           .toJson()
-        ..remove('lessons');
-      expect(CampaignCurriculum.accessFor(CampaignState.fromJson(far).lessons),
-          same(SigilAccess.all));
+          ..remove('lessons')
+          ..remove('curriculum');
+      final c = CampaignState.fromJson(far);
+      expect(c.lessons, {...upTo(5), 'duel'});
+      expect(c.upgraded, isTrue);
+      expect(CampaignState.fromJson(c.toJson()).upgraded, isFalse,
+          reason: 'said once');
+    });
+
+    test('a save of the pilot keeps its two lessons and learns the rest', () {
+      Map<String, dynamic> pilot(Set<int> done, Set<String> lessons) =>
+          CampaignState(completed: done, lessons: lessons).toJson()
+            ..remove('curriculum');
+      final far = CampaignState.fromJson(
+          pilot({0, 1, 2, 3, 4, 5}, {'hop', 'sidestep'}));
+      expect(far.lessons, {...upTo(6), 'duel'});
+      expect(CampaignCurriculum.pending(far.completed, far.lessons), isNull);
+      final due = CampaignState.fromJson(pilot({0, 1}, {'hop'}));
+      expect(CampaignCurriculum.pending(due.completed, due.lessons)!.id,
+          'sidestep');
     });
   });
 
@@ -84,7 +173,7 @@ void main() {
       final t = CampaignTracker()
         ..beginNode(1)
         ..kills = 99
-        ..practice = SigilStreak(SigilCatalog.of(SigilKind.hop));
+        ..startPractice(steps[0]);
       expect(grade(t).requiredMet, isFalse);
       expect(grade(t).objectives.first.spec.kind, ObjectiveKind.castSigil);
       for (var i = 0; i < 3; i++) {
@@ -93,6 +182,20 @@ void main() {
       expect(grade(t).requiredMet, isTrue);
       t.beginNode(1);
       expect(t.practice, isNull, reason: 'a retry counts from nothing');
+    });
+
+    test('a trick is a star: missed it does not fail the node', () {
+      final trick = steps.firstWhere((s) => s.id == 'through');
+      final t = CampaignTracker()
+        ..beginNode(18)
+        ..kills = 999
+        ..startPractice(trick);
+      final r = t.evaluate(
+          node: kCampaignNodes[18], vessel: Vessel(), hullDamage: true);
+      final o = r.objectives.singleWhere(
+          (o) => o.spec.kind == ObjectiveKind.castSigil);
+      expect((o.required, o.met), (false, false));
+      expect(r.requiredMet, isTrue);
     });
   });
 

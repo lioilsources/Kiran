@@ -47,16 +47,22 @@
   "musicOn": "MUSIC: ON",
   "musicOff": "MUSIC: OFF",
   "statsOn": "USAGE STATS: ON",
-  "@statsOn": {"description": "Pause-menu toggle for the anonymous gameplay statistics (docs/telemetry.md). Same ON/OFF wording as SOUND and MUSIC."},
+  "@statsOn": {
+    "description": "Pause-menu toggle for the anonymous gameplay statistics (docs/telemetry.md). Same ON/OFF wording as SOUND and MUSIC."
+  },
   "statsOff": "USAGE STATS: OFF",
   "mainMenu": "MAIN MENU",
   "quitToDesktop": "QUIT TO DESKTOP",
   "selectSkin": "SELECT SKIN",
   "difficulty": "DIFFICULTY",
   "language": "LANGUAGE",
-  "@language": {"description": "Main-menu stepper label for the in-game language choice."},
+  "@language": {
+    "description": "Main-menu stepper label for the in-game language choice."
+  },
   "languageAuto": "AUTO",
-  "@languageAuto": {"description": "Language stepper value: follow the system language."},
+  "@languageAuto": {
+    "description": "Language stepper value: follow the system language."
+  },
   "difficultyEasy": "EASY",
   "difficultyNormal": "NORMAL",
   "difficultyHard": "HARD",
@@ -1014,13 +1020,21 @@
     "description": "Sigil hint for keyboard: E raises OVERSTREAM to two or three streams, Q lowers it"
   },
   "webDemoEndTitle": "LEVEL 1 CLEARED",
-  "@webDemoEndTitle": {"description": "Browser demo: title shown after the first level, where the demo ends"},
+  "@webDemoEndTitle": {
+    "description": "Browser demo: title shown after the first level, where the demo ends"
+  },
   "webDemoEndBody": "That was the web demo. The full game, with every level, the campaign, the arena, co-op and all the skins, is in the app.",
-  "@webDemoEndBody": {"description": "Browser demo end: the rest of the game is in the store apps"},
+  "@webDemoEndBody": {
+    "description": "Browser demo end: the rest of the game is in the store apps"
+  },
   "webDemoGetApp": "GET THE APP",
-  "@webDemoGetApp": {"description": "Browser demo end: button opening the store for the visitor's device"},
+  "@webDemoGetApp": {
+    "description": "Browser demo end: button opening the store for the visitor's device"
+  },
   "webDemoReplay": "PLAY AGAIN",
-  "@webDemoReplay": {"description": "Browser demo end: button restarting the demo from the first sector"},
+  "@webDemoReplay": {
+    "description": "Browser demo end: button restarting the demo from the first sector"
+  },
   "hintWeapon": "Weapon",
   "@hintWeapon": {
     "description": "ComCenter footer: what a pad button or key does (Prompts/38). One short word"
@@ -1189,14 +1203,6 @@
   "@guideDrawHopKeys": {
     "description": "Lesson dialogue, JAX, keyboard"
   },
-  "guideDrawSidestep": "Your turn. Draw this line with the right stick.",
-  "@guideDrawSidestep": {
-    "description": "Lesson dialogue, JAX"
-  },
-  "guideDrawSidestepKeys": "Your turn. Tap the three dots on the numpad, end to end.",
-  "@guideDrawSidestepKeys": {
-    "description": "Lesson dialogue, JAX, keyboard"
-  },
   "guideDrawAgain": "Not quite. Follow the line and try again.",
   "@guideDrawAgain": {
     "description": "Lesson dialogue, MIRA"
@@ -1251,7 +1257,486 @@
     "description": "Lesson dialogue, MIRA"
   },
   "newCampaign": "NEW CAMPAIGN",
-  "@newCampaign": {"description": "Campaign map button that erases the campaign and starts over"},
+  "@newCampaign": {
+    "description": "Campaign map button that erases the campaign and starts over"
+  },
   "newCampaignConfirm": "ALL PROGRESS WILL BE LOST. PRESS AGAIN",
-  "@newCampaignConfirm": {"description": "Campaign map button that erases the campaign and starts over (second press)"}
+  "@newCampaignConfirm": {
+    "description": "Campaign map button that erases the campaign and starts over (second press)"
+  },
+  "objLayerRow": "Use any {name} sigil {count} times in a row",
+  "@objLayerRow": {
+    "description": "Required campaign task; name is ARMS, a layer of sigils",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "objPing": "Call a companion, then PING {count} times in a row",
+  "@objPing": {
+    "description": "Required campaign task; PING is a sigil name",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "objGear": "OVERSTREAM: shift to third gear {count} times",
+  "@objGear": {
+    "description": "Required campaign task; OVERSTREAM is a proper noun",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "objGraze": "FOCUS: let {count} shots graze you",
+  "@objGraze": {
+    "description": "Required campaign task: near misses while FOCUS is held",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "objChain": "FLOW: chain {count} different sigils",
+  "@objChain": {
+    "description": "Required campaign task; FLOW is a proper noun; count is 3",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "objFlowS": "Reach FLOW S",
+  "@objFlowS": {
+    "description": "Star task: the best chain grade"
+  },
+  "objMega": "Fire a MEGA BLAST",
+  "@objMega": {
+    "description": "Required campaign task"
+  },
+  "objThrough": "LOOP over {count} shots in one go",
+  "@objThrough": {
+    "description": "Star task; LOOP is a sigil name",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newSkill": "NEW SKILL",
+  "@newSkill": {
+    "description": "Result card heading: the mission earned something that is not a sigil"
+  },
+  "campaignTeaches": "The campaign now teaches sigils one by one. What you have flown counts as learned.",
+  "@campaignTeaches": {
+    "description": "One-time note on the campaign map for a campaign begun in an older version"
+  },
+  "guideDrawShape": "Your turn. Draw this shape with the right stick.",
+  "@guideDrawShape": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideDrawShapeKeys": "Your turn. Tap its dots on the numpad, end to end.",
+  "@guideDrawShapeKeys": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideDrawHeld": "Your turn. Hold {button} and draw it.",
+  "@guideDrawHeld": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "guideArmsJax": "Hold {button}, and you're drawing Arms.",
+  "@guideArmsJax": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters. Arms is a proper noun",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "guideArmsMira": "Same shape, same idea. Now it attacks.",
+  "@guideArmsMira": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideWingJax": "Hold {button} for the Wing layer.",
+  "@guideWingJax": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters. Wing is a proper noun",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "guideWingMira": "You're not alone out there. Wing calls in companions.",
+  "@guideWingMira": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideOverstreamJax": "Overstream. Squeeze {button} while you fire.",
+  "@guideOverstreamJax": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "guideOverstreamJaxKeys": "Overstream. E shifts up, Q shifts down.",
+  "@guideOverstreamJaxKeys": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideOverstreamMira": "Two streams, then three. Your generator pays for them.",
+  "@guideOverstreamMira": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideFocusJax": "Focus. Hold {button}.",
+  "@guideFocusJax": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "guideFocusMira": "You slow down and see your hitbox. Near misses pay charge.",
+  "@guideFocusMira": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideFlowJax": "Flow. Never the same sigil twice.",
+  "@guideFlowJax": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideFlowMira": "Every new one raises the grade: more score, more charge.",
+  "@guideFlowMira": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideBreakMira": "Changed your mind? {button} breaks a sigil off.",
+  "@guideBreakMira": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "guideMegaJax": "Mega Blast. Hold {button} and wait.",
+  "@guideMegaJax": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "guideMegaMira": "Shield and generator go into one beam. Let go to fire.",
+  "@guideMegaMira": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideThroughJax": "A trick: Loop right over a wall of shots.",
+  "@guideThroughJax": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideThroughMira": "Each shot under you pays charge. Five pay back half the Loop.",
+  "@guideThroughMira": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideFirstSJax": "Last trick: the cheapest road to S.",
+  "@guideFirstSJax": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters. S is the best grade"
+  },
+  "guideFirstSMira": "Flick. {arms} and flick. {wing} and flick. Three times round.",
+  "@guideFirstSMira": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters. The placeholders are buttons",
+    "placeholders": {
+      "arms": {
+        "type": "String"
+      },
+      "wing": {
+        "type": "String"
+      }
+    }
+  },
+  "guideFinaleJax": "That's all of it. Your grimoire is complete.",
+  "@guideFinaleJax": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideFinaleMira": "The arena and the gauntlet are open. Go show off.",
+  "@guideFinaleMira": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideDuelJax": "A boss! This one is a duel.",
+  "@guideDuelJax": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideDuelMira": "Your nose turns now. The right stick aims it.",
+  "@guideDuelMira": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideDuelMiraKeys": "Your nose turns now. The arrow keys aim it.",
+  "@guideDuelMiraKeys": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideDuelDraw": "To draw a sigil, hold {button}. Forward is where you aim.",
+  "@guideDuelDraw": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "guideDuelDrawKeys": "Sigils type as before. Forward is where you aim.",
+  "@guideDuelDrawKeys": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideRulesNext": "The next mission wants the same from you.",
+  "@guideRulesNext": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideRulesStar": "In the next mission it's a star, not a must.",
+  "@guideRulesStar": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideGoLayer": "Go! Any three with {button}, in a row.",
+  "@guideGoLayer": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "guideGoPing": "Call one in. Then {button} and a flick, three in a row.",
+  "@guideGoPing": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "guideGoGear": "All the way down, three times. Let go in between.",
+  "@guideGoGear": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideGoGearKeys": "Up to third gear, three times. Shift down in between.",
+  "@guideGoGearKeys": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideGoGraze": "Hold it, and let three shots brush past.",
+  "@guideGoGraze": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideGoChain": "Three different ones, back to back!",
+  "@guideGoChain": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideGoMega": "One is enough. Let it go!",
+  "@guideGoMega": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideGoThrough": "Here comes the wall. Loop!",
+  "@guideGoThrough": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideGoFirstS": "Your turn, all the way to S!",
+  "@guideGoFirstS": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideAlone": "Nobody there to hear it. Call a companion first.",
+  "@guideAlone": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideBroken": "The chain broke. Start it again.",
+  "@guideBroken": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideDoneSystem": "That's it. It's yours now.",
+  "@guideDoneSystem": {
+    "description": "Sigil lesson, spoken by a guide; at most 70 characters"
+  },
+  "guideStrikeJax": "Strike, back to front!",
+  "@guideStrikeJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideStrikeMira": "Lunge in, three heavy shots, and back out.",
+  "@guideStrikeMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideRetreatJax": "Retreat, front to back.",
+  "@guideRetreatJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideRetreatMira": "Fall back, guns still talking.",
+  "@guideRetreatMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideDashJax": "Dash, corner to corner.",
+  "@guideDashJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideDashMira": "Straight through their fire. Untouchable midway.",
+  "@guideDashMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideRollJax": "Roll, a quarter turn.",
+  "@guideRollJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideRollMira": "A barrel roll. Bullets pass right through.",
+  "@guideRollMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideShadowJax": "Shadow, half circle over the top.",
+  "@guideShadowJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideShadowMira": "It locks you under the nearest enemy and keeps you firing.",
+  "@guideShadowMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideEchoJax": "Echo, half circle underneath.",
+  "@guideEchoJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideEchoMira": "A shadow ship replays your last two seconds. Double the guns.",
+  "@guideEchoMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideLoopJax": "Loop! One full circle.",
+  "@guideLoopJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideLoopMira": "Up and over. Their shots pass beneath you.",
+  "@guideLoopMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideSlalomJax": "Slalom: draw a Z.",
+  "@guideSlalomJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideSlalomMira": "An S-curve across the field, spraying a fan.",
+  "@guideSlalomMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideCorkscrewJax": "And Corkscrew, two full circles!",
+  "@guideCorkscrewJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideCorkscrewMira": "Spinning forward, firing everywhere, and nothing can touch you.",
+  "@guideCorkscrewMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideSnapshotMira": "One heavy shot, exactly where you flick.",
+  "@guideSnapshotMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideBroadsideMira": "Both flanks open fire. Made for side swarms.",
+  "@guideBroadsideMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideVolleyJax": "Volley, back to front.",
+  "@guideVolleyJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideVolleyMira": "Five charged rays forward. That's your boss melter.",
+  "@guideVolleyMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideCaltropMira": "A mine that eats bullets, then blows up.",
+  "@guideCaltropMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideFrenzyJax": "Frenzy, a quarter turn.",
+  "@guideFrenzyJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideFrenzyMira": "Faster guns for three seconds. Use it on a fresh wave.",
+  "@guideFrenzyMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideStasisJax": "Stasis! Half circle over the top.",
+  "@guideStasisJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideStasisMira": "Everything slows to half speed. Breathe, aim, dodge.",
+  "@guideStasisMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideHaloJax": "Halo, half circle underneath.",
+  "@guideHaloJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideHaloMira": "Nothing gets through, and the shield refills four times faster.",
+  "@guideHaloMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideRadialJax": "Radial: one full circle.",
+  "@guideRadialJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideRadialMira": "Sixteen shots in a ring. Surrounded? Not for long.",
+  "@guideRadialMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideStormJax": "And the big one. Storm, two full circles!",
+  "@guideStormJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideStormMira": "Every gun flat out, for free. Look at that!",
+  "@guideStormMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideWingmanJax": "Wingman! A line across.",
+  "@guideWingmanJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideWingmanMira": "A wingman joins on whichever side you drew toward.",
+  "@guideWingmanMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideHunterMira": "It flies ahead and picks off targets for you.",
+  "@guideHunterMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideWardenMira": "Your bodyguard. It eats the shots meant for you.",
+  "@guideWardenMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guidePingJax": "Ping, just a flick.",
+  "@guidePingJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guidePingMira": "Every companion focuses fire where you point.",
+  "@guidePingMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideFormationMira": "Wide to cover the field, wedge to punch through.",
+  "@guideFormationMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideWhirlJax": "Whirl, a full circle.",
+  "@guideWhirlJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideWhirlMira": "Companions orbit you and swallow incoming fire.",
+  "@guideWhirlMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideSacrificeJax": "And Sacrifice, half circle under.",
+  "@guideSacrificeJax": {
+    "description": "Sigil lesson: JAX names the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  },
+  "guideSacrificeMira": "They dive in and explode, and you get your charge back.",
+  "@guideSacrificeMira": {
+    "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
+  }
 }

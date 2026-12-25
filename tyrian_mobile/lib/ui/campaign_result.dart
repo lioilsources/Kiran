@@ -140,7 +140,9 @@ class CampaignResultCard extends StatefulWidget {
 class _CampaignResultCardState extends State<CampaignResultCard> {
   /// What the lesson behind CONTINUE teaches.
   Widget _sigilBlock(BuildContext context, CurriculumStep step) {
-    final hue = SigilHud.layerColors[step.spec.layer]!;
+    final sigils = CampaignCurriculum.sigilsOf(step);
+    final hue = SigilHud.layerColors[step.spec?.layer] ??
+        const Color(0xFFFFE070);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -150,11 +152,16 @@ class _CampaignResultCardState extends State<CampaignResultCard> {
         border: Border.all(color: hue.withAlpha(150)),
       ),
       child: Row(children: [
-        SigilGlyph(spec: step.spec, size: 52),
-        const SizedBox(width: 12),
+        if (step.spec case final spec?) ...[
+          SigilGlyph(spec: spec, size: 52),
+          const SizedBox(width: 12),
+        ],
         Expanded(
           child: Text(
-            '${context.l10n.newSigil}\n${step.spec.name}',
+            sigils.isEmpty
+                ? '${context.l10n.newSkill}\n${step.title}'
+                : '${context.l10n.newSigil}\n'
+                    '${sigils.map((s) => s.name).join(' · ')}',
             style: _theme.styled(TextStyle(
               color: hue,
               fontSize: 15,

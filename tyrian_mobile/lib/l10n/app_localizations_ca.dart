@@ -1382,121 +1382,470 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String objSigilRow(String name, int count) {
-    return 'Use $name $count times in a row';
+    return 'Fes servir $name $count cops seguits';
   }
 
   @override
-  String get newSigil => 'NEW SIGIL';
+  String get newSigil => 'SIGIL NOU';
 
   @override
   String lessonStart(String name) {
-    return 'TRAINING: $name';
+    return 'PRÀCTICA: $name';
   }
 
   @override
-  String get lessonAgain => 'LESSON AGAIN';
+  String get lessonAgain => 'REPETEIX LA LLIÇÓ';
 
   @override
-  String get lessonNext => 'NEXT';
+  String get lessonNext => 'SEGÜENT';
 
   @override
   String sigilLocked(int mission) {
-    return 'not learned yet: after mission $mission';
+    return 'encara no el saps: després de la missió $mission';
   }
 
   @override
   String practiceCount(String name, int count, int needed) {
-    return '$name $count/$needed · free';
+    return '$name $count/$needed · de franc';
   }
 
   @override
   String practiceDone(String name) {
-    return '$name: done!';
+    return '$name: fet!';
   }
 
   @override
   String tutFlyPad(String trigger) {
-    return 'Left stick flies. Hold $trigger to keep firing';
+    return 'L\'estic esquerre vola. Mantén $trigger per disparar sense parar';
   }
 
   @override
-  String get guideHopJax => 'Hop! A flick, nothing more.';
+  String get guideHopJax => 'Hop! Un toc i prou.';
 
   @override
-  String get guideHopMira => 'The cheapest dodge there is.';
+  String get guideHopMira => 'No hi ha esquiva més barata.';
 
   @override
   String get guideCharge =>
-      'Sigils cost charge. Spare generator power refills it.';
+      'Els sigils gasten càrrega. L\'energia sobrant del generador la reposa.';
 
   @override
-  String get guideSidestepJax => 'Sidestep, a line across.';
+  String get guideSidestepJax => 'Sidestep, una línia de banda a banda.';
 
   @override
-  String get guideSidestepMira => 'Half the screen in half a second.';
+  String get guideSidestepMira => 'Mitja pantalla en mig segon.';
 
   @override
-  String get guideDrawHop =>
-      'Your turn. Flick the right stick, any way you like.';
+  String get guideDrawHop => 'Et toca. Llisca l\'estic dret cap on vulguis.';
 
   @override
   String get guideDrawHopKeys =>
-      'Your turn. Tap one numpad key, any direction.';
+      'Et toca. Prem una tecla del teclat numèric, la que vulguis.';
 
   @override
-  String get guideDrawSidestep =>
-      'Your turn. Draw this line with the right stick.';
+  String get guideDrawAgain =>
+      'Encara no. Segueix la línia i torna-ho a provar.';
 
   @override
-  String get guideDrawSidestepKeys =>
-      'Your turn. Tap the three dots on the numpad, end to end.';
-
-  @override
-  String get guideDrawAgain => 'Not quite. Follow the line and try again.';
-
-  @override
-  String get guideRulesRow => 'Now for real: three in a row.';
+  String get guideRulesRow => 'Ara de debò: tres de seguides.';
 
   @override
   String get guideRulesReset =>
-      'Slip, or draw another sigil in between, and you start over.';
+      'Si falles o dibuixes un altre sigil entremig, tornes a començar.';
 
   @override
   String get guideRulesMission =>
-      'The next mission wants three in a row too. No three, no way on.';
+      'La pròxima missió també en vol tres de seguides. Si no, no passes.';
 
   @override
   String get guideRulesFree =>
-      'Those are the rules. Until you make it, they cost no charge.';
+      'Aquestes són les regles. Fins que te\'n surtis, no gastes càrrega.';
 
   @override
   String get guideRulesAgain =>
-      'Same rules: here, and again in the next mission.';
+      'Les mateixes regles: aquí i després a la pròxima missió.';
 
   @override
-  String get guideGo => 'Go!';
+  String get guideGo => 'Som-hi!';
 
   @override
   String guideHit(int count) {
-    return 'That\'s $count!';
+    return 'I en van $count!';
   }
 
   @override
-  String get guideSlip => 'A slip. Back to zero.';
+  String get guideSlip => 'Una errada. Tornem a zero.';
 
   @override
-  String get guideOther => 'Another sigil in between. Back to zero.';
+  String get guideOther => 'Un altre sigil entremig. Tornem a zero.';
 
   @override
-  String get guideDoneJax => 'Three in a row. It\'s yours now.';
+  String get guideDoneJax => 'Tres de seguides. Ja és teu.';
 
   @override
   String get guideDoneMira =>
-      'Same again in the next mission. See you in the field.';
+      'El mateix a la pròxima missió. Ens veiem allà dalt.';
 
   @override
-  String get newCampaign => 'NEW CAMPAIGN';
+  String get newCampaign => 'NOVA CAMPANYA';
 
   @override
-  String get newCampaignConfirm => 'ALL PROGRESS WILL BE LOST. PRESS AGAIN';
+  String get newCampaignConfirm => 'ES PERDRÀ TOT EL PROGRÉS. TORNA A PRÉMER';
+
+  @override
+  String objLayerRow(String name, int count) {
+    return 'Fes servir qualsevol sigil $name $count cops seguits';
+  }
+
+  @override
+  String objPing(int count) {
+    return 'Crida un company i fes servir PING $count cops seguits';
+  }
+
+  @override
+  String objGear(int count) {
+    return 'OVERSTREAM: posa la tercera marxa $count cops';
+  }
+
+  @override
+  String objGraze(int count) {
+    return 'FOCUS: deixa que $count trets et passin fregant';
+  }
+
+  @override
+  String objChain(int count) {
+    return 'FLOW: encadena $count sigils diferents';
+  }
+
+  @override
+  String get objFlowS => 'Arriba a FLOW S';
+
+  @override
+  String get objMega => 'Dispara un MEGA BLAST';
+
+  @override
+  String objThrough(int count) {
+    return 'Passa per sobre de $count trets amb un sol LOOP';
+  }
+
+  @override
+  String get newSkill => 'NOVA HABILITAT';
+
+  @override
+  String get campaignTeaches =>
+      'Ara la campanya ensenya els sigils d\'un en un. El que ja has jugat compta com a après.';
+
+  @override
+  String get guideDrawShape =>
+      'Et toca. Dibuixa aquesta forma amb l\'estic dret.';
+
+  @override
+  String get guideDrawShapeKeys =>
+      'Et toca. Marca\'n els punts al teclat numèric, de cap a cap.';
+
+  @override
+  String guideDrawHeld(String button) {
+    return 'Et toca. Mantén $button i dibuixa\'l.';
+  }
+
+  @override
+  String guideArmsJax(String button) {
+    return 'Mantén $button i ja dibuixes a Arms.';
+  }
+
+  @override
+  String get guideArmsMira =>
+      'La mateixa forma, la mateixa idea. Però ara ataca.';
+
+  @override
+  String guideWingJax(String button) {
+    return 'Mantén $button per a la capa Wing.';
+  }
+
+  @override
+  String get guideWingMira =>
+      'Allà fora tens companyia. Wing crida els companys.';
+
+  @override
+  String guideOverstreamJax(String button) {
+    return 'Overstream. Prem $button mentre dispares.';
+  }
+
+  @override
+  String get guideOverstreamJaxKeys =>
+      'Overstream. E puja de marxa, Q redueix.';
+
+  @override
+  String get guideOverstreamMira =>
+      'Dos raigs, després tres. Els paga el teu generador.';
+
+  @override
+  String guideFocusJax(String button) {
+    return 'Focus. Mantén $button.';
+  }
+
+  @override
+  String get guideFocusMira =>
+      'Vas més lent i veus la teva zona d\'impacte. Cada fregada dona càrrega.';
+
+  @override
+  String get guideFlowJax => 'Flow. Mai el mateix sigil dos cops.';
+
+  @override
+  String get guideFlowMira =>
+      'Cada sigil nou apuja la nota: més punts, més càrrega.';
+
+  @override
+  String guideBreakMira(String button) {
+    return 'Has canviat d\'idea? $button talla el sigil.';
+  }
+
+  @override
+  String guideMegaJax(String button) {
+    return 'Mega Blast. Mantén $button i espera.';
+  }
+
+  @override
+  String get guideMegaMira =>
+      'Escut i generador van a un sol raig. Deixa anar per disparar.';
+
+  @override
+  String get guideThroughJax => 'Un truc: Loop per sobre d\'un mur de trets.';
+
+  @override
+  String get guideThroughMira =>
+      'Cada tret que et passa per sota dona càrrega. Cinc tornen mig Loop.';
+
+  @override
+  String get guideFirstSJax => 'Últim truc: el camí més barat cap a la S.';
+
+  @override
+  String guideFirstSMira(String arms, String wing) {
+    return 'Un toc. $arms i toc. $wing i toc. Tres voltes així.';
+  }
+
+  @override
+  String get guideFinaleJax => 'Això és tot. El teu grimori és complet.';
+
+  @override
+  String get guideFinaleMira =>
+      'L\'arena i el desafiament són oberts. Vinga, a lluir-te!';
+
+  @override
+  String get guideDuelJax => 'Un boss! Això és un duel.';
+
+  @override
+  String get guideDuelMira => 'Ara el morro gira. Apuntes amb l\'estic dret.';
+
+  @override
+  String get guideDuelMiraKeys => 'Ara el morro gira. Apuntes amb les fletxes.';
+
+  @override
+  String guideDuelDraw(String button) {
+    return 'Per dibuixar un sigil, mantén $button. Endavant és cap on apuntes.';
+  }
+
+  @override
+  String get guideDuelDrawKeys =>
+      'Els sigils s\'escriuen com abans. Endavant és cap on apuntes.';
+
+  @override
+  String get guideRulesNext => 'La pròxima missió et demana el mateix.';
+
+  @override
+  String get guideRulesStar =>
+      'A la pròxima missió val una estrella, no és obligatori.';
+
+  @override
+  String guideGoLayer(String button) {
+    return 'Som-hi! Tres qualssevol amb $button, seguits.';
+  }
+
+  @override
+  String guideGoPing(String button) {
+    return 'Crida un company. Després $button i un toc, tres cops seguits.';
+  }
+
+  @override
+  String get guideGoGear => 'Fins al fons, tres cops. Entremig, deixa anar.';
+
+  @override
+  String get guideGoGearKeys =>
+      'Fins a la tercera marxa, tres cops. Entremig, redueix.';
+
+  @override
+  String get guideGoGraze => 'Mantén-lo, i que tres trets et passin fregant.';
+
+  @override
+  String get guideGoChain => 'Tres de diferents, l\'un rere l\'altre!';
+
+  @override
+  String get guideGoMega => 'Amb un n\'hi ha prou. Deixa\'l anar!';
+
+  @override
+  String get guideGoThrough => 'Ja ve el mur. Loop!';
+
+  @override
+  String get guideGoFirstS => 'Et toca, fins a la S!';
+
+  @override
+  String get guideAlone =>
+      'No hi ha ningú que et senti. Primer crida un company.';
+
+  @override
+  String get guideBroken => 'La cadena s\'ha trencat. Torna a començar.';
+
+  @override
+  String get guideDoneSystem => 'Això mateix. Ja és teu.';
+
+  @override
+  String get guideStrikeJax => 'Strike, de darrere cap endavant!';
+
+  @override
+  String get guideStrikeMira => 'Envestida, tres trets pesants i cap enrere.';
+
+  @override
+  String get guideRetreatJax => 'Retreat, de davant cap enrere.';
+
+  @override
+  String get guideRetreatMira => 'Recules, i les armes no callen.';
+
+  @override
+  String get guideDashJax => 'Dash, de punta a punta en diagonal.';
+
+  @override
+  String get guideDashMira =>
+      'De dret a través del foc. A mig camí, res no et toca.';
+
+  @override
+  String get guideRollJax => 'Roll, un quart de volta.';
+
+  @override
+  String get guideRollMira => 'Un tonell. Els trets et travessen.';
+
+  @override
+  String get guideShadowJax => 'Shadow, mig cercle per dalt.';
+
+  @override
+  String get guideShadowMira =>
+      'Et fixa sota l\'enemic més proper i continua disparant.';
+
+  @override
+  String get guideEchoJax => 'Echo, mig cercle per baix.';
+
+  @override
+  String get guideEchoMira =>
+      'Una ombra repeteix els teus últims dos segons. Doble foc.';
+
+  @override
+  String get guideLoopJax => 'Loop! Un cercle sencer.';
+
+  @override
+  String get guideLoopMira =>
+      'Amunt i per sobre. Els seus trets et passen per sota.';
+
+  @override
+  String get guideSlalomJax => 'Slalom: dibuixa una Z.';
+
+  @override
+  String get guideSlalomMira => 'Una corba en S pel camp, amb foc en ventall.';
+
+  @override
+  String get guideCorkscrewJax => 'I Corkscrew, dos cercles sencers!';
+
+  @override
+  String get guideCorkscrewMira =>
+      'Tirabuixó endavant, foc arreu, i res no et pot tocar.';
+
+  @override
+  String get guideSnapshotMira => 'Un tret pesant, exactament cap on llisques.';
+
+  @override
+  String get guideBroadsideMira =>
+      'Els dos flancs obren foc. Ideal contra eixams laterals.';
+
+  @override
+  String get guideVolleyJax => 'Volley, de darrere cap endavant.';
+
+  @override
+  String get guideVolleyMira =>
+      'Cinc raigs carregats endavant. Això fon qualsevol boss.';
+
+  @override
+  String get guideCaltropMira =>
+      'Una mina que s\'empassa trets i després esclata.';
+
+  @override
+  String get guideFrenzyJax => 'Frenzy, un quart de volta.';
+
+  @override
+  String get guideFrenzyMira =>
+      'Tres segons d\'armes més ràpides. Guarda\'l per a una nova onada.';
+
+  @override
+  String get guideStasisJax => 'Stasis! Mig cercle per dalt.';
+
+  @override
+  String get guideStasisMira =>
+      'Tot va a mitja velocitat. Respira, apunta, esquiva.';
+
+  @override
+  String get guideHaloJax => 'Halo, mig cercle per baix.';
+
+  @override
+  String get guideHaloMira =>
+      'Res no passa, i l\'escut es recarrega quatre cops més ràpid.';
+
+  @override
+  String get guideRadialJax => 'Radial: un cercle sencer.';
+
+  @override
+  String get guideRadialMira =>
+      'Setze trets en anell. T\'envolten? No per gaire estona.';
+
+  @override
+  String get guideStormJax => 'I ara el gros. Storm, dos cercles sencers!';
+
+  @override
+  String get guideStormMira =>
+      'Totes les armes a tot drap, de franc. Mira això!';
+
+  @override
+  String get guideWingmanJax => 'Wingman! Una línia de banda a banda.';
+
+  @override
+  String get guideWingmanMira =>
+      'Un escorta se t\'afegeix pel costat cap on has dibuixat.';
+
+  @override
+  String get guideHunterMira => 'Vola al davant i va abatent objectius per tu.';
+
+  @override
+  String get guideWardenMira =>
+      'El teu guardaespatlles. S\'empassa els trets que eren per a tu.';
+
+  @override
+  String get guidePingJax => 'Ping, només un toc.';
+
+  @override
+  String get guidePingMira =>
+      'Tots els companys concentren el foc cap on assenyales.';
+
+  @override
+  String get guideFormationMira =>
+      'Oberta per cobrir el camp, en falca per obrir-se pas.';
+
+  @override
+  String get guideWhirlJax => 'Whirl, un cercle sencer.';
+
+  @override
+  String get guideWhirlMira =>
+      'Els companys giren al teu voltant i s\'empassen els trets.';
+
+  @override
+  String get guideSacrificeJax => 'I Sacrifice, mig cercle per baix.';
+
+  @override
+  String get guideSacrificeMira =>
+      'Es llancen i esclaten, i tu recuperes càrrega.';
 }

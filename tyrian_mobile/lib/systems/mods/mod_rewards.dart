@@ -46,8 +46,10 @@ abstract final class ModRewards {
     final hulls = <String>[];
     final i = node.index;
 
-    if (result.starTotal > 0 &&
-        result.starCount == result.starTotal &&
+    // The node's own stars: a trick's is on top (Prompts/40).
+    final own = node.starObjectives.map((o) => o.id).toSet();
+    if (own.isNotEmpty &&
+        result.starsEarned.containsAll(own) &&
         state.claim('stars:$i')) {
       mods.add(
         state.drop(

@@ -15,6 +15,7 @@ import '../systems/campaign_curriculum.dart';
 import 'campaign_backdrop.dart';
 import 'campaign_result.dart';
 import 'comcenter/cc_style.dart';
+import 'sigil_glyph.dart';
 import 'skin_selector.dart' show SkinShopSection, SkinShopSectionState;
 import 'ui_theme.dart';
 import '../l10n/l10n.dart';
@@ -77,6 +78,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
   // Start true so a button still held from the last mission is not a press.
   bool _prevConfirm = true, _prevBack = true, _prevSkin = true;
   bool _prevRestart = true;
+  bool _prevAgain = true;
 
   /// The skins stand beside the map, as in the ComCenter (Prompts/38 §4.2):
   /// the map takes 80 % of a wide screen, the skins the rest. Right or Y
@@ -176,6 +178,53 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
       widget.onLesson == null || _state.isCompleted(_focus)
           ? null
           : widget.game.pendingLesson;
+
+  /// The lesson of the focused node, once passed: it can be had again.
+  CurriculumStep? get _lessonAgain {
+    final s = CampaignCurriculum.after(_focus);
+    return widget.onLesson != null &&
+            widget.game.sigilsAvailable &&
+            s != null &&
+            _state.isCompleted(_focus) &&
+            _state.lessons.contains(s.id)
+        ? s
+        : null;
+  }
+
+  void _repeatLesson() {
+    final s = _lessonAgain;
+    if (s != null) widget.onLesson!(s);
+  }
+
+  Widget _buildLessonAgain() => Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: InkWell(
+          onTap: _repeatLesson,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: ValueListenableBuilder(
+              valueListenable: LastInput.device,
+              builder: (context, device, _) => Text(
+                '${switch (device) {
+                  InputDevice.pad => '[LB] ',
+                  InputDevice.keyboardMouse => '[L] ',
+                  InputDevice.touch => '',
+                }}${context.l10n.lessonAgain}: ${_lessonAgain!.title}',
+                style: _theme.styled(TextStyle(
+                  color: _theme.textSecondary,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1,
+                )),
+              ),
+            ),
+          ),
+        ),
+      );
+
+  /// Said once, on the first look at a campaign from before the lessons.
+  late final bool _teachesNote =
+      _state.upgraded && widget.game.sigilsAvailable;
 
   /// Starting over erases the campaign, so it takes two presses: the first
   /// arms the button for a few seconds.
@@ -282,6 +331,9 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
     final restart = gp.buttonX;
     if (restart && !_prevRestart) _pressRestart();
     _prevRestart = restart;
+    final again = gp.leftShoulder;
+    if (again && !_prevAgain) _repeatLesson();
+    _prevAgain = again;
     if (skin && !_prevSkin && platform.fullControls) _openSkins();
     if (right && !_prevRight) _openSkins();
     _prevSkin = skin;
@@ -324,6 +376,10 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
             k == LogicalKeyboardKey.keyD) &&
         platform.fullControls) {
       _openSkins();
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.keyL) {
+      _repeatLesson();
       return KeyEventResult.handled;
     }
     if (k == LogicalKeyboardKey.keyN) {
@@ -396,6 +452,13 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
             children: [
               _buildHeader(state),
               if (_canRestart && !_choosing) _buildRestart(),
+              if (_teachesNote)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+                  child: Text(context.l10n.campaignTeaches,
+                      style: _theme.styled(TextStyle(
+                          color: _theme.accent, fontSize: 12))),
+                ),
               Expanded(
                 child: LayoutBuilder(
                   builder: (_, constraints) {
@@ -414,6 +477,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
                             theme: _theme,
                             state: state,
                             focus: _focus,
+                            teaches: widget.game.sigilsAvailable,
                           ),
                         ),
                       ),
@@ -589,6 +653,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
               )),
             ),
           const SizedBox(height: 10),
+          if (_lessonAgain != null) _buildLessonAgain(),
           SizedBox(
             width: double.infinity,
             child: InkWell(
@@ -609,7 +674,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
                         ? (done
                             ? context.l10n.flyAgain
                             : lesson != null
-                                ? context.l10n.lessonStart(lesson.spec.name)
+                                ? context.l10n.lessonStart(lesson.title)
                                 : context.l10n.launch)
                         : context.l10n.locked,
                     style: _theme.styled(TextStyle(
@@ -636,10 +701,14 @@ class _RoutePainter extends CustomPainter {
   final CampaignState state;
   final int focus;
 
+  /// Show what each mission teaches.
+  final bool teaches;
+
   _RoutePainter({
     required this.theme,
     required this.state,
     required this.focus,
+    this.teaches = false,
   });
 
   @override
@@ -770,13 +839,46 @@ class _RoutePainter extends CustomPainter {
         color: open ? theme.textPrimary : theme.textSecondary,
         size: open ? 15 : 12);
 
+    if (teaches) _paintLesson(canvas, size, c, r, i);
+
     // Stars sit under the marker, as many pips as the node awards.
     final earned = state.starsFor(i);
     final total = node.starObjectives.length;
     if (done && total > 0) {
       _text(canvas, Offset(c.dx, c.dy + r + 10),
-          '${'★' * earned}${'·' * (total - earned)}',
+          // A trick's star comes on top of the node's own.
+          '${'★' * earned}${'·' * max(0, total - earned)}',
           color: earned > 0 ? theme.upgrade : theme.textSecondary, size: 11);
+    }
+  }
+
+  /// What the mission teaches, on the side the boss leaves free: bright once
+  /// learned, gold while its lesson waits, dark ahead.
+  void _paintLesson(Canvas canvas, Size size, Offset c, double r, int i) {
+    final s = CampaignCurriculum.after(i);
+    if (s == null || !s.opens) return;
+    final learned = state.lessons.contains(s.id);
+    final due = !learned && state.isCompleted(i);
+    final side = c.dx < size.width / 2 ? -1.0 : 1.0;
+    final at = Offset(c.dx + side * (r + 22), c.dy);
+    final spec = s.spec;
+    if (spec != null && s.opensShape) {
+      paintSigilGlyph(canvas, at, 30, spec, dim: !learned && !due);
+    } else {
+      _text(canvas, at, switch (s.id) { 'arms' => 'LB', 'wing' => 'RB', _ => '✦' },
+          color: learned
+              ? theme.textPrimary
+              : (due ? theme.upgrade : theme.accentDim),
+          size: 13);
+    }
+    if (due) {
+      canvas.drawCircle(
+          at,
+          18,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.5
+            ..color = theme.upgrade);
     }
   }
 
@@ -815,6 +917,8 @@ class _RoutePainter extends CustomPainter {
   @override
   bool shouldRepaint(_RoutePainter old) =>
       old.focus != focus ||
+      old.teaches != teaches ||
+      old.state.lessons.length != state.lessons.length ||
       old.state.currentNode != state.currentNode ||
       old.state.completed.length != state.completed.length;
 }

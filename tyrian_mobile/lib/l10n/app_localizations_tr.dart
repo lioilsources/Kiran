@@ -1367,121 +1367,460 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String objSigilRow(String name, int count) {
-    return 'Use $name $count times in a row';
+    return 'Üst üste $count kez $name kullan';
   }
 
   @override
-  String get newSigil => 'NEW SIGIL';
+  String get newSigil => 'YENİ SİGİL';
 
   @override
   String lessonStart(String name) {
-    return 'TRAINING: $name';
+    return 'EĞİTİM: $name';
   }
 
   @override
-  String get lessonAgain => 'LESSON AGAIN';
+  String get lessonAgain => 'DERSİ TEKRARLA';
 
   @override
-  String get lessonNext => 'NEXT';
+  String get lessonNext => 'İLERİ';
 
   @override
   String sigilLocked(int mission) {
-    return 'not learned yet: after mission $mission';
+    return 'henüz öğrenilmedi: görev $mission sonrası';
   }
 
   @override
   String practiceCount(String name, int count, int needed) {
-    return '$name $count/$needed · free';
+    return '$name $count/$needed · bedava';
   }
 
   @override
   String practiceDone(String name) {
-    return '$name: done!';
+    return '$name: tamam!';
   }
 
   @override
   String tutFlyPad(String trigger) {
-    return 'Left stick flies. Hold $trigger to keep firing';
+    return 'Sol çubukla uçarsın. Sürekli ateş için $trigger basılı tut';
   }
 
   @override
-  String get guideHopJax => 'Hop! A flick, nothing more.';
+  String get guideHopJax => 'Hop! Hızlı bir itiş, hepsi bu.';
 
   @override
-  String get guideHopMira => 'The cheapest dodge there is.';
+  String get guideHopMira => 'Bundan ucuz kaçış yok.';
 
   @override
   String get guideCharge =>
-      'Sigils cost charge. Spare generator power refills it.';
+      'Sigiller şarj harcar. Jeneratörün fazla gücü onu doldurur.';
 
   @override
-  String get guideSidestepJax => 'Sidestep, a line across.';
+  String get guideSidestepJax => 'Sidestep, yana bir çizgi.';
 
   @override
-  String get guideSidestepMira => 'Half the screen in half a second.';
+  String get guideSidestepMira => 'Yarım saniyede yarım ekran.';
 
   @override
-  String get guideDrawHop =>
-      'Your turn. Flick the right stick, any way you like.';
+  String get guideDrawHop => 'Sıra sende. Sağ çubuğu istediğin yöne hızla it.';
 
   @override
   String get guideDrawHopKeys =>
-      'Your turn. Tap one numpad key, any direction.';
+      'Sıra sende. Bir sayısal tuşa dokun, yön sana kalmış.';
 
   @override
-  String get guideDrawSidestep =>
-      'Your turn. Draw this line with the right stick.';
+  String get guideDrawAgain => 'Tam olmadı. Çizgiyi takip et, bir daha dene.';
 
   @override
-  String get guideDrawSidestepKeys =>
-      'Your turn. Tap the three dots on the numpad, end to end.';
-
-  @override
-  String get guideDrawAgain => 'Not quite. Follow the line and try again.';
-
-  @override
-  String get guideRulesRow => 'Now for real: three in a row.';
+  String get guideRulesRow => 'Şimdi ciddi ciddi: üst üste üç kez.';
 
   @override
   String get guideRulesReset =>
-      'Slip, or draw another sigil in between, and you start over.';
+      'Hata yaparsan ya da araya başka sigil girerse baştan başlarsın.';
 
   @override
   String get guideRulesMission =>
-      'The next mission wants three in a row too. No three, no way on.';
+      'Sonraki görev de üst üste üç istiyor. Yapmadan geçiş yok.';
 
   @override
   String get guideRulesFree =>
-      'Those are the rules. Until you make it, they cost no charge.';
+      'Kurallar böyle. Başarana kadar şarj harcamazsın.';
 
   @override
   String get guideRulesAgain =>
-      'Same rules: here, and again in the next mission.';
+      'Kurallar aynı: burada ve sonraki görevde yine.';
 
   @override
-  String get guideGo => 'Go!';
+  String get guideGo => 'Haydi!';
 
   @override
   String guideHit(int count) {
-    return 'That\'s $count!';
+    return '$count oldu!';
   }
 
   @override
-  String get guideSlip => 'A slip. Back to zero.';
+  String get guideSlip => 'Kaçırdın. Yine sıfırdan.';
 
   @override
-  String get guideOther => 'Another sigil in between. Back to zero.';
+  String get guideOther => 'Araya başka sigil girdi. Yine sıfırdan.';
 
   @override
-  String get guideDoneJax => 'Three in a row. It\'s yours now.';
+  String get guideDoneJax => 'Üst üste üç. Artık senin.';
 
   @override
-  String get guideDoneMira =>
-      'Same again in the next mission. See you in the field.';
+  String get guideDoneMira => 'Sonraki görevde aynısı. Savaşta görüşürüz.';
 
   @override
-  String get newCampaign => 'NEW CAMPAIGN';
+  String get newCampaign => 'YENİ SEFER';
 
   @override
-  String get newCampaignConfirm => 'ALL PROGRESS WILL BE LOST. PRESS AGAIN';
+  String get newCampaignConfirm => 'TÜM İLERLEME SİLİNECEK. TEKRAR BAS';
+
+  @override
+  String objLayerRow(String name, int count) {
+    return 'Üst üste $count kez herhangi bir $name sigili kullan';
+  }
+
+  @override
+  String objPing(int count) {
+    return 'Bir yoldaş çağır, sonra üst üste $count kez PING kullan';
+  }
+
+  @override
+  String objGear(int count) {
+    return 'OVERSTREAM: $count kez üçüncü vitese geç';
+  }
+
+  @override
+  String objGraze(int count) {
+    return 'FOCUS: $count atış seni sıyırıp geçsin';
+  }
+
+  @override
+  String objChain(int count) {
+    return 'FLOW: $count farklı sigili art arda bağla';
+  }
+
+  @override
+  String get objFlowS => 'FLOW S notuna ulaş';
+
+  @override
+  String get objMega => 'Bir MEGA BLAST ateşle';
+
+  @override
+  String objThrough(int count) {
+    return 'Tek LOOP ile $count atışın üstünden geç';
+  }
+
+  @override
+  String get newSkill => 'YENİ BECERİ';
+
+  @override
+  String get campaignTeaches =>
+      'Sefer artık sigilleri tek tek öğretiyor. Uçtuğun görevlerdekiler öğrenilmiş sayılır.';
+
+  @override
+  String get guideDrawShape => 'Sıra sende. Bu şekli sağ çubukla çiz.';
+
+  @override
+  String get guideDrawShapeKeys =>
+      'Sıra sende. Noktalarına sayısal tuşlarda bas, uçtan uca.';
+
+  @override
+  String guideDrawHeld(String button) {
+    return 'Sıra sende. $button basılıyken çiz.';
+  }
+
+  @override
+  String guideArmsJax(String button) {
+    return '$button basılı tut, işte Arms çiziyorsun.';
+  }
+
+  @override
+  String get guideArmsMira => 'Aynı şekil, aynı fikir. Ama bu kez saldırıyor.';
+
+  @override
+  String guideWingJax(String button) {
+    return 'Wing katmanı için $button basılı tut.';
+  }
+
+  @override
+  String get guideWingMira => 'Orada yalnız değilsin. Wing yoldaşları çağırır.';
+
+  @override
+  String guideOverstreamJax(String button) {
+    return 'Overstream. Ateş ederken $button tuşunu sık.';
+  }
+
+  @override
+  String get guideOverstreamJaxKeys =>
+      'Overstream. E vites yükseltir, Q düşürür.';
+
+  @override
+  String get guideOverstreamMira =>
+      'Önce iki akış, sonra üç. Bedelini jeneratörün öder.';
+
+  @override
+  String guideFocusJax(String button) {
+    return 'Focus. $button basılı tut.';
+  }
+
+  @override
+  String get guideFocusMira =>
+      'Yavaşlar, hitbox alanını görürsün. Sıyıran atışlar şarj verir.';
+
+  @override
+  String get guideFlowJax => 'Flow. Aynı sigili asla iki kez çizme.';
+
+  @override
+  String get guideFlowMira =>
+      'Her yenisi notu yükseltir: daha çok puan, daha çok şarj.';
+
+  @override
+  String guideBreakMira(String button) {
+    return 'Fikrin mi değişti? $button sigili yarıda keser.';
+  }
+
+  @override
+  String guideMegaJax(String button) {
+    return 'Mega Blast. $button basılı tut ve bekle.';
+  }
+
+  @override
+  String get guideMegaMira =>
+      'Kalkan ve jeneratör tek ışında birleşir. Ateşlemek için bırak.';
+
+  @override
+  String get guideThroughJax => 'Bir numara: atış duvarının tam üstünden Loop.';
+
+  @override
+  String get guideThroughMira =>
+      'Altından geçen her atış şarj verir. Beşi yarım Loop eder.';
+
+  @override
+  String get guideFirstSJax => 'Son numara: S notuna giden en ucuz yol.';
+
+  @override
+  String guideFirstSMira(String arms, String wing) {
+    return 'İt. $arms ve it. $wing ve it. Üç tur.';
+  }
+
+  @override
+  String get guideFinaleJax => 'Hepsi bu kadar. Büyü kitabın tamam.';
+
+  @override
+  String get guideFinaleMira =>
+      'Arena ve Meydan Okuma açık. Git, göster kendini.';
+
+  @override
+  String get guideDuelJax => 'Boss! Bu seferki düello.';
+
+  @override
+  String get guideDuelMira =>
+      'Geminin burnu artık dönüyor. Sağ çubukla nişan al.';
+
+  @override
+  String get guideDuelMiraKeys =>
+      'Geminin burnu artık dönüyor. Ok tuşlarıyla nişan al.';
+
+  @override
+  String guideDuelDraw(String button) {
+    return 'Sigil çizmek için $button basılı tut. İleri, nişan aldığın yöndür.';
+  }
+
+  @override
+  String get guideDuelDrawKeys =>
+      'Sigiller eskisi gibi yazılır. İleri, nişan aldığın yöndür.';
+
+  @override
+  String get guideRulesNext => 'Sonraki görev de senden aynısını istiyor.';
+
+  @override
+  String get guideRulesStar => 'Sonraki görevde bu bir yıldız, şart değil.';
+
+  @override
+  String guideGoLayer(String button) {
+    return 'Haydi! $button ile herhangi üç tane, üst üste.';
+  }
+
+  @override
+  String guideGoPing(String button) {
+    return 'Birini çağır. Sonra $button ve it, üst üste üç kez.';
+  }
+
+  @override
+  String get guideGoGear => 'Sonuna kadar bas, üç kez. Arada bırak.';
+
+  @override
+  String get guideGoGearKeys => 'Üçüncü vitese çık, üç kez. Arada vites düşür.';
+
+  @override
+  String get guideGoGraze => 'Basılı tut, üç atış seni sıyırıp geçsin.';
+
+  @override
+  String get guideGoChain => 'Üç farklı sigil, peş peşe!';
+
+  @override
+  String get guideGoMega => 'Bir tane yeter. Bırak gitsin!';
+
+  @override
+  String get guideGoThrough => 'Duvar geliyor. Loop!';
+
+  @override
+  String get guideGoFirstS => 'Sıra sende, S notuna kadar!';
+
+  @override
+  String get guideAlone => 'Seni duyacak kimse yok. Önce bir yoldaş çağır.';
+
+  @override
+  String get guideBroken => 'Zincir koptu. Baştan başla.';
+
+  @override
+  String get guideDoneSystem => 'İşte bu. Artık senin.';
+
+  @override
+  String get guideStrikeJax => 'Strike, arkadan öne!';
+
+  @override
+  String get guideStrikeMira => 'İleri atıl, üç ağır atış, sonra geri.';
+
+  @override
+  String get guideRetreatJax => 'Retreat, önden arkaya.';
+
+  @override
+  String get guideRetreatMira => 'Geri çekilirsin, silahlar susmaz.';
+
+  @override
+  String get guideDashJax => 'Dash, köşeden köşeye.';
+
+  @override
+  String get guideDashMira =>
+      'Ateşin tam içinden. Yarı yolda sana dokunamazlar.';
+
+  @override
+  String get guideRollJax => 'Roll, çeyrek daire.';
+
+  @override
+  String get guideRollMira => 'Fıçı dönüşü. Atışlar içinden geçip gider.';
+
+  @override
+  String get guideShadowJax => 'Shadow, üstten yarım daire.';
+
+  @override
+  String get guideShadowMira =>
+      'Seni en yakın düşmanın altına kilitler, ateşin hiç kesilmez.';
+
+  @override
+  String get guideEchoJax => 'Echo, alttan yarım daire.';
+
+  @override
+  String get guideEchoMira =>
+      'Bir gölge son iki saniyeni tekrarlar. Ateş gücü ikiye katlanır.';
+
+  @override
+  String get guideLoopJax => 'Loop! Tam bir daire.';
+
+  @override
+  String get guideLoopMira => 'Yukarı ve öteye. Atışları altından geçer.';
+
+  @override
+  String get guideSlalomJax => 'Slalom: bir Z çiz.';
+
+  @override
+  String get guideSlalomMira =>
+      'Alan boyunca S kıvrımı, yanında yelpaze gibi ateş.';
+
+  @override
+  String get guideCorkscrewJax => 'Ve Corkscrew, iki tam daire!';
+
+  @override
+  String get guideCorkscrewMira =>
+      'Döne döne ileri, her yöne ateş, üstelik sana dokunamazlar.';
+
+  @override
+  String get guideSnapshotMira => 'Tek ağır atış, tam ittiğin yöne.';
+
+  @override
+  String get guideBroadsideMira =>
+      'İki kanat birden ateş açar. Yandan gelen sürülere birebir.';
+
+  @override
+  String get guideVolleyJax => 'Volley, arkadan öne.';
+
+  @override
+  String get guideVolleyMira =>
+      'İleriye beş yüklü ışın. Boss eritmek için birebir.';
+
+  @override
+  String get guideCaltropMira => 'Atışları yiyen, sonra da patlayan bir mayın.';
+
+  @override
+  String get guideFrenzyJax => 'Frenzy, çeyrek daire.';
+
+  @override
+  String get guideFrenzyMira =>
+      'Üç saniye daha hızlı ateş. Taze bir dalgaya sakla.';
+
+  @override
+  String get guideStasisJax => 'Stasis! Üstten yarım daire.';
+
+  @override
+  String get guideStasisMira =>
+      'Her şey yarı hıza düşer. Nefes al, nişan al, kaç.';
+
+  @override
+  String get guideHaloJax => 'Halo, alttan yarım daire.';
+
+  @override
+  String get guideHaloMira =>
+      'Hiçbir şey geçemez, kalkan da dört kat hızlı dolar.';
+
+  @override
+  String get guideRadialJax => 'Radial: tam bir daire.';
+
+  @override
+  String get guideRadialMira =>
+      'Halka hâlinde on altı atış. Kuşatıldın mı? Uzun sürmez.';
+
+  @override
+  String get guideStormJax => 'Ve büyük olan. Storm, iki tam daire!';
+
+  @override
+  String get guideStormMira =>
+      'Bütün silahlar tam güç, hem de bedava. Şuna bak!';
+
+  @override
+  String get guideWingmanJax => 'Wingman! Yana bir çizgi.';
+
+  @override
+  String get guideWingmanMira =>
+      'Hangi yana çizersen o kanada bir kol uçağı katılır.';
+
+  @override
+  String get guideHunterMira => 'Önden uçar, hedefleri senin yerine avlar.';
+
+  @override
+  String get guideWardenMira => 'Koruman. Sana gelen atışları yutar.';
+
+  @override
+  String get guidePingJax => 'Ping, sadece bir itiş.';
+
+  @override
+  String get guidePingMira => 'Bütün yoldaşlar gösterdiğin yere ateş eder.';
+
+  @override
+  String get guideFormationMira =>
+      'Alanı kaplamak için geniş, yarıp geçmek için kama.';
+
+  @override
+  String get guideWhirlJax => 'Whirl, tam bir daire.';
+
+  @override
+  String get guideWhirlMira => 'Yoldaşlar etrafında döner, gelen ateşi yutar.';
+
+  @override
+  String get guideSacrificeJax => 'Ve Sacrifice, alttan yarım daire.';
+
+  @override
+  String get guideSacrificeMira =>
+      'Dalıp patlarlar, şarjın da sana geri döner.';
 }

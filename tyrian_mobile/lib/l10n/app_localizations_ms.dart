@@ -1375,121 +1375,478 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String objSigilRow(String name, int count) {
-    return 'Use $name $count times in a row';
+    return 'Guna $name $count kali berturut-turut';
   }
 
   @override
-  String get newSigil => 'NEW SIGIL';
+  String get newSigil => 'SIGIL BAHARU';
 
   @override
   String lessonStart(String name) {
-    return 'TRAINING: $name';
+    return 'LATIHAN: $name';
   }
 
   @override
-  String get lessonAgain => 'LESSON AGAIN';
+  String get lessonAgain => 'ULANG LATIHAN';
 
   @override
-  String get lessonNext => 'NEXT';
+  String get lessonNext => 'TERUS';
 
   @override
   String sigilLocked(int mission) {
-    return 'not learned yet: after mission $mission';
+    return 'belum dipelajari: selepas misi $mission';
   }
 
   @override
   String practiceCount(String name, int count, int needed) {
-    return '$name $count/$needed · free';
+    return '$name $count/$needed · percuma';
   }
 
   @override
   String practiceDone(String name) {
-    return '$name: done!';
+    return '$name: berjaya!';
   }
 
   @override
   String tutFlyPad(String trigger) {
-    return 'Left stick flies. Hold $trigger to keep firing';
+    return 'Batang kiri untuk terbang. Tahan $trigger untuk terus menembak';
   }
 
   @override
-  String get guideHopJax => 'Hop! A flick, nothing more.';
+  String get guideHopJax => 'Hop! Jentik sekali, itu saja.';
 
   @override
-  String get guideHopMira => 'The cheapest dodge there is.';
+  String get guideHopMira => 'Tiada elakan yang lebih murah.';
 
   @override
   String get guideCharge =>
-      'Sigils cost charge. Spare generator power refills it.';
+      'Sigil guna cas. Lebihan kuasa penjana akan mengisinya semula.';
 
   @override
-  String get guideSidestepJax => 'Sidestep, a line across.';
+  String get guideSidestepJax => 'Sidestep, satu garisan melintang.';
 
   @override
-  String get guideSidestepMira => 'Half the screen in half a second.';
+  String get guideSidestepMira => 'Separuh skrin dalam setengah saat.';
 
   @override
   String get guideDrawHop =>
-      'Your turn. Flick the right stick, any way you like.';
+      'Giliran anda. Jentik batang kanan, ke mana-mana saja.';
 
   @override
   String get guideDrawHopKeys =>
-      'Your turn. Tap one numpad key, any direction.';
+      'Giliran anda. Ketik satu kekunci pad nombor, ikut suka arahnya.';
 
   @override
-  String get guideDrawSidestep =>
-      'Your turn. Draw this line with the right stick.';
+  String get guideDrawAgain => 'Belum tepat. Ikut garisan dan cuba lagi.';
 
   @override
-  String get guideDrawSidestepKeys =>
-      'Your turn. Tap the three dots on the numpad, end to end.';
-
-  @override
-  String get guideDrawAgain => 'Not quite. Follow the line and try again.';
-
-  @override
-  String get guideRulesRow => 'Now for real: three in a row.';
+  String get guideRulesRow => 'Sekarang betul-betul: tiga kali berturut-turut.';
 
   @override
   String get guideRulesReset =>
-      'Slip, or draw another sigil in between, and you start over.';
+      'Kalau tersasar, atau lukis sigil lain di tengah-tengah, mula semula.';
 
   @override
   String get guideRulesMission =>
-      'The next mission wants three in a row too. No three, no way on.';
+      'Misi seterusnya pun mahu tiga kali terus. Tak cukup, tak lepas.';
 
   @override
   String get guideRulesFree =>
-      'Those are the rules. Until you make it, they cost no charge.';
+      'Itulah peraturannya. Selagi belum berjaya, cas anda tak terusik.';
 
   @override
   String get guideRulesAgain =>
-      'Same rules: here, and again in the next mission.';
+      'Peraturan sama: di sini, dan sekali lagi dalam misi seterusnya.';
 
   @override
-  String get guideGo => 'Go!';
+  String get guideGo => 'Ayuh!';
 
   @override
   String guideHit(int count) {
-    return 'That\'s $count!';
+    return 'Dah $count!';
   }
 
   @override
-  String get guideSlip => 'A slip. Back to zero.';
+  String get guideSlip => 'Tersasar. Kembali ke sifar.';
 
   @override
-  String get guideOther => 'Another sigil in between. Back to zero.';
+  String get guideOther => 'Ada sigil lain di tengah-tengah. Kembali ke sifar.';
 
   @override
-  String get guideDoneJax => 'Three in a row. It\'s yours now.';
+  String get guideDoneJax => 'Tiga kali berturut-turut. Kini ia milik anda.';
 
   @override
   String get guideDoneMira =>
-      'Same again in the next mission. See you in the field.';
+      'Buat lagi dalam misi seterusnya. Jumpa di medan.';
 
   @override
-  String get newCampaign => 'NEW CAMPAIGN';
+  String get newCampaign => 'KEMPEN BAHARU';
 
   @override
-  String get newCampaignConfirm => 'ALL PROGRESS WILL BE LOST. PRESS AGAIN';
+  String get newCampaignConfirm =>
+      'SEMUA KEMAJUAN AKAN HILANG. TEKAN SEKALI LAGI';
+
+  @override
+  String objLayerRow(String name, int count) {
+    return 'Guna mana-mana sigil $name $count kali berturut-turut';
+  }
+
+  @override
+  String objPing(int count) {
+    return 'Panggil peneman, kemudian PING $count kali berturut-turut';
+  }
+
+  @override
+  String objGear(int count) {
+    return 'OVERSTREAM: masuk gear tiga $count kali';
+  }
+
+  @override
+  String objGraze(int count) {
+    return 'FOCUS: biar $count tembakan nyaris mengena anda';
+  }
+
+  @override
+  String objChain(int count) {
+    return 'FLOW: rangkaikan $count sigil berlainan';
+  }
+
+  @override
+  String get objFlowS => 'Capai FLOW S';
+
+  @override
+  String get objMega => 'Lepaskan MEGA BLAST';
+
+  @override
+  String objThrough(int count) {
+    return 'LOOP melepasi $count tembakan sekali gus';
+  }
+
+  @override
+  String get newSkill => 'KEMAHIRAN BAHARU';
+
+  @override
+  String get campaignTeaches =>
+      'Kempen kini mengajar sigil satu demi satu. Yang sudah anda lalui dikira sudah dipelajari.';
+
+  @override
+  String get guideDrawShape =>
+      'Giliran anda. Lukis bentuk ini dengan batang kanan.';
+
+  @override
+  String get guideDrawShapeKeys =>
+      'Giliran anda. Ketik titiknya pada pad nombor, hujung ke hujung.';
+
+  @override
+  String guideDrawHeld(String button) {
+    return 'Giliran anda. Tahan $button dan lukis.';
+  }
+
+  @override
+  String guideArmsJax(String button) {
+    return 'Tahan $button, dan anda melukis Arms.';
+  }
+
+  @override
+  String get guideArmsMira => 'Bentuk sama, idea sama. Kali ini ia menyerang.';
+
+  @override
+  String guideWingJax(String button) {
+    return 'Tahan $button untuk lapisan Wing.';
+  }
+
+  @override
+  String get guideWingMira =>
+      'Anda tak keseorangan di luar sana. Wing memanggil peneman.';
+
+  @override
+  String guideOverstreamJax(String button) {
+    return 'Overstream. Picit $button sambil menembak.';
+  }
+
+  @override
+  String get guideOverstreamJaxKeys => 'Overstream. E naik gear, Q turun gear.';
+
+  @override
+  String get guideOverstreamMira =>
+      'Dua aliran, kemudian tiga. Penjana anda yang tanggung kuasanya.';
+
+  @override
+  String guideFocusJax(String button) {
+    return 'Focus. Tahan $button.';
+  }
+
+  @override
+  String get guideFocusMira =>
+      'Anda jadi perlahan dan nampak hitbox. Tembakan nyaris memberi cas.';
+
+  @override
+  String get guideFlowJax => 'Flow. Jangan sesekali ulang sigil yang sama.';
+
+  @override
+  String get guideFlowMira =>
+      'Setiap sigil baharu menaikkan gred: lebih skor, lebih cas.';
+
+  @override
+  String guideBreakMira(String button) {
+    return 'Berubah fikiran? $button menghentikan sigil serta-merta.';
+  }
+
+  @override
+  String guideMegaJax(String button) {
+    return 'Mega Blast. Tahan $button dan tunggu.';
+  }
+
+  @override
+  String get guideMegaMira =>
+      'Perisai dan penjana jadi satu sinar. Lepaskan untuk menembak.';
+
+  @override
+  String get guideThroughJax =>
+      'Satu helah: Loop terus melepasi dinding tembakan.';
+
+  @override
+  String get guideThroughMira =>
+      'Setiap tembakan di bawah anda memberi cas. Lima ganti separuh Loop.';
+
+  @override
+  String get guideFirstSJax => 'Helah terakhir: jalan paling murah ke S.';
+
+  @override
+  String guideFirstSMira(String arms, String wing) {
+    return 'Jentik. $arms dan jentik. $wing dan jentik. Tiga pusingan.';
+  }
+
+  @override
+  String get guideFinaleJax =>
+      'Itu saja semuanya. Grimoire anda sudah lengkap.';
+
+  @override
+  String get guideFinaleMira =>
+      'Arena dan Cabaran sudah dibuka. Pergilah tunjuk kehebatan.';
+
+  @override
+  String get guideDuelJax => 'Bos! Yang ini duel satu lawan satu.';
+
+  @override
+  String get guideDuelMira =>
+      'Muncung kapal anda kini berpusing. Bidik dengan batang kanan.';
+
+  @override
+  String get guideDuelMiraKeys =>
+      'Muncung kapal anda kini berpusing. Bidik dengan kekunci anak panah.';
+
+  @override
+  String guideDuelDraw(String button) {
+    return 'Untuk melukis sigil, tahan $button. Depan ialah arah bidikan anda.';
+  }
+
+  @override
+  String get guideDuelDrawKeys =>
+      'Sigil ditaip macam biasa. Depan ialah arah bidikan anda.';
+
+  @override
+  String get guideRulesNext =>
+      'Misi seterusnya mahu perkara yang sama daripada anda.';
+
+  @override
+  String get guideRulesStar =>
+      'Dalam misi seterusnya, ini untuk bintang, bukan wajib.';
+
+  @override
+  String guideGoLayer(String button) {
+    return 'Ayuh! Mana-mana sigil dengan $button, tiga kali berturut-turut.';
+  }
+
+  @override
+  String guideGoPing(String button) {
+    return 'Panggil satu peneman. Lepas itu $button dan jentik, tiga kali terus.';
+  }
+
+  @override
+  String get guideGoGear =>
+      'Picit sampai habis, tiga kali. Lepaskan dulu di antaranya.';
+
+  @override
+  String get guideGoGearKeys =>
+      'Naik ke gear tiga, tiga kali. Turunkan dulu di antaranya.';
+
+  @override
+  String get guideGoGraze => 'Tahan, dan biar tiga tembakan lalu dekat-dekat.';
+
+  @override
+  String get guideGoChain => 'Tiga sigil berlainan, terus sambung!';
+
+  @override
+  String get guideGoMega => 'Satu pun cukup. Lepaskan!';
+
+  @override
+  String get guideGoThrough => 'Dinding dah sampai. Loop!';
+
+  @override
+  String get guideGoFirstS => 'Giliran anda, terus sampai S!';
+
+  @override
+  String get guideAlone => 'Tiada siapa yang dengar. Panggil peneman dahulu.';
+
+  @override
+  String get guideBroken => 'Rangkaian terputus. Mula semula.';
+
+  @override
+  String get guideDoneSystem => 'Itu dia. Kini ia milik anda.';
+
+  @override
+  String get guideStrikeJax => 'Strike, dari belakang ke depan!';
+
+  @override
+  String get guideStrikeMira =>
+      'Terpa masuk, tiga tembakan berat, lalu undur semula.';
+
+  @override
+  String get guideRetreatJax => 'Retreat, dari depan ke belakang.';
+
+  @override
+  String get guideRetreatMira => 'Berundur, tapi senjata terus berbunyi.';
+
+  @override
+  String get guideDashJax => 'Dash, dari bucu ke bucu.';
+
+  @override
+  String get guideDashMira =>
+      'Terus menembusi tembakan mereka. Kebal di tengah jalan.';
+
+  @override
+  String get guideRollJax => 'Roll, suku bulatan.';
+
+  @override
+  String get guideRollMira => 'Gulingan tong. Peluru tembus begitu saja.';
+
+  @override
+  String get guideShadowJax => 'Shadow, separuh bulatan ikut atas.';
+
+  @override
+  String get guideShadowMira =>
+      'Anda dikunci di bawah musuh terdekat dan terus menembak.';
+
+  @override
+  String get guideEchoJax => 'Echo, separuh bulatan ikut bawah.';
+
+  @override
+  String get guideEchoMira =>
+      'Kapal bayang mengulang dua saat terakhir anda. Senjata berganda.';
+
+  @override
+  String get guideLoopJax => 'Loop! Satu bulatan penuh.';
+
+  @override
+  String get guideLoopMira =>
+      'Naik dan lepasi. Tembakan mereka lalu di bawah anda.';
+
+  @override
+  String get guideSlalomJax => 'Slalom: lukis huruf Z.';
+
+  @override
+  String get guideSlalomMira =>
+      'Lengkung S merentas medan sambil menabur tembakan kipas.';
+
+  @override
+  String get guideCorkscrewJax => 'Dan Corkscrew, dua bulatan penuh!';
+
+  @override
+  String get guideCorkscrewMira =>
+      'Berpusar ke depan, menembak sekeliling, dan tiada yang boleh kena.';
+
+  @override
+  String get guideSnapshotMira =>
+      'Satu tembakan berat, tepat ke arah jentikan anda.';
+
+  @override
+  String get guideBroadsideMira =>
+      'Kedua-dua rusuk menembak. Sesuai untuk kawanan dari sisi.';
+
+  @override
+  String get guideVolleyJax => 'Volley, dari belakang ke depan.';
+
+  @override
+  String get guideVolleyMira =>
+      'Lima sinar bercas ke depan. Bos pun boleh cair.';
+
+  @override
+  String get guideCaltropMira =>
+      'Periuk api yang menelan peluru, kemudian meletup.';
+
+  @override
+  String get guideFrenzyJax => 'Frenzy, suku bulatan.';
+
+  @override
+  String get guideFrenzyMira =>
+      'Senjata lebih laju selama tiga saat. Simpan untuk gelombang baharu.';
+
+  @override
+  String get guideStasisJax => 'Stasis! Separuh bulatan ikut atas.';
+
+  @override
+  String get guideStasisMira =>
+      'Semuanya perlahan separuh. Tarik nafas, bidik, elak.';
+
+  @override
+  String get guideHaloJax => 'Halo, separuh bulatan ikut bawah.';
+
+  @override
+  String get guideHaloMira =>
+      'Tiada yang tembus, dan perisai dicas empat kali lebih laju.';
+
+  @override
+  String get guideRadialJax => 'Radial: satu bulatan penuh.';
+
+  @override
+  String get guideRadialMira =>
+      'Enam belas tembakan sekeliling. Terkepung? Tak lama.';
+
+  @override
+  String get guideStormJax => 'Dan ini yang besar. Storm, dua bulatan penuh!';
+
+  @override
+  String get guideStormMira =>
+      'Semua senjata menembak penuh, percuma. Tengok tu!';
+
+  @override
+  String get guideWingmanJax => 'Wingman! Satu garisan melintang.';
+
+  @override
+  String get guideWingmanMira =>
+      'Wingman menyertai di sebelah mana anda melukis.';
+
+  @override
+  String get guideHunterMira =>
+      'Ia terbang ke depan dan menumbangkan sasaran untuk anda.';
+
+  @override
+  String get guideWardenMira =>
+      'Pengawal peribadi anda. Ia menelan tembakan yang menuju anda.';
+
+  @override
+  String get guidePingJax => 'Ping, jentik saja.';
+
+  @override
+  String get guidePingMira =>
+      'Semua peneman menumpukan tembakan ke arah yang anda tunjuk.';
+
+  @override
+  String get guideFormationMira =>
+      'Lebar untuk meliputi medan, baji untuk merempuh.';
+
+  @override
+  String get guideWhirlJax => 'Whirl, satu bulatan penuh.';
+
+  @override
+  String get guideWhirlMira =>
+      'Peneman mengelilingi anda dan menelan tembakan yang datang.';
+
+  @override
+  String get guideSacrificeJax => 'Dan Sacrifice, separuh bulatan ikut bawah.';
+
+  @override
+  String get guideSacrificeMira =>
+      'Mereka menjunam dan meletup, dan cas anda dipulangkan.';
 }

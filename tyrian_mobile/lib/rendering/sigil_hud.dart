@@ -15,6 +15,7 @@ import '../systems/sigils/sigil_accuracy.dart';
 import '../systems/sigils/sigil_catalog.dart';
 import '../systems/sigils/sigil_grid.dart';
 import '../systems/sigils/sigil_hints.dart';
+import '../systems/sigils/sigil_streak.dart';
 import '../systems/sigils/sigil_recognizer.dart';
 import '../systems/sigils/sigil_spec.dart';
 
@@ -127,12 +128,20 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
     if (p == null || p.done || game.mode != GameMode.campaign) return;
     _label(
         canvas,
-        L10n.current.practiceCount(p.target.name, p.count, p.needed),
+        _tally(p),
         Offset(c.dx + radius + 10, c.dy - radius - 76),
         14,
         const Color(0xFFFFE070),
         bold: true,
         rightAligned: true);
+  }
+
+  String _tally(SigilStreak p) {
+    final name = game.campaignTracker!.practiceStep!.title;
+    final free = p.inARow || (p.rule == PracticeRule.chain && p.needed <= 3);
+    return free
+        ? L10n.current.practiceCount(name, p.count, p.needed)
+        : '$name ${p.count}/${p.needed}';
   }
 
   /// A ship-space point on the pad, as the thumb drew it: through the frame
@@ -248,6 +257,7 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
       SigilHint.hop => SigilCatalog.of(SigilKind.hop),
       SigilHint.loop => SigilCatalog.of(SigilKind.loop),
       SigilHint.stream => null,
+      SigilHint.practice => SigilHints.instance.spec,
     };
     if (spec != null) {
       final dots = SigilRecognizer.idealFor(spec, flickDot: 1, drawn: spec.shape ?? const [1]);
@@ -258,6 +268,7 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
       SigilHint.hop => pad ? l.hintHop : l.hintHopKeys,
       SigilHint.loop => pad ? l.hintLoop : l.hintLoopKeys,
       SigilHint.stream => pad ? l.hintStream : l.hintStreamKeys,
+      SigilHint.practice => l.objSigilRow(spec!.name, 3),
     };
     final top = c.dy - radius - 52;
     if (spec != null) _label(canvas, spec.name, Offset(c.dx, top), 15, gold, bold: true);

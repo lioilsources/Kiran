@@ -82,6 +82,10 @@ class SigilCaster {
   void Function(SigilReading r)? onReading;
   void Function(SigilSpec s)? onCast;
 
+  /// Practice hooks: a graze, and a MEGA BLAST let go.
+  void Function(bool phase)? onGrazed;
+  void Function()? onMega;
+
   /// Timed effects still running, seconds left.
   final Map<SigilKind, double> effects = {};
 
@@ -277,6 +281,7 @@ class SigilCaster {
   /// [f] is this frame's pad; ([drawX], [drawY]) its sigil stick in ship space.
   void input(PadFrame f, double drawX, double drawY, double dt) {
     if (!enabled) return;
+    meter.flowOpen = access.flow;
     focus = f.focus && access.focus;
     _updateGear(access.overstream ? f.stream : 0);
 
@@ -302,7 +307,7 @@ class SigilCaster {
       if (reading != null) _onReading(reading);
     }
 
-    if (f.breakSigil && !_prevBreak && access.breaks) _break();
+    if (f.breakSigil && !_prevBreak && access.flow) _break();
     _prevBreak = f.breakSigil;
 
     if (f.grimoire && !_prevGrimoire) onGrimoire?.call();
@@ -662,6 +667,7 @@ class SigilCaster {
   void onGraze({required bool phase}) {
     if (!enabled) return;
     meter.add(phase ? config.chargePhaseGraze : config.chargeGraze);
+    onGrazed?.call(phase);
   }
 
   void onKill() {
@@ -707,6 +713,7 @@ class SigilCaster {
 
   void _releaseMega() {
     megaCharging = false;
+    onMega?.call();
     final dmg = config.megaBase +
         megaShield * config.megaShieldDmg +
         megaGen * config.megaGenDmg;

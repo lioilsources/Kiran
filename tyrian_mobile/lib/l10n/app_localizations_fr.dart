@@ -1393,121 +1393,475 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String objSigilRow(String name, int count) {
-    return 'Use $name $count times in a row';
+    return 'Utiliser $name $count fois de suite';
   }
 
   @override
-  String get newSigil => 'NEW SIGIL';
+  String get newSigil => 'NOUVEAU SIGIL';
 
   @override
   String lessonStart(String name) {
-    return 'TRAINING: $name';
+    return 'LEÇON : $name';
   }
 
   @override
-  String get lessonAgain => 'LESSON AGAIN';
+  String get lessonAgain => 'REFAIRE LA LEÇON';
 
   @override
-  String get lessonNext => 'NEXT';
+  String get lessonNext => 'SUITE';
 
   @override
   String sigilLocked(int mission) {
-    return 'not learned yet: after mission $mission';
+    return 'pas encore appris : après la mission $mission';
   }
 
   @override
   String practiceCount(String name, int count, int needed) {
-    return '$name $count/$needed · free';
+    return '$name $count/$needed · gratuit';
   }
 
   @override
   String practiceDone(String name) {
-    return '$name: done!';
+    return '$name : réussi !';
   }
 
   @override
   String tutFlyPad(String trigger) {
-    return 'Left stick flies. Hold $trigger to keep firing';
+    return 'Le stick gauche pilote. Maintiens $trigger pour tirer en continu';
   }
 
   @override
-  String get guideHopJax => 'Hop! A flick, nothing more.';
+  String get guideHopJax => 'Hop ! Une pichenette, rien de plus.';
 
   @override
-  String get guideHopMira => 'The cheapest dodge there is.';
+  String get guideHopMira => 'L\'esquive la moins chère du jeu.';
 
   @override
   String get guideCharge =>
-      'Sigils cost charge. Spare generator power refills it.';
+      'Les sigils coûtent de la charge. Le surplus du générateur la recharge.';
 
   @override
-  String get guideSidestepJax => 'Sidestep, a line across.';
+  String get guideSidestepJax => 'Sidestep, une ligne en travers.';
 
   @override
-  String get guideSidestepMira => 'Half the screen in half a second.';
+  String get guideSidestepMira => 'La moitié de l\'écran en une demi-seconde.';
 
   @override
   String get guideDrawHop =>
-      'Your turn. Flick the right stick, any way you like.';
+      'À toi. Un coup de stick droit, dans le sens que tu veux.';
 
   @override
   String get guideDrawHopKeys =>
-      'Your turn. Tap one numpad key, any direction.';
+      'À toi. Une touche du pavé numérique, celle que tu veux.';
 
   @override
-  String get guideDrawSidestep =>
-      'Your turn. Draw this line with the right stick.';
+  String get guideDrawAgain => 'Pas tout à fait. Suis la ligne et réessaie.';
 
   @override
-  String get guideDrawSidestepKeys =>
-      'Your turn. Tap the three dots on the numpad, end to end.';
-
-  @override
-  String get guideDrawAgain => 'Not quite. Follow the line and try again.';
-
-  @override
-  String get guideRulesRow => 'Now for real: three in a row.';
+  String get guideRulesRow => 'Maintenant, pour de vrai : trois fois de suite.';
 
   @override
   String get guideRulesReset =>
-      'Slip, or draw another sigil in between, and you start over.';
+      'Un raté ou un autre sigil entre-temps, et tu repars de zéro.';
 
   @override
   String get guideRulesMission =>
-      'The next mission wants three in a row too. No three, no way on.';
+      'La prochaine mission en veut trois de suite aussi. Sinon, ça bloque.';
 
   @override
   String get guideRulesFree =>
-      'Those are the rules. Until you make it, they cost no charge.';
+      'Voilà les règles. Tant que ce n\'est pas réussi, c\'est sans charge.';
 
   @override
   String get guideRulesAgain =>
-      'Same rules: here, and again in the next mission.';
+      'Mêmes règles : ici, puis dans la prochaine mission.';
 
   @override
-  String get guideGo => 'Go!';
+  String get guideGo => 'C\'est parti !';
 
   @override
   String guideHit(int count) {
-    return 'That\'s $count!';
+    return 'Et de $count !';
   }
 
   @override
-  String get guideSlip => 'A slip. Back to zero.';
+  String get guideSlip => 'Raté. On repart de zéro.';
 
   @override
-  String get guideOther => 'Another sigil in between. Back to zero.';
+  String get guideOther => 'Un autre sigil entre-temps. On repart de zéro.';
 
   @override
-  String get guideDoneJax => 'Three in a row. It\'s yours now.';
+  String get guideDoneJax => 'Trois de suite. Il est à toi.';
 
   @override
   String get guideDoneMira =>
-      'Same again in the next mission. See you in the field.';
+      'Pareil dans la prochaine mission. On se retrouve là-haut.';
 
   @override
-  String get newCampaign => 'NEW CAMPAIGN';
+  String get newCampaign => 'NOUVELLE CAMPAGNE';
 
   @override
-  String get newCampaignConfirm => 'ALL PROGRESS WILL BE LOST. PRESS AGAIN';
+  String get newCampaignConfirm =>
+      'TOUTE LA PROGRESSION SERA PERDUE. APPUIE ENCORE';
+
+  @override
+  String objLayerRow(String name, int count) {
+    return 'Utiliser un sigil $name, au choix, $count fois de suite';
+  }
+
+  @override
+  String objPing(int count) {
+    return 'Appeler un compagnon, puis PING $count fois de suite';
+  }
+
+  @override
+  String objGear(int count) {
+    return 'OVERSTREAM : passer la troisième $count fois';
+  }
+
+  @override
+  String objGraze(int count) {
+    return 'FOCUS : se laisser frôler par $count tirs';
+  }
+
+  @override
+  String objChain(int count) {
+    return 'FLOW : enchaîner $count sigils différents';
+  }
+
+  @override
+  String get objFlowS => 'Atteindre FLOW S';
+
+  @override
+  String get objMega => 'Tirer un MEGA BLAST';
+
+  @override
+  String objThrough(int count) {
+    return 'Passer au-dessus de $count tirs en un seul LOOP';
+  }
+
+  @override
+  String get newSkill => 'NOUVELLE TECHNIQUE';
+
+  @override
+  String get campaignTeaches =>
+      'La campagne enseigne désormais les sigils un par un. Ce que tu as déjà joué compte comme appris.';
+
+  @override
+  String get guideDrawShape => 'À toi. Trace cette forme avec le stick droit.';
+
+  @override
+  String get guideDrawShapeKeys =>
+      'À toi. Tape ses points sur le pavé numérique, d\'un bout à l\'autre.';
+
+  @override
+  String guideDrawHeld(String button) {
+    return 'À toi. Maintiens $button et trace-le.';
+  }
+
+  @override
+  String guideArmsJax(String button) {
+    return 'Maintiens $button, et tu traces en Arms.';
+  }
+
+  @override
+  String get guideArmsMira => 'Même forme, même idée. Mais là, ça attaque.';
+
+  @override
+  String guideWingJax(String button) {
+    return 'Maintiens $button pour la couche Wing.';
+  }
+
+  @override
+  String get guideWingMira =>
+      'Tu ne voles pas en solo. Wing appelle des compagnons.';
+
+  @override
+  String guideOverstreamJax(String button) {
+    return 'Overstream. Presse $button pendant que tu tires.';
+  }
+
+  @override
+  String get guideOverstreamJaxKeys =>
+      'Overstream. E monte un rapport, Q rétrograde.';
+
+  @override
+  String get guideOverstreamMira =>
+      'Deux flux, puis trois. C\'est ton générateur qui paie.';
+
+  @override
+  String guideFocusJax(String button) {
+    return 'Focus. Maintiens $button.';
+  }
+
+  @override
+  String get guideFocusMira =>
+      'Tu ralentis et tu vois ta hitbox. Chaque tir frôlé donne de la charge.';
+
+  @override
+  String get guideFlowJax => 'Flow. Jamais deux fois le même sigil.';
+
+  @override
+  String get guideFlowMira =>
+      'Chaque nouveau sigil hausse la note : plus de points, plus de charge.';
+
+  @override
+  String guideBreakMira(String button) {
+    return 'Tu changes d\'avis ? $button coupe le sigil.';
+  }
+
+  @override
+  String guideMegaJax(String button) {
+    return 'Mega Blast. Maintiens $button et attends.';
+  }
+
+  @override
+  String get guideMegaMira =>
+      'Bouclier et générateur passent dans un seul rayon. Relâche pour tirer.';
+
+  @override
+  String get guideThroughJax =>
+      'Une astuce : un Loop par-dessus un mur de tirs.';
+
+  @override
+  String get guideThroughMira =>
+      'Chaque tir sous toi rend de la charge. Cinq, et la moitié du Loop est payée.';
+
+  @override
+  String get guideFirstSJax =>
+      'Dernière astuce : le chemin le moins cher vers le S.';
+
+  @override
+  String guideFirstSMira(String arms, String wing) {
+    return 'Un coup de stick. $arms et un coup. $wing et un coup. Trois tours.';
+  }
+
+  @override
+  String get guideFinaleJax => 'Tu sais tout. Ton grimoire est complet.';
+
+  @override
+  String get guideFinaleMira =>
+      'L\'arène et l\'épreuve sont ouvertes. Va montrer ce que tu vaux.';
+
+  @override
+  String get guideDuelJax => 'Un boss ! Cette fois, c\'est un duel.';
+
+  @override
+  String get guideDuelMira =>
+      'Le nez du vaisseau pivote, maintenant. Tu vises avec le stick droit.';
+
+  @override
+  String get guideDuelMiraKeys =>
+      'Le nez du vaisseau pivote, maintenant. Tu vises avec les flèches.';
+
+  @override
+  String guideDuelDraw(String button) {
+    return 'Pour tracer un sigil, maintiens $button. Devant, c\'est là où tu vises.';
+  }
+
+  @override
+  String get guideDuelDrawKeys =>
+      'Les sigils se tapent comme avant. Devant, c\'est là où tu vises.';
+
+  @override
+  String get guideRulesNext => 'La prochaine mission te demande la même chose.';
+
+  @override
+  String get guideRulesStar =>
+      'Dans la prochaine mission, c\'est une étoile, pas une obligation.';
+
+  @override
+  String guideGoLayer(String button) {
+    return 'C\'est parti ! Trois au choix avec $button, de suite.';
+  }
+
+  @override
+  String guideGoPing(String button) {
+    return 'Appelle un compagnon. Puis $button et un coup de stick, trois fois de suite.';
+  }
+
+  @override
+  String get guideGoGear => 'À fond, trois fois. Relâche entre deux.';
+
+  @override
+  String get guideGoGearKeys =>
+      'Jusqu\'en troisième, trois fois. Rétrograde entre deux.';
+
+  @override
+  String get guideGoGraze => 'Tiens-le, et laisse trois tirs te frôler.';
+
+  @override
+  String get guideGoChain => 'Trois différents, coup sur coup !';
+
+  @override
+  String get guideGoMega => 'Un seul suffit. Lâche tout !';
+
+  @override
+  String get guideGoThrough => 'Voilà le mur. Loop !';
+
+  @override
+  String get guideGoFirstS => 'À toi, jusqu\'au S !';
+
+  @override
+  String get guideAlone =>
+      'Personne pour t\'entendre. Appelle d\'abord un compagnon.';
+
+  @override
+  String get guideBroken => 'La chaîne s\'est brisée. Recommence.';
+
+  @override
+  String get guideDoneSystem => 'C\'est ça. C\'est à toi, maintenant.';
+
+  @override
+  String get guideStrikeJax => 'Strike, de l\'arrière vers l\'avant !';
+
+  @override
+  String get guideStrikeMira => 'Tu fonces, trois tirs lourds, et tu ressors.';
+
+  @override
+  String get guideRetreatJax => 'Retreat, de l\'avant vers l\'arrière.';
+
+  @override
+  String get guideRetreatMira =>
+      'Tu recules, et les canons continuent de parler.';
+
+  @override
+  String get guideDashJax => 'Dash, d\'un coin à l\'autre.';
+
+  @override
+  String get guideDashMira =>
+      'Droit à travers leurs tirs. Intouchable à mi-chemin.';
+
+  @override
+  String get guideRollJax => 'Roll, un quart de tour.';
+
+  @override
+  String get guideRollMira => 'Un tonneau. Les balles passent à travers.';
+
+  @override
+  String get guideShadowJax => 'Shadow, demi-cercle par-dessus.';
+
+  @override
+  String get guideShadowMira =>
+      'Il te colle sous l\'ennemi le plus proche, et tu continues de tirer.';
+
+  @override
+  String get guideEchoJax => 'Echo, demi-cercle par-dessous.';
+
+  @override
+  String get guideEchoMira =>
+      'Un vaisseau fantôme rejoue tes deux dernières secondes. Deux fois plus de canons.';
+
+  @override
+  String get guideLoopJax => 'Loop ! Un cercle complet.';
+
+  @override
+  String get guideLoopMira => 'Hop, par-dessus. Leurs tirs passent en dessous.';
+
+  @override
+  String get guideSlalomJax => 'Slalom : dessine un Z.';
+
+  @override
+  String get guideSlalomMira =>
+      'Une courbe en S à travers l\'écran, en arrosant en éventail.';
+
+  @override
+  String get guideCorkscrewJax => 'Et Corkscrew, deux cercles complets !';
+
+  @override
+  String get guideCorkscrewMira =>
+      'Tu vrilles en avant, tu tires partout, et rien ne te touche.';
+
+  @override
+  String get guideSnapshotMira => 'Un tir lourd, pile là où tu vises.';
+
+  @override
+  String get guideBroadsideMira =>
+      'Les deux flancs ouvrent le feu. Parfait contre les nuées latérales.';
+
+  @override
+  String get guideVolleyJax => 'Volley, de l\'arrière vers l\'avant.';
+
+  @override
+  String get guideVolleyMira =>
+      'Cinq rayons chargés droit devant. Ça fait fondre les boss.';
+
+  @override
+  String get guideCaltropMira =>
+      'Une mine qui mange les balles, puis qui explose.';
+
+  @override
+  String get guideFrenzyJax => 'Frenzy, un quart de tour.';
+
+  @override
+  String get guideFrenzyMira =>
+      'Des canons plus rapides pendant trois secondes. Garde-le pour une nouvelle vague.';
+
+  @override
+  String get guideStasisJax => 'Stasis ! Demi-cercle par-dessus.';
+
+  @override
+  String get guideStasisMira =>
+      'Tout tourne à moitié moins vite. Respire, vise, esquive.';
+
+  @override
+  String get guideHaloJax => 'Halo, demi-cercle par-dessous.';
+
+  @override
+  String get guideHaloMira =>
+      'Rien ne passe, et le bouclier se recharge quatre fois plus vite.';
+
+  @override
+  String get guideRadialJax => 'Radial : un cercle complet.';
+
+  @override
+  String get guideRadialMira =>
+      'Seize tirs en anneau. Encerclé ? Plus pour longtemps.';
+
+  @override
+  String get guideStormJax =>
+      'Et le gros morceau. Storm, deux cercles complets !';
+
+  @override
+  String get guideStormMira =>
+      'Tous les canons à fond, gratuitement. Regarde-moi ça !';
+
+  @override
+  String get guideWingmanJax => 'Wingman ! Une ligne en travers.';
+
+  @override
+  String get guideWingmanMira => 'Un ailier arrive du côté où tu as dessiné.';
+
+  @override
+  String get guideHunterMira =>
+      'Il part devant et dégomme des cibles pour toi.';
+
+  @override
+  String get guideWardenMira =>
+      'Ton garde du corps. Il encaisse les tirs à ta place.';
+
+  @override
+  String get guidePingJax => 'Ping, une simple pichenette.';
+
+  @override
+  String get guidePingMira =>
+      'Tous tes alliés concentrent le feu là où tu pointes.';
+
+  @override
+  String get guideFormationMira =>
+      'Large pour couvrir l\'écran, en pointe pour percer.';
+
+  @override
+  String get guideWhirlJax => 'Whirl, un cercle complet.';
+
+  @override
+  String get guideWhirlMira =>
+      'Tes alliés tournent autour de toi et avalent les tirs.';
+
+  @override
+  String get guideSacrificeJax => 'Et Sacrifice, demi-cercle par-dessous.';
+
+  @override
+  String get guideSacrificeMira =>
+      'Ils plongent, ils explosent, et tu récupères ta charge.';
 }
