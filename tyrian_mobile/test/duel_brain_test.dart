@@ -43,6 +43,13 @@ void main() {
     expect(brain(4).movesFor(1), isNot(contains(DuelMove.orbit)));
   });
 
+  test('a boss told not to dive never does', () {
+    final b = DuelBrain(ordinal: 1, width: w, height: h, dives: false);
+    for (var phase = 1; phase <= 3; phase++) {
+      expect(b.movesFor(phase), [DuelMove.hover, DuelMove.sweep]);
+    }
+  });
+
   test('a calm boss only hovers', () {
     final b = DuelBrain(ordinal: 4, width: w, height: h, calm: true);
     expect(b.movesFor(3), [DuelMove.hover]);

@@ -329,6 +329,11 @@ class CampaignNode {
       {this.bossOrdinal, this.objectives = const [ObjectiveSpec.clear]});
 
   bool get isBoss => bossOrdinal != null;
+
+  /// This node's boss, or null.
+  CampaignBoss? get boss =>
+      bossOrdinal == null ? null : kCampaignBosses[bossOrdinal! - 1];
+  List<PartKind> get bossParts => boss?.parts ?? const [];
   int get zone => BgZones.forLevel(level);
 
   Iterable<ObjectiveSpec> get requiredObjectives =>
@@ -336,6 +341,70 @@ class CampaignNode {
   Iterable<ObjectiveSpec> get starObjectives =>
       objectives.where((o) => !o.required);
 }
+
+/// How strong a campaign boss is. The one place its numbers live
+/// (Prompts/41): the four bosses grow by steps, each adding something new.
+class CampaignBoss {
+  /// Seconds of clean fire its core should take.
+  final double ttk;
+
+  /// HP the core never goes under: [ttk] at the DPS a pilot is likely to
+  /// bring to that mission. A stronger ship meets more, at the same [ttk].
+  final int hpFloor;
+
+  /// Share of the full boss shot (75 at these levels).
+  final double damageMul;
+
+  /// Phase-1 cadence, 40 fps frames.
+  final int rechargeFrames;
+  final List<PartKind> parts;
+  final int phase3Fan;
+  final bool phase3Burst;
+  final bool dives;
+
+  const CampaignBoss({
+    required this.ttk,
+    required this.hpFloor,
+    required this.damageMul,
+    required this.rechargeFrames,
+    this.parts = const [],
+    this.phase3Fan = 5,
+    this.phase3Burst = true,
+    this.dives = true,
+  });
+}
+
+/// Bosses 1 to 4 (nodes 5, 10, 15 and 20), at Challenge.normal.
+const List<CampaignBoss> kCampaignBosses = [
+  // A bare core that only hovers and sweeps: the fight itself is the lesson.
+  CampaignBoss(
+      ttk: 16,
+      hpFloor: 2500,
+      damageMul: 0.4,
+      rechargeFrames: 130,
+      phase3Fan: 3,
+      phase3Burst: false,
+      dives: false),
+  CampaignBoss(
+      ttk: 20,
+      hpFloor: 5000,
+      damageMul: 0.6,
+      rechargeFrames: 124,
+      parts: [PartKind.turret],
+      phase3Burst: false),
+  CampaignBoss(
+      ttk: 24,
+      hpFloor: 9000,
+      damageMul: 0.8,
+      rechargeFrames: 118,
+      parts: [PartKind.turret, PartKind.shieldPod]),
+  CampaignBoss(
+      ttk: 30,
+      hpFloor: 14000,
+      damageMul: 1,
+      rechargeFrames: 106,
+      parts: kBossPartProgression),
+];
 
 /// The twenty nodes of the campaign, in play order. Nodes 0-17 are the
 /// eighteen hand-authored parts (levels 1-6); 18-19 are campaign-only level-7
@@ -375,7 +444,7 @@ const List<CampaignNode> kCampaignNodes = [
   CampaignNode(4, 'Inner Zone II', 2, bossOrdinal: 1, objectives: [
     ObjectiveSpec.clear,
     ObjectiveSpec.kills(22, required: true),
-    ObjectiveSpec.strip(),
+    ObjectiveSpec.hull(50),
     ObjectiveSpec.untouched(),
     ObjectiveSpec.bossUnder(25),
   ]),
@@ -555,12 +624,22 @@ class CampaignState {
         stars: {
           for (final e in ((m['stars'] as Map?) ?? const {}).entries)
             int.parse(e.key as String): {
-              for (final s in (e.value as List)) s as String,
+              for (final s in (e.value as List))
+                _starId(int.parse(e.key as String), s as String),
             },
         },
         vessel: Map<String, dynamic>.from((m['vessel'] as Map?) ?? const {}),
       );
 }
+
+/// Boss 1 lost its parts (Prompts/41), and its star for shooting them off
+/// became one for the hull left: who earned the old one keeps a star.
+String _starId(int node, String id) =>
+    id == 'strip' &&
+            node < kCampaignNodes.length &&
+            kCampaignNodes[node].bossParts.isEmpty
+        ? 'hull'
+        : id;
 
 abstract final class Campaign {
   static int get nodeCount => kCampaignNodes.length;
@@ -584,18 +663,19 @@ abstract final class Campaign {
   static Sector buildNode(int index, TyrianGame game) {
     final node = kCampaignNodes[index];
     final s = buildNodeContent(index);
-    final n = node.bossOrdinal;
-    if (n != null) {
-      // Shorter target time-to-kill than the endless boss: a boss node should
-      // still feel like a minute-long session, not a siege. The pieces carry
-      // HP of their own on top of the core's, so the core's own target stays
-      // deliberately modest.
+    final boss = node.boss;
+    if (boss != null) {
       Sector.addBossWave(s,
-          ordinal: n,
+          ordinal: node.bossOrdinal!,
           dps: max(poweredDps(game.vessel), 100.0),
-          ttk: 15.0 + 4.0 * n,
-          hpFloor: 6000 + 4000 * n,
-          parts: bossPartsForOrdinal(n));
+          ttk: boss.ttk,
+          hpFloor: boss.hpFloor,
+          parts: boss.parts,
+          damageMul: boss.damageMul,
+          rechargeFrames: boss.rechargeFrames,
+          phase3Fan: boss.phase3Fan,
+          phase3Burst: boss.phase3Burst,
+          dives: boss.dives);
     }
     return s;
   }
