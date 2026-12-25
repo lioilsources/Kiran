@@ -11,6 +11,7 @@ import 'package:tyrian_mobile/systems/sigils/sigil_catalog.dart';
 import 'package:tyrian_mobile/systems/sigils/sigil_recognizer.dart';
 import 'package:tyrian_mobile/systems/sigils/sigil_spec.dart';
 import 'package:tyrian_mobile/systems/training/campaign_lesson.dart';
+import 'package:tyrian_mobile/systems/sigils/sigil_streak.dart';
 import 'package:tyrian_mobile/ui/guide_cast.dart';
 import 'package:tyrian_mobile/ui/lesson_overlay.dart';
 
@@ -19,6 +20,40 @@ SigilReading read(SigilKind? k) => SigilReading(
     drawn: const [],
     layer: SigilLayer.hull,
     drawTime: 0.2);
+
+/// Everything a pilot could do at [l], once: what finishes any lesson.
+void act(CampaignLesson l) {
+  final want = l.step.kind;
+  switch (l.phase) {
+    case CampaignLessonPhase.trace:
+      l.onReading(read(want));
+    case CampaignLessonPhase.live:
+      final p = l.streak!;
+      switch (p.rule) {
+        case PracticeRule.shape || PracticeRule.layer:
+          l.onCast(SigilCatalog.of(want!));
+        case PracticeRule.ping:
+          l.onCast(SigilCatalog.of(SigilKind.ping), company: true);
+        case PracticeRule.gear:
+          l.feed((p) => p.onFrame(gear: 1, flow: 0));
+          l.feed((p) => p.onFrame(gear: 3, flow: 0));
+        case PracticeRule.graze:
+          l.feed((p) => p.onGraze(phase: false, focus: true));
+        case PracticeRule.chain:
+          final f = p.count + 1;
+          l.feed((p) => p.onFrame(gear: 1, flow: f));
+        case PracticeRule.mega:
+          l.feed((p) => p.onMega());
+        case PracticeRule.through:
+          l.onCast(SigilCatalog.of(SigilKind.loop));
+          for (var i = 0; i < 5; i++) {
+            l.feed((p) => p.onGraze(phase: true, focus: false));
+          }
+      }
+    default:
+      break;
+  }
+}
 
 /// The lesson after a campaign mission, led by JAX and MIRA (Prompts/40).
 void main() {
@@ -91,23 +126,70 @@ void main() {
     l.confirm();
     expect(l.phase, CampaignLessonPhase.live);
     l..onCast(it)..onCast(it)..onReading(read(null));
-    expect((l.streak.count, l.line), (0, GuideLine.slip));
+    expect((l.streak!.count, l.line), (0, GuideLine.slip));
     l..onCast(it)..onCast(SigilCatalog.of(SigilKind.sidestep));
-    expect((l.streak.count, l.line), (0, GuideLine.other));
+    expect((l.streak!.count, l.line), (0, GuideLine.other));
     l..onCast(it)..onCast(it)..onCast(it);
     expect(l.phase, CampaignLessonPhase.done);
     talk(l);
     expect(l.finished, isTrue);
   });
 
-  test('the guides\' lines are short in English and Czech', () {
-    for (final code in ['en', 'cs']) {
-      final l = lookupAppLocalizations(Locale(code));
-      for (final g in GuideLine.values) {
+  const all = [...CampaignCurriculum.steps, CampaignCurriculum.duel];
+
+  test('every lesson can be passed, and none by confirming alone', () {
+    for (final step in all) {
+      final lazy = CampaignLesson(step)..onDemo();
+      for (var i = 0; i < 60; i++) {
+        lazy.confirm();
+      }
+      expect(lazy.finished, step.rule == null, reason: step.id);
+
+      final l = CampaignLesson(step)..onDemo();
+      for (var i = 0; i < 60 && !l.finished; i++) {
+        l.confirm();
+        act(l);
+      }
+      expect(l.finished, isTrue, reason: step.id);
+    }
+  });
+
+  test('a new shape is shown in every layer that is open', () {
+    final loop = CampaignCurriculum.steps.firstWhere((s) => s.id == 'loop');
+    expect({for (final c in CampaignLesson(loop).cues) ?c.about},
+        {SigilKind.loop, SigilKind.radial, SigilKind.whirl});
+  });
+
+  test('the campaign says a line about every sigil there is', () {
+    final said = {
+      for (final step in all)
+        for (final c in CampaignLesson(step).cues)
+          if (c.line == GuideLine.sigilMira) c.about,
+    };
+    expect(said, SigilKind.values.toSet());
+  });
+
+  test('the guides\' lines are short in every language', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final code = '$locale';
+      final l = lookupAppLocalizations(locale);
+      final cues = {
+        for (final step in all)
+          for (final c in CampaignLesson(step, firstEver: true).cues)
+            (c.line, c.about, step.layer),
+        for (final g in const [
+          GuideLine.hit, GuideLine.slip, GuideLine.other, GuideLine.alone,
+          GuideLine.broken, GuideLine.drawAgain, GuideLine.rulesAgain,
+        ])
+          (g, null, null),
+      };
+      for (final (g, about, layer) in cues) {
         for (final keys in [true, false]) {
-          final t = guideText(g, l, keys: keys, count: 2);
+          final t = guideText(g, l,
+              keys: keys, count: 2, about: about, layer: layer);
           expect(t, isNotEmpty);
-          expect(t.length, lessThanOrEqualTo(70), reason: '$code ${g.name}: $t');
+          expect(t.length, lessThanOrEqualTo(code == 'en' || code == 'cs' ? 70 : 85),
+              reason: '$code ${g.name} $about: $t');
         }
       }
     }
@@ -140,6 +222,10 @@ void main() {
           final talk = tester.getRect(find.byKey(const ValueKey('lesson-talk')));
           expect(grid.overlaps(talk), isFalse, reason: '${run.phase} $grid $talk');
           expect((Offset.zero & size).contains(talk.bottomRight), isTrue);
+          final name = find.byKey(const ValueKey('lesson-name'));
+          if (name.evaluate().isNotEmpty) {
+            expect(tester.getRect(name).overlaps(talk), isFalse);
+          }
           expect(grid.top, greaterThanOrEqualTo(0));
         }
 
@@ -161,5 +247,92 @@ void main() {
         await tester.pumpWidget(const SizedBox());
       });
     }
+
+    // The longest line decides, in every language and at every size.
+    for (final size in const [Size(568, 320), Size(844, 390), Size(1280, 800)]) {
+      testWidgets('45 languages fit $size', (tester) async {
+        await tester.binding.setSurfaceSize(size);
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        for (final locale in AppLocalizations.supportedLocales) {
+          final l = lookupAppLocalizations(locale);
+          CampaignLesson? longest;
+          var most = 0;
+          for (final step in all) {
+            final run = CampaignLesson(step, firstEver: true)..onDemo();
+            final n = guideText(run.line, l,
+                    keys: false, count: 0, about: run.about, layer: step.layer)
+                .length;
+            if (n > most) (longest, most) = (run, n);
+          }
+          await tester.pumpWidget(MaterialApp(
+            key: ValueKey(locale),
+            locale: locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: Stack(children: [
+                LessonOverlay(
+                    game: TyrianGame()
+                      ..vessel = Vessel()
+                      ..campaign = CampaignState(completed: {0})
+                      ..lessonRun = longest,
+                    onFinished: () {}),
+              ]),
+            ),
+          ));
+          await tester.pump(const Duration(seconds: 4));
+          expect(tester.takeException(), isNull, reason: '$locale');
+          final talk =
+              tester.getRect(find.byKey(const ValueKey('lesson-talk')));
+          expect((Offset.zero & size).contains(talk.bottomRight), isTrue,
+              reason: '$locale');
+          final grid = find.byKey(const ValueKey('lesson-grid'));
+          if (grid.evaluate().isNotEmpty) {
+            expect(tester.getRect(grid).overlaps(talk), isFalse,
+                reason: '$locale');
+          }
+        }
+        await tester.pumpWidget(const SizedBox());
+      });
+    }
+
+    testWidgets('fits a phone in every lesson', (tester) async {
+      const size = Size(844, 390);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      for (final step in all) {
+        final run = CampaignLesson(step)..onDemo();
+        final game = TyrianGame()
+          ..vessel = Vessel()
+          ..campaign = CampaignState(completed: {0})
+          ..lessonRun = run;
+        var finished = 0;
+        await tester.pumpWidget(MaterialApp(
+          key: ValueKey(step.id),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Stack(children: [
+              LessonOverlay(game: game, onFinished: () => finished++),
+            ]),
+          ),
+        ));
+        for (var i = 0; i < 90 && finished == 0; i++) {
+          await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+          act(run);
+          await tester.pump(const Duration(milliseconds: 20));
+          expect(tester.takeException(), isNull, reason: step.id);
+          final grid = find.byKey(const ValueKey('lesson-grid'));
+          final talk =
+              tester.getRect(find.byKey(const ValueKey('lesson-talk')));
+          if (grid.evaluate().isNotEmpty) {
+            expect(tester.getRect(grid).overlaps(talk), isFalse,
+                reason: '${step.id} ${run.phase}');
+          }
+        }
+        expect(finished, 1, reason: step.id);
+      }
+      await tester.pumpWidget(const SizedBox());
+    });
   });
 }

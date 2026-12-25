@@ -1387,121 +1387,469 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String objSigilRow(String name, int count) {
-    return 'Use $name $count times in a row';
+    return 'Folosiți $name de $count ori la rând';
   }
 
   @override
-  String get newSigil => 'NEW SIGIL';
+  String get newSigil => 'SIGILIU NOU';
 
   @override
   String lessonStart(String name) {
-    return 'TRAINING: $name';
+    return 'LECȚIE: $name';
   }
 
   @override
-  String get lessonAgain => 'LESSON AGAIN';
+  String get lessonAgain => 'REPETĂ LECȚIA';
 
   @override
-  String get lessonNext => 'NEXT';
+  String get lessonNext => 'MAI DEPARTE';
 
   @override
   String sigilLocked(int mission) {
-    return 'not learned yet: after mission $mission';
+    return 'încă neînvățat: după misiunea $mission';
   }
 
   @override
   String practiceCount(String name, int count, int needed) {
-    return '$name $count/$needed · free';
+    return '$name $count/$needed · gratuit';
   }
 
   @override
   String practiceDone(String name) {
-    return '$name: done!';
+    return '$name: gata!';
   }
 
   @override
   String tutFlyPad(String trigger) {
-    return 'Left stick flies. Hold $trigger to keep firing';
+    return 'Zbori cu stickul stâng. Ține $trigger ca să tragi continuu';
   }
 
   @override
-  String get guideHopJax => 'Hop! A flick, nothing more.';
+  String get guideHopJax => 'Hop! Un gest scurt, atât.';
 
   @override
-  String get guideHopMira => 'The cheapest dodge there is.';
+  String get guideHopMira => 'Eschivă mai ieftină nu există.';
 
   @override
   String get guideCharge =>
-      'Sigils cost charge. Spare generator power refills it.';
+      'Sigiliile costă încărcare. O reface surplusul generatorului.';
 
   @override
-  String get guideSidestepJax => 'Sidestep, a line across.';
+  String get guideSidestepJax => 'Sidestep, o linie de-a latul.';
 
   @override
-  String get guideSidestepMira => 'Half the screen in half a second.';
+  String get guideSidestepMira => 'Jumătate de ecran în jumătate de secundă.';
 
   @override
   String get guideDrawHop =>
-      'Your turn. Flick the right stick, any way you like.';
+      'Rândul tău. Mișcă scurt stickul drept, încotro vrei.';
 
   @override
   String get guideDrawHopKeys =>
-      'Your turn. Tap one numpad key, any direction.';
+      'Rândul tău. Apasă o tastă numerică, în orice direcție.';
 
   @override
-  String get guideDrawSidestep =>
-      'Your turn. Draw this line with the right stick.';
+  String get guideDrawAgain => 'Nu chiar. Urmează linia și mai încearcă.';
 
   @override
-  String get guideDrawSidestepKeys =>
-      'Your turn. Tap the three dots on the numpad, end to end.';
-
-  @override
-  String get guideDrawAgain => 'Not quite. Follow the line and try again.';
-
-  @override
-  String get guideRulesRow => 'Now for real: three in a row.';
+  String get guideRulesRow => 'Acum pe bune: de trei ori la rând.';
 
   @override
   String get guideRulesReset =>
-      'Slip, or draw another sigil in between, and you start over.';
+      'Dacă greșești sau desenezi alt sigiliu între ele, o iei de la capăt.';
 
   @override
   String get guideRulesMission =>
-      'The next mission wants three in a row too. No three, no way on.';
+      'Și misiunea următoare cere trei la rând. Fără ele, nu treci.';
 
   @override
   String get guideRulesFree =>
-      'Those are the rules. Until you make it, they cost no charge.';
+      'Astea sunt regulile. Până reușești, nu te costă încărcare.';
 
   @override
   String get guideRulesAgain =>
-      'Same rules: here, and again in the next mission.';
+      'Aceleași reguli: aici și apoi în misiunea următoare.';
 
   @override
-  String get guideGo => 'Go!';
+  String get guideGo => 'Dă-i drumul!';
 
   @override
   String guideHit(int count) {
-    return 'That\'s $count!';
+    return '$count la număr!';
   }
 
   @override
-  String get guideSlip => 'A slip. Back to zero.';
+  String get guideSlip => 'Ai greșit. Înapoi la zero.';
 
   @override
-  String get guideOther => 'Another sigil in between. Back to zero.';
+  String get guideOther => 'Alt sigiliu între ele. Înapoi la zero.';
 
   @override
-  String get guideDoneJax => 'Three in a row. It\'s yours now.';
+  String get guideDoneJax => 'Trei la rând. Acum e al tău.';
 
   @override
   String get guideDoneMira =>
-      'Same again in the next mission. See you in the field.';
+      'La fel și în misiunea următoare. Ne vedem acolo sus.';
 
   @override
-  String get newCampaign => 'NEW CAMPAIGN';
+  String get newCampaign => 'CAMPANIE NOUĂ';
 
   @override
-  String get newCampaignConfirm => 'ALL PROGRESS WILL BE LOST. PRESS AGAIN';
+  String get newCampaignConfirm => 'PIERZI TOT PROGRESUL. APASĂ DIN NOU';
+
+  @override
+  String objLayerRow(String name, int count) {
+    return 'Folosiți orice sigiliu $name de $count ori la rând';
+  }
+
+  @override
+  String objPing(int count) {
+    return 'Chemați un însoțitor, apoi folosiți PING de $count ori la rând';
+  }
+
+  @override
+  String objGear(int count) {
+    return 'OVERSTREAM: băgați în treapta a treia de $count ori';
+  }
+
+  @override
+  String objGraze(int count) {
+    return 'FOCUS: lăsați $count focuri să treacă razant';
+  }
+
+  @override
+  String objChain(int count) {
+    return 'FLOW: înlănțuiți $count sigilii diferite';
+  }
+
+  @override
+  String get objFlowS => 'Ajungeți la FLOW S';
+
+  @override
+  String get objMega => 'Trageți un MEGA BLAST';
+
+  @override
+  String objThrough(int count) {
+    return 'Treceți peste $count focuri cu un singur LOOP';
+  }
+
+  @override
+  String get newSkill => 'ABILITATE NOUĂ';
+
+  @override
+  String get campaignTeaches =>
+      'Campania te învață acum sigiliile pe rând. Ce ai jucat deja se consideră învățat.';
+
+  @override
+  String get guideDrawShape =>
+      'Rândul tău. Desenează forma asta cu stickul drept.';
+
+  @override
+  String get guideDrawShapeKeys =>
+      'Rândul tău. Apasă-i punctele pe tastatura numerică, cap-coadă.';
+
+  @override
+  String guideDrawHeld(String button) {
+    return 'Rândul tău. Ține $button și desenează.';
+  }
+
+  @override
+  String guideArmsJax(String button) {
+    return 'Ține $button și desenezi în Arms.';
+  }
+
+  @override
+  String get guideArmsMira =>
+      'Aceeași formă, aceeași idee. Doar că acum atacă.';
+
+  @override
+  String guideWingJax(String button) {
+    return 'Ține $button pentru stratul Wing.';
+  }
+
+  @override
+  String get guideWingMira =>
+      'Acolo sus ai cu cine zbura. Wing cheamă însoțitori.';
+
+  @override
+  String guideOverstreamJax(String button) {
+    return 'Overstream. Apasă $button în timp ce tragi.';
+  }
+
+  @override
+  String get guideOverstreamJaxKeys =>
+      'Overstream. E urcă o treaptă, Q coboară.';
+
+  @override
+  String get guideOverstreamMira =>
+      'Două fluxuri, apoi trei. Le plătește generatorul.';
+
+  @override
+  String guideFocusJax(String button) {
+    return 'Focus. Ține $button.';
+  }
+
+  @override
+  String get guideFocusMira =>
+      'Încetinești și îți vezi hitboxul. Focurile razante dau încărcare.';
+
+  @override
+  String get guideFlowJax => 'Flow. Niciodată același sigiliu de două ori.';
+
+  @override
+  String get guideFlowMira =>
+      'Fiecare sigiliu nou ridică nota: mai multe puncte și încărcare.';
+
+  @override
+  String guideBreakMira(String button) {
+    return 'Te-ai răzgândit? $button întrerupe sigiliul.';
+  }
+
+  @override
+  String guideMegaJax(String button) {
+    return 'Mega Blast. Ține $button și așteaptă.';
+  }
+
+  @override
+  String get guideMegaMira =>
+      'Scutul și generatorul intră într-o singură rază. Dă drumul și tragi.';
+
+  @override
+  String get guideThroughJax => 'Un truc: Loop drept peste un zid de focuri.';
+
+  @override
+  String get guideThroughMira =>
+      'Fiecare foc de sub tine dă încărcare. Cinci întorc jumătate de Loop.';
+
+  @override
+  String get guideFirstSJax => 'Ultimul truc: cel mai ieftin drum spre S.';
+
+  @override
+  String guideFirstSMira(String arms, String wing) {
+    return 'Un gest. $arms și un gest. $wing și un gest. De trei ori tot așa.';
+  }
+
+  @override
+  String get guideFinaleJax => 'Asta e tot. Grimoarul tău e complet.';
+
+  @override
+  String get guideFinaleMira =>
+      'Arena și proba de foc sunt deschise. Arată ce poți.';
+
+  @override
+  String get guideDuelJax => 'Un boss! De data asta e duel.';
+
+  @override
+  String get guideDuelMira =>
+      'Acum botul navei se rotește. Țintești cu stickul drept.';
+
+  @override
+  String get guideDuelMiraKeys =>
+      'Acum botul navei se rotește. Țintești cu săgețile.';
+
+  @override
+  String guideDuelDraw(String button) {
+    return 'Ca să desenezi un sigiliu, ține $button. Înainte e încotro țintești.';
+  }
+
+  @override
+  String get guideDuelDrawKeys =>
+      'Sigiliile se tastează ca înainte. Înainte e încotro țintești.';
+
+  @override
+  String get guideRulesNext => 'Misiunea următoare îți cere același lucru.';
+
+  @override
+  String get guideRulesStar =>
+      'În misiunea următoare e pentru o stea, nu e obligatoriu.';
+
+  @override
+  String guideGoLayer(String button) {
+    return 'Hai! Oricare trei cu $button, la rând.';
+  }
+
+  @override
+  String guideGoPing(String button) {
+    return 'Cheamă un însoțitor. Apoi $button și un gest, de trei ori la rând.';
+  }
+
+  @override
+  String get guideGoGear => 'Până la capăt, de trei ori. Între ele, dă drumul.';
+
+  @override
+  String get guideGoGearKeys =>
+      'Până în treapta a treia, de trei ori. Între ele, coboară.';
+
+  @override
+  String get guideGoGraze =>
+      'Ține apăsat și lasă trei focuri să treacă razant.';
+
+  @override
+  String get guideGoChain => 'Trei diferite, unul după altul!';
+
+  @override
+  String get guideGoMega => 'Unul ajunge. Dă-i drumul!';
+
+  @override
+  String get guideGoThrough => 'Vine zidul. Loop!';
+
+  @override
+  String get guideGoFirstS => 'Rândul tău, până la S!';
+
+  @override
+  String get guideAlone => 'N-are cine să te audă. Cheamă întâi un însoțitor.';
+
+  @override
+  String get guideBroken => 'Lanțul s-a rupt. Ia-o de la capăt.';
+
+  @override
+  String get guideDoneSystem => 'Asta e. Acum e al tău.';
+
+  @override
+  String get guideStrikeJax => 'Strike, din spate în față!';
+
+  @override
+  String get guideStrikeMira =>
+      'Te arunci înainte, trei focuri grele, și înapoi.';
+
+  @override
+  String get guideRetreatJax => 'Retreat, din față în spate.';
+
+  @override
+  String get guideRetreatMira => 'Te retragi, dar armele nu tac.';
+
+  @override
+  String get guideDashJax => 'Dash, din colț în colț.';
+
+  @override
+  String get guideDashMira =>
+      'Drept prin focul lor. La mijloc, nimic nu te atinge.';
+
+  @override
+  String get guideRollJax => 'Roll, un sfert de cerc.';
+
+  @override
+  String get guideRollMira => 'Un tonou. Focurile trec prin tine.';
+
+  @override
+  String get guideShadowJax => 'Shadow, semicerc pe deasupra.';
+
+  @override
+  String get guideShadowMira =>
+      'Te fixează sub cel mai apropiat inamic și trage întruna.';
+
+  @override
+  String get guideEchoJax => 'Echo, semicerc pe dedesubt.';
+
+  @override
+  String get guideEchoMira =>
+      'O umbră îți repetă ultimele două secunde. Foc dublu.';
+
+  @override
+  String get guideLoopJax => 'Loop! Un cerc întreg.';
+
+  @override
+  String get guideLoopMira => 'În sus și peste ei. Focurile trec pe sub tine.';
+
+  @override
+  String get guideSlalomJax => 'Slalom: desenează un Z.';
+
+  @override
+  String get guideSlalomMira => 'O curbă în S peste câmp, cu foc în evantai.';
+
+  @override
+  String get guideCorkscrewJax => 'Și Corkscrew, două cercuri întregi!';
+
+  @override
+  String get guideCorkscrewMira =>
+      'Tirbușon înainte, foc peste tot, și nimic nu te atinge.';
+
+  @override
+  String get guideSnapshotMira => 'Un foc greu, exact încotro faci gestul.';
+
+  @override
+  String get guideBroadsideMira =>
+      'Trag ambele flancuri. Numai bun pentru roiuri din lateral.';
+
+  @override
+  String get guideVolleyJax => 'Volley, din spate în față.';
+
+  @override
+  String get guideVolleyMira =>
+      'Cinci raze încărcate înainte. Asta topește orice boss.';
+
+  @override
+  String get guideCaltropMira => 'O mină care înghite focuri, apoi explodează.';
+
+  @override
+  String get guideFrenzyJax => 'Frenzy, un sfert de cerc.';
+
+  @override
+  String get guideFrenzyMira =>
+      'Trei secunde de foc mai rapid. Păstrează-l pentru un val nou.';
+
+  @override
+  String get guideStasisJax => 'Stasis! Semicerc pe deasupra.';
+
+  @override
+  String get guideStasisMira =>
+      'Totul încetinește la jumătate. Respiră, țintește, eschivează.';
+
+  @override
+  String get guideHaloJax => 'Halo, semicerc pe dedesubt.';
+
+  @override
+  String get guideHaloMira =>
+      'Nimic nu trece, iar scutul se reîncarcă de patru ori mai repede.';
+
+  @override
+  String get guideRadialJax => 'Radial: un cerc întreg.';
+
+  @override
+  String get guideRadialMira =>
+      'Șaisprezece focuri în inel. Te-au încercuit? Nu pentru mult timp.';
+
+  @override
+  String get guideStormJax => 'Și acum cel mare. Storm, două cercuri întregi!';
+
+  @override
+  String get guideStormMira => 'Toate armele la maximum, gratuit. Ia uite!';
+
+  @override
+  String get guideWingmanJax => 'Wingman! O linie de-a latul.';
+
+  @override
+  String get guideWingmanMira =>
+      'Un coechipier vine pe partea spre care ai desenat.';
+
+  @override
+  String get guideHunterMira => 'Zboară înainte și doboară ținte pentru tine.';
+
+  @override
+  String get guideWardenMira =>
+      'Garda ta de corp. Înghite focurile menite ție.';
+
+  @override
+  String get guidePingJax => 'Ping, doar un gest scurt.';
+
+  @override
+  String get guidePingMira => 'Toți însoțitorii concentrează focul unde arăți.';
+
+  @override
+  String get guideFormationMira =>
+      'Larg ca să acoperi câmpul, pană ca să străpungi.';
+
+  @override
+  String get guideWhirlJax => 'Whirl, un cerc întreg.';
+
+  @override
+  String get guideWhirlMira =>
+      'Însoțitorii se rotesc în jurul tău și înghit focurile.';
+
+  @override
+  String get guideSacrificeJax => 'Și Sacrifice, semicerc pe dedesubt.';
+
+  @override
+  String get guideSacrificeMira =>
+      'Plonjează și explodează, iar tu îți recapeți încărcarea.';
 }

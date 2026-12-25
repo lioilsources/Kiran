@@ -10,7 +10,7 @@ import '../rendering/bg_zones.dart';
 import 'campaign_curriculum.dart';
 import 'dev_type.dart';
 import 'sector.dart';
-import 'sigils/sigil_spec.dart';
+import 'sigils/sigil_streak.dart';
 import 'weapon_family.dart';
 
 /// What an objective measures. Evaluation lives in campaign_tracker.dart;
@@ -52,9 +52,8 @@ class ObjectiveSpec {
   /// Weapon this task wants in [slot], by `DevType.name`.
   final String? weaponName;
 
-  /// The sigil a [ObjectiveKind.castSigil] task wants; its shape counts in
-  /// any layer.
-  final SigilKind? sigil;
+  /// The lesson a [ObjectiveKind.castSigil] task puts to use.
+  final CurriculumStep? step;
 
   const ObjectiveSpec(this.id, this.kind, this.text,
       {this.required = false,
@@ -62,7 +61,7 @@ class ObjectiveSpec {
       this.family,
       this.slot,
       this.weaponName,
-      this.sigil});
+      this.step});
 
   /// [text] in the player's language. [text] itself stays English: it is
   /// what the tests and logs quote.
@@ -106,7 +105,7 @@ class ObjectiveSpec {
       case 'bossfast':
         return l.objBossUnder(amount);
       case 'sigil':
-        return l.objSigilRow(sigil!.name.toUpperCase(), amount);
+        return _practiceText(l, step!);
     }
     return text;
   }
@@ -133,7 +132,7 @@ class ObjectiveSpec {
         family = null,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   /// Same, as a star — a higher bar than the required count.
   const ObjectiveSpec.sweep(int n)
@@ -145,7 +144,7 @@ class ObjectiveSpec {
         family = null,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   const ObjectiveSpec.untouched()
       : id = 'untouched',
@@ -156,7 +155,7 @@ class ObjectiveSpec {
         family = null,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   const ObjectiveSpec.hull(int percent)
       : id = 'hull',
@@ -167,7 +166,7 @@ class ObjectiveSpec {
         family = null,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   /// Kills whose final blow came from a given weapon family — the elemental
   /// death effect is the feedback, so this teaches what each gun does.
@@ -180,7 +179,7 @@ class ObjectiveSpec {
         family = f,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   /// Kills landed by whatever sits in the side slots. Teaches that the side
   /// guns are doing work, not decoration.
@@ -193,7 +192,7 @@ class ObjectiveSpec {
         family = null,
         slot = WeaponSlot.leftGun,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   /// Fly the node with a named gun mounted — read off the ship at launch, so
   /// it is a shopping instruction rather than something to chase mid-flight.
@@ -209,7 +208,7 @@ class ObjectiveSpec {
         family = null,
         slot = inSlot,
         weaponName = weapon,
-        sigil = null;
+        step = null;
 
   /// Any side gun at all, in either slot.
   const ObjectiveSpec.armSides({this.required = false})
@@ -220,7 +219,7 @@ class ObjectiveSpec {
         family = null,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   /// A slot upgraded to at least [level] — the shop's other half.
   const ObjectiveSpec.upgraded(WeaponSlot s, int level, String label,
@@ -232,7 +231,7 @@ class ObjectiveSpec {
         family = null,
         slot = s,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   /// Pickups caught — the drops a cleared fleet leaves behind.
   const ObjectiveSpec.collect(int n)
@@ -244,7 +243,7 @@ class ObjectiveSpec {
         family = null,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   /// Fleets wiped to the last ship, which is what makes them drop at all.
   const ObjectiveSpec.wipeFleets(int n, {this.required = false})
@@ -255,7 +254,7 @@ class ObjectiveSpec {
         family = null,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   const ObjectiveSpec.noRam()
       : id = 'noram',
@@ -266,7 +265,7 @@ class ObjectiveSpec {
         family = null,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   const ObjectiveSpec.under(int seconds)
       : id = 'fast',
@@ -277,7 +276,7 @@ class ObjectiveSpec {
         family = null,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   /// Shoot every bolted-on piece off the boss yourself. Pieces that die with
   /// the core do not count, so this means dismantling it first.
@@ -290,7 +289,7 @@ class ObjectiveSpec {
         family = null,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 
   /// Kill the boss core within [seconds] of it arriving — timed from the
   /// core's spawn, not the node's start, so the waves before it don't count.
@@ -304,16 +303,29 @@ class ObjectiveSpec {
         family = null,
         slot = null,
         weaponName = null,
-        sigil = null;
+        step = null;
 }
 
-/// The curriculum's gate in a mission (Prompts/40 §3.8). Not part of the
+/// The curriculum's task in a mission (Prompts/40 §3.8). Not part of the
 /// node table: it is there only for a pilot who has sigils and has just
-/// learned one (TyrianGame.objectivesFor).
-ObjectiveSpec sigilRowObjective(SigilKind k, {int times = 3}) => ObjectiveSpec(
-    'sigil', ObjectiveKind.castSigil,
-    'Use ${k.name.toUpperCase()} $times times in a row',
-    required: true, amount: times, sigil: k);
+/// learned one (TyrianGame.objectivesFor). A gate, or a star for a trick.
+ObjectiveSpec practiceObjective(CurriculumStep p) => ObjectiveSpec(
+    'sigil', ObjectiveKind.castSigil, 'Use ${p.title} ×${p.needed}',
+    required: p.required, amount: p.needed, step: p);
+
+String _practiceText(AppLocalizations l, CurriculumStep p) => switch (p.rule!) {
+      PracticeRule.shape => l.objSigilRow(
+          CampaignCurriculum.sigilsOf(p).map((s) => s.name).join(' / '),
+          p.needed),
+      PracticeRule.layer => l.objLayerRow(p.title, p.needed),
+      PracticeRule.ping => l.objPing(p.needed),
+      PracticeRule.gear => l.objGear(p.needed),
+      PracticeRule.graze => l.objGraze(p.needed),
+      PracticeRule.chain =>
+        p.required ? l.objChain(p.needed) : l.objFlowS,
+      PracticeRule.mega => l.objMega,
+      PracticeRule.through => l.objThrough(p.needed),
+    };
 
 class CampaignNode {
   final int index;
@@ -605,17 +617,31 @@ class CampaignState {
         },
         'vessel': vessel,
         'lessons': lessons.toList()..sort(),
+        'curriculum': _curriculum,
         'challenge': challenge.id,
       };
 
+  /// Which curriculum the save's lessons were written by: 2 since the whole
+  /// campaign teaches.
+  static const _curriculum = 2;
+
+  /// The save came from before the curriculum with missions already flown:
+  /// the map says once that they count as learned.
+  bool upgraded = false;
+
+  static Set<String> _lessonsOf(Map<String, dynamic> m) {
+    final done = {
+      for (final v in (m['completed'] as List?) ?? const []) (v as num).toInt(),
+    };
+    if (m['lessons'] is! List) return CampaignCurriculum.fromProgress(done);
+    final had = {for (final v in m['lessons'] as List) v as String};
+    return m['curriculum'] == null
+        ? CampaignCurriculum.upgrade(done, had)
+        : had;
+  }
+
   factory CampaignState.fromJson(Map<String, dynamic> m) => CampaignState(
-        // A save from before the curriculum locks by its progress.
-        lessons: m['lessons'] is List
-            ? {for (final v in m['lessons'] as List) v as String}
-            : CampaignCurriculum.fromProgress({
-                for (final v in (m['completed'] as List?) ?? const [])
-                  (v as num).toInt(),
-              }),
+        lessons: _lessonsOf(m),
         challenge: Challenge.fromId(m['challenge'] as String?),
         currentNode: (m['currentNode'] as num?)?.toInt() ?? 0,
         completed: {
@@ -630,7 +656,8 @@ class CampaignState {
             },
         },
         vessel: Map<String, dynamic>.from((m['vessel'] as Map?) ?? const {}),
-      );
+      )..upgraded = m['curriculum'] == null &&
+          ((m['completed'] as List?)?.isNotEmpty ?? false);
 }
 
 /// Boss 1 lost its parts (Prompts/41), and its star for shooting them off

@@ -1377,121 +1377,474 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String objSigilRow(String name, int count) {
-    return 'Use $name $count times in a row';
+    return 'Használd $count× egymás után: $name';
   }
 
   @override
-  String get newSigil => 'NEW SIGIL';
+  String get newSigil => 'ÚJ JEL';
 
   @override
   String lessonStart(String name) {
-    return 'TRAINING: $name';
+    return 'GYAKORLÁS: $name';
   }
 
   @override
-  String get lessonAgain => 'LESSON AGAIN';
+  String get lessonAgain => 'LECKE ÚJRA';
 
   @override
-  String get lessonNext => 'NEXT';
+  String get lessonNext => 'TOVÁBB';
 
   @override
   String sigilLocked(int mission) {
-    return 'not learned yet: after mission $mission';
+    return 'még nem tudod: $mission. küldetés után';
   }
 
   @override
   String practiceCount(String name, int count, int needed) {
-    return '$name $count/$needed · free';
+    return '$name $count/$needed · ingyen';
   }
 
   @override
   String practiceDone(String name) {
-    return '$name: done!';
+    return '$name: megvan!';
   }
 
   @override
   String tutFlyPad(String trigger) {
-    return 'Left stick flies. Hold $trigger to keep firing';
+    return 'Bal kar: repülés. Folyamatos tűzhöz tartsd nyomva: $trigger';
   }
 
   @override
-  String get guideHopJax => 'Hop! A flick, nothing more.';
+  String get guideHopJax => 'Hop! Csak egy pöccintés, semmi több.';
 
   @override
-  String get guideHopMira => 'The cheapest dodge there is.';
+  String get guideHopMira => 'Ennél olcsóbb kitérés nincs.';
 
   @override
   String get guideCharge =>
-      'Sigils cost charge. Spare generator power refills it.';
+      'A jelek töltésbe kerülnek. A generátor fölös ereje pótolja.';
 
   @override
-  String get guideSidestepJax => 'Sidestep, a line across.';
+  String get guideSidestepJax => 'Sidestep, egy vonal oldalra.';
 
   @override
-  String get guideSidestepMira => 'Half the screen in half a second.';
+  String get guideSidestepMira => 'Fél képernyő fél másodperc alatt.';
 
   @override
   String get guideDrawHop =>
-      'Your turn. Flick the right stick, any way you like.';
+      'Te jössz. Pöccintsd a jobb kart, amerre csak akarod.';
 
   @override
   String get guideDrawHopKeys =>
-      'Your turn. Tap one numpad key, any direction.';
+      'Te jössz. Nyomj meg egy numerikus gombot, bármelyik irányba.';
 
   @override
-  String get guideDrawSidestep =>
-      'Your turn. Draw this line with the right stick.';
+  String get guideDrawAgain =>
+      'Nem egészen. Kövesd a vonalat, és próbáld újra.';
 
   @override
-  String get guideDrawSidestepKeys =>
-      'Your turn. Tap the three dots on the numpad, end to end.';
-
-  @override
-  String get guideDrawAgain => 'Not quite. Follow the line and try again.';
-
-  @override
-  String get guideRulesRow => 'Now for real: three in a row.';
+  String get guideRulesRow => 'Most élesben: háromszor egymás után.';
 
   @override
   String get guideRulesReset =>
-      'Slip, or draw another sigil in between, and you start over.';
+      'Ha elrontod, vagy más jelet rajzolsz közben, kezdheted elölről.';
 
   @override
   String get guideRulesMission =>
-      'The next mission wants three in a row too. No three, no way on.';
+      'A következő küldetés is hármat kér egymás után. Anélkül nincs tovább.';
 
   @override
   String get guideRulesFree =>
-      'Those are the rules. Until you make it, they cost no charge.';
+      'Ezek a szabályok. Amíg nem sikerül, nem kerül töltésbe.';
 
   @override
   String get guideRulesAgain =>
-      'Same rules: here, and again in the next mission.';
+      'A szabály ugyanaz: itt is, és a következő küldetésben is.';
 
   @override
-  String get guideGo => 'Go!';
+  String get guideGo => 'Rajta!';
 
   @override
   String guideHit(int count) {
-    return 'That\'s $count!';
+    return 'Megvan: $count!';
   }
 
   @override
-  String get guideSlip => 'A slip. Back to zero.';
+  String get guideSlip => 'Mellément. Vissza nullára.';
 
   @override
-  String get guideOther => 'Another sigil in between. Back to zero.';
+  String get guideOther => 'Más jel jött közbe. Vissza nullára.';
 
   @override
-  String get guideDoneJax => 'Three in a row. It\'s yours now.';
+  String get guideDoneJax => 'Három egymás után. Mostantól a tiéd.';
 
   @override
   String get guideDoneMira =>
-      'Same again in the next mission. See you in the field.';
+      'A következő küldetésben ugyanez. Találkozunk odakint.';
 
   @override
-  String get newCampaign => 'NEW CAMPAIGN';
+  String get newCampaign => 'ÚJ HADJÁRAT';
 
   @override
-  String get newCampaignConfirm => 'ALL PROGRESS WILL BE LOST. PRESS AGAIN';
+  String get newCampaignConfirm => 'MINDEN HALADÁS ELVÉSZ. NYOMD MEG ÚJRA';
+
+  @override
+  String objLayerRow(String name, int count) {
+    return 'Használj $count× egymás után bármilyen $name jelet';
+  }
+
+  @override
+  String objPing(int count) {
+    return 'Hívj egy kísérőt, majd $count× egymás után PING';
+  }
+
+  @override
+  String objGear(int count) {
+    return 'OVERSTREAM: kapcsolj $count× harmadik fokozatba';
+  }
+
+  @override
+  String objGraze(int count) {
+    return 'FOCUS: hagyd, hogy $count lövés súroljon';
+  }
+
+  @override
+  String objChain(int count) {
+    return 'FLOW: fűzz össze $count különböző jelet';
+  }
+
+  @override
+  String get objFlowS => 'Érj el FLOW S fokozatot';
+
+  @override
+  String get objMega => 'Lőj egyet: MEGA BLAST';
+
+  @override
+  String objThrough(int count) {
+    return 'Repülj át $count lövés felett egyetlen LOOP alatt';
+  }
+
+  @override
+  String get newSkill => 'ÚJ KÉPESSÉG';
+
+  @override
+  String get campaignTeaches =>
+      'A hadjárat mostantól egyenként tanítja a jeleket. Amit már lerepültél, az megtanultnak számít.';
+
+  @override
+  String get guideDrawShape =>
+      'Te jössz. Rajzold le ezt az alakzatot a jobb karral.';
+
+  @override
+  String get guideDrawShapeKeys =>
+      'Te jössz. Üsd be a pontjait a numerikus gombokon, végétől végéig.';
+
+  @override
+  String guideDrawHeld(String button) {
+    return 'Te jössz. Tartsd nyomva: $button, és rajzolj.';
+  }
+
+  @override
+  String guideArmsJax(String button) {
+    return 'Tartsd nyomva: $button. Így Arms jelet rajzolsz.';
+  }
+
+  @override
+  String get guideArmsMira =>
+      'Ugyanaz a forma, ugyanaz az ötlet. Csak most támad.';
+
+  @override
+  String guideWingJax(String button) {
+    return 'A Wing réteghez tartsd nyomva: $button.';
+  }
+
+  @override
+  String get guideWingMira => 'Nem vagy egyedül odakint. A Wing kísérőket hív.';
+
+  @override
+  String guideOverstreamJax(String button) {
+    return 'Overstream. Tüzelés közben húzd be: $button.';
+  }
+
+  @override
+  String get guideOverstreamJaxKeys =>
+      'Overstream. E: felkapcsol, Q: visszakapcsol.';
+
+  @override
+  String get guideOverstreamMira =>
+      'Két sugár, aztán három. A generátorod fizeti.';
+
+  @override
+  String guideFocusJax(String button) {
+    return 'Focus. Tartsd nyomva: $button.';
+  }
+
+  @override
+  String get guideFocusMira =>
+      'Lelassulsz, és látod a hitboxodat. A súroló lövés töltést ad.';
+
+  @override
+  String get guideFlowJax => 'Flow. Soha kétszer ugyanaz a jel.';
+
+  @override
+  String get guideFlowMira =>
+      'Minden új jel emeli a fokozatot: több pont, több töltés.';
+
+  @override
+  String guideBreakMira(String button) {
+    return 'Meggondoltad magad? $button: megszakítja a jelet.';
+  }
+
+  @override
+  String guideMegaJax(String button) {
+    return 'Mega Blast. Tartsd nyomva: $button, és várj.';
+  }
+
+  @override
+  String get guideMegaMira =>
+      'Pajzs és generátor egyetlen sugárba megy. Engedd el, és lő.';
+
+  @override
+  String get guideThroughJax =>
+      'Egy trükk: Loop, egyenesen a lövések fala fölött.';
+
+  @override
+  String get guideThroughMira =>
+      'Minden lövés alattad töltést ad. Öt visszahozza a Loop árának felét.';
+
+  @override
+  String get guideFirstSJax =>
+      'Az utolsó trükk: a legolcsóbb út az S fokozathoz.';
+
+  @override
+  String guideFirstSMira(String arms, String wing) {
+    return 'Pöccints. $arms és pöccints. $wing és pöccints. Háromszor körbe.';
+  }
+
+  @override
+  String get guideFinaleJax => 'Ennyi volt. Teljes a grimoárod.';
+
+  @override
+  String get guideFinaleMira =>
+      'Az Aréna és a Kesztyű nyitva áll. Mutasd meg, mit tudsz!';
+
+  @override
+  String get guideDuelJax => 'Egy boss! Ez most párbaj.';
+
+  @override
+  String get guideDuelMira =>
+      'A hajód orra most már fordul. A jobb karral célzol.';
+
+  @override
+  String get guideDuelMiraKeys =>
+      'A hajód orra most már fordul. A nyilakkal célzol.';
+
+  @override
+  String guideDuelDraw(String button) {
+    return 'Jelhez tartsd nyomva: $button. Előre az van, amerre célzol.';
+  }
+
+  @override
+  String get guideDuelDrawKeys =>
+      'A jeleket ugyanúgy ütöd be. Előre az van, amerre célzol.';
+
+  @override
+  String get guideRulesNext => 'A következő küldetés ugyanezt kéri tőled.';
+
+  @override
+  String get guideRulesStar =>
+      'A következő küldetésben ez csillagot ér, de nem kötelező.';
+
+  @override
+  String guideGoLayer(String button) {
+    return 'Rajta! $button és bármelyik három, egymás után.';
+  }
+
+  @override
+  String guideGoPing(String button) {
+    return 'Hívj egyet. Aztán $button és pöccintés, háromszor egymás után.';
+  }
+
+  @override
+  String get guideGoGear => 'Nyomd ütközésig, háromszor. Közben engedd el.';
+
+  @override
+  String get guideGoGearKeys =>
+      'Fel harmadikba, háromszor. Közben kapcsolj vissza.';
+
+  @override
+  String get guideGoGraze =>
+      'Tartsd nyomva, és hagyd, hogy három lövés elsüvítsen melletted.';
+
+  @override
+  String get guideGoChain => 'Három különböző, közvetlenül egymás után!';
+
+  @override
+  String get guideGoMega => 'Egy elég. Engedd el!';
+
+  @override
+  String get guideGoThrough => 'Itt jön a fal. Loop!';
+
+  @override
+  String get guideGoFirstS => 'Te jössz, egészen az S fokozatig!';
+
+  @override
+  String get guideAlone => 'Nincs, aki hallja. Előbb hívj egy kísérőt.';
+
+  @override
+  String get guideBroken => 'Megszakadt a lánc. Kezdd újra.';
+
+  @override
+  String get guideDoneSystem => 'Ez az. Mostantól a tiéd.';
+
+  @override
+  String get guideStrikeJax => 'Strike, hátulról előre!';
+
+  @override
+  String get guideStrikeMira =>
+      'Kitörés előre, három erős lövés, aztán vissza.';
+
+  @override
+  String get guideRetreatJax => 'Retreat, elölről hátra.';
+
+  @override
+  String get guideRetreatMira => 'Hátrálsz, de a fegyverek tovább beszélnek.';
+
+  @override
+  String get guideDashJax => 'Dash, saroktól sarokig.';
+
+  @override
+  String get guideDashMira =>
+      'Egyenesen át a tűzön. Félúton sérthetetlen vagy.';
+
+  @override
+  String get guideRollJax => 'Roll, egy negyedkör.';
+
+  @override
+  String get guideRollMira => 'Egy orsó. A lövések simán átmennek rajtad.';
+
+  @override
+  String get guideShadowJax => 'Shadow, félkör felül.';
+
+  @override
+  String get guideShadowMira =>
+      'A legközelebbi ellenség alá tapaszt, és közben tüzelsz tovább.';
+
+  @override
+  String get guideEchoJax => 'Echo, félkör alul.';
+
+  @override
+  String get guideEchoMira =>
+      'Egy árny megismétli az utolsó két másodperced. Dupla tűzerő.';
+
+  @override
+  String get guideLoopJax => 'Loop! Egy teljes kör.';
+
+  @override
+  String get guideLoopMira => 'Fel és át. A lövéseik alattad mennek el.';
+
+  @override
+  String get guideSlalomJax => 'Slalom: rajzolj egy Z-t.';
+
+  @override
+  String get guideSlalomMira => 'S-kanyar át a pályán, legyezőtűzzel.';
+
+  @override
+  String get guideCorkscrewJax => 'És Corkscrew, két teljes kör!';
+
+  @override
+  String get guideCorkscrewMira =>
+      'Pörögsz előre, lősz mindenfelé, és semmi sem talál el.';
+
+  @override
+  String get guideSnapshotMira =>
+      'Egy erős lövés, pontosan oda, ahová pöccintesz.';
+
+  @override
+  String get guideBroadsideMira =>
+      'Mindkét oldalad tüzet nyit. Az oldalról jövő rajok ellen.';
+
+  @override
+  String get guideVolleyJax => 'Volley, hátulról előre.';
+
+  @override
+  String get guideVolleyMira =>
+      'Öt feltöltött sugár előre. Ettől olvadnak a bossok.';
+
+  @override
+  String get guideCaltropMira =>
+      'Egy akna, ami elnyeli a lövéseket, aztán felrobban.';
+
+  @override
+  String get guideFrenzyJax => 'Frenzy, egy negyedkör.';
+
+  @override
+  String get guideFrenzyMira =>
+      'Három másodpercig gyorsabb tűz. Tartogasd egy friss hullámra.';
+
+  @override
+  String get guideStasisJax => 'Stasis! Félkör felül.';
+
+  @override
+  String get guideStasisMira =>
+      'Minden fél sebességre lassul. Lélegezz, célozz, térj ki.';
+
+  @override
+  String get guideHaloJax => 'Halo, félkör alul.';
+
+  @override
+  String get guideHaloMira =>
+      'Semmi sem jut át, és a pajzs négyszer gyorsabban töltődik.';
+
+  @override
+  String get guideRadialJax => 'Radial: egy teljes kör.';
+
+  @override
+  String get guideRadialMira =>
+      'Tizenhat lövés körben. Bekerítettek? Már nem sokáig.';
+
+  @override
+  String get guideStormJax => 'És most a nagy. Storm, két teljes kör!';
+
+  @override
+  String get guideStormMira =>
+      'Minden fegyver teljes erővel, ingyen. Ezt nézd!';
+
+  @override
+  String get guideWingmanJax => 'Wingman! Egy vonal oldalra.';
+
+  @override
+  String get guideWingmanMira =>
+      'Szárnysegéd csatlakozik azon az oldalon, amerre rajzolsz.';
+
+  @override
+  String get guideHunterMira =>
+      'Előtted repül, és leszedi helyetted a célpontokat.';
+
+  @override
+  String get guideWardenMira => 'A testőröd. Elnyeli a neked szánt lövéseket.';
+
+  @override
+  String get guidePingJax => 'Ping, csak egy pöccintés.';
+
+  @override
+  String get guidePingMira => 'Minden kísérő oda tüzel, ahová mutatsz.';
+
+  @override
+  String get guideFormationMira =>
+      'Széles, hogy lefedje a pályát, ék, hogy áttörjön.';
+
+  @override
+  String get guideWhirlJax => 'Whirl, egy teljes kör.';
+
+  @override
+  String get guideWhirlMira =>
+      'A kísérők körülötted keringenek, és elnyelik a lövéseket.';
+
+  @override
+  String get guideSacrificeJax => 'És Sacrifice, félkör alul.';
+
+  @override
+  String get guideSacrificeMira =>
+      'Lecsapnak, felrobbannak, te pedig visszakapod a töltésed.';
 }

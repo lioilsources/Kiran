@@ -9,50 +9,50 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get ok => '確定';
+  String get ok => '确定';
 
   @override
   String get cancel => '取消';
 
   @override
-  String get connect => '連線';
+  String get connect => '连接';
 
   @override
   String nearbyJoinFailedTitle(String hostName) {
-    return '無法連線至 $hostName';
+    return '无法连接至 $hostName';
   }
 
   @override
   String get nearbyJoinFailedBody =>
-      '已看到主機,但連結沒有建立。\n\n近距離遊玩需要點對點 Wi-Fi,而開啟個人熱點時 iOS 會將其關閉。請在兩台裝置上關閉個人熱點後再試一次,或讓兩台裝置連上同一個 Wi-Fi。';
+      '已看到主机,但连接没有建立。\n\n近距离游玩需要点对点 Wi-Fi,而开启个人热点时 iOS 会将其关闭。请在两台设备上关闭个人热点后再试一次,或让两台设备连上同一个 Wi-Fi。';
 
   @override
-  String get gameOverCampaign => '任務失敗 — 保留裝備與點數。請從指揮中心重新挑戰。';
+  String get gameOverCampaign => '任务失败 — 保留装备与点数。请从指挥中心重新挑战。';
 
   @override
-  String get gameOverEndless => '於第 1 區重建中 — 保留裝備與點數';
+  String get gameOverEndless => '于第 1 区重建中 — 保留装备与点数';
 
   @override
-  String get waitingForHost => '等待主機中...';
+  String get waitingForHost => '等待主机中...';
 
   @override
-  String get waitingForHostHint => '主機準備好後遊戲就會開始';
+  String get waitingForHostHint => '主机准备好后游戏就会开始';
 
   @override
-  String get vesselLost => '機體損毀';
+  String get vesselLost => '机体损毁';
 
   @override
   String scoreValue(String score) {
-    return '分數:$score';
+    return '分数:$score';
   }
 
   @override
   String creditsValue(String credits) {
-    return '點數:$credits';
+    return '点数:$credits';
   }
 
   @override
-  String get creditsPrefix => '點數:';
+  String get creditsPrefix => '点数:';
 
   @override
   String get leaderboard => '排行榜';
@@ -61,52 +61,52 @@ class AppLocalizationsZh extends AppLocalizations {
   String get achievements => '成就';
 
   @override
-  String get redeploy => '重新出擊';
+  String get redeploy => '重新出击';
 
   @override
-  String get resume => '繼續';
+  String get resume => '继续';
 
   @override
-  String get pause => '暫停';
+  String get pause => '暂停';
 
   @override
-  String get paused => '已暫停';
+  String get paused => '已暂停';
 
   @override
-  String get skins => '外觀';
+  String get skins => '外观';
 
   @override
-  String get skin => '外觀';
+  String get skin => '外观';
 
   @override
-  String get soundOn => '音效:開';
+  String get soundOn => '音效:开';
 
   @override
-  String get soundOff => '音效:關';
+  String get soundOff => '音效:关';
 
   @override
-  String get musicOn => '音樂:開';
+  String get musicOn => '音乐:开';
 
   @override
-  String get musicOff => '音樂:關';
+  String get musicOff => '音乐:关';
 
   @override
-  String get statsOn => '統計:開';
+  String get statsOn => '统计:开';
 
   @override
-  String get statsOff => '統計:關';
+  String get statsOff => '统计:关';
 
   @override
-  String get mainMenu => '主選單';
+  String get mainMenu => '主菜单';
 
   @override
   String get quitToDesktop => '返回桌面';
 
   @override
-  String get selectSkin => '選擇外觀';
+  String get selectSkin => '选择外观';
 
   @override
-  String get difficulty => '難度';
+  String get difficulty => '难度';
 
   @override
   String get language => '语言';
@@ -115,102 +115,102 @@ class AppLocalizationsZh extends AppLocalizations {
   String get languageAuto => '自动';
 
   @override
-  String get difficultyEasy => '簡單';
+  String get difficultyEasy => '简单';
 
   @override
   String get difficultyNormal => '普通';
 
   @override
-  String get difficultyHard => '困難';
+  String get difficultyHard => '困难';
 
   @override
   String get difficultyLord => '君主';
 
   @override
-  String get campaign => '戰役';
+  String get campaign => '战役';
 
   @override
-  String get quit => '離開';
+  String get quit => '离开';
 
   @override
-  String get restorePurchases => '恢復購買項目';
+  String get restorePurchases => '恢复购买项目';
 
   @override
-  String get locked => '未解鎖';
+  String get locked => '未解锁';
 
   @override
-  String get mainMenuTooltip => '主選單';
+  String get mainMenuTooltip => '主菜单';
 
   @override
   String nodeLevel(int level) {
-    return '等級 $level';
+    return '等级 $level';
   }
 
   @override
   String nodeLevelBoss(int level, String ordinal) {
-    return '等級 $level · 頭目 $ordinal';
+    return '等级 $level · 头目 $ordinal';
   }
 
   @override
-  String get nodeLockedHint => '未解鎖。請先完成前一個任務。';
+  String get nodeLockedHint => '未解锁。请先完成前一个任务。';
 
   @override
-  String get flyAgain => '再次出擊';
+  String get flyAgain => '再次出击';
 
   @override
-  String get launch => '出擊';
+  String get launch => '出击';
 
   @override
   String zoneLabel(int zone) {
-    return '區域 $zone';
+    return '区域 $zone';
   }
 
   @override
   String get objectiveStar => '星星';
 
   @override
-  String get continueButton => '繼續';
+  String get continueButton => '继续';
 
   @override
-  String get replayNode => '重玩任務';
+  String get replayNode => '重玩任务';
 
   @override
-  String get retry => '重試';
+  String get retry => '重试';
 
   @override
-  String get nodeCleared => '任務完成';
+  String get nodeCleared => '任务完成';
 
   @override
-  String get nodeFailed => '任務失敗';
+  String get nodeFailed => '任务失败';
 
   @override
-  String get weaponTierUnlocked => '新武器等級解鎖';
+  String get weaponTierUnlocked => '新武器等级解锁';
 
   @override
-  String get onSaleInComCenter => '已在指揮中心開賣。';
+  String get onSaleInComCenter => '已在指挥中心开卖。';
 
   @override
-  String get requiredTasksHint => '任務成敗取決於必要目標。再飛一次吧 — 你獲得的東西都會保留。';
+  String get requiredTasksHint => '任务成败取决于必要目标。再飞一次吧 — 你获得的东西都会保留。';
 
   @override
-  String get objClear => '肅清此區';
+  String get objClear => '肃清此区';
 
   @override
   String objKills(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '擊落 $count 架敵機',
+      other: '击落 $count 架敌机',
     );
     return '$_temp0';
   }
 
   @override
-  String get objUntouched => '船體不受任何傷害';
+  String get objUntouched => '船体不受任何伤害';
 
   @override
   String objHull(int percent) {
-    return '以船體 $percent% 以上完成';
+    return '以船体 $percent% 以上完成';
   }
 
   @override
@@ -218,7 +218,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '用 $weapon 擊破 $count 架',
+      other: '用 $weapon 击破 $count 架',
     );
     return '$_temp0';
   }
@@ -228,37 +228,37 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '用側翼武器擊破 $count 架',
+      other: '用侧翼武器击破 $count 架',
     );
     return '$_temp0';
   }
 
   @override
   String objFlyWithFront(String weapon) {
-    return '在前方裝備 $weapon 出擊';
+    return '在前方装备 $weapon 出击';
   }
 
   @override
   String objFlyWithSide(String weapon) {
-    return '在側翼裝備 $weapon 出擊';
+    return '在侧翼装备 $weapon 出击';
   }
 
   @override
-  String get objBuySideGun => '在指揮中心購買側翼武器';
+  String get objBuySideGun => '在指挥中心购买侧翼武器';
 
   @override
   String objUpgradeGenerator(int level) {
-    return '將發電機升級至 $level 級';
+    return '将发电机升级至 $level 级';
   }
 
   @override
   String objUpgradeFrontGun(int level) {
-    return '將前方武器升級至 $level 級';
+    return '将前方武器升级至 $level 级';
   }
 
   @override
   String objUpgradeSideGun(int level) {
-    return '將側翼武器升級至 $level 級';
+    return '将侧翼武器升级至 $level 级';
   }
 
   @override
@@ -266,7 +266,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '收集 $count 個道具',
+      other: '收集 $count 个道具',
     );
     return '$_temp0';
   }
@@ -276,7 +276,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '全滅 $count 個編隊',
+      other: '全灭 $count 个编队',
     );
     return '$_temp0';
   }
@@ -286,49 +286,49 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String objUnderTime(int seconds) {
-    return '在 $seconds 秒內完成';
+    return '在 $seconds 秒内完成';
   }
 
   @override
-  String get objStripBoss => '在核心之前摧毀頭目的所有部件';
+  String get objStripBoss => '在核心之前摧毁头目的所有部件';
 
   @override
   String get joinCoopTitle => '加入合作模式';
 
   @override
-  String get cannotSearchNetwork => '無法在此網路中搜尋';
+  String get cannotSearchNetwork => '无法在此网络中搜索';
 
   @override
   String get joinHintNearby =>
-      '只要在同一個 Wi-Fi,任何裝置都能連線。iPhone、iPad 和 Mac 也能在沒有 Wi-Fi 時找到附近的彼此 — 前提是兩台都關閉個人熱點。';
+      '只要在同一个 Wi-Fi,任何设备都能连接。iPhone、iPad 和 Mac 也能在没有 Wi-Fi 时找到附近的彼此 — 前提是两台都关闭个人热点。';
 
   @override
-  String get joinHintWifi => '兩位玩家必須在同一個 Wi-Fi — 使用個人熱點也可以。';
+  String get joinHintWifi => '两位玩家必须在同一个 Wi-Fi — 使用个人热点也可以。';
 
   @override
   String noHostsYet(String hint) {
-    return '尚未找到主機。$hint';
+    return '尚未找到主机。$hint';
   }
 
   @override
-  String get lookingForHosts => '正在此 Wi-Fi 及附近搜尋主機…';
+  String get lookingForHosts => '正在此 Wi-Fi 及附近搜索主机…';
 
   @override
-  String get hostNearby => '附近 · 藍牙/點對點 Wi-Fi';
+  String get hostNearby => '附近 · 蓝牙/点对点 Wi-Fi';
 
   @override
   String hostSameWifi(String address) {
-    return '$address · 同一個 Wi-Fi';
+    return '$address · 同一个 Wi-Fi';
   }
 
   @override
-  String get enterIpManually => '手動輸入 IP';
+  String get enterIpManually => '手动输入 IP';
 
   @override
   String get hudHp => 'HP';
 
   @override
-  String get hudShield => '護盾';
+  String get hudShield => '护盾';
 
   @override
   String get hudPower => '能量';
@@ -338,65 +338,65 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String bossShielded(String name) {
-    return '$name — 護盾中';
+    return '$name — 护盾中';
   }
 
   @override
-  String get bossPartTurret => '砲塔';
+  String get bossPartTurret => '炮塔';
 
   @override
-  String get bossPartShieldPod => '護盾艙';
+  String get bossPartShieldPod => '护盾舱';
 
   @override
-  String get bossPartThruster => '推進器';
+  String get bossPartThruster => '推进器';
 
   @override
-  String get bossPartCannon => '主砲';
+  String get bossPartCannon => '主炮';
 
   @override
   String sectorUnknownSpace(int level) {
-    return '第 $level 區 — 未知宙域';
+    return '第 $level 区 — 未知宙域';
   }
 
   @override
   String get player2Joined => '玩家 2 已加入!';
 
   @override
-  String get player2Disconnected => '玩家 2 已斷線';
+  String get player2Disconnected => '玩家 2 已断线';
 
   @override
-  String get hostDisconnected => '主機已斷線';
+  String get hostDisconnected => '主机已断线';
 
   @override
   String maxLevelSold(String amount) {
-    return '已達最高等級!以 \$$amount 售出';
+    return '已达最高等级!以 \$$amount 售出';
   }
 
   @override
   String weaponLevelUnlocked(String tier) {
-    return '武器等級 $tier 已解鎖';
+    return '武器等级 $tier 已解锁';
   }
 
   @override
-  String get cheatsEnabled => '作弊已開啟';
+  String get cheatsEnabled => '作弊已开启';
 
   @override
-  String get cheatsDisabled => '作弊已關閉';
+  String get cheatsDisabled => '作弊已关闭';
 
   @override
-  String get cheatsMaxed => '作弊:點數全滿,所有武器解鎖';
+  String get cheatsMaxed => '作弊:点数全满,所有武器解锁';
 
   @override
   String get cheats => '作弊';
 
   @override
-  String get maxCredits => '點數全滿';
+  String get maxCredits => '点数全满';
 
   @override
-  String get sectionStats => '數值';
+  String get sectionStats => '数值';
 
   @override
-  String get sectionLoadout => '目前武裝';
+  String get sectionLoadout => '目前武装';
 
   @override
   String levelShort(int level) {
@@ -407,25 +407,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get max => 'MAX';
 
   @override
-  String get upgradeShort => '升級';
+  String get upgradeShort => '升级';
 
   @override
-  String get sell => '賣出';
+  String get sell => '卖出';
 
   @override
-  String get buy => '購買';
+  String get buy => '购买';
 
   @override
-  String get commandCenter => '指揮中心';
+  String get commandCenter => '指挥中心';
 
   @override
-  String get pilot => '駕駛員';
+  String get pilot => '驾驶员';
 
   @override
   String get dps => 'DPS';
 
   @override
-  String get score => '分數';
+  String get score => '分数';
 
   @override
   String get nextWeapon => '下一件武器';
@@ -451,24 +451,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get power => '能量';
 
   @override
-  String get launchMission => '開始任務';
+  String get launchMission => '开始任务';
 
   @override
-  String get startMission => '開始任務';
+  String get startMission => '开始任务';
 
   @override
-  String get continueMission => '繼續任務';
+  String get continueMission => '继续任务';
 
   @override
   String get padControlsHint =>
       '[↑↓] 行   [←→] 选择   [A] 购买/升级/切换   [X/Y] 出售   [OPTIONS] 继续';
 
   @override
-  String get host => '建立主機';
+  String get host => '建立主机';
 
   @override
   String hostingAs(String name) {
-    return '主機:$name';
+    return '主机:$name';
   }
 
   @override
@@ -1330,123 +1330,429 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String objSigilRow(String name, int count) {
-    return 'Use $name $count times in a row';
+    return '连续使用 $count 次 $name';
   }
 
   @override
-  String get newSigil => 'NEW SIGIL';
+  String get newSigil => '新符印';
 
   @override
   String lessonStart(String name) {
-    return 'TRAINING: $name';
+    return '训练：$name';
   }
 
   @override
-  String get lessonAgain => 'LESSON AGAIN';
+  String get lessonAgain => '重新练习';
 
   @override
-  String get lessonNext => 'NEXT';
+  String get lessonNext => '继续';
 
   @override
   String sigilLocked(int mission) {
-    return 'not learned yet: after mission $mission';
+    return '尚未掌握：完成任务 $mission 后解锁';
   }
 
   @override
   String practiceCount(String name, int count, int needed) {
-    return '$name $count/$needed · free';
+    return '$name $count/$needed · 免费';
   }
 
   @override
   String practiceDone(String name) {
-    return '$name: done!';
+    return '$name：完成！';
   }
 
   @override
   String tutFlyPad(String trigger) {
-    return 'Left stick flies. Hold $trigger to keep firing';
+    return '左摇杆飞行，按住 $trigger 持续开火';
   }
 
   @override
-  String get guideHopJax => 'Hop! A flick, nothing more.';
+  String get guideHopJax => 'Hop！轻轻一拨就行。';
 
   @override
-  String get guideHopMira => 'The cheapest dodge there is.';
+  String get guideHopMira => '最省能量的闪避。';
 
   @override
-  String get guideCharge =>
-      'Sigils cost charge. Spare generator power refills it.';
+  String get guideCharge => '符印要消耗能量，发电机的富余功率会把它补满。';
 
   @override
-  String get guideSidestepJax => 'Sidestep, a line across.';
+  String get guideSidestepJax => 'Sidestep，画一条横线。';
 
   @override
-  String get guideSidestepMira => 'Half the screen in half a second.';
+  String get guideSidestepMira => '半秒钟，横跨半个屏幕。';
 
   @override
-  String get guideDrawHop =>
-      'Your turn. Flick the right stick, any way you like.';
+  String get guideDrawHop => '该你了。轻弹右摇杆，方向随你。';
 
   @override
-  String get guideDrawHopKeys =>
-      'Your turn. Tap one numpad key, any direction.';
+  String get guideDrawHopKeys => '该你了。按一个小键盘键，方向随你。';
 
   @override
-  String get guideDrawSidestep =>
-      'Your turn. Draw this line with the right stick.';
+  String get guideDrawAgain => '还差一点。沿着线再试一次。';
 
   @override
-  String get guideDrawSidestepKeys =>
-      'Your turn. Tap the three dots on the numpad, end to end.';
+  String get guideRulesRow => '现在来真的：连续三次。';
 
   @override
-  String get guideDrawAgain => 'Not quite. Follow the line and try again.';
+  String get guideRulesReset => '失误了，或者中途画了别的符印，就得从头再来。';
 
   @override
-  String get guideRulesRow => 'Now for real: three in a row.';
+  String get guideRulesMission => '下个任务也要连续三次。做不到，就别想往前走。';
 
   @override
-  String get guideRulesReset =>
-      'Slip, or draw another sigil in between, and you start over.';
+  String get guideRulesFree => '规则就是这样。成功之前，都不消耗能量。';
 
   @override
-  String get guideRulesMission =>
-      'The next mission wants three in a row too. No three, no way on.';
+  String get guideRulesAgain => '规则照旧：这里一遍，下个任务再来一遍。';
 
   @override
-  String get guideRulesFree =>
-      'Those are the rules. Until you make it, they cost no charge.';
-
-  @override
-  String get guideRulesAgain =>
-      'Same rules: here, and again in the next mission.';
-
-  @override
-  String get guideGo => 'Go!';
+  String get guideGo => '上！';
 
   @override
   String guideHit(int count) {
-    return 'That\'s $count!';
+    return '第 $count 次！';
   }
 
   @override
-  String get guideSlip => 'A slip. Back to zero.';
+  String get guideSlip => '失误了，从零开始。';
 
   @override
-  String get guideOther => 'Another sigil in between. Back to zero.';
+  String get guideOther => '中途用了别的符印，从零开始。';
 
   @override
-  String get guideDoneJax => 'Three in a row. It\'s yours now.';
+  String get guideDoneJax => '连续三次！这招归你了。';
 
   @override
-  String get guideDoneMira =>
-      'Same again in the next mission. See you in the field.';
+  String get guideDoneMira => '下个任务照样来一遍。战场上见。';
 
   @override
-  String get newCampaign => 'NEW CAMPAIGN';
+  String get newCampaign => '新战役';
 
   @override
-  String get newCampaignConfirm => 'ALL PROGRESS WILL BE LOST. PRESS AGAIN';
+  String get newCampaignConfirm => '所有进度都将清除，再按一次确认';
+
+  @override
+  String objLayerRow(String name, int count) {
+    return '连续使用 $count 次任意 $name 符印';
+  }
+
+  @override
+  String objPing(int count) {
+    return '召唤一架僚机，然后连续使用 $count 次 PING';
+  }
+
+  @override
+  String objGear(int count) {
+    return 'OVERSTREAM：升到三挡 $count 次';
+  }
+
+  @override
+  String objGraze(int count) {
+    return 'FOCUS：让 $count 发子弹擦身而过';
+  }
+
+  @override
+  String objChain(int count) {
+    return 'FLOW：连接 $count 个不同的符印';
+  }
+
+  @override
+  String get objFlowS => '达到 FLOW S';
+
+  @override
+  String get objMega => '发射一次 MEGA BLAST';
+
+  @override
+  String objThrough(int count) {
+    return '一次 LOOP 飞越 $count 发子弹';
+  }
+
+  @override
+  String get newSkill => '新技能';
+
+  @override
+  String get campaignTeaches => '战役现在会逐个教你符印。你已经飞过的部分都算已掌握。';
+
+  @override
+  String get guideDrawShape => '该你了。用右摇杆画出这个图形。';
+
+  @override
+  String get guideDrawShapeKeys => '该你了。在小键盘上从头到尾依次按出这些点。';
+
+  @override
+  String guideDrawHeld(String button) {
+    return '该你了。按住 $button 把它画出来。';
+  }
+
+  @override
+  String guideArmsJax(String button) {
+    return '按住 $button，画的就是 Arms。';
+  }
+
+  @override
+  String get guideArmsMira => '图形一样，思路一样，只是这回变成了攻击。';
+
+  @override
+  String guideWingJax(String button) {
+    return '按住 $button，进入 Wing 层。';
+  }
+
+  @override
+  String get guideWingMira => '你不必孤军奋战。Wing 会召来僚机。';
+
+  @override
+  String guideOverstreamJax(String button) {
+    return 'Overstream。开火时扣住 $button。';
+  }
+
+  @override
+  String get guideOverstreamJaxKeys => 'Overstream。E 升挡，Q 降挡。';
+
+  @override
+  String get guideOverstreamMira => '先是两道弹流，再到三道，全靠发电机供能。';
+
+  @override
+  String guideFocusJax(String button) {
+    return 'Focus。按住 $button。';
+  }
+
+  @override
+  String get guideFocusMira => '你会慢下来，并看到自己的判定点。子弹擦身而过能补充能量。';
+
+  @override
+  String get guideFlowJax => 'Flow。同一个符印绝不用两次。';
+
+  @override
+  String get guideFlowMira => '每接上一个新符印，评级就升一级：分数更高，能量更多。';
+
+  @override
+  String guideBreakMira(String button) {
+    return '改主意了？按 $button 就能中断符印。';
+  }
+
+  @override
+  String guideMegaJax(String button) {
+    return 'Mega Blast。按住 $button，等着。';
+  }
+
+  @override
+  String get guideMegaMira => '护盾和发电机的能量汇成一道光束。松开就发射。';
+
+  @override
+  String get guideThroughJax => '教你一招：用 Loop 直接翻过弹墙。';
+
+  @override
+  String get guideThroughMira => '每发从你下方穿过的子弹都会返还能量，五发就回本半个 Loop。';
+
+  @override
+  String get guideFirstSJax => '最后一招：到 S 最省的路子。';
+
+  @override
+  String guideFirstSMira(String arms, String wing) {
+    return '轻弹。$arms 加轻弹。$wing 加轻弹。这样来三轮。';
+  }
+
+  @override
+  String get guideFinaleJax => '全教完了。你的魔典已经集齐。';
+
+  @override
+  String get guideFinaleMira => '竞技场和连战都开放了。去露一手吧。';
+
+  @override
+  String get guideDuelJax => '首领来了！这回是单挑。';
+
+  @override
+  String get guideDuelMira => '现在机头可以转向了，用右摇杆瞄准。';
+
+  @override
+  String get guideDuelMiraKeys => '现在机头可以转向了，用方向键瞄准。';
+
+  @override
+  String guideDuelDraw(String button) {
+    return '要画符印，就按住 $button。你瞄准的方向就是前方。';
+  }
+
+  @override
+  String get guideDuelDrawKeys => '符印输入和以前一样。你瞄准的方向就是前方。';
+
+  @override
+  String get guideRulesNext => '下个任务也要你做到同样的事。';
+
+  @override
+  String get guideRulesStar => '在下个任务里，这是一颗星，不是硬性要求。';
+
+  @override
+  String guideGoLayer(String button) {
+    return '上！按住 $button，随便哪个，连续三次。';
+  }
+
+  @override
+  String guideGoPing(String button) {
+    return '先召一架僚机，再用 $button 加轻弹，连续三次。';
+  }
+
+  @override
+  String get guideGoGear => '一扣到底，做三次，中间要松开。';
+
+  @override
+  String get guideGoGearKeys => '升到三挡，做三次，中间要降挡。';
+
+  @override
+  String get guideGoGraze => '按住别放，让三发子弹擦身而过。';
+
+  @override
+  String get guideGoChain => '三个不同的符印，一个接一个！';
+
+  @override
+  String get guideGoMega => '一发就够。放！';
+
+  @override
+  String get guideGoThrough => '弹墙来了。Loop！';
+
+  @override
+  String get guideGoFirstS => '该你了，一路冲到 S！';
+
+  @override
+  String get guideAlone => '没有僚机能听到你。先召唤一架吧。';
+
+  @override
+  String get guideBroken => '连锁断了，重新开始吧。';
+
+  @override
+  String get guideDoneSystem => '就是这样。这招归你了。';
+
+  @override
+  String get guideStrikeJax => 'Strike，从后往前！';
+
+  @override
+  String get guideStrikeMira => '冲上去，三发重弹，再撤回来。';
+
+  @override
+  String get guideRetreatJax => 'Retreat，从前往后。';
+
+  @override
+  String get guideRetreatMira => '往后撤，枪口照样不停。';
+
+  @override
+  String get guideDashJax => 'Dash，从一角到另一角。';
+
+  @override
+  String get guideDashMira => '直接穿过弹幕，冲到一半无敌。';
+
+  @override
+  String get guideRollJax => 'Roll，转四分之一圈。';
+
+  @override
+  String get guideRollMira => '一个桶滚，子弹直接穿过去。';
+
+  @override
+  String get guideShadowJax => 'Shadow，从上面画半圈。';
+
+  @override
+  String get guideShadowMira => '把你锁在最近的敌人下方，一直开火。';
+
+  @override
+  String get guideEchoJax => 'Echo，从下面画半圈。';
+
+  @override
+  String get guideEchoMira => '影子飞船重放你最近两秒的动作。火力翻倍！';
+
+  @override
+  String get guideLoopJax => 'Loop！画一整圈。';
+
+  @override
+  String get guideLoopMira => '翻上去再落下，子弹全从你脚下飞过。';
+
+  @override
+  String get guideSlalomJax => 'Slalom：画一个 Z。';
+
+  @override
+  String get guideSlalomMira => 'S 形横穿战场，一路扇形扫射。';
+
+  @override
+  String get guideCorkscrewJax => '还有 Corkscrew，连画两整圈！';
+
+  @override
+  String get guideCorkscrewMira => '螺旋前进，四面开火，什么都碰不到你。';
+
+  @override
+  String get guideSnapshotMira => '一发重弹，拨哪儿打哪儿。';
+
+  @override
+  String get guideBroadsideMira => '两侧同时开火，专治侧面的敌群。';
+
+  @override
+  String get guideVolleyJax => 'Volley，从后往前。';
+
+  @override
+  String get guideVolleyMira => '向前五道蓄能射线。融化首领就靠它。';
+
+  @override
+  String get guideCaltropMira => '一颗吃子弹的地雷，吃饱了就炸。';
+
+  @override
+  String get guideFrenzyJax => 'Frenzy，转四分之一圈。';
+
+  @override
+  String get guideFrenzyMira => '三秒内射速加快。新一波敌人来了就用。';
+
+  @override
+  String get guideStasisJax => 'Stasis！从上面画半圈。';
+
+  @override
+  String get guideStasisMira => '一切都慢到一半。喘口气，瞄准，闪避。';
+
+  @override
+  String get guideHaloJax => 'Halo，从下面画半圈。';
+
+  @override
+  String get guideHaloMira => '什么都打不进来，护盾回复还快四倍。';
+
+  @override
+  String get guideRadialJax => 'Radial：画一整圈。';
+
+  @override
+  String get guideRadialMira => '十六发子弹围成一圈。被包围了？很快就不是了。';
+
+  @override
+  String get guideStormJax => '压轴的来了。Storm，连画两整圈！';
+
+  @override
+  String get guideStormMira => '所有武器火力全开，还不要钱。快看！';
+
+  @override
+  String get guideWingmanJax => 'Wingman！画一条横线。';
+
+  @override
+  String get guideWingmanMira => '你往哪边画，僚机就从哪边加入。';
+
+  @override
+  String get guideHunterMira => '它飞在前面，帮你一个个点掉目标。';
+
+  @override
+  String get guideWardenMira => '你的保镖。打向你的子弹，它全接了。';
+
+  @override
+  String get guidePingJax => 'Ping，轻轻一拨。';
+
+  @override
+  String get guidePingMira => '所有僚机朝你指的方向集中火力。';
+
+  @override
+  String get guideFormationMira => '宽阵覆盖全场，楔形阵一举突破。';
+
+  @override
+  String get guideWhirlJax => 'Whirl，画一整圈。';
+
+  @override
+  String get guideWhirlMira => '僚机绕着你转，把来袭的子弹全吞掉。';
+
+  @override
+  String get guideSacrificeJax => '最后是 Sacrifice，从下面画半圈。';
+
+  @override
+  String get guideSacrificeMira => '它们俯冲过去自爆，能量还给你。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2759,4 +3065,430 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hintMode => '模式';
+
+  @override
+  String objSigilRow(String name, int count) {
+    return '連續使用 $count 次 $name';
+  }
+
+  @override
+  String get newSigil => '新符印';
+
+  @override
+  String lessonStart(String name) {
+    return '訓練：$name';
+  }
+
+  @override
+  String get lessonAgain => '重新練習';
+
+  @override
+  String get lessonNext => '繼續';
+
+  @override
+  String sigilLocked(int mission) {
+    return '尚未掌握：完成任務 $mission 後解鎖';
+  }
+
+  @override
+  String practiceCount(String name, int count, int needed) {
+    return '$name $count/$needed · 免費';
+  }
+
+  @override
+  String practiceDone(String name) {
+    return '$name：完成！';
+  }
+
+  @override
+  String tutFlyPad(String trigger) {
+    return '左搖桿飛行，按住 $trigger 持續開火';
+  }
+
+  @override
+  String get guideHopJax => 'Hop！輕輕一撥就好。';
+
+  @override
+  String get guideHopMira => '最省能量的閃避。';
+
+  @override
+  String get guideCharge => '符印要消耗能量，發電機的多餘功率會把它補滿。';
+
+  @override
+  String get guideSidestepJax => 'Sidestep，畫一條橫線。';
+
+  @override
+  String get guideSidestepMira => '半秒鐘，橫跨半個螢幕。';
+
+  @override
+  String get guideDrawHop => '換你了。輕彈右搖桿，方向隨你。';
+
+  @override
+  String get guideDrawHopKeys => '換你了。按一個數字鍵，方向隨你。';
+
+  @override
+  String get guideDrawAgain => '還差一點。沿著線再試一次。';
+
+  @override
+  String get guideRulesRow => '現在來真的：連續三次。';
+
+  @override
+  String get guideRulesReset => '失誤了，或是中途畫了別的符印，就得從頭再來。';
+
+  @override
+  String get guideRulesMission => '下個任務也要連續三次。做不到，就別想往前走。';
+
+  @override
+  String get guideRulesFree => '規則就是這樣。成功之前，都不會消耗能量。';
+
+  @override
+  String get guideRulesAgain => '規則照舊：這裡一遍，下個任務再來一遍。';
+
+  @override
+  String get guideGo => '上！';
+
+  @override
+  String guideHit(int count) {
+    return '第 $count 次！';
+  }
+
+  @override
+  String get guideSlip => '失誤了，從零開始。';
+
+  @override
+  String get guideOther => '中途用了別的符印，從零開始。';
+
+  @override
+  String get guideDoneJax => '連續三次！這招是你的了。';
+
+  @override
+  String get guideDoneMira => '下個任務照樣來一遍。戰場上見。';
+
+  @override
+  String get newCampaign => '新戰役';
+
+  @override
+  String get newCampaignConfirm => '所有進度都將清除，再按一次確認';
+
+  @override
+  String objLayerRow(String name, int count) {
+    return '連續使用 $count 次任意 $name 符印';
+  }
+
+  @override
+  String objPing(int count) {
+    return '召喚一架僚機，然後連續使用 $count 次 PING';
+  }
+
+  @override
+  String objGear(int count) {
+    return 'OVERSTREAM：升到三檔 $count 次';
+  }
+
+  @override
+  String objGraze(int count) {
+    return 'FOCUS：讓 $count 發子彈擦身而過';
+  }
+
+  @override
+  String objChain(int count) {
+    return 'FLOW：串接 $count 個不同的符印';
+  }
+
+  @override
+  String get objFlowS => '達到 FLOW S';
+
+  @override
+  String get objMega => '發射一次 MEGA BLAST';
+
+  @override
+  String objThrough(int count) {
+    return '一次 LOOP 飛越 $count 發子彈';
+  }
+
+  @override
+  String get newSkill => '新技能';
+
+  @override
+  String get campaignTeaches => '戰役現在會逐一教你符印。你已經飛過的部分都算已掌握。';
+
+  @override
+  String get guideDrawShape => '換你了。用右搖桿畫出這個圖形。';
+
+  @override
+  String get guideDrawShapeKeys => '換你了。在數字鍵盤上從頭到尾依序按出這些點。';
+
+  @override
+  String guideDrawHeld(String button) {
+    return '換你了。按住 $button 把它畫出來。';
+  }
+
+  @override
+  String guideArmsJax(String button) {
+    return '按住 $button，畫的就是 Arms。';
+  }
+
+  @override
+  String get guideArmsMira => '圖形一樣，概念一樣，只是這次變成了攻擊。';
+
+  @override
+  String guideWingJax(String button) {
+    return '按住 $button，進入 Wing 層。';
+  }
+
+  @override
+  String get guideWingMira => '你不必孤軍奮戰。Wing 會召來僚機。';
+
+  @override
+  String guideOverstreamJax(String button) {
+    return 'Overstream。開火時扣住 $button。';
+  }
+
+  @override
+  String get guideOverstreamJaxKeys => 'Overstream。E 升檔，Q 降檔。';
+
+  @override
+  String get guideOverstreamMira => '先是兩道彈流，再到三道，全靠發電機供能。';
+
+  @override
+  String guideFocusJax(String button) {
+    return 'Focus。按住 $button。';
+  }
+
+  @override
+  String get guideFocusMira => '你會慢下來，並看到自己的判定點。子彈擦身而過能補充能量。';
+
+  @override
+  String get guideFlowJax => 'Flow。同一個符印絕不用兩次。';
+
+  @override
+  String get guideFlowMira => '每接上一個新符印，評級就升一級：分數更高，能量更多。';
+
+  @override
+  String guideBreakMira(String button) {
+    return '改變主意了？按 $button 就能中斷符印。';
+  }
+
+  @override
+  String guideMegaJax(String button) {
+    return 'Mega Blast。按住 $button，等著。';
+  }
+
+  @override
+  String get guideMegaMira => '護盾和發電機的能量匯成一道光束。放開就發射。';
+
+  @override
+  String get guideThroughJax => '教你一招：用 Loop 直接翻過彈牆。';
+
+  @override
+  String get guideThroughMira => '每發從你下方穿過的子彈都會返還能量，五發就賺回半個 Loop。';
+
+  @override
+  String get guideFirstSJax => '最後一招：到 S 最省的方法。';
+
+  @override
+  String guideFirstSMira(String arms, String wing) {
+    return '輕彈。$arms 加輕彈。$wing 加輕彈。這樣來三輪。';
+  }
+
+  @override
+  String get guideFinaleJax => '全部教完了。你的魔典已經集齊。';
+
+  @override
+  String get guideFinaleMira => '競技場和連戰都開放了。去露一手吧。';
+
+  @override
+  String get guideDuelJax => '首領來了！這次是單挑。';
+
+  @override
+  String get guideDuelMira => '現在機頭可以轉向了，用右搖桿瞄準。';
+
+  @override
+  String get guideDuelMiraKeys => '現在機頭可以轉向了，用方向鍵瞄準。';
+
+  @override
+  String guideDuelDraw(String button) {
+    return '要畫符印，就按住 $button。你瞄準的方向就是前方。';
+  }
+
+  @override
+  String get guideDuelDrawKeys => '符印輸入和以前一樣。你瞄準的方向就是前方。';
+
+  @override
+  String get guideRulesNext => '下個任務也要你做到同樣的事。';
+
+  @override
+  String get guideRulesStar => '在下個任務裡，這是一顆星，不是硬性要求。';
+
+  @override
+  String guideGoLayer(String button) {
+    return '上！按住 $button，隨便哪個，連續三次。';
+  }
+
+  @override
+  String guideGoPing(String button) {
+    return '先召一架僚機，再用 $button 加輕彈，連續三次。';
+  }
+
+  @override
+  String get guideGoGear => '一扣到底，做三次，中間要放開。';
+
+  @override
+  String get guideGoGearKeys => '升到三檔，做三次，中間要降檔。';
+
+  @override
+  String get guideGoGraze => '按住別放，讓三發子彈擦身而過。';
+
+  @override
+  String get guideGoChain => '三個不同的符印，一個接一個！';
+
+  @override
+  String get guideGoMega => '一發就夠。放！';
+
+  @override
+  String get guideGoThrough => '彈牆來了。Loop！';
+
+  @override
+  String get guideGoFirstS => '換你了，一路衝到 S！';
+
+  @override
+  String get guideAlone => '沒有僚機能聽到你。先召喚一架吧。';
+
+  @override
+  String get guideBroken => '連鎖斷了，重新開始吧。';
+
+  @override
+  String get guideDoneSystem => '就是這樣。這招是你的了。';
+
+  @override
+  String get guideStrikeJax => 'Strike，從後往前！';
+
+  @override
+  String get guideStrikeMira => '衝上去，三發重彈，再退回來。';
+
+  @override
+  String get guideRetreatJax => 'Retreat，從前往後。';
+
+  @override
+  String get guideRetreatMira => '往後退，槍口照樣不停。';
+
+  @override
+  String get guideDashJax => 'Dash，從一角到另一角。';
+
+  @override
+  String get guideDashMira => '直接穿過彈幕，衝到一半無敵。';
+
+  @override
+  String get guideRollJax => 'Roll，轉四分之一圈。';
+
+  @override
+  String get guideRollMira => '一個桶滾，子彈直接穿過去。';
+
+  @override
+  String get guideShadowJax => 'Shadow，從上面畫半圈。';
+
+  @override
+  String get guideShadowMira => '把你鎖在最近的敵人下方，一直開火。';
+
+  @override
+  String get guideEchoJax => 'Echo，從下面畫半圈。';
+
+  @override
+  String get guideEchoMira => '影子飛船重播你最近兩秒的動作。火力加倍！';
+
+  @override
+  String get guideLoopJax => 'Loop！畫一整圈。';
+
+  @override
+  String get guideLoopMira => '翻上去再落下，子彈全從你底下飛過。';
+
+  @override
+  String get guideSlalomJax => 'Slalom：畫一個 Z。';
+
+  @override
+  String get guideSlalomMira => 'S 形橫越戰場，一路扇形掃射。';
+
+  @override
+  String get guideCorkscrewJax => '還有 Corkscrew，連畫兩整圈！';
+
+  @override
+  String get guideCorkscrewMira => '螺旋前進，四面開火，什麼都碰不到你。';
+
+  @override
+  String get guideSnapshotMira => '一發重彈，撥哪裡打哪裡。';
+
+  @override
+  String get guideBroadsideMira => '兩側同時開火，專門對付側面的敵群。';
+
+  @override
+  String get guideVolleyJax => 'Volley，從後往前。';
+
+  @override
+  String get guideVolleyMira => '向前五道蓄能射線。融化頭目就靠它。';
+
+  @override
+  String get guideCaltropMira => '一顆會吃子彈的地雷，吃飽了就爆。';
+
+  @override
+  String get guideFrenzyJax => 'Frenzy，轉四分之一圈。';
+
+  @override
+  String get guideFrenzyMira => '三秒內射速變快。新一波敵人來就用。';
+
+  @override
+  String get guideStasisJax => 'Stasis！從上面畫半圈。';
+
+  @override
+  String get guideStasisMira => '一切都慢到一半。喘口氣，瞄準，閃避。';
+
+  @override
+  String get guideHaloJax => 'Halo，從下面畫半圈。';
+
+  @override
+  String get guideHaloMira => '什麼都打不進來，護盾回復還快四倍。';
+
+  @override
+  String get guideRadialJax => 'Radial：畫一整圈。';
+
+  @override
+  String get guideRadialMira => '十六發子彈圍成一圈。被包圍了？很快就不是了。';
+
+  @override
+  String get guideStormJax => '壓軸登場。Storm，連畫兩整圈！';
+
+  @override
+  String get guideStormMira => '所有武器火力全開，而且免費。快看！';
+
+  @override
+  String get guideWingmanJax => 'Wingman！畫一條橫線。';
+
+  @override
+  String get guideWingmanMira => '你往哪邊畫，僚機就從哪邊加入。';
+
+  @override
+  String get guideHunterMira => '它飛在前面，幫你一個個點掉目標。';
+
+  @override
+  String get guideWardenMira => '你的保鑣。打向你的子彈，它全包了。';
+
+  @override
+  String get guidePingJax => 'Ping，輕輕一撥。';
+
+  @override
+  String get guidePingMira => '所有僚機朝你指的方向集中火力。';
+
+  @override
+  String get guideFormationMira => '寬陣涵蓋全場，楔形陣一舉突破。';
+
+  @override
+  String get guideWhirlJax => 'Whirl，畫一整圈。';
+
+  @override
+  String get guideWhirlMira => '僚機繞著你轉，把來襲的子彈全吞掉。';
+
+  @override
+  String get guideSacrificeJax => '最後是 Sacrifice，從下面畫半圈。';
+
+  @override
+  String get guideSacrificeMira => '它們俯衝過去自爆，能量還給你。';
 }

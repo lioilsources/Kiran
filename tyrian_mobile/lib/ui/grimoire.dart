@@ -8,6 +8,8 @@ import '../input/gamepad_input.dart';
 import '../input/last_input.dart';
 import '../l10n/l10n.dart';
 import '../rendering/sigil_hud.dart';
+import '../systems/campaign_curriculum.dart';
+import '../systems/sigils/sigil_access.dart';
 import '../systems/sigils/sigil_catalog.dart';
 import '../systems/sigils/sigil_spec.dart';
 import 'sigil_glyph.dart';
@@ -49,7 +51,12 @@ String sigilDescription(SigilKind k, AppLocalizations l) => switch (k) {
 /// the thumb draws it on this screen, its cost and what it does.
 class GrimoireOverlay extends StatefulWidget {
   final VoidCallback onClose;
-  const GrimoireOverlay({super.key, required this.onClose});
+
+  /// What the ship may use: the campaign's locked sigils stay dark and say
+  /// when they open (Prompts/40 §3.7).
+  final SigilAccess access;
+  const GrimoireOverlay(
+      {super.key, required this.onClose, this.access = SigilAccess.all});
 
   @override
   State<GrimoireOverlay> createState() => _GrimoireOverlayState();
@@ -138,6 +145,23 @@ class _GrimoireOverlayState extends State<GrimoireOverlay> {
     );
   }
 
+  /// A sigil the campaign has not taught yet: its shape in the dark and the
+  /// mission it comes after.
+  Widget _locked(BuildContext context, SigilSpec s) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(children: [
+          Opacity(
+              opacity: 0.35, child: SigilGlyph(spec: s, size: 40, dim: true)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+                context.l10n
+                    .sigilLocked(CampaignCurriculum.opensAfterMission(s)),
+                style: const TextStyle(color: Colors.white38, fontSize: 11.5)),
+          ),
+        ]),
+      );
+
   Widget _column(BuildContext context, SigilLayer layer) {
     final l = context.l10n;
     final col = SigilHud.layerColors[layer]!;
@@ -164,7 +188,9 @@ class _GrimoireOverlayState extends State<GrimoireOverlay> {
             child: ListView(
               children: [
                 for (final s in sigils)
-                  Padding(
+                  if (!widget.access.allows(s))
+                    _locked(context, s)
+                  else Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,

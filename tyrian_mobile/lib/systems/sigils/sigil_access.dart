@@ -9,7 +9,10 @@ class SigilAccess {
   final List<List<int>>? shapes;
   final bool flick;
   final Set<SigilLayer> layers;
-  final bool overstream, focus, mega, breaks;
+  final bool overstream, focus, mega;
+
+  /// FLOW and BREAK, one lesson.
+  final bool flow;
 
   const SigilAccess({
     this.shapes = const [],
@@ -18,7 +21,7 @@ class SigilAccess {
     this.overstream = false,
     this.focus = false,
     this.mega = false,
-    this.breaks = false,
+    this.flow = false,
   });
 
   static const all = SigilAccess(
@@ -28,7 +31,7 @@ class SigilAccess {
     overstream: true,
     focus: true,
     mega: true,
-    breaks: true,
+    flow: true,
   );
 
   static const none = SigilAccess(layers: {});

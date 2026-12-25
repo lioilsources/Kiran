@@ -1035,7 +1035,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           if (_game.isLoaded && _screen == _ScreenState.game) ...[
             // The grimoire, over a paused game (View button).
             if (_game.grimoireOpen && _game.state == GameState.paused)
-              GrimoireOverlay(onClose: () {
+              GrimoireOverlay(access: _game.sigilAccess, onClose: () {
                 _game.closeGrimoire();
                 setState(() {});
               }),
@@ -1083,6 +1083,16 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
             if (_game.lessonRun != null && _game.state == GameState.playing)
               LessonOverlay(game: _game, onFinished: _finishLesson)
+            // The campaign's first duel: the guides at its door.
+            else if (_game.duelTalk != null && _game.state == GameState.playing)
+              LessonOverlay(
+                  key: const ValueKey('duel-talk'),
+                  game: _game,
+                  onFinished: () {
+                    _game.endDuelTalk();
+                    _game.saveProgress();
+                    setState(() {});
+                  })
             else if (_game.mode == GameMode.training &&
                 _game.state == GameState.playing)
               ArenaStrip(game: _game),

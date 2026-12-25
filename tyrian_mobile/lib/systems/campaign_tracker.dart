@@ -2,6 +2,7 @@ import '../entities/boss.dart';
 import '../entities/hostile.dart';
 import '../entities/vessel.dart';
 import 'campaign.dart';
+import 'campaign_curriculum.dart';
 import 'dev_type.dart';
 import 'sigils/sigil_streak.dart';
 import 'weapon_family.dart';
@@ -98,6 +99,12 @@ class CampaignTracker {
   /// The curriculum's gate in this node (Prompts/40), set at launch; null
   /// when the node asks for no sigil.
   SigilStreak? practice;
+  CurriculumStep? practiceStep;
+
+  void startPractice(CurriculumStep? step) {
+    practiceStep = step;
+    practice = step?.streak();
+  }
 
   /// Start counting for [index]; called from TyrianGame.loadSector, which is
   /// the only way a node begins — a retry included.
@@ -113,7 +120,7 @@ class CampaignTracker {
     bossSpawnedAt = null;
     bossKilledAt = null;
     creditsAtStart = credits;
-    practice = null;
+    startPractice(null);
     launchLoadout = const LaunchLoadout.empty();
   }
 
@@ -184,7 +191,7 @@ class CampaignTracker {
       // First: without it nothing else on the card matters.
       out.insert(
           0,
-          ObjectiveStatus(sigilRowObjective(p.target.kind, times: p.needed),
+          ObjectiveStatus(practiceObjective(practiceStep!),
               p.done ? p.needed : p.best, p.needed, p.done));
     }
     return NodeResult(node.index, out);

@@ -28,7 +28,7 @@ void main() {
       expect(hop.allows(s(SigilKind.hop)), isTrue);
       expect(hop.allows(s(SigilKind.snapshot)), isFalse, reason: 'ARMS is shut');
       expect(hop.allows(s(SigilKind.sidestep)), isFalse);
-      expect(hop.overstream || hop.focus || hop.mega || hop.breaks, isFalse);
+      expect(hop.overstream || hop.focus || hop.mega || hop.flow, isFalse);
     });
   });
 
@@ -59,6 +59,79 @@ void main() {
       final r = SigilStreak(s(SigilKind.sidestep));
       expect(r.onCast(s(SigilKind.broadside)), isTrue);
       expect(r.onCast(s(SigilKind.wingman)), isTrue);
+    });
+  });
+
+  group('the other rules', () {
+    SigilStreak rule(PracticeRule r, {SigilKind? k, int n = 3}) =>
+        SigilStreak(k == null ? null : s(k), rule: r, needed: n);
+
+    test('a layer takes any of its sigils', () {
+      final r = rule(PracticeRule.layer, k: SigilKind.volley);
+      expect(r.onCast(s(SigilKind.snapshot)), isTrue);
+      expect(r.onCast(s(SigilKind.caltrop)), isTrue);
+      expect(r.onCast(s(SigilKind.hop)), isFalse);
+      expect(r.count, 0);
+    });
+
+    test('PING wants company, and calling it breaks nothing', () {
+      final r = rule(PracticeRule.ping, k: SigilKind.ping);
+      expect(r.frees(s(SigilKind.wingman)), isTrue);
+      expect(r.frees(s(SigilKind.wingman), company: true), isFalse);
+      expect(r.onCast(s(SigilKind.ping)), isNull);
+      expect(r.onCast(s(SigilKind.wingman)), isNull);
+      r.onCast(s(SigilKind.ping), company: true);
+      expect(r.onCast(s(SigilKind.warden), company: true), isNull);
+      r..onCast(s(SigilKind.ping), company: true)
+        ..onCast(s(SigilKind.ping), company: true);
+      expect(r.done, isTrue);
+    });
+
+    test('third gear counts once a pull, whatever is drawn', () {
+      final r = rule(PracticeRule.gear);
+      for (final g in [2, 3, 3, 3, 1, 3]) {
+        r.onFrame(gear: g, flow: 0);
+      }
+      r..onSlip()..onCast(s(SigilKind.hop));
+      expect((r.count, r.done), (2, false));
+      r..onFrame(gear: 2, flow: 0)..onFrame(gear: 3, flow: 0);
+      expect(r.done, isTrue);
+    });
+
+    test('a graze counts in FOCUS only', () {
+      final r = rule(PracticeRule.graze);
+      r..onGraze(phase: false, focus: false)..onGraze(phase: true, focus: true);
+      expect(r.count, 0);
+      r.onGraze(phase: false, focus: true);
+      expect(r.count, 1);
+    });
+
+    test('the chain follows FLOW up and down', () {
+      final r = rule(PracticeRule.chain);
+      r..onFrame(gear: 1, flow: 2)..onFrame(gear: 1, flow: 0);
+      expect((r.count, r.best), (0, 2));
+      r.onFrame(gear: 1, flow: 3);
+      expect(r.done, isTrue);
+    });
+
+    test('five shots under one LOOP, not over two', () {
+      final r = rule(PracticeRule.through, k: SigilKind.loop, n: 5);
+      void shots(int n) {
+        for (var i = 0; i < n; i++) {
+          r.onGraze(phase: true, focus: false);
+        }
+      }
+
+      shots(5);
+      expect(r.count, 0, reason: 'no LOOP yet');
+      r.onCast(s(SigilKind.loop));
+      shots(4);
+      r.onCast(s(SigilKind.loop));
+      shots(4);
+      expect(r.done, isFalse);
+      shots(1);
+      expect(r.done, isTrue);
+      expect(r.frees(s(SigilKind.loop)), isFalse);
     });
   });
 

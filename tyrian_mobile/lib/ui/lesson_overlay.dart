@@ -10,6 +10,8 @@ import '../input/gamepad_input.dart';
 import '../input/last_input.dart';
 import '../l10n/l10n.dart';
 import '../rendering/sigil_hud.dart';
+import '../systems/campaign_curriculum.dart';
+import '../systems/sigils/sigil_spec.dart';
 import '../systems/training/campaign_lesson.dart';
 import 'guide_cast.dart';
 import 'sigil_glyph.dart';
@@ -38,10 +40,11 @@ class _LessonOverlayState extends State<LessonOverlay> {
   bool _closed = false;
 
   GuideLine? _shown;
+  SigilKind? _shownAbout;
   int _shownCount = 0;
   final Stopwatch _since = Stopwatch()..start();
 
-  CampaignLesson? get _run => widget.game.lessonRun;
+  CampaignLesson? get _run => widget.game.talk;
 
   @override
   void initState() {
@@ -80,7 +83,10 @@ class _LessonOverlayState extends State<LessonOverlay> {
   }
 
   String _text(CampaignLesson run) => guideText(run.line, context.l10n,
-      keys: !LastInput.pad, count: run.streak.count);
+      keys: !LastInput.pad,
+      count: run.streak?.count ?? 0,
+      about: run.about,
+      layer: run.step.layer);
 
   int _typed(String text) =>
       math.min(text.length, (_since.elapsedMilliseconds * _typing / 1000).floor());
@@ -106,9 +112,11 @@ class _LessonOverlayState extends State<LessonOverlay> {
   Widget build(BuildContext context) {
     final run = _run;
     if (run == null) return const SizedBox.shrink();
-    if (run.line != _shown || run.streak.count != _shownCount) {
+    final count = run.streak?.count ?? 0;
+    if (run.line != _shown || run.about != _shownAbout || count != _shownCount) {
       _shown = run.line;
-      _shownCount = run.streak.count;
+      _shownAbout = run.about;
+      _shownCount = count;
       _full = false;
       _since.reset();
     }
@@ -119,8 +127,12 @@ class _LessonOverlayState extends State<LessonOverlay> {
         return Stack(children: [
           // The grid stands clear of the talk; live it shrinks out of the way.
           Align(
-            alignment: live ? const Alignment(0, -0.92) : const Alignment(0, -0.45),
-            child: IgnorePointer(child: _grid(run, live ? side * 0.4 : side)),
+            alignment:
+                Alignment(0, live ? -0.92 : (box.maxHeight < 400 ? -0.88 : -0.45)),
+            child: IgnorePointer(
+                child: run.talkOnly
+                    ? const SizedBox.shrink()
+                    : _grid(run, live ? side * 0.4 : side)),
           ),
           Align(
             alignment: Alignment.bottomCenter,
@@ -135,11 +147,14 @@ class _LessonOverlayState extends State<LessonOverlay> {
   }
 
   Widget _grid(CampaignLesson run, double side) {
-    final hue = SigilHud.layerColors[run.spec.layer]!;
+    final spec = run.shown;
+    final hue = spec == null
+        ? const Color(0xFFFFE070)
+        : SigilHud.layerColors[spec.layer]!;
     final rec = widget.game.vessel.caster.recognizer;
     final counting = run.phase == CampaignLessonPhase.live ||
         run.phase == CampaignLessonPhase.done;
-    return Row(mainAxisSize: MainAxisSize.min, children: [
+    final row = Row(mainAxisSize: MainAxisSize.min, children: [
       Container(
         key: const ValueKey('lesson-grid'),
         width: side,
@@ -150,7 +165,10 @@ class _LessonOverlayState extends State<LessonOverlay> {
           border: Border.all(color: hue.withValues(alpha: 0.5)),
         ),
         child: Stack(children: [
-          SigilGlyph(spec: run.spec, size: side, dim: true),
+          if (spec == null)
+            _button(run, side)
+          else
+            SigilGlyph(spec: spec, size: side, dim: true),
           CustomPaint(
             size: Size.square(side),
             painter: _StrokePainter(
@@ -161,13 +179,58 @@ class _LessonOverlayState extends State<LessonOverlay> {
       if (counting)
         Padding(
           padding: const EdgeInsets.only(left: 14),
-          child: Text('${run.streak.count}/${run.streak.needed}',
+          child: Text('${run.streak!.count}/${run.streak!.needed}',
               style: const TextStyle(
                   color: Color(0xFFFFE070),
                   fontSize: 40,
                   fontWeight: FontWeight.w900)),
         ),
     ]);
+    if (counting) return row;
+    // Its name, and what to hold for it: the grid alone does not say which
+    // layer it is on.
+    final hold = spec == null
+        ? ''
+        : GuideButtons.layer(spec.layer, keys: !LastInput.pad);
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      row,
+      const SizedBox(height: 4),
+      Text(
+        '${hold.isEmpty ? '' : '$hold + '}${spec?.name ?? run.step.title}',
+        key: const ValueKey('lesson-name'),
+        style: TextStyle(
+            color: hue,
+            fontSize: 15,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 2),
+      ),
+    ]);
+  }
+
+  /// A system has no shape: the button it lives on stands in the grid.
+  Widget _button(CampaignLesson run, double side) {
+    final sys = run.step.system;
+    final keys = !LastInput.pad;
+    // FLOW has no button of its own, only the one that breaks a sigil off.
+    final text = sys == null || sys == CampaignSystem.flow
+        ? run.step.title
+        : (keys && sys == CampaignSystem.overstream
+            ? 'Q / E'
+            : GuideButtons.system(sys, keys: keys));
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.all(side * 0.12),
+        child: FittedBox(
+          child: Text(text.replaceAll(' + ', '\n+\n'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                  color: Color(0xFFFFE070),
+                  fontSize: 64,
+                  height: 1,
+                  fontWeight: FontWeight.w900)),
+        ),
+      ),
+    );
   }
 
   Widget _talk(CampaignLesson run) {

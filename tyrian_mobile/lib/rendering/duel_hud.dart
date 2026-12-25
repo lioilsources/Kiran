@@ -34,7 +34,9 @@ class DuelHud extends Component with HasGameReference<TyrianGame> {
   void update(double dt) {
     _pulse += dt;
     final d = game.duel;
-    if (d.wantsHint && _hint == null && game.state == GameState.playing) {
+    if (d.wantsHint &&
+        game.duelTalk == null &&
+        _hint == null && game.state == GameState.playing) {
       final l = L10n.current;
       // What the player holds, not what is plugged in (Prompts/36 §3.7).
       _hint = LastInput.pad
