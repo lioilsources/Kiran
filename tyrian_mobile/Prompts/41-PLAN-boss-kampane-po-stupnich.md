@@ -4,7 +4,7 @@ Stav 2026-12-25, ověřeno na `main` (`6639eec5`, verze 3.13.2). Čísla v §1 a
 
 Zdroj: dogfooding vlastníka (§2).
 
-Cíl: první boss kampaně (mise 5) je zvládnutelný s lodí, jakou hráč v té chvíli má, a každý další boss přidá jednu věc navíc. Dnes je to naopak: všichni čtyři bossové dávají stejné rány a první je vůči hráči nejtužší.
+Cíl: první boss kampaně (mise 5) je zvládnutelný s lodí, jakou hráč v té chvíli má, a každý další boss přidá jednu věc navíc. Dnes je to naopak: všichni čtyři bossové dávají stejné rány a první je vůči hráči nejtužší. Boss nekonečné hry se v tomhle plánu jen prověří (§4.5): změří se, navrhne se úprava a o ní rozhodne vlastník.
 
 ## 1. Kde to stojí (ověřeno v kódu)
 
@@ -46,6 +46,7 @@ Rozhodnutí z 2026-12-25 („1 a 2 b 3 a“):
 | 1 | Co ze tří návrhů | Všechny tři naráz u bosse 1 a odstupňovaně u dalších (§4.2) |
 | 2 | Výpad v duelu u bosse 1 | První boss jen vznášení a přelet, výpad až od bosse 2 |
 | 3 | Vylepšení zbraní a boss | Nechat jako dnes: HP roste s palebnou silou hráče naplno |
+| 4 | Nekonečná hra | „Do plánu přidat i prověření bosse v nekonečné hře.“ → §4.5 a fáze 2 |
 
 ## 3. Proč je první boss tuhý
 
@@ -74,7 +75,7 @@ Dnes se mezi bossy stupňuje jen počet částí, minimum HP a o pár snímků k
 2. **Stupňují se tři věci zároveň:** části, rána a vzorec střelby. Ne jen HP.
 3. **Doba boje je cíl, ne vedlejší produkt.** Minimum HP odpovídá lodi, jakou hráč v té misi reálně má, takže cílovou dobu dostane každý.
 4. **Jedna tabulka.** Sílu všech čtyř bossů určuje jedna datová tabulka; ladí se v ní, ne ve vzorcích.
-5. **Jen kampaň.** Nekonečná hra a aréna se nemění ani o bod.
+5. **Mění se jen kampaň.** Aréna se nemění ani o bod. Nekonečná hra se ve fázích 0 a 1 taky nemění; fáze 2 ji prověří a navrhne, co s ní (§4.5).
 
 ### 4.2 Křivka
 
@@ -113,6 +114,49 @@ Poznámky:
 
 V misi 5 hráč poprvé vstupuje do duelu a má tam povinný úkol se sigilem (RETREAT třikrát za sebou). Holý a pomalejší boss mu na to dává prostor. Pořadí prací: plán 41 nezávisí na dalších fázích plánu 40 a může jít hned.
 
+### 4.5 Prověření bosse v nekonečné hře
+
+Nekonečná hra staví bosse jinak než kampaň a může mít stejnou slabinu. Tahle část **nic nemění**: změří, sepíše a navrhne.
+
+Jak je to dnes (`Sector.create`, `lib/systems/sector.dart`):
+
+| Co | Nekonečná hra |
+|---|---|
+| Kdy | každý 5. level od levelu 10. První boss je 22. sektor (18 ručních částí pro levely 1 až 6, potom jeden sektor na level) |
+| Pořadí | `n = level / 5 − 1`, bez horní meze |
+| Části | žádné, vždy holé jádro |
+| HP jádra | `max(lastMaxDps × (20 + 3n), 10 000 + 5 000n)`: minimum 15 000, 20 000, 25 000… |
+| Rána | `75 × dcf`: 75 na levelu 10 a 15, 94 na levelu 20, 232 na 25, 446 na 30, 795 na 35 |
+| Kadence | `130 − 6n` snímků, nejméně 40 |
+| Smrt | hráč se vrací na první sektor a všechno mu zůstává |
+
+Tři podezření, která je třeba potvrdit nebo vyvrátit:
+
+1. **Minimum HP.** 15 000 odpovídá palebné síle 652. Když hráč na level 10 přichází se slabší lodí, trvá boj déle než cílových 23 s, stejně jako v kampani.
+2. **Z čeho se HP počítá.** `lastMaxDps` je nejvyšší `totalDps`, jaké loď kdy měla při stavbě náhodného sektoru. `totalDps` počítá i zbraně, které generátor neutáhne, a špička nikdy neklesne. Kampaň proto bere `poweredDps` (komentář v `campaign.dart`). Boss nekonečné hry tak může být stavěný na sílu, kterou loď ve skutečnosti nemá.
+3. **Skoky rány.** Mezi levelem 20 a 25 rána vyskočí z 94 na 232 a pak dál. Je třeba ji porovnat s tím, kolik trupu a štítu hráč v té hloubce má.
+
+Co změřit, pro bosse na levelech 10, 15, 20, 25 a 30:
+
+| Veličina | Jak |
+|---|---|
+| Loď při příchodu: `totalDps`, `poweredDps`, trup a štít | Výpočtem z ekonomiky (bonusy sektorů a kredity za sestřely do té hloubky, ceny vylepšení, odemykání tříd zbraní skórem přes `wepLevScores`) pro tři hráče: úsporný, průměrný, dobrý. A z telemetrie: `sector_start.dps_band` na těch levelech |
+| HP bosse a jestli platí minimum | Vzorec výše pro každého ze tří hráčů |
+| Čistý čas střelby do jádra | HP / `poweredDps`, proti cílové době `20 + 3n` |
+| Zásahů do zničení lodi | (trup + štít) / rána |
+| Rozdíl mezi `lastMaxDps` a `poweredDps` | Pro loď s neutaženými zbraněmi a pro loď, která po špičce zbraně vyměnila |
+| Úmrtnost | Telemetrie: `sector_end` s `boss = true` a `result = death` podle levelu, proti sousedním sektorům bez bosse. K tomu `secs` u dokončených |
+
+Měřítka, proti kterým se výsledek posoudí:
+
+- Hráč z dolní čtvrtiny podle palebné síly má čistý čas nejvýš 1,25× cílové doby.
+- Loď vydrží aspoň 3 zásahy jádra.
+- Úmrtnost v sektoru s bossem není víc než dvojnásobná proti sousedním sektorům. Vyšší tolerance než v kampani je namístě: smrt tu hráče nezastaví, vrací ho na začátek se vším, co má.
+
+Výstup: `tyrian_mobile/Prompts/42-REPORT-boss-nekonecne-hry.md` s tabulkami naměřených hodnot, verdiktem ke každému ze tří podezření a návrhem úpravy (nebo se zdůvodněním, proč není potřeba). Když telemetrie nebude dostupná nebo v ní bude málo dat, report to řekne a opře se o výpočet.
+
+**Tady se stojí.** Kód nekonečné hry se změní až na slovo vlastníka, samostatným PR.
+
 ## 5. Technický návrh
 
 | Co | Kde | Poznámka |
@@ -140,6 +184,7 @@ Každá fáze je jeden PR se zelenou bránou (`flutter analyze --no-fatal-infos`
 |---|---|---|
 | 0 | Tabulka, parametry `addBossWave`, všichni čtyři bossové podle §4.2, úkoly a odměny, testy | Build testerům. Vlastník zahraje bosse 1 a 2 |
 | 1 | Ladění čísel v tabulce podle hraní a podle telemetrie (`sector_end` s výsledkem `death` u misí 5, 10, 15 a 20 před změnou a po ní) | Build testerům |
+| 2 | **Prověření bosse nekonečné hry** podle §4.5. Jen měření a report, žádná změna hry. Nezávisí na fázi 1 a může běžet souběžně | Report 42. Čeká na rozhodnutí vlastníka |
 
 ## 7. Testy
 
@@ -157,10 +202,10 @@ Každá fáze je jeden PR se zelenou bránou (`flutter analyze --no-fatal-infos`
 
 ## 8. Co plán nedělá
 
-- Nemění bosse v nekonečné hře ani v aréně.
+- Nemění bosse v aréně. Bosse v nekonečné hře jen prověřuje (§4.5); měnit ho bude až samostatná práce po rozhodnutí vlastníka.
 - Nemění vlny před bossem ani běžné nepřátele. Z pohybů v souboji mění jen výpad u bosse 1.
 - Nemění `Challenge` ani ceny a zbraně hráče.
 
 ## 9. Otázky
 
-Všechny tři jsou rozhodnuté, viz tabulka v §2. Otevřená zůstávají jen čísla v §4.2: ladí se ve fázi 1 podle hraní.
+Všechny jsou rozhodnuté, viz tabulka v §2. Otevřená zůstávají čísla v §4.2 (ladí se ve fázi 1 podle hraní) a to, co s bossem nekonečné hry (rozhodne se nad reportem z fáze 2).
