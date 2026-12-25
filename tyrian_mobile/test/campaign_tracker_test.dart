@@ -305,8 +305,9 @@ void main() {
 
     test('stripping a boss means shooting every part off yourself', () {
       final t = CampaignTracker()..beginNode(0);
+      // Boss 3 carries a turret and a shield pod.
       final node = CampaignNode(0, 'Boss', 2,
-          bossOrdinal: 2, objectives: const [ObjectiveSpec.strip()]);
+          bossOrdinal: 3, objectives: const [ObjectiveSpec.strip()]);
 
       NodeResult grade() =>
           t.evaluate(node: node, vessel: hullAt(100), hullDamage: false);
@@ -326,7 +327,7 @@ void main() {
       // hook — which is exactly what makes this objective mean something.
       final t = CampaignTracker()..beginNode(0);
       final node = CampaignNode(0, 'Boss', 2,
-          bossOrdinal: 1, objectives: const [ObjectiveSpec.strip()]);
+          bossOrdinal: 2, objectives: const [ObjectiveSpec.strip()]);
 
       expect(t.evaluate(node: node, vessel: hullAt(100), hullDamage: false)
           .starCount, 0);

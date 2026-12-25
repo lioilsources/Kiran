@@ -258,9 +258,7 @@ class CampaignTracker {
         return ObjectiveStatus(spec, ok ? 1 : 0, 1, ok);
 
       case ObjectiveKind.allBossParts:
-        final wanted = node.bossOrdinal == null
-            ? const <PartKind>[]
-            : bossPartsForOrdinal(node.bossOrdinal!);
+        final wanted = node.bossParts;
         final downed =
             wanted.where(bossPartsDowned.contains).length;
         return ObjectiveStatus(spec, downed, wanted.length,

@@ -209,3 +209,13 @@ Každá fáze je jeden PR se zelenou bránou (`flutter analyze --no-fatal-infos`
 ## 9. Otázky
 
 Všechny jsou rozhodnuté, viz tabulka v §2. Otevřená zůstávají čísla v §4.2 (ladí se ve fázi 1 podle hraní) a to, co s bossem nekonečné hry (rozhodne se nad reportem z fáze 2).
+
+## 10. Stav
+
+| Fáze | Stav |
+|---|---|
+| 0, křivka kampaně | Hotovo v kódu. Čeká na zahrání bosse 1 a 2 |
+| 1, ladění | Po hraní |
+| 2, prověření nekonečné hry | `42-REPORT-boss-nekonecne-hry.md` |
+
+Kdo měl u mise 5 hvězdu za ustřelené části, tomu ji uložení převede na hvězdu za trup, aby o ni nepřišel.

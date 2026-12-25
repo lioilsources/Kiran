@@ -70,7 +70,12 @@ abstract final class ModRewards {
                 ),
         );
       }
-      if (stars.containsAll(const ['bossfast', 'strip', 'untouched']) &&
+      // A bare boss has no parts to strip: the perfect run is what is left.
+      if (stars.containsAll([
+            'bossfast',
+            'untouched',
+            if (node.bossParts.isNotEmpty) 'strip',
+          ]) &&
           state.claim('perfect:$i')) {
         mods.add(state.dropRarity(ModRarity.mythic, fitted: fitted));
       }

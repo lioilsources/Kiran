@@ -247,20 +247,28 @@ class Sector extends Component with HasGameReference<TyrianGame> {
   /// boss premium, and cadence tightens toward a floor. Kill credit is a
   /// bounded bounty (creditOverride) so the DPS-scaled HP can't inflate the
   /// economy.
+  ///
+  /// The rest shapes the campaign's bosses ([kCampaignBosses]); left alone it
+  /// is the endless boss.
   static void addBossWave(Sector s,
       {required int ordinal,
       required double dps,
       required double ttk,
       required int hpFloor,
-      List<PartKind> parts = const []}) {
+      List<PartKind> parts = const [],
+      double damageMul = 1,
+      int? rechargeFrames,
+      int phase3Fan = 5,
+      bool phase3Burst = true,
+      bool dives = true}) {
     final n = ordinal;
     final w = config.gameWidth;
     final h = config.gameHeight;
 
     final bossHp = max((dps * ttk).round(), hpFloor);
     final dcf = _damageCoefficient(s.level);
-    final bossDmg = (9 * 5.555 * dcf * 1.5).round().clamp(30, 9999);
-    final recharge = (130 - 6 * n).clamp(40, 130);
+    final bossDmg = (9 * 5.555 * dcf * 1.5 * damageMul).round().clamp(30, 9999);
+    final recharge = rechargeFrames ?? (130 - 6 * n).clamp(40, 130);
     final collisionDmg = 20 + 2 * n;
     final bounty = 5000 + 5000 * n;
 
@@ -294,6 +302,9 @@ class Sector extends Component with HasGameReference<TyrianGame> {
         weapDamage: bossDmg,
         rechargeFrames: recharge,
         parts: parts,
+        phase3Fan: phase3Fan,
+        phase3Burst: phase3Burst,
+        dives: dives,
       ),
       hpOverride: bossHp,
       collisionDmgOverride: collisionDmg,
