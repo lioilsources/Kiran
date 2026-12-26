@@ -117,6 +117,9 @@ class CampaignLesson {
   /// The last word on the player's drawing while tracing or live.
   GuideLine? _reaction;
 
+  /// Drawings that read wrong and rows that broke, for the statistics.
+  int misses = 0;
+
   /// The closing line was read: back to the campaign.
   bool finished = false;
 
@@ -336,12 +339,14 @@ class CampaignLesson {
         _go(CampaignLessonPhase.rules);
       } else {
         _reaction = GuideLine.drawAgain;
+        misses++;
       }
     } else if (phase == CampaignLessonPhase.live &&
         s == null &&
         streak!.inARow) {
       streak!.onSlip();
       _reaction = GuideLine.slip;
+      misses++;
     }
   }
 
@@ -351,6 +356,7 @@ class CampaignLesson {
     final hit = streak!.onCast(s, company: company);
     if (hit != null) {
       _reaction = hit ? GuideLine.hit : GuideLine.other;
+      if (!hit) misses++;
     } else if (streak!.rule == PracticeRule.ping &&
         s.kind == SigilKind.ping &&
         !company) {
@@ -370,6 +376,7 @@ class CampaignLesson {
       _reaction = GuideLine.hit;
     } else if (p.count < before && p.rule == PracticeRule.chain) {
       _reaction = GuideLine.broken;
+      misses++;
     }
     _settle();
   }

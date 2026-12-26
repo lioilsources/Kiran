@@ -3,7 +3,9 @@
 
     bin/guide_game_voice.py --lines [en …]    # list them, nothing is voiced
     bin/guide_game_voice.py [en ja es fr it pt]
+    bin/guide_game_voice.py --check [en …]    # Whisper listens, bad takes listed
     bin/guide_game_voice.py --size [en …]     # Opus 32 kb/s mono, measured
+    bin/guide_game_voice.py --bake [en …]     # …and into the game's assets
 
 The text is the ARB files', the speaker is GuideLine's in campaign_lesson.dart
 and the voices are the Field Guide's (store/guides). A line that names a
@@ -17,6 +19,7 @@ import hashlib
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
@@ -32,7 +35,8 @@ LANGS = {'en': 'english', 'ja': 'japanese', 'es': 'spanish', 'fr': 'french',
 LAYERS = [{'button': b} for b in ('LB', 'RB', 'Shift', 'Ctrl')]
 # What {button} can be, line by line; GuideButtons in guide_cast.dart decides.
 SLOTS = {
-    'guideDrawHeld': LAYERS, 'guideGoLayer': LAYERS,
+    'guideDrawHeld': LAYERS,
+    'guideGoLayer': [{'button': b} for b in ('LB', 'RB', 'Shift')],
     'guideArmsJax': [{'button': b} for b in ('LB', 'RB', 'Shift')],
     'guideWingJax': [{'button': b} for b in ('RB', 'LB', 'Ctrl')],
     'guideGoPing': [{'button': b} for b in ('RB', 'LB', 'Ctrl')],
@@ -127,6 +131,34 @@ def size(code):
     print(f'{code}: {n} files, {secs:.0f} s, {total / 1e6:.2f} MB')
 
 
+def check(code):
+    """What Whisper hears against the text. mlx-whisper in the running Python
+    (see bin/trailer_vo_check.py); delete a bad WAV and voice it again."""
+    import difflib
+    import mlx_whisper
+    from trailer_vo_check import MODEL, norm
+    bad = 0
+    for stem, _, text in lines(code):
+        heard = mlx_whisper.transcribe(
+            str(OUT / code / f'{stem}.wav'), path_or_hf_repo=MODEL,
+            language=code, condition_on_previous_text=False)['text'].strip()
+        score = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
+        if score < 0.75:
+            bad += 1
+            print(f'{code} {stem} {score:.2f}\t{text}\t{heard}', flush=True)
+    print(f'{code}: {bad} to listen to', flush=True)
+
+
+def bake(code):
+    """Exactly the lines of today: a renamed key leaves nothing behind."""
+    size(code)
+    to = ROOT / 'tyrian_mobile/assets/voice' / code
+    shutil.rmtree(to, ignore_errors=True)
+    to.mkdir(parents=True)
+    for stem, _, _ in lines(code):
+        shutil.copy(OUT / code / 'opus' / f'{stem}.ogg', to)
+
+
 def main():
     args = sys.argv[1:]
     mode = args.pop(0) if args and args[0].startswith('--') else ''
@@ -137,6 +169,10 @@ def main():
                 print(f'{stem}\t{who}\t{text}')
         elif mode == '--size':
             size(code)
+        elif mode == '--check':
+            check(code)
+        elif mode == '--bake':
+            bake(code)
         else:
             failed += voice(code)
     sys.exit(1 if failed else 0)

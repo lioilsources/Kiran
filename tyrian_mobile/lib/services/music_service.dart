@@ -207,6 +207,9 @@ class MusicService {
     _duck = config.musicDuckFloor;
   }
 
+  /// Someone is talking: the bed stays down until they finish.
+  bool voiceOver = false;
+
   /// Advance crossfades. Call every frame while the game is playing.
   void update(double dt) {
     if (!_ready || _disabled) return;
@@ -240,6 +243,7 @@ class MusicService {
 
     // Duck recovery. While recovering, volumes must be re-applied even for
     // themes whose crossfade level is otherwise at rest.
+    if (voiceOver) duck();
     final ducking = _duck < 1.0;
     if (ducking) {
       _duck = min(1.0, _duck + dt / config.musicDuckRecoverSeconds);

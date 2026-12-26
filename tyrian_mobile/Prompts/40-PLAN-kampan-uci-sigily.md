@@ -293,12 +293,15 @@ Nová videa nejsou součástí plánu. Lekce a videa ale sdílejí scénář, ta
 |---|---|
 | 0, pilot | Hotovo (3.13.0), vlastník schválil 2026-12-25 |
 | 1, celá osnova | Hotovo: 20 lekcí v `CampaignCurriculum.steps` a rozhovor před prvním soubojem (`CampaignCurriculum.duel`) |
-| 2, fronta, staré kampaně, nápověda v misi | Hotovo. **Telemetrie lekcí chybí**: nová událost mění zásady soukromí, čeká na souhlas vlastníka |
-| 3, jazyky | Hotovo: `bin/guide_to_arb.py`, všech 45 jazyků, test šířek. Portréty čekají na výběr vlastníka, do té doby barevné jmenovky |
-| 4, hlas | Čeká na číslo velikosti a souhlas vlastníka |
+| 2, fronta, staré kampaně, nápověda v misi | Hotovo (3.14.0) |
+| 2, telemetrie lekcí | Hotovo (3.15.0) po souhlasu vlastníka (2026-12-26): `lesson_start`, `lesson_end` (výsledek, fáze, doba, chyby), `docs/telemetry.md` a `docs/privacy.html` |
+| 3, jazyky | Hotovo: `bin/guide_to_arb.py`, všech 45 jazyků, test šířek |
+| 3, portréty | Hotovo (3.15.0): výběr vlastníka JAX 5, MIRA 9, `assets/ui/guide/` |
+| 4, hlas | Hotovo (3.15.0), vlastník: do všech verzí. 124 nahrávek na jazyk (en, ja, es, fr, it, pt-BR), Opus 32 kb/s mono, dohromady 9,4 MB, `assets/voice/`. `bin/guide_game_voice.py`: namluvení, kontrola Whisperem (`--check`), zapečení (`--bake`). Hraje `GuideVoice`, řídí se vypínačem ZVUK a ztlumí hudbu. Ostatní jazyky včetně pt-PT zůstávají u textu |
 
 Odchylky od návrhu:
 
+- Z událostí v §4 jsou jen ty o lekcích. `sigil_gate_failed` a první použití v misi se neposílají: souhlas byl k lekcím; opakování mise je vidět ze `sector_start` a `sector_end`.
 - Zamčený tvar pozná caster (`SigilCaster.lastLocked`), ne rozpoznávač; `SigilMiss.locked` není. Rozpoznávač se nemění a brána je opravdu na jednom místě.
 - Lekce „Souboj“ je jen rozhovor nad zastaveným světem při nástupu prvního bosse, nic se v ní neplní.
 - Útočné sigily se cvičí proti stěně střel, ne proti terčům.
