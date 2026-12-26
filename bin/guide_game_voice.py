@@ -13,7 +13,7 @@ button is voiced once for each button it can name: pad, left-handed pad and
 keyboard. WAVs go to run/guide_game/<code>/<key>[_<variant>].wav; one already
 voiced with the same text and voice is skipped. Run it under the broker:
 
-    sparkctl exec kiran tts 30 low "Kirian lesson voices" -- bin/guide_game_voice.py en
+    sparkctl exec kiran tts 30 10 "Kirian lesson voices" -- bin/guide_game_voice.py en
 """
 import hashlib
 import json
@@ -24,7 +24,7 @@ import subprocess
 import sys
 
 from guide_i18n import ROOT, load
-from trailer_voice import SEEDS, env, plausible, seconds, synth
+from trailer_voice import SEEDS, SHIFT, env, plausible, seconds, synth
 
 ARB = ROOT / 'tyrian_mobile/lib/l10n'
 LESSON = ROOT / 'tyrian_mobile/lib/systems/training/campaign_lesson.dart'
@@ -100,7 +100,7 @@ def voice(code):
         if out.exists() and stamp.exists() and stamp.read_text() == digest:
             continue
         try:
-            for seed in SEEDS:
+            for seed in (x + SHIFT for x in SEEDS):
                 synth(base, text, data['tts_lang'], v['voice'], v['engine'], seed, str(out))
                 secs = seconds(str(out))
                 if plausible(text, data['tts_lang'], secs):
