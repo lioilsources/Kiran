@@ -2,7 +2,9 @@ import 'package:intl/intl.dart' show Intl;
 
 import '../game/challenge.dart';
 import '../l10n/app_localizations.dart';
+import '../systems/campaign_curriculum.dart';
 import '../systems/dev_type.dart';
+import '../systems/training/campaign_lesson.dart';
 import 'skin_registry.dart';
 
 /// The one event dictionary (Prompts/33 §4, §6). Everything the game sends
@@ -19,7 +21,7 @@ import 'skin_registry.dart';
 
 /// Version of the app this build reports. Kept in step with `pubspec.yaml`
 /// by `test/telemetry_test.dart` (there is no package_info dependency).
-const kTelemetryAppVersion = '3.14.0';
+const kTelemetryAppVersion = '3.15.0';
 
 /// Product line: 3 is `main`, 2 is `release/2.9.x`.
 const kTelemetryLine = '3';
@@ -157,6 +159,10 @@ abstract final class TelemetryDictionary {
       telemetryLocaleId(l.toString()),
   };
 
+  static final Set<String> lessons = {
+    for (final s in CampaignCurriculum.steps) s.id,
+  };
+
   static final Set<String> difficulties = {for (final c in Challenge.values) c.id};
 
   /// Sent with every event.
@@ -242,6 +248,18 @@ abstract final class TelemetryDictionary {
       'cause': const EnumProp({'none', 'shot', 'ram', 'asteroid', 'other'}),
       'boss': const BoolProp(),
       'switches': _count,
+    },
+    'lesson_start': {
+      'lesson': EnumProp(lessons),
+      'again': const BoolProp(),
+    },
+    'lesson_end': {
+      'lesson': EnumProp(lessons),
+      'again': const BoolProp(),
+      'result': const EnumProp({'done', 'menu', 'quit'}),
+      'phase': EnumProp({for (final p in CampaignLessonPhase.values) p.name}),
+      'secs': _secs,
+      'misses': _count,
     },
     'session_pause': {
       'active_secs': _secs,

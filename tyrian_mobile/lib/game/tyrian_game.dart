@@ -436,6 +436,7 @@ class TyrianGame extends FlameGame
     state = GameState.playing;
     touchReset();
     _startSectorMusic();
+    TelemetryProbe.lessonStart(this);
   }
 
   /// Out of the lesson. Passed, it is written into the campaign; left for
@@ -443,6 +444,7 @@ class TyrianGame extends FlameGame
   void leaveLesson() {
     final run = lessonRun;
     if (run == null) return;
+    TelemetryProbe.lessonEnd(this, 'menu');
     lessonRun = null;
     ghost = null;
     _leaveMission();

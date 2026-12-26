@@ -144,7 +144,7 @@ first and keep anything else already declared there.
 Why each:
 
 - *Product Interaction*: launches, menu and skin taps, sector starts and
-  ends, ComCenter visits (counts and seconds).
+  ends, campaign lessons, ComCenter visits (counts and seconds).
 - *Performance Data*: launch-to-menu and skin load times in milliseconds.
 - *Coarse Location*: the developer's own collector derives the country from
   the connection's IP address, keeps only the country and does not store the

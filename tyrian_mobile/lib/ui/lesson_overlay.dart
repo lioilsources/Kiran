@@ -10,6 +10,7 @@ import '../input/gamepad_input.dart';
 import '../input/last_input.dart';
 import '../l10n/l10n.dart';
 import '../rendering/sigil_hud.dart';
+import '../services/guide_voice.dart';
 import '../systems/campaign_curriculum.dart';
 import '../systems/sigils/sigil_spec.dart';
 import '../systems/training/campaign_lesson.dart';
@@ -56,6 +57,7 @@ class _LessonOverlayState extends State<LessonOverlay> {
   @override
   void dispose() {
     _timer?.cancel();
+    GuideVoice.instance.stop();
     HardwareKeyboard.instance.removeHandler(_onKey);
     super.dispose();
   }
@@ -119,6 +121,13 @@ class _LessonOverlayState extends State<LessonOverlay> {
       _shownCount = count;
       _full = false;
       _since.reset();
+      GuideVoice.instance.speak(
+          context.l10n.localeName,
+          guideVoice(run.line,
+              keys: !LastInput.pad,
+              count: count,
+              about: run.about,
+              layer: run.step.layer));
     }
     final live = run.phase == CampaignLessonPhase.live;
     return Positioned.fill(
@@ -138,7 +147,7 @@ class _LessonOverlayState extends State<LessonOverlay> {
             alignment: Alignment.bottomCenter,
             child: Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, box.maxHeight < 500 ? 56 : 96),
-              child: _talk(run),
+              child: _talk(run, box.maxHeight < 500 ? 54 : 84),
             ),
           ),
         ]);
@@ -233,23 +242,45 @@ class _LessonOverlayState extends State<LessonOverlay> {
     );
   }
 
-  Widget _talk(CampaignLesson run) {
+  /// [face]: the side of the speaker's portrait.
+  Widget _talk(CampaignLesson run, double face) {
     final who = run.line.speaker;
     final text = _text(run);
     final n = _full ? text.length : _typed(text);
     final jax = who == GuideSpeaker.jax;
     final name = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: who.color,
-        borderRadius: BorderRadius.circular(4),
+      width: face,
+      height: face + 15,
+      clipBehavior: Clip.antiAlias,
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: who.color, width: 1.5),
       ),
-      child: Text(who.label,
-          style: const TextStyle(
-              color: Color(0xFF0A0E18),
-              fontSize: 14,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 2)),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
+      child: Column(children: [
+        Expanded(
+          child: Image.asset(who.portrait,
+              width: face,
+              fit: BoxFit.cover,
+              gaplessPlayback: true,
+              filterQuality: FilterQuality.medium,
+              excludeFromSemantics: true),
+        ),
+        Container(
+          width: double.infinity,
+          height: 15,
+          alignment: Alignment.center,
+          color: who.color,
+          child: Text(who.label,
+              textScaler: TextScaler.noScaling,
+              style: const TextStyle(
+                  color: Color(0xFF0A0E18),
+                  fontSize: 11,
+                  height: 1.1,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 2)),
+        ),
+      ]),
     );
     return GestureDetector(
       onTap: _confirm,

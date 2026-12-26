@@ -10,6 +10,7 @@ import 'package:tyrian_mobile/game/tyrian_game.dart';
 import 'package:tyrian_mobile/input/pad_scheme.dart';
 import 'package:tyrian_mobile/l10n/l10n.dart';
 import 'package:tyrian_mobile/services/save_service.dart';
+import 'package:tyrian_mobile/services/audio_log.dart';
 import 'package:tyrian_mobile/systems/campaign_curriculum.dart';
 import 'package:tyrian_mobile/systems/sigils/sigil_access.dart';
 import 'package:tyrian_mobile/systems/sigils/sigil_catalog.dart';
@@ -29,6 +30,8 @@ const _lang = String.fromEnvironment('SHOT_LANG', defaultValue: 'en');
 /// no sigils, the lesson, then the gate (Prompts/40, the pilot).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  // No player exists here; without this each one fails in the background.
+  audioBackendAvailable = false;
 
   testWidgets('mission 1, the HOP lesson, mission 2', (tester) async {
     SharedPreferences.setMockInitialValues({});

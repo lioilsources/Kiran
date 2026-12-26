@@ -226,6 +226,30 @@ The sector being flown ends.
 | `boss` | bool | a boss was on the field |
 | `switches` | int | weapons swapped in flight (sigil swaps) |
 
+### `lesson_start`
+
+A campaign lesson (JAX and MIRA teaching a sigil after a mission) begins.
+During a lesson the common `mode` reads `arena`.
+
+| Property | Type | Values |
+|---|---|---|
+| `lesson` | enum | the lesson, from `CampaignCurriculum.steps`: `hop`, `sidestep`, `strike`, `retreat`, `arms`, … `finale` |
+| `again` | bool | already passed earlier, repeated by choice |
+
+### `lesson_end`
+
+The lesson ends. A `lesson_start` with no `lesson_end` in its session: the
+player left the app in the middle of it.
+
+| Property | Type | Values |
+|---|---|---|
+| `lesson` | enum | as in `lesson_start` |
+| `again` | bool | as in `lesson_start` |
+| `result` | enum | `done` (passed), `menu` (left to the main menu), `quit` (quit to desktop) |
+| `phase` | enum | how far it got: `watch` (the demonstration), `trace` (drawing with the world standing still), `rules`, `live` (three in a row at full speed), `done` |
+| `secs` | int | seconds since it began, pauses included |
+| `misses` | int | drawings that read wrong and rows of successes that broke |
+
 ### `session_pause`
 
 The app goes to the background or closes.
@@ -267,6 +291,9 @@ everywhere; split by `line` and `platform` where useful):
    `menu`, `background`, `quit`); for deaths, breakdown by `cause` and
    `boss`, and median `secs`. A second table for `mode = campaign` by
    `index`.
+7. **Lessons.** Per `lesson` with `again = false`: `lesson_start` against
+   `lesson_end` with `result = done`, the `phase` of the rest, median `secs`
+   and `misses`; broken down by `input`.
 
 Load times: `menu_ready.ms` and `skin_tap.load_ms` (where `result = play`),
 p50/p90 by `platform`.

@@ -18,6 +18,9 @@ extension GuideCast on GuideSpeaker {
         GuideSpeaker.jax => const Color(0xFFFFB347),
         GuideSpeaker.mira => const Color(0xFF7FD8FF),
       };
+
+  /// One pair for every skin (the owner's pick, Prompts/40 §9).
+  String get portrait => 'assets/ui/guide/$name.webp';
 }
 
 /// What the player holds for each part of the system, by the device in hand
@@ -146,3 +149,41 @@ String guideText(GuideLine line, AppLocalizations l,
       SigilKind.whirl => (l.guideWhirlJax, l.guideWhirlMira),
       SigilKind.sacrifice => (l.guideSacrificeJax, l.guideSacrificeMira),
     };
+
+/// The recording of what [guideText] says: the name of its text, and the
+/// button when it names one. bin/guide_game_voice.py names the files the same
+/// way; test/guide_voice_test.dart holds the two together.
+String guideVoice(GuideLine line,
+    {required bool keys, int count = 0, SigilKind? about, SigilLayer? layer}) {
+  String cap(String s) => '${s[0].toUpperCase()}${s.substring(1)}';
+  String file(String button) =>
+      button.replaceAll(RegExp(r'\W+'), '').toLowerCase();
+  String sys(CampaignSystem s) => file(GuideButtons.system(s, keys: keys));
+  final arms = file(GuideButtons.layer(SigilLayer.arms, keys: keys));
+  final wing = file(GuideButtons.layer(SigilLayer.wing, keys: keys));
+  final name = 'guide${cap(line.name)}';
+  final onKeys = keys ? 'Keys' : '';
+  return switch (line) {
+    GuideLine.sigilJax => 'guide${cap(about!.name)}Jax',
+    GuideLine.sigilMira => 'guide${cap(about!.name)}Mira',
+    GuideLine.armsJax => '${name}_$arms',
+    GuideLine.wingJax || GuideLine.goPing => '${name}_$wing',
+    GuideLine.goLayer => '${name}_$arms',
+    GuideLine.drawHeld => '${name}_${layer == SigilLayer.wing ? wing : arms}',
+    GuideLine.overstreamJax =>
+      keys ? '${name}Keys' : '${name}_${sys(CampaignSystem.overstream)}',
+    GuideLine.focusJax => '${name}_${sys(CampaignSystem.focus)}',
+    GuideLine.breakMira => '${name}_${sys(CampaignSystem.flow)}',
+    GuideLine.megaJax => '${name}_${sys(CampaignSystem.mega)}',
+    GuideLine.firstSMira => '${name}_${arms}_$wing',
+    GuideLine.duelDraw =>
+      keys ? '${name}Keys' : '${name}_${file(GuideButtons.stance)}',
+    GuideLine.drawFlick => 'guideDrawHop$onKeys',
+    GuideLine.drawShape ||
+    GuideLine.duelMira ||
+    GuideLine.goGear =>
+      '$name$onKeys',
+    GuideLine.hit => '${name}_$count',
+    _ => name,
+  };
+}
