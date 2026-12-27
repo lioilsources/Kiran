@@ -1,0 +1,631 @@
+{
+  "tts_lang": "cs",
+  "series": "KIRIAN: POLNÍ PŘÍRUČKA",
+  "ui": {
+    "episode": "DÍL {n}",
+    "on_steam": "TEĎ NA STEAMU",
+    "platforms": "PC  ·  MAC  ·  LINUX  ·  STEAM DECK",
+    "next": "PŘÍŠTĚ: {next}"
+  },
+  "episodes": {
+    "sigils": {
+      "title": "SIGILY: ZÁKLADY",
+      "tagline": "NAKRESLI SI SVÉ TAHY",
+      "tag": "SIGILY",
+      "layer": "GAMEPAD: PRAVÁ PÁČKA KRESLÍ, HORNÍ TLAČÍTKA VOLÍ VRSTVU",
+      "next": "SIGILY HULL",
+      "intro": [
+        "Vítej v Polní příručce Kirianu! Já jsem Jax.",
+        "A já Mira. Vezmi gamepad: pravá páčka nemíří, kreslí. Těm kresbám se říká sigily."
+      ],
+      "items": {
+        "sidestep": {
+          "how": "BEZ TLAČÍTKA",
+          "what": "Pohyb: úhyby, výpady, přemety",
+          "tag": "VRSTVA 1  ·  POZICE",
+          "lines": [
+            "Nedržíš nic: to je vrstva Hull.",
+            "Sigily Hull hýbou lodí. Tady Sidestep."
+          ]
+        },
+        "volley": {
+          "how": "DRŽ LB",
+          "what": "Silnější útok: paprsky, miny, bouře",
+          "tag": "VRSTVA 2  ·  ÚTOK",
+          "lines": [
+            "Drž LB a kreslíš Arms.",
+            "Sigily Arms jsou útoky. Volley: pět nabitých paprsků."
+          ]
+        },
+        "warden": {
+          "how": "DRŽ RB",
+          "what": "Tvoje letka: křídelníci, strážci",
+          "tag": "VRSTVA 3  ·  OBRANA",
+          "lines": [
+            "Drž RB pro vrstvu Wing.",
+            "Wing přivolá spojence. Tenhle Warden za tebe chytá střely."
+          ]
+        },
+        "loop": {
+          "how": "KRUH = VŠUDE KOLEM",
+          "what": "Dopředu útok, dozadu krytí",
+          "tag": "PRAVIDLO",
+          "lines": [
+            "Vidíš ten vzorec?",
+            "Stejný tvar, stejný nápad v každé vrstvě. Kruh znamená všude kolem."
+          ]
+        },
+        "storm": {
+          "how": "LIŠTA POD PADEM",
+          "what": "Větší sigil stojí víc",
+          "tag": "CENA",
+          "lines": [
+            "Každý sigil stojí náboj.",
+            "Bojuj dobře a lišta se plní. Pak ji utrať za něco obřího."
+          ]
+        }
+      },
+      "outro": [
+        "To jsou základy. Příště: sigily Hull, jeden po druhém.",
+        "Kirian je na Steamu, i na Steam Decku. Uvidíme se v poli."
+      ]
+    },
+    "hull": {
+      "title": "SIGILY HULL",
+      "tagline": "POHYBUJ SE JAKO PROFÍK",
+      "tag": "HULL  ·  BEZ TLAČÍTKA",
+      "layer": "BEZ HORNÍHO TLAČÍTKA + KRESLI PRAVOU PÁČKOU",
+      "next": "SIGILY ARMS",
+      "intro": [
+        "Polní příručka, díl dva. Sigily Hull.",
+        "Nic nedržíš, jen kreslíš. Hýbou lodí a ty nejlepší tě udělají nedotknutelným."
+      ],
+      "items": {
+        "hop": {
+          "how": "ŠVIHNUTÍ",
+          "what": "Krátký skok ve směru švihu",
+          "lines": [
+            "Hop! Jedno švihnutí, nic víc.",
+            "Nejlevnější úhyb, jaký existuje."
+          ]
+        },
+        "sidestep": {
+          "how": "ČÁRA NAPŘÍČ",
+          "what": "Dlouhý skluz přes celé pole",
+          "lines": [
+            "Sidestep, čára napříč.",
+            "Půl obrazovky za půl vteřiny."
+          ]
+        },
+        "strike": {
+          "how": "ČÁRA DOPŘEDU",
+          "what": "Výpad se třemi těžkými ranami",
+          "lines": [
+            "Strike, zezadu dopředu!",
+            "Výpad, tři těžké rány a zpátky."
+          ]
+        },
+        "retreat": {
+          "how": "ČÁRA DOZADU",
+          "what": "Ústup pod krycí palbou",
+          "lines": [
+            "Retreat, zepředu dozadu.",
+            "Couváš a děla pořád mluví."
+          ]
+        },
+        "dash": {
+          "how": "ÚHLOPŘÍČKA",
+          "what": "Uprostřed nedotknutelný",
+          "lines": [
+            "Dash, z rohu do rohu.",
+            "Přímo skrz jejich palbu. V půlce nedotknutelný."
+          ]
+        },
+        "roll": {
+          "how": "ČTVRT OTÁČKY",
+          "what": "Výkrut, nedotknutelný",
+          "lines": [
+            "Roll, čtvrt otáčky.",
+            "Výkrut. Kulky proletí skrz."
+          ]
+        },
+        "shadow": {
+          "how": "PŮLKRUH HOREM",
+          "what": "Přilepí tě pod nepřítele, střílíš dál",
+          "lines": [
+            "Shadow, půlkruh horem.",
+            "Přilepí tě pod nejbližšího nepřítele a střílíš dál."
+          ]
+        },
+        "echo": {
+          "how": "PŮLKRUH SPODEM",
+          "what": "Duch zopakuje tvé poslední dvě vteřiny",
+          "lines": [
+            "Echo, půlkruh spodem.",
+            "Stínová loď zopakuje tvé poslední dvě vteřiny. Dvakrát víc děl."
+          ]
+        },
+        "loop": {
+          "how": "CELÝ KRUH",
+          "what": "Přemet nahoru, střely letí pod tebou",
+          "lines": [
+            "Loop! Jeden celý kruh.",
+            "Nahoru a přes. Jejich střely letí pod tebou."
+          ]
+        },
+        "slalom": {
+          "how": "CIKCAK",
+          "what": "Esíčko s vějířem palby",
+          "lines": [
+            "Slalom: nakresli Z.",
+            "Esíčko přes celé pole a k tomu vějíř palby."
+          ]
+        },
+        "corkscrew": {
+          "how": "DVA KRUHY",
+          "what": "Vývrtka dopředu, palba všude kolem",
+          "lines": [
+            "A Corkscrew, dva celé kruhy!",
+            "Točíš se dopředu, pálíš všude a nic se tě nedotkne."
+          ]
+        }
+      },
+      "outro": [
+        "To je Hull. Příště: sigily Arms.",
+        "Kirian, na Steamu. Jdi tančit."
+      ]
+    },
+    "arms": {
+      "title": "SIGILY ARMS",
+      "tagline": "UDEŘ SILNĚJI",
+      "tag": "ARMS  ·  DRŽ LB",
+      "layer": "DRŽ LB + KRESLI PRAVOU PÁČKOU",
+      "next": "SIGILY WING",
+      "intro": [
+        "Vítej v Polní příručce Kirianu. Já jsem Jax.",
+        "A já Mira. Dnes sigily Arms: drž LB, kresli pravou páčkou a tvoje děla udělají něco nového."
+      ],
+      "items": {
+        "snapshot": {
+          "how": "ŠVIHNUTÍ",
+          "what": "Jedna těžká rána ve směru švihu",
+          "lines": [
+            "Snapshot! Jen švihni páčkou.",
+            "Jedna těžká rána přesně tam, kam švihneš."
+          ]
+        },
+        "broadside": {
+          "how": "ČÁRA NAPŘÍČ",
+          "what": "Salva z obou boků",
+          "lines": [
+            "Broadside: rovná čára napříč.",
+            "Oba boky zahájí palbu. Jako stvořené na roje z boku."
+          ]
+        },
+        "volley": {
+          "how": "ČÁRA DOPŘEDU",
+          "what": "Pět nabitých paprsků dopředu",
+          "lines": [
+            "Volley, zezadu dopředu.",
+            "Pět nabitých paprsků dopředu. Tím rozpustíš bosse."
+          ]
+        },
+        "caltrop": {
+          "how": "ČÁRA DOZADU",
+          "what": "Mina, která spolyká střely a bouchne",
+          "lines": [
+            "Caltrop, zepředu dozadu.",
+            "Mina, která sežere kulky, a pak bouchne."
+          ]
+        },
+        "frenzy": {
+          "how": "ČTVRT OTÁČKY",
+          "what": "Děla pálí tři vteřiny rychleji",
+          "lines": [
+            "Frenzy, čtvrt otáčky.",
+            "Rychlejší děla na tři vteřiny. Použij ho na čerstvou vlnu."
+          ]
+        },
+        "stasis": {
+          "how": "PŮLKRUH HOREM",
+          "what": "Nepřátelé i jejich střely napůl rychlosti",
+          "lines": [
+            "Stasis! Půlkruh horem.",
+            "Všechno zpomalí na polovinu. Nadechni se, miř, uhni."
+          ]
+        },
+        "halo": {
+          "how": "PŮLKRUH SPODEM",
+          "what": "Štít se nabíjí 4x rychleji, nic neprojde",
+          "lines": [
+            "Halo, půlkruh spodem.",
+            "Nic neprojde a štít se plní čtyřikrát rychleji."
+          ]
+        },
+        "radial": {
+          "how": "CELÝ KRUH",
+          "what": "Prstenec šestnácti střel",
+          "lines": [
+            "Radial: jeden celý kruh.",
+            "Šestnáct střel v kruhu. Obklíčený? Už ne dlouho."
+          ]
+        },
+        "storm": {
+          "how": "DVA KRUHY",
+          "what": "Všechna děla naplno, zadarmo",
+          "lines": [
+            "A ten velký. Storm, dva celé kruhy!",
+            "Všechna děla naplno, zadarmo. Koukej na to!"
+          ]
+        }
+      },
+      "outro": [
+        "To je Arms. Příště: sigily Wing, tvoje letka.",
+        "Kirian je na Steamu. Vezmi ovladač a nakresli chaos."
+      ]
+    },
+    "wing": {
+      "title": "SIGILY WING",
+      "tagline": "TVOJE LETKA",
+      "tag": "WING  ·  DRŽ RB",
+      "layer": "DRŽ RB + KRESLI PRAVOU PÁČKOU",
+      "next": "MODY: TVAR PALBY",
+      "intro": [
+        "Polní příručka, díl čtyři. Sigily Wing.",
+        "Drž RB a kresli. Nejsi tam sám: tyhle volají a řídí tvoji letku."
+      ],
+      "items": {
+        "wingman": {
+          "how": "ČÁRA NAPŘÍČ",
+          "what": "Křídelník na boku, kam kreslíš",
+          "lines": [
+            "Wingman! Čára napříč.",
+            "Křídelník se přidá na stranu, kam jsi kreslil."
+          ]
+        },
+        "hunter": {
+          "how": "ČÁRA DOPŘEDU",
+          "what": "Letí napřed a vybírá cíle",
+          "lines": [
+            "Hunter, zezadu dopředu.",
+            "Letí napřed a sestřeluje cíle za tebe."
+          ]
+        },
+        "warden": {
+          "how": "ČÁRA DOZADU",
+          "what": "Chytá střely mířené na tebe",
+          "lines": [
+            "Warden, zepředu dozadu.",
+            "Tvůj bodyguard. Sežere střely mířené na tebe."
+          ]
+        },
+        "ping": {
+          "how": "ŠVIHNUTÍ",
+          "what": "Spojenci pálí tam, kam švihneš",
+          "lines": [
+            "Ping, jen švihnutí.",
+            "Všichni spojenci soustředí palbu tam, kam ukážeš."
+          ]
+        },
+        "formation": {
+          "how": "ČTVRT OTÁČKY",
+          "what": "Přepíná široký rozestup a klín",
+          "lines": [
+            "Formation, čtvrt otáčky.",
+            "Široko pro pokrytí pole, klín pro průraz."
+          ]
+        },
+        "whirl": {
+          "how": "CELÝ KRUH",
+          "what": "Spojenci krouží kolem a polykají střely",
+          "lines": [
+            "Whirl, celý kruh.",
+            "Spojenci kolem tebe krouží a polykají palbu."
+          ]
+        },
+        "sacrifice": {
+          "how": "PŮLKRUH SPODEM",
+          "what": "Vrhnou se, vybuchnou, vrátí náboj",
+          "lines": [
+            "A Sacrifice, půlkruh spodem.",
+            "Vrhnou se dovnitř, vybuchnou a ty dostaneš náboj zpátky."
+          ]
+        }
+      },
+      "outro": [
+        "To jsou všechny tři vrstvy. Příště: mody, začneme tvarem palby.",
+        "Kirian je na Steamu. Přiveď kamarády. Nebo si je nakresli."
+      ]
+    },
+    "mods_fire": {
+      "title": "MODY: TVAR PALBY",
+      "tagline": "VÍC KULEK, VÍC ÚHLŮ",
+      "tag": "MOD",
+      "layer": "MODY SE OSAZUJÍ V HANGÁRU: PŘEDNÍ, BOČNÍ, GENERÁTOR, TRUP",
+      "next": "MODY: TRIKY STŘEL",
+      "intro": [
+        "Polní příručka, díl pět. Mody!",
+        "Najdeš je při hraní a osadíš v hangáru. Nejdřív ty, co mění tvar tvojí palby."
+      ],
+      "items": {
+        "double": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  BĚŽNÝ",
+          "what": "Dva souběžné proudy",
+          "lines": [
+            "Double: chleba se solí.",
+            "Dva proudy místo jednoho. A dá se skládat."
+          ]
+        },
+        "triple": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  VZÁCNÝ",
+          "what": "Vějíř tří střel",
+          "lines": [
+            "Triple!",
+            "Trojitý vějíř. Široké vlny našly přemožitele."
+          ]
+        },
+        "hydra": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  MÝTICKÝ",
+          "what": "Vějíř pěti střel",
+          "lines": [
+            "Hydra. Mýtický.",
+            "Pět hlav, pět střel, celá obrazovka pokrytá."
+          ]
+        },
+        "salvo": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  VZÁCNÝ",
+          "what": "Dvě střely na stisk",
+          "lines": [
+            "Salvo.",
+            "Každý stisk vystřelí dvakrát. Skládej ho pro víc."
+          ]
+        },
+        "wide": {
+          "how": "LASER  ·  BĚŽNÝ",
+          "what": "Paprsek navíc, víc poškození",
+          "lines": [
+            "Wide, jen pro lasery.",
+            "Druhý paprsek a o dvacet procent víc zubů."
+          ]
+        },
+        "crossfire": {
+          "how": "BOČNÍ ZBRANĚ  ·  VZÁCNÝ",
+          "what": "Boční střely se kříží vpředu",
+          "lines": [
+            "Crossfire, na boční zbraně.",
+            "Obě křídla míří dovnitř. Všechno vpředu to schytá."
+          ]
+        },
+        "rearguard": {
+          "how": "BOČNÍ ZBRANĚ  ·  MÝTICKÝ",
+          "what": "Každá boční střela letí i dozadu",
+          "lines": [
+            "Rearguard!",
+            "Boční zbraně pálí i dozadu. Nikdo se neproplíží."
+          ]
+        },
+        "orbit": {
+          "how": "BUBLINY  ·  MÝTICKÝ",
+          "what": "Bubliny krouží kolem lodi",
+          "lines": [
+            "Orbit, jen pro bublinová děla.",
+            "Tvoje bubliny krouží kolem lodi jako živý štít."
+          ]
+        }
+      },
+      "outro": [
+        "Příště: triky střel. Kritické zásahy, řetězy a odrazy.",
+        "Kirian je na Steamu. Každá výbava je kompromis."
+      ]
+    },
+    "mods_shots": {
+      "title": "MODY: TRIKY STŘEL",
+      "tagline": "CO UMÍ KAŽDÁ STŘELA",
+      "tag": "MOD",
+      "layer": "VZÁCNÉ A MÝTICKÉ MODY PADAJÍ Z BOSSŮ",
+      "next": "MODY: ENERGIE A TRUP",
+      "intro": [
+        "Polní příručka, díl šest. Triky střel.",
+        "Stejná děla, úplně jiné kulky. Pošleme je na bosse."
+      ],
+      "items": {
+        "rate_plus": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  VZÁCNÝ",
+          "what": "Pálí o 60 % rychleji",
+          "lines": [
+            "Rate plus.",
+            "O šedesát procent rychlejší. Jednoduchý a vždycky dobrý."
+          ]
+        },
+        "overdrive": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  MÝTICKÝ",
+          "what": "Dvojnásobná kadence, pálí i na dluh",
+          "lines": [
+            "Overdrive!",
+            "Dvojnásobná kadence a pálí dál, i když ti dojde energie."
+          ]
+        },
+        "heavy_plus": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  VZÁCNÝ",
+          "what": "Větší, pomalejší, o 50 % silnější",
+          "lines": [
+            "Heavy plus.",
+            "Větší, pomalejší střely, které bijí o polovinu silněji."
+          ]
+        },
+        "deadeye": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  MÝTICKÝ",
+          "what": "40 % kritických, na bosse 5x",
+          "lines": [
+            "Deadeye. Zabiják bossů.",
+            "Čtyřicet procent šance na kritický zásah, a ten bije bosse pětkrát silněji."
+          ]
+        },
+        "lance": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  MÝTICKÝ",
+          "what": "Střely prorazí všechno",
+          "lines": [
+            "Lance!",
+            "Každá střela projde vším, co stojí v řadě."
+          ]
+        },
+        "seeker": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  VZÁCNÝ",
+          "what": "Silné samonavádění",
+          "lines": [
+            "Seeker.",
+            "Střely si cíle najdou samy. Mířit nemusíš."
+          ]
+        },
+        "chain": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  MÝTICKÝ",
+          "what": "Zásah se rozdělí na tři, třikrát",
+          "lines": [
+            "Chain. Sleduj.",
+            "Každý zásah se rozdělí na tři, a tak třikrát. Davy se rozpouštějí."
+          ]
+        },
+        "pinball": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  MÝTICKÝ",
+          "what": "Střely se třikrát odrazí",
+          "lines": [
+            "Pinball!",
+            "Střely se odrážejí od stěn, i od horní. Třikrát."
+          ]
+        },
+        "frost": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  VZÁCNÝ",
+          "what": "Zásahy zpomalí cíl",
+          "lines": [
+            "Frost.",
+            "Každý zásah cíl na vteřinu zchladí."
+          ]
+        },
+        "furnace": {
+          "how": "LIBOVOLNÁ ZBRAŇ  ·  PROKLETÝ",
+          "what": "80 % poškození, obří spotřeba energie",
+          "lines": [
+            "Furnace. Prokletý!",
+            "O osmdesát procent víc poškození, ale zaživa ti sežere generátor."
+          ]
+        }
+      },
+      "outro": [
+        "Příště: mody energie a trupu.",
+        "Kirian, na Steamu. Jdi rozbít bosse."
+      ]
+    },
+    "mods_power": {
+      "title": "MODY: ENERGIE A TRUP",
+      "tagline": "NAKRM DĚLA, PŘEŽIJ BOUŘI",
+      "tag": "MOD",
+      "layer": "SLOTY GENERÁTOR A TRUP: NA FALCONU PO JEDNOM",
+      "intro": [
+        "Polní příručka, díl sedm. Energie a trup.",
+        "Tiché mody. Dokud tě něco netrefí. Tak se dnes necháme bossem trefit."
+      ],
+      "items": {
+        "reactor": {
+          "how": "GENERÁTOR  ·  MÝTICKÝ",
+          "what": "Energie 2,2x; i příliš velká děla pálí",
+          "lines": [
+            "Reactor, mýtický generátor.",
+            "Víc než dvojnásobek energie, a pálí i děla, na která nestačí."
+          ]
+        },
+        "surge": {
+          "how": "GENERÁTOR  ·  VZÁCNÝ",
+          "what": "Vteřinu plný: další střely dvojnásob",
+          "lines": [
+            "Surge.",
+            "Drž generátor vteřinu plný a další střela každého děla bije dvojnásob."
+          ]
+        },
+        "siphon": {
+          "how": "GENERÁTOR  ·  VZÁCNÝ",
+          "what": "Každý sestřel dobije generátor",
+          "lines": [
+            "Siphon.",
+            "Každý sestřel ti dobije generátor. Sestřeluj dál, pal dál."
+          ]
+        },
+        "flux": {
+          "how": "GENERÁTOR  ·  MÝTICKÝ",
+          "what": "Všechna děla berou o 40 % méně energie",
+          "lines": [
+            "Flux. Mýtický, a tady je proč.",
+            "Každé dělo bere o čtyřicet procent méně energie. Jediný mod, co snižuje cenu."
+          ]
+        },
+        "magnet_plus": {
+          "how": "TRUP  ·  VZÁCNÝ",
+          "what": "Všechny bonusy letí k tobě",
+          "lines": [
+            "Magnet plus.",
+            "Každý bonus na obrazovce přiletí k tobě. Žádné objížďky."
+          ]
+        },
+        "mirror": {
+          "how": "TRUP  ·  MÝTICKÝ",
+          "what": "60 % střel se odrazí zpět, naváděné",
+          "lines": [
+            "Mirror!",
+            "Šest střel z deseti se odrazí zpátky, a ještě loví."
+          ]
+        },
+        "ghost": {
+          "how": "TRUP  ·  VZÁCNÝ",
+          "what": "Po zásahu 1,5 s nedotknutelný",
+          "lines": [
+            "Ghost.",
+            "Schytáš ránu a jsi na vteřinu a půl nedotknutelný."
+          ]
+        },
+        "nova": {
+          "how": "TRUP  ·  MÝTICKÝ",
+          "what": "Štít praskne: obrazovka vybuchne",
+          "lines": [
+            "Nova. Sleduj štít.",
+            "Když praskne, schytá to všechno na obrazovce. I bossové."
+          ]
+        },
+        "satellite": {
+          "how": "TRUP  ·  MÝTICKÝ",
+          "what": "Dron pálí kopii tvého předního děla",
+          "lines": [
+            "Satellite.",
+            "Malý dron letí s tebou a pálí kopii tvého předního děla."
+          ]
+        },
+        "timewarp": {
+          "how": "TRUP  ·  MÝTICKÝ",
+          "what": "Zásah: nepřátelé na chvíli zpomalí",
+          "lines": [
+            "Timewarp!",
+            "Schytáš zásah a nepřátelé se plazí, ty ne."
+          ]
+        },
+        "gambler": {
+          "how": "TRUP  ·  MÝTICKÝ",
+          "what": "Každá střela je náhodná zbraň",
+          "lines": [
+            "Gambler.",
+            "Každá jednotlivá střela je náhodná zbraň. Čistý chaos."
+          ]
+        },
+        "glass": {
+          "how": "TRUP  ·  PROKLETÝ",
+          "what": "Dvojnásobné poškození, poloviční trup",
+          "lines": [
+            "A Glass. Prokletý.",
+            "Dvojnásobné poškození, poloviční trup. Cítíš se šťastně?"
+          ]
+        }
+      },
+      "outro": [
+        "To je celá Polní příručka. Sedm dílů.",
+        "Kirian je na Steamu. Zemři, nech si všechno a vyzkoušej je všechny."
+      ]
+    }
+  }
+}

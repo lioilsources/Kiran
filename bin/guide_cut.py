@@ -36,7 +36,10 @@ CJK = {'japanese': ((_HIRA.format(6), 0), (_HIRA.format(8), 0)),
        'schinese': (('/System/Library/Fonts/Hiragino Sans GB.ttc', 2),
                     ('/System/Library/Fonts/Hiragino Sans GB.ttc', 2)),
        'tchinese': (('/System/Library/Fonts/STHeiti Medium.ttc', 0),
-                    ('/System/Library/Fonts/STHeiti Medium.ttc', 0))}
+                    ('/System/Library/Fonts/STHeiti Medium.ttc', 0)),
+       # Apple SD Gothic Neo: index 4 SemiBold, 6 Bold (its heaviest).
+       'koreana': (('/System/Library/Fonts/AppleSDGothicNeo.ttc', 4),
+                   ('/System/Library/Fonts/AppleSDGothicNeo.ttc', 6))}
 LANG = 'english'
 GAP = 0.25        # silence between two lines
 LEAD_IN = 0.35    # a cut starts this long before its item shows

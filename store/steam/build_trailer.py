@@ -15,6 +15,7 @@ Drop clips into the -clips directory named by shot number (`1.mov`, `4.mp4`,
 trailer-script.md, so record long and let this cut.
 """
 import argparse
+import json
 import pathlib
 import shutil
 import subprocess
@@ -174,7 +175,10 @@ def main():
     VIDEO.mkdir(parents=True, exist_ok=True)
     cards = (ROOT / 'run/trailer' / args.lang /
              ('cards_v' if args.portrait else 'cards')) if args.lang else CARDS
-    vo_dir = ROOT / 'run/trailer' / args.lang / 'vo' if args.lang else None
+    # A language without its own voice (Chinese) speaks another's: `vo_lang`.
+    vo_lang = args.lang and json.load(open(
+        ROOT / 'store/steam/trailer_i18n.json', encoding='utf-8')).get(args.lang, {}).get('vo_lang', args.lang)
+    vo_dir = ROOT / 'run/trailer' / vo_lang / 'vo' if vo_lang else None
 
     def find(shot):
         if not args.clips:

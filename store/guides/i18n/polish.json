@@ -1,0 +1,631 @@
+{
+  "tts_lang": "pl",
+  "series": "KIRIAN: PRZEWODNIK TERENOWY",
+  "ui": {
+    "episode": "ODCINEK {n}",
+    "on_steam": "JUŻ NA STEAM",
+    "platforms": "PC  ·  MAC  ·  LINUX  ·  STEAM DECK",
+    "next": "NASTĘPNIE: {next}"
+  },
+  "episodes": {
+    "sigils": {
+      "title": "SIGILE: PODSTAWY",
+      "tagline": "NARYSUJ SWOJE RUCHY",
+      "tag": "SIGILE",
+      "layer": "PAD: PRAWA GAŁKA RYSUJE, BUMPERY WYBIERAJĄ WARSTWĘ",
+      "next": "SIGILE HULL",
+      "intro": [
+        "Witaj w Przewodniku terenowym Kirian! Jestem Jax.",
+        "A ja Mira. Weź pada: prawa gałka nie celuje, tylko rysuje. Te rysunki to sigile."
+      ],
+      "items": {
+        "sidestep": {
+          "how": "BEZ PRZYCISKU",
+          "what": "Ruch: uniki, zrywy, pętle",
+          "tag": "WARSTWA 1  ·  POZYCJA",
+          "lines": [
+            "Nic nie trzymasz: to warstwa Hull.",
+            "Sigile Hull poruszają statkiem. Tu Sidestep."
+          ]
+        },
+        "volley": {
+          "how": "TRZYMAJ LB",
+          "what": "Mocniejsze ciosy: promienie, miny, burze",
+          "tag": "WARSTWA 2  ·  ATAK",
+          "lines": [
+            "Trzymasz LB i rysujesz Arms.",
+            "Sigile Arms to ataki. Volley: pięć naładowanych promieni."
+          ]
+        },
+        "warden": {
+          "how": "TRZYMAJ RB",
+          "what": "Twoja eskadra: skrzydłowi, strażnicy",
+          "tag": "WARSTWA 3  ·  OBRONA",
+          "lines": [
+            "Trzymaj RB, a masz warstwę Wing.",
+            "Wing wzywa towarzyszy. Ten Warden blokuje za ciebie strzały."
+          ]
+        },
+        "loop": {
+          "how": "KOŁO = DOOKOŁA",
+          "what": "Do przodu atak, do tyłu osłona",
+          "tag": "ZASADA",
+          "lines": [
+            "Widzisz schemat?",
+            "Ten sam kształt, ten sam pomysł w każdej warstwie. Koło znaczy dookoła."
+          ]
+        },
+        "storm": {
+          "how": "PASEK POD PADEM",
+          "what": "Większe sigile kosztują więcej",
+          "tag": "KOSZT",
+          "lines": [
+            "Każdy sigil kosztuje ładunek.",
+            "Walcz dobrze, a pasek się napełni. Potem wydaj go na coś wielkiego."
+          ]
+        }
+      },
+      "outro": [
+        "To podstawy. Dalej: sigile Hull, jeden po drugim.",
+        "Kirian jest na Steam, również na Decku. Do zobaczenia w terenie."
+      ]
+    },
+    "hull": {
+      "title": "SIGILE HULL",
+      "tagline": "RUSZAJ SIĘ JAK PRO",
+      "tag": "HULL  ·  BEZ PRZYCISKU",
+      "layer": "BEZ BUMPERA + RYSUJ PRAWĄ GAŁKĄ",
+      "next": "SIGILE ARMS",
+      "intro": [
+        "Przewodnik terenowy, odcinek drugi. Sigile Hull.",
+        "Bez przycisków, po prostu rysuj. Poruszają statkiem, a najlepsze czynią cię nietykalnym."
+      ],
+      "items": {
+        "hop": {
+          "how": "PSTRYKNIĘCIE",
+          "what": "Szybki skok w stronę pstryknięcia",
+          "lines": [
+            "Hop! Pstryknięcie i tyle.",
+            "Najtańszy unik w grze."
+          ]
+        },
+        "sidestep": {
+          "how": "LINIA W POPRZEK",
+          "what": "Długi ślizg przez całe pole",
+          "lines": [
+            "Sidestep, linia w poprzek.",
+            "Pół ekranu w pół sekundy."
+          ]
+        },
+        "strike": {
+          "how": "LINIA DO PRZODU",
+          "what": "Wypad z trzema ciężkimi strzałami",
+          "lines": [
+            "Strike, od tyłu do przodu!",
+            "Wypad, trzy ciężkie strzały i odwrót."
+          ]
+        },
+        "retreat": {
+          "how": "LINIA DO TYŁU",
+          "what": "Odwrót pod ogniem osłonowym",
+          "lines": [
+            "Retreat, od przodu do tyłu.",
+            "Cofasz się, a działa dalej grają."
+          ]
+        },
+        "dash": {
+          "how": "PO SKOSIE",
+          "what": "Nietykalny w połowie drogi",
+          "lines": [
+            "Dash, z rogu do rogu.",
+            "Prosto przez ich ogień. W połowie nietykalny."
+          ]
+        },
+        "roll": {
+          "how": "ĆWIERĆ OBROTU",
+          "what": "Beczka, nietykalny",
+          "lines": [
+            "Roll, ćwierć obrotu.",
+            "Beczka. Pociski przelatują na wylot."
+          ]
+        },
+        "shadow": {
+          "how": "PÓŁKOLE GÓRĄ",
+          "what": "Przyklej się pod wroga, strzelaj dalej",
+          "lines": [
+            "Shadow, półkole górą.",
+            "Przykleja cię pod najbliższego wroga i dalej strzelasz."
+          ]
+        },
+        "echo": {
+          "how": "PÓŁKOLE DOŁEM",
+          "what": "Duch powtarza twoje dwie ostatnie sekundy",
+          "lines": [
+            "Echo, półkole dołem.",
+            "Statek-cień powtarza twoje dwie ostatnie sekundy. Dwa razy więcej dział."
+          ]
+        },
+        "loop": {
+          "how": "PEŁNE KOŁO",
+          "what": "Pętla górą, strzały przechodzą pod spodem",
+          "lines": [
+            "Loop! Jedno pełne koło.",
+            "W górę i nad nimi. Ich strzały idą pod tobą."
+          ]
+        },
+        "slalom": {
+          "how": "ZYGZAK",
+          "what": "Esowaty łuk z ogniem wachlarzem",
+          "lines": [
+            "Slalom: narysuj Z.",
+            "Esowaty łuk przez pole i ogień wachlarzem."
+          ]
+        },
+        "corkscrew": {
+          "how": "DWA KOŁA",
+          "what": "Wiruj naprzód, strzelaj dookoła",
+          "lines": [
+            "I Corkscrew, dwa pełne koła!",
+            "Wirujesz naprzód, strzelasz wszędzie i nic cię nie dotknie."
+          ]
+        }
+      },
+      "outro": [
+        "To tyle o Hull. Dalej: sigile Arms.",
+        "Kirian, na Steam. Leć tańczyć."
+      ]
+    },
+    "arms": {
+      "title": "SIGILE ARMS",
+      "tagline": "UDERZAJ MOCNIEJ",
+      "tag": "ARMS  ·  TRZYMAJ LB",
+      "layer": "TRZYMAJ LB + RYSUJ PRAWĄ GAŁKĄ",
+      "next": "SIGILE WING",
+      "intro": [
+        "Witaj w Przewodniku terenowym Kirian. Jestem Jax.",
+        "A ja Mira. Dziś sigile Arms: trzymaj LB, rysuj prawą gałką, a działa zrobią coś nowego."
+      ],
+      "items": {
+        "snapshot": {
+          "how": "PSTRYKNIĘCIE",
+          "what": "Jeden ciężki strzał tam, gdzie pstrykniesz",
+          "lines": [
+            "Snapshot! Pstryknij gałką.",
+            "Jeden ciężki strzał, dokładnie tam, gdzie pstrykniesz."
+          ]
+        },
+        "broadside": {
+          "how": "LINIA W POPRZEK",
+          "what": "Salwa z obu burt",
+          "lines": [
+            "Broadside: prosta linia w poprzek.",
+            "Obie burty otwierają ogień. Stworzone na roje z boku."
+          ]
+        },
+        "volley": {
+          "how": "LINIA DO PRZODU",
+          "what": "Pięć naładowanych promieni do przodu",
+          "lines": [
+            "Volley, od tyłu do przodu.",
+            "Pięć naładowanych promieni naprzód. To twój topiciel bossów."
+          ]
+        },
+        "caltrop": {
+          "how": "LINIA DO TYŁU",
+          "what": "Mina, która łyka strzały, a potem wybucha",
+          "lines": [
+            "Caltrop, od przodu do tyłu.",
+            "Mina, która zjada pociski, a potem wybucha."
+          ]
+        },
+        "frenzy": {
+          "how": "ĆWIERĆ OBROTU",
+          "what": "Działa strzelają szybciej przez trzy sekundy",
+          "lines": [
+            "Frenzy, ćwierć obrotu.",
+            "Szybsze działa przez trzy sekundy. Użyj na świeżą falę."
+          ]
+        },
+        "stasis": {
+          "how": "PÓŁKOLE GÓRĄ",
+          "what": "Wrogowie i ich strzały o połowę wolniej",
+          "lines": [
+            "Stasis! Półkole górą.",
+            "Wszystko zwalnia o połowę. Oddech, cel, unik."
+          ]
+        },
+        "halo": {
+          "how": "PÓŁKOLE DOŁEM",
+          "what": "Tarcza ładuje się 4x szybciej, nic nie przejdzie",
+          "lines": [
+            "Halo, półkole dołem.",
+            "Nic nie przejdzie, a tarcza ładuje się cztery razy szybciej."
+          ]
+        },
+        "radial": {
+          "how": "PEŁNE KOŁO",
+          "what": "Pierścień szesnastu strzałów",
+          "lines": [
+            "Radial: jedno pełne koło.",
+            "Szesnaście strzałów w pierścieniu. Otoczony? Nie na długo."
+          ]
+        },
+        "storm": {
+          "how": "DWA KOŁA",
+          "what": "Wszystkie działa na full, za darmo",
+          "lines": [
+            "A teraz ten wielki. Storm, dwa pełne koła!",
+            "Wszystkie działa na full, za darmo. Patrz na to!"
+          ]
+        }
+      },
+      "outro": [
+        "To tyle o Arms. Następnym razem: sigile Wing, twoja eskadra.",
+        "Kirian jest na Steam. Bierz pada i narysuj trochę chaosu."
+      ]
+    },
+    "wing": {
+      "title": "SIGILE WING",
+      "tagline": "TWOJA ESKADRA",
+      "tag": "WING  ·  TRZYMAJ RB",
+      "layer": "TRZYMAJ RB + RYSUJ PRAWĄ GAŁKĄ",
+      "next": "MODY: KSZTAŁT OGNIA",
+      "intro": [
+        "Przewodnik terenowy, odcinek czwarty. Sigile Wing.",
+        "Trzymaj RB i rysuj. Nie jesteś tam sam: one wzywają twoją eskadrę i nią dowodzą."
+      ],
+      "items": {
+        "wingman": {
+          "how": "LINIA W POPRZEK",
+          "what": "Skrzydłowy po stronie, w którą rysujesz",
+          "lines": [
+            "Wingman! Linia w poprzek.",
+            "Skrzydłowy dołącza z tej strony, w którą rysujesz."
+          ]
+        },
+        "hunter": {
+          "how": "LINIA DO PRZODU",
+          "what": "Leci przodem i wybiera cele",
+          "lines": [
+            "Hunter, od tyłu do przodu.",
+            "Leci przodem i zdejmuje dla ciebie cele."
+          ]
+        },
+        "warden": {
+          "how": "LINIA DO TYŁU",
+          "what": "Przyjmuje strzały przeznaczone dla ciebie",
+          "lines": [
+            "Warden, od przodu do tyłu.",
+            "Twój ochroniarz. Łyka strzały przeznaczone dla ciebie."
+          ]
+        },
+        "ping": {
+          "how": "PSTRYKNIĘCIE",
+          "what": "Towarzysze skupiają ogień tam, gdzie pstrykniesz",
+          "lines": [
+            "Ping, samo pstryknięcie.",
+            "Wszyscy towarzysze skupiają ogień tam, gdzie wskażesz."
+          ]
+        },
+        "formation": {
+          "how": "ĆWIERĆ OBROTU",
+          "what": "Przełącza szyk szeroki i klin",
+          "lines": [
+            "Formation, ćwierć obrotu.",
+            "Szeroko, by pokryć pole, klinem, by się przebić."
+          ]
+        },
+        "whirl": {
+          "how": "PEŁNE KOŁO",
+          "what": "Towarzysze krążą wokół ciebie i łykają strzały",
+          "lines": [
+            "Whirl, pełne koło.",
+            "Towarzysze krążą wokół ciebie i połykają ogień wroga."
+          ]
+        },
+        "sacrifice": {
+          "how": "PÓŁKOLE DOŁEM",
+          "what": "Nurkują, wybuchają, oddają ładunek",
+          "lines": [
+            "I Sacrifice, półkole dołem.",
+            "Nurkują i wybuchają, a ty odzyskujesz ładunek."
+          ]
+        }
+      },
+      "outro": [
+        "To wszystkie trzy warstwy. Dalej: mody, zaczynając od kształtu ognia.",
+        "Kirian jest na Steam. Weź znajomych. Albo ich narysuj."
+      ]
+    },
+    "mods_fire": {
+      "title": "MODY: KSZTAŁT OGNIA",
+      "tagline": "WIĘCEJ KUL, WIĘCEJ KĄTÓW",
+      "tag": "MOD",
+      "layer": "MODY MONTUJESZ W HANGARZE: PRZÓD, BOK, GENERATOR, KADŁUB",
+      "next": "MODY: SZTUCZKI STRZAŁÓW",
+      "intro": [
+        "Przewodnik terenowy, odcinek piąty. Mody!",
+        "Znajdujesz je w akcji i montujesz w hangarze. Najpierw te, które zmieniają kształt twojego ognia."
+      ],
+      "items": {
+        "double": {
+          "how": "KAŻDE DZIAŁO  ·  POSPOLITY",
+          "what": "Dwa równoległe strumienie",
+          "lines": [
+            "Double: chleb powszedni.",
+            "Dwa strumienie zamiast jednego. I się kumuluje."
+          ]
+        },
+        "triple": {
+          "how": "KAŻDE DZIAŁO  ·  RZADKI",
+          "what": "Wachlarz trzech strzałów",
+          "lines": [
+            "Triple!",
+            "Potrójny wachlarz. Szerokie fale, oto wasz pogromca."
+          ]
+        },
+        "hydra": {
+          "how": "KAŻDE DZIAŁO  ·  MITYCZNY",
+          "what": "Wachlarz pięciu strzałów",
+          "lines": [
+            "Hydra. Mityczny.",
+            "Pięć głów, pięć strzałów, cały ekran pokryty."
+          ]
+        },
+        "salvo": {
+          "how": "KAŻDE DZIAŁO  ·  RZADKI",
+          "what": "Dwa strzały na naciśnięcie",
+          "lines": [
+            "Salvo.",
+            "Każde naciśnięcie spustu strzela dwa razy. Kumuluj dla więcej."
+          ]
+        },
+        "wide": {
+          "how": "LASER  ·  POSPOLITY",
+          "what": "Dodatkowa wiązka, więcej obrażeń",
+          "lines": [
+            "Wide, tylko do laserów.",
+            "Druga wiązka i dwadzieścia procent więcej siły."
+          ]
+        },
+        "crossfire": {
+          "how": "DZIAŁA BOCZNE  ·  RZADKI",
+          "what": "Boczne strzały krzyżują się z przodu",
+          "lines": [
+            "Crossfire, na działa boczne.",
+            "Oba skrzydła celują do środka. Wszystko z przodu obrywa."
+          ]
+        },
+        "rearguard": {
+          "how": "DZIAŁA BOCZNE  ·  MITYCZNY",
+          "what": "Każdy boczny strzał leci też do tyłu",
+          "lines": [
+            "Rearguard!",
+            "Działa boczne strzelają też do tyłu. Nikt się nie prześlizgnie."
+          ]
+        },
+        "orbit": {
+          "how": "BĄBLE  ·  MITYCZNY",
+          "what": "Bąble krążą wokół statku",
+          "lines": [
+            "Orbit, tylko do działek bąblowych.",
+            "Twoje bąble krążą wokół statku jak żywa tarcza."
+          ]
+        }
+      },
+      "outro": [
+        "Następnym razem: sztuczki strzałów. Krytyki, łańcuchy i odbicia.",
+        "Kirian jest na Steam. Każdy zestaw to kompromis."
+      ]
+    },
+    "mods_shots": {
+      "title": "MODY: SZTUCZKI STRZAŁÓW",
+      "tagline": "CO ROBI KAŻDY STRZAŁ",
+      "tag": "MOD",
+      "layer": "RZADKIE I MITYCZNE MODY WYPADAJĄ Z BOSSÓW",
+      "next": "MODY: ENERGIA I KADŁUB",
+      "intro": [
+        "Przewodnik terenowy, odcinek szósty. Sztuczki strzałów.",
+        "Te same działa, zupełnie inne pociski. Rzućmy je na bossa."
+      ],
+      "items": {
+        "rate_plus": {
+          "how": "KAŻDE DZIAŁO  ·  RZADKI",
+          "what": "Strzela o 60 % szybciej",
+          "lines": [
+            "Rate plus.",
+            "Sześćdziesiąt procent szybciej. Proste i zawsze dobre."
+          ]
+        },
+        "overdrive": {
+          "how": "KAŻDE DZIAŁO  ·  MITYCZNY",
+          "what": "Podwójne tempo, strzela na kredyt",
+          "lines": [
+            "Overdrive!",
+            "Podwójne tempo i strzela dalej, nawet gdy skończy się energia."
+          ]
+        },
+        "heavy_plus": {
+          "how": "KAŻDE DZIAŁO  ·  RZADKI",
+          "what": "Większe, wolniejsze, o 50 % mocniejsze",
+          "lines": [
+            "Heavy plus.",
+            "Większe, wolniejsze strzały, o połowę mocniejsze."
+          ]
+        },
+        "deadeye": {
+          "how": "KAŻDE DZIAŁO  ·  MITYCZNY",
+          "what": "40 % krytyków, 5x na bossach",
+          "lines": [
+            "Deadeye. Zabójca bossów.",
+            "Czterdzieści procent szans na krytyk, a krytyki na bossach biją pięć razy mocniej."
+          ]
+        },
+        "lance": {
+          "how": "KAŻDE DZIAŁO  ·  MITYCZNY",
+          "what": "Strzały przebijają wszystko",
+          "lines": [
+            "Lance!",
+            "Każdy strzał przechodzi przez wszystko w linii."
+          ]
+        },
+        "seeker": {
+          "how": "KAŻDE DZIAŁO  ·  RZADKI",
+          "what": "Mocne naprowadzanie",
+          "lines": [
+            "Seeker.",
+            "Strzały polują na cele. Celowanie opcjonalne."
+          ]
+        },
+        "chain": {
+          "how": "KAŻDE DZIAŁO  ·  MITYCZNY",
+          "what": "Trafienia dzielą się na trzy, trzy razy",
+          "lines": [
+            "Chain. Patrz.",
+            "Każde trafienie dzieli się na trzy, i tak trzy razy. Tłumy topnieją."
+          ]
+        },
+        "pinball": {
+          "how": "KAŻDE DZIAŁO  ·  MITYCZNY",
+          "what": "Strzały odbijają się trzy razy",
+          "lines": [
+            "Pinball!",
+            "Strzały odbijają się od ścian, nawet od góry. Trzy razy."
+          ]
+        },
+        "frost": {
+          "how": "KAŻDE DZIAŁO  ·  RZADKI",
+          "what": "Trafienia spowalniają cel",
+          "lines": [
+            "Frost.",
+            "Każde trafienie mrozi cel na sekundę."
+          ]
+        },
+        "furnace": {
+          "how": "KAŻDE DZIAŁO  ·  KLĄTWA",
+          "what": "80 % obrażeń, ogromny koszt energii",
+          "lines": [
+            "Furnace. Klątwa!",
+            "Osiemdziesiąt procent więcej obrażeń, ale pożera ci generator."
+          ]
+        }
+      },
+      "outro": [
+        "Dalej: mody energii i kadłuba.",
+        "Kirian, na Steam. Leć rozbić bossa."
+      ]
+    },
+    "mods_power": {
+      "title": "MODY: ENERGIA I KADŁUB",
+      "tagline": "NAKARM DZIAŁA, PRZETRWAJ BURZĘ",
+      "tag": "MOD",
+      "layer": "STOJAKI GENERATORA I KADŁUBA: PO JEDNYM GNIEŹDZIE NA FALCONIE",
+      "intro": [
+        "Przewodnik terenowy, odcinek siódmy. Energia i kadłub.",
+        "Ciche mody. Dopóki nie oberwiesz. Więc dziś dajemy się bić bossowi."
+      ],
+      "items": {
+        "reactor": {
+          "how": "GENERATOR  ·  MITYCZNY",
+          "what": "2,2x energii; za duże działa i tak strzelają",
+          "lines": [
+            "Reactor, mityczny generator.",
+            "Ponad dwa razy więcej energii, a nawet za duże działa strzelają."
+          ]
+        },
+        "surge": {
+          "how": "GENERATOR  ·  RZADKI",
+          "what": "Pełny przez sekundę: kolejne strzały podwójne",
+          "lines": [
+            "Surge.",
+            "Trzymaj pełny generator przez sekundę, a następny strzał każdego działa bije podwójnie."
+          ]
+        },
+        "siphon": {
+          "how": "GENERATOR  ·  RZADKI",
+          "what": "Każde zestrzelenie dolewa generator",
+          "lines": [
+            "Siphon.",
+            "Każde zestrzelenie dolewa energii do generatora. Zestrzeliwuj i strzelaj dalej."
+          ]
+        },
+        "flux": {
+          "how": "GENERATOR  ·  MITYCZNY",
+          "what": "Wszystkie działa zużywają 40 % mniej energii",
+          "lines": [
+            "Flux. Mityczny, i oto dlaczego.",
+            "Każde działo zużywa czterdzieści procent mniej energii. Jedyny mod, który obniża koszt."
+          ]
+        },
+        "magnet_plus": {
+          "how": "KADŁUB  ·  RZADKI",
+          "what": "Każdy bonus leci do ciebie",
+          "lines": [
+            "Magnet plus.",
+            "Każdy bonus na ekranie przylatuje do ciebie. Bez objazdów."
+          ]
+        },
+        "mirror": {
+          "how": "KADŁUB  ·  MITYCZNY",
+          "what": "60 % strzałów odbitych, naprowadzanych",
+          "lines": [
+            "Mirror!",
+            "Sześć strzałów na dziesięć odbija się z powrotem i poluje."
+          ]
+        },
+        "ghost": {
+          "how": "KADŁUB  ·  RZADKI",
+          "what": "Nietykalny przez 1,5 s po trafieniu",
+          "lines": [
+            "Ghost.",
+            "Oberwiesz, i jesteś nietykalny przez półtorej sekundy."
+          ]
+        },
+        "nova": {
+          "how": "KADŁUB  ·  MITYCZNY",
+          "what": "Tarcza pęka: ekran wybucha",
+          "lines": [
+            "Nova. Patrz na tarczę.",
+            "Gdy pęknie, obrywa wszystko na ekranie. Bossowie też."
+          ]
+        },
+        "satellite": {
+          "how": "KADŁUB  ·  MITYCZNY",
+          "what": "Dron strzela kopią twojego przedniego działa",
+          "lines": [
+            "Satellite.",
+            "Mały dron leci obok i strzela kopią twojego przedniego działa."
+          ]
+        },
+        "timewarp": {
+          "how": "KADŁUB  ·  MITYCZNY",
+          "what": "Trafienie: wrogowie na chwilę zwalniają",
+          "lines": [
+            "Timewarp!",
+            "Oberwiesz, a wrogowie się wloką. Ty nie."
+          ]
+        },
+        "gambler": {
+          "how": "KADŁUB  ·  MITYCZNY",
+          "what": "Każdy strzał to losowe działo",
+          "lines": [
+            "Gambler.",
+            "Każdy pojedynczy strzał to losowe działo. Czysty chaos."
+          ]
+        },
+        "glass": {
+          "how": "KADŁUB  ·  KLĄTWA",
+          "what": "Podwójne obrażenia, połowa kadłuba",
+          "lines": [
+            "I Glass. Klątwa.",
+            "Podwójne obrażenia, połowa kadłuba. Czujesz szczęście?"
+          ]
+        }
+      },
+      "outro": [
+        "To cały Przewodnik terenowy. Siedem odcinków.",
+        "Kirian jest na Steam. Giń, zachowaj wszystko i wypróbuj je wszystkie."
+      ]
+    }
+  }
+}

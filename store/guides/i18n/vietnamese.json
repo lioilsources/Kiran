@@ -1,0 +1,631 @@
+{
+  "tts_lang": "vi",
+  "series": "KIRIAN: CẨM NANG THỰC ĐỊA",
+  "ui": {
+    "episode": "TẬP {n}",
+    "on_steam": "ĐÃ CÓ TRÊN STEAM",
+    "platforms": "PC  ·  MAC  ·  LINUX  ·  STEAM DECK",
+    "next": "TẬP SAU: {next}"
+  },
+  "episodes": {
+    "sigils": {
+      "title": "SIGIL CƠ BẢN",
+      "tagline": "VẼ RA CHIÊU THỨC",
+      "tag": "SIGIL",
+      "layer": "TAY CẦM: CẦN PHẢI ĐỂ VẼ, NÚT VAI ĐỂ CHỌN LỚP",
+      "next": "SIGIL HULL",
+      "intro": [
+        "Chào mừng đến Cẩm nang thực địa Kirian! Tôi là Jax.",
+        "Tôi là Mira. Cầm tay cầm lên: cần phải không để ngắm, mà để vẽ. Những hình vẽ đó là sigil."
+      ],
+      "items": {
+        "sidestep": {
+          "how": "KHÔNG BẤM NÚT",
+          "what": "Di chuyển: né, lướt, nhào lộn",
+          "tag": "LỚP 1  ·  VỊ TRÍ",
+          "lines": [
+            "Không giữ nút nào: đó là lớp Hull.",
+            "Sigil Hull di chuyển tàu. Đây là Sidestep."
+          ]
+        },
+        "volley": {
+          "how": "GIỮ LB",
+          "what": "Đánh mạnh hơn: tia, mìn, bão",
+          "tag": "LỚP 2  ·  TẤN CÔNG",
+          "lines": [
+            "Giữ LB, là bạn đang vẽ Arms.",
+            "Sigil Arms là đòn tấn công. Volley: năm tia đã nạp."
+          ]
+        },
+        "warden": {
+          "how": "GIỮ RB",
+          "what": "Phi đội của bạn: chiến cơ hộ tống, vệ binh",
+          "tag": "LỚP 3  ·  PHÒNG THỦ",
+          "lines": [
+            "Giữ RB để vào lớp Wing.",
+            "Wing gọi đồng đội. Warden này chặn đạn giúp bạn."
+          ]
+        },
+        "loop": {
+          "how": "VÒNG TRÒN = MỌI HƯỚNG",
+          "what": "Hướng tới là tấn công, hướng lùi là che chắn",
+          "tag": "QUY TẮC",
+          "lines": [
+            "Thấy quy luật chưa?",
+            "Cùng hình, cùng ý, ở mọi lớp. Vòng tròn là mọi hướng."
+          ]
+        },
+        "storm": {
+          "how": "THANH DƯỚI BẢNG VẼ",
+          "what": "Sigil càng lớn càng tốn",
+          "tag": "CHI PHÍ",
+          "lines": [
+            "Mỗi sigil đều tốn năng lượng nạp.",
+            "Đánh tốt, thanh sẽ đầy. Rồi xả nó vào thứ gì thật lớn."
+          ]
+        }
+      },
+      "outro": [
+        "Đó là cơ bản. Tiếp theo: từng sigil Hull một.",
+        "Kirian có trên Steam, cả Deck. Hẹn gặp ngoài chiến trường."
+      ]
+    },
+    "hull": {
+      "title": "SIGIL HULL",
+      "tagline": "DI CHUYỂN NHƯ DÂN CHUYÊN",
+      "tag": "HULL  ·  KHÔNG BẤM NÚT",
+      "layer": "KHÔNG GIỮ NÚT VAI + VẼ BẰNG CẦN PHẢI",
+      "next": "SIGIL ARMS",
+      "intro": [
+        "Cẩm nang thực địa, tập hai. Sigil Hull.",
+        "Không giữ nút, cứ vẽ thôi. Chúng di chuyển tàu, và những cái hay nhất khiến bạn bất khả xâm phạm."
+      ],
+      "items": {
+        "hop": {
+          "how": "GẠT NHẸ",
+          "what": "Nhảy nhanh theo hướng gạt",
+          "lines": [
+            "Hop! Gạt nhẹ, thế thôi.",
+            "Cú né rẻ nhất trong game."
+          ]
+        },
+        "sidestep": {
+          "how": "VẠCH NGANG",
+          "what": "Một cú trượt dài ngang màn hình",
+          "lines": [
+            "Sidestep, một vạch ngang.",
+            "Nửa màn hình trong nửa giây."
+          ]
+        },
+        "strike": {
+          "how": "VẠCH TIẾN",
+          "what": "Lao vào với ba phát bắn nặng",
+          "lines": [
+            "Strike, từ sau ra trước!",
+            "Lao vào, ba phát nặng, rồi rút ra."
+          ]
+        },
+        "retreat": {
+          "how": "VẠCH LÙI",
+          "what": "Lùi lại dưới hỏa lực yểm trợ",
+          "lines": [
+            "Retreat, từ trước ra sau.",
+            "Lùi lại, súng vẫn nhả đạn."
+          ]
+        },
+        "dash": {
+          "how": "ĐƯỜNG CHÉO",
+          "what": "Bất khả xâm phạm ở giữa đường",
+          "lines": [
+            "Dash, từ góc này sang góc kia.",
+            "Xuyên thẳng qua làn đạn. Giữa đường không ai chạm được."
+          ]
+        },
+        "roll": {
+          "how": "MỘT PHẦN TƯ VÒNG",
+          "what": "Một vòng lộn, không ai chạm được",
+          "lines": [
+            "Roll, một phần tư vòng.",
+            "Lộn một vòng. Đạn xuyên qua luôn."
+          ]
+        },
+        "shadow": {
+          "how": "NỬA VÒNG PHÍA TRÊN",
+          "what": "Bám dưới kẻ địch, vẫn bắn tiếp",
+          "lines": [
+            "Shadow, nửa vòng phía trên.",
+            "Nó ghim bạn dưới kẻ địch gần nhất và vẫn cho bạn bắn."
+          ]
+        },
+        "echo": {
+          "how": "NỬA VÒNG PHÍA DƯỚI",
+          "what": "Bóng ma lặp lại hai giây cuối của bạn",
+          "lines": [
+            "Echo, nửa vòng phía dưới.",
+            "Một tàu bóng lặp lại hai giây cuối của bạn. Gấp đôi súng."
+          ]
+        },
+        "loop": {
+          "how": "TRÒN TRỌN VÒNG",
+          "what": "Nhào lộn lên trên, đạn lướt bên dưới",
+          "lines": [
+            "Loop! Một vòng trọn.",
+            "Vút lên rồi vòng qua. Đạn địch lướt bên dưới."
+          ]
+        },
+        "slalom": {
+          "how": "ZÍCH ZẮC",
+          "what": "Đường cong chữ S, bắn hình quạt",
+          "lines": [
+            "Slalom: vẽ chữ Z.",
+            "Lượn chữ S qua màn hình, rải đạn hình quạt."
+          ]
+        },
+        "corkscrew": {
+          "how": "HAI VÒNG TRÒN",
+          "what": "Xoáy tới trước, bắn mọi hướng",
+          "lines": [
+            "Và Corkscrew, hai vòng trọn!",
+            "Xoáy tới trước, bắn khắp nơi, không gì chạm được bạn."
+          ]
+        }
+      },
+      "outro": [
+        "Đó là Hull. Tiếp theo: sigil Arms.",
+        "Kirian, trên Steam. Nhảy múa thôi."
+      ]
+    },
+    "arms": {
+      "title": "SIGIL ARMS",
+      "tagline": "ĐÁNH MẠNH HƠN",
+      "tag": "ARMS  ·  GIỮ LB",
+      "layer": "GIỮ LB + VẼ BẰNG CẦN PHẢI",
+      "next": "SIGIL WING",
+      "intro": [
+        "Chào mừng đến Cẩm nang thực địa Kirian. Tôi là Jax.",
+        "Còn tôi là Mira. Hôm nay, sigil Arms: giữ LB, vẽ bằng cần phải, và súng của bạn làm điều mới."
+      ],
+      "items": {
+        "snapshot": {
+          "how": "GẠT NHẸ",
+          "what": "Một phát nặng theo hướng gạt",
+          "lines": [
+            "Snapshot! Chỉ cần gạt cần.",
+            "Một phát nặng, đúng chỗ bạn gạt."
+          ]
+        },
+        "broadside": {
+          "how": "VẠCH NGANG",
+          "what": "Loạt bắn từ hai bên mạn",
+          "lines": [
+            "Broadside: một vạch ngang thẳng.",
+            "Hai bên mạn cùng khai hỏa. Sinh ra cho bầy địch hai bên."
+          ]
+        },
+        "volley": {
+          "how": "VẠCH TIẾN",
+          "what": "Năm tia đã nạp bắn về trước",
+          "lines": [
+            "Volley, từ sau ra trước.",
+            "Năm tia đã nạp bắn thẳng. Đây là món làm tan chảy trùm."
+          ]
+        },
+        "caltrop": {
+          "how": "VẠCH LÙI",
+          "what": "Quả mìn nuốt đạn, rồi nổ",
+          "lines": [
+            "Caltrop, từ trước ra sau.",
+            "Một quả mìn nuốt đạn, rồi phát nổ."
+          ]
+        },
+        "frenzy": {
+          "how": "MỘT PHẦN TƯ VÒNG",
+          "what": "Súng bắn nhanh hơn trong ba giây",
+          "lines": [
+            "Frenzy, một phần tư vòng.",
+            "Súng nhanh hơn trong ba giây. Dùng khi đợt mới tới."
+          ]
+        },
+        "stasis": {
+          "how": "NỬA VÒNG PHÍA TRÊN",
+          "what": "Kẻ địch và đạn chậm còn một nửa",
+          "lines": [
+            "Stasis! Nửa vòng phía trên.",
+            "Mọi thứ chậm còn một nửa. Thở, ngắm, né."
+          ]
+        },
+        "halo": {
+          "how": "NỬA VÒNG PHÍA DƯỚI",
+          "what": "Khiên hồi nhanh gấp 4, không gì lọt qua",
+          "lines": [
+            "Halo, nửa vòng phía dưới.",
+            "Không gì lọt qua, và khiên hồi nhanh gấp bốn."
+          ]
+        },
+        "radial": {
+          "how": "TRÒN TRỌN VÒNG",
+          "what": "Một vòng mười sáu phát",
+          "lines": [
+            "Radial: một vòng trọn.",
+            "Mười sáu phát thành vòng. Bị bao vây? Không lâu đâu."
+          ]
+        },
+        "storm": {
+          "how": "HAI VÒNG TRÒN",
+          "what": "Mọi khẩu súng hết cỡ, miễn phí",
+          "lines": [
+            "Và chiêu lớn nhất. Storm, hai vòng trọn!",
+            "Mọi khẩu súng hết cỡ, miễn phí. Nhìn kìa!"
+          ]
+        }
+      },
+      "outro": [
+        "Đó là Arms. Lần sau: sigil Wing, phi đội của bạn.",
+        "Kirian có trên Steam. Cầm tay cầm và vẽ ra hỗn loạn nào."
+      ]
+    },
+    "wing": {
+      "title": "SIGIL WING",
+      "tagline": "PHI ĐỘI CỦA BẠN",
+      "tag": "WING  ·  GIỮ RB",
+      "layer": "GIỮ RB + VẼ BẰNG CẦN PHẢI",
+      "next": "MOD: HÌNH DẠNG HỎA LỰC",
+      "intro": [
+        "Cẩm nang thực địa, tập bốn. Sigil Wing.",
+        "Giữ RB và vẽ. Bạn không đơn độc: những sigil này gọi và chỉ huy phi đội."
+      ],
+      "items": {
+        "wingman": {
+          "how": "VẠCH NGANG",
+          "what": "Chiến cơ hộ tống ở phía bạn vẽ tới",
+          "lines": [
+            "Wingman! Một vạch ngang.",
+            "Một chiến cơ hộ tống nhập đội ở phía bạn vẽ tới."
+          ]
+        },
+        "hunter": {
+          "how": "VẠCH TIẾN",
+          "what": "Bay lên trước và chọn mục tiêu",
+          "lines": [
+            "Hunter, từ sau ra trước.",
+            "Nó bay lên trước và hạ mục tiêu giúp bạn."
+          ]
+        },
+        "warden": {
+          "how": "VẠCH LÙI",
+          "what": "Đỡ những phát bắn nhắm vào bạn",
+          "lines": [
+            "Warden, từ trước ra sau.",
+            "Vệ sĩ của bạn. Nó lãnh đạn thay bạn."
+          ]
+        },
+        "ping": {
+          "how": "GẠT NHẸ",
+          "what": "Đồng đội dồn hỏa lực theo hướng gạt",
+          "lines": [
+            "Ping, chỉ cần gạt nhẹ.",
+            "Mọi đồng đội dồn hỏa lực vào chỗ bạn chỉ."
+          ]
+        },
+        "formation": {
+          "how": "MỘT PHẦN TƯ VÒNG",
+          "what": "Đổi giữa đội hình dàn rộng và mũi nhọn",
+          "lines": [
+            "Formation, một phần tư vòng.",
+            "Dàn rộng để phủ màn hình, mũi nhọn để đột phá."
+          ]
+        },
+        "whirl": {
+          "how": "TRÒN TRỌN VÒNG",
+          "what": "Đồng đội bay vòng quanh, nuốt đạn",
+          "lines": [
+            "Whirl, một vòng trọn.",
+            "Đồng đội bay quanh bạn và nuốt đạn bay tới."
+          ]
+        },
+        "sacrifice": {
+          "how": "NỬA VÒNG PHÍA DƯỚI",
+          "what": "Lao vào, phát nổ, hoàn năng lượng nạp",
+          "lines": [
+            "Và Sacrifice, nửa vòng phía dưới.",
+            "Chúng lao vào và phát nổ, bạn nhận lại năng lượng nạp."
+          ]
+        }
+      },
+      "outro": [
+        "Đủ cả ba lớp rồi. Tiếp theo: mod, bắt đầu với hình dạng hỏa lực.",
+        "Kirian có trên Steam. Rủ bạn bè. Hoặc vẽ ra vài người."
+      ]
+    },
+    "mods_fire": {
+      "title": "MOD: HÌNH DẠNG HỎA LỰC",
+      "tagline": "NHIỀU ĐẠN HƠN, NHIỀU GÓC HƠN",
+      "tag": "MOD",
+      "layer": "LẮP MOD TRONG NHÀ CHỨA: TRƯỚC, BÊN, MÁY PHÁT, THÂN TÀU",
+      "next": "MOD: MẸO ĐẠN",
+      "intro": [
+        "Cẩm nang thực địa, tập năm. Mod!",
+        "Bạn nhặt chúng khi chơi và lắp trong nhà chứa. Đầu tiên: những mod đổi hình dạng hỏa lực."
+      ],
+      "items": {
+        "double": {
+          "how": "MỌI SÚNG  ·  THƯỜNG",
+          "what": "Hai luồng song song",
+          "lines": [
+            "Double: món cơm hằng ngày.",
+            "Hai luồng thay vì một. Lại cộng dồn được."
+          ]
+        },
+        "triple": {
+          "how": "MỌI SÚNG  ·  HIẾM",
+          "what": "Quạt ba phát",
+          "lines": [
+            "Triple!",
+            "Quạt ba hướng. Đợt địch dàn rộng, gặp đối thủ rồi."
+          ]
+        },
+        "hydra": {
+          "how": "MỌI SÚNG  ·  THẦN THOẠI",
+          "what": "Quạt năm phát",
+          "lines": [
+            "Hydra. Thần thoại.",
+            "Năm đầu, năm phát, phủ kín cả màn hình."
+          ]
+        },
+        "salvo": {
+          "how": "MỌI SÚNG  ·  HIẾM",
+          "what": "Hai phát mỗi lần bóp cò",
+          "lines": [
+            "Salvo.",
+            "Mỗi lần bóp cò bắn hai lần. Cộng dồn để bắn nhiều hơn."
+          ]
+        },
+        "wide": {
+          "how": "LASER  ·  THƯỜNG",
+          "what": "Thêm một tia, thêm sát thương",
+          "lines": [
+            "Wide, chỉ cho laser.",
+            "Tia thứ hai và mạnh thêm hai mươi phần trăm."
+          ]
+        },
+        "crossfire": {
+          "how": "SÚNG BÊN  ·  HIẾM",
+          "what": "Đạn hai bên cắt chéo phía trước",
+          "lines": [
+            "Crossfire, cho súng bên.",
+            "Hai cánh ngắm vào giữa. Mọi thứ phía trước đều dính."
+          ]
+        },
+        "rearguard": {
+          "how": "SÚNG BÊN  ·  THẦN THOẠI",
+          "what": "Mỗi phát bên cũng bắn ra sau",
+          "lines": [
+            "Rearguard!",
+            "Súng bên bắn cả ra sau. Không ai lẻn qua được."
+          ]
+        },
+        "orbit": {
+          "how": "BONG BÓNG  ·  THẦN THOẠI",
+          "what": "Bong bóng bay quanh tàu",
+          "lines": [
+            "Orbit, chỉ cho súng bong bóng.",
+            "Bong bóng bay quanh tàu như một tấm khiên sống."
+          ]
+        }
+      },
+      "outro": [
+        "Lần sau: mẹo đạn. Chí mạng, dây chuyền và nảy bật.",
+        "Kirian có trên Steam. Mỗi bộ trang bị là một sự đánh đổi."
+      ]
+    },
+    "mods_shots": {
+      "title": "MOD: MẸO ĐẠN",
+      "tagline": "MỖI VIÊN ĐẠN LÀM GÌ",
+      "tag": "MOD",
+      "layer": "MOD HIẾM VÀ THẦN THOẠI RƠI TỪ TRÙM",
+      "next": "MOD: NĂNG LƯỢNG & THÂN TÀU",
+      "intro": [
+        "Cẩm nang thực địa, tập sáu. Mẹo đạn.",
+        "Cùng súng, đạn khác hẳn. Ném chúng vào trùm thử nào."
+      ],
+      "items": {
+        "rate_plus": {
+          "how": "MỌI SÚNG  ·  HIẾM",
+          "what": "Bắn nhanh hơn 60 %",
+          "lines": [
+            "Rate plus.",
+            "Nhanh hơn sáu mươi phần trăm. Đơn giản, lúc nào cũng tốt."
+          ]
+        },
+        "overdrive": {
+          "how": "MỌI SÚNG  ·  THẦN THOẠI",
+          "what": "Gấp đôi tốc độ, bắn cả khi cạn",
+          "lines": [
+            "Overdrive!",
+            "Gấp đôi tốc độ bắn, và vẫn bắn tiếp cả khi cạn năng lượng."
+          ]
+        },
+        "heavy_plus": {
+          "how": "MỌI SÚNG  ·  HIẾM",
+          "what": "To hơn, chậm hơn, mạnh hơn 50 %",
+          "lines": [
+            "Heavy plus.",
+            "Đạn to hơn, chậm hơn, đánh mạnh gấp rưỡi."
+          ]
+        },
+        "deadeye": {
+          "how": "MỌI SÚNG  ·  THẦN THOẠI",
+          "what": "40 % chí mạng, gấp 5 với trùm",
+          "lines": [
+            "Deadeye. Sát thủ diệt trùm.",
+            "Bốn mươi phần trăm chí mạng, và chí mạng lên trùm mạnh gấp năm."
+          ]
+        },
+        "lance": {
+          "how": "MỌI SÚNG  ·  THẦN THOẠI",
+          "what": "Đạn xuyên qua mọi thứ",
+          "lines": [
+            "Lance!",
+            "Mỗi phát xuyên qua mọi thứ trên đường thẳng."
+          ]
+        },
+        "seeker": {
+          "how": "MỌI SÚNG  ·  HIẾM",
+          "what": "Tự dẫn đường mạnh",
+          "lines": [
+            "Seeker.",
+            "Đạn tự săn mục tiêu. Ngắm hay không tùy bạn."
+          ]
+        },
+        "chain": {
+          "how": "MỌI SÚNG  ·  THẦN THOẠI",
+          "what": "Mỗi lần trúng tách ba, ba lần",
+          "lines": [
+            "Chain. Xem này.",
+            "Mỗi lần trúng tách làm ba, ba lần liền. Đám đông tan chảy."
+          ]
+        },
+        "pinball": {
+          "how": "MỌI SÚNG  ·  THẦN THOẠI",
+          "what": "Đạn nảy ba lần",
+          "lines": [
+            "Pinball!",
+            "Đạn nảy khỏi tường, cả cạnh trên. Ba lần."
+          ]
+        },
+        "frost": {
+          "how": "MỌI SÚNG  ·  HIẾM",
+          "what": "Trúng là làm chậm mục tiêu",
+          "lines": [
+            "Frost.",
+            "Mỗi lần trúng làm mục tiêu đông cứng một giây."
+          ]
+        },
+        "furnace": {
+          "how": "MỌI SÚNG  ·  NGUYỀN RỦA",
+          "what": "80 % sát thương, tốn năng lượng khủng",
+          "lines": [
+            "Furnace. Một mod nguyền rủa!",
+            "Thêm tám mươi phần trăm sát thương, nhưng nó ngốn sạch máy phát."
+          ]
+        }
+      },
+      "outro": [
+        "Tiếp theo: mod năng lượng và thân tàu.",
+        "Kirian, trên Steam. Đi hạ trùm nào."
+      ]
+    },
+    "mods_power": {
+      "title": "MOD: NĂNG LƯỢNG & THÂN TÀU",
+      "tagline": "NUÔI SÚNG, SỐNG SÓT QUA CƠN BÃO",
+      "tag": "MOD",
+      "layer": "GIÁ MÁY PHÁT VÀ THÂN TÀU: MỖI LOẠI MỘT Ổ TRÊN FALCON",
+      "intro": [
+        "Cẩm nang thực địa, tập bảy. Năng lượng và thân tàu.",
+        "Những mod thầm lặng. Cho tới khi bạn trúng đạn. Nên hôm nay, ta để trùm bắn trúng."
+      ],
+      "items": {
+        "reactor": {
+          "how": "MÁY PHÁT  ·  THẦN THOẠI",
+          "what": "Năng lượng x2,2; súng quá cỡ vẫn bắn",
+          "lines": [
+            "Reactor, máy phát thần thoại.",
+            "Hơn gấp đôi năng lượng, và cả súng quá cỡ vẫn bắn được."
+          ]
+        },
+        "surge": {
+          "how": "MÁY PHÁT  ·  HIẾM",
+          "what": "Đầy một giây: phát kế tiếp gấp đôi",
+          "lines": [
+            "Surge.",
+            "Giữ máy phát đầy một giây, phát kế tiếp của mỗi súng mạnh gấp đôi."
+          ]
+        },
+        "siphon": {
+          "how": "MÁY PHÁT  ·  HIẾM",
+          "what": "Mỗi lần hạ địch nạp lại máy phát",
+          "lines": [
+            "Siphon.",
+            "Mỗi lần hạ địch nạp đầy máy phát. Cứ hạ tiếp, cứ bắn tiếp."
+          ]
+        },
+        "flux": {
+          "how": "MÁY PHÁT  ·  THẦN THOẠI",
+          "what": "Mọi súng tốn ít hơn 40 % năng lượng",
+          "lines": [
+            "Flux. Thần thoại, và đây là lý do.",
+            "Mọi súng tốn ít hơn bốn mươi phần trăm năng lượng. Mod duy nhất giảm chi phí."
+          ]
+        },
+        "magnet_plus": {
+          "how": "THÂN TÀU  ·  HIẾM",
+          "what": "Mọi vật phẩm bay về phía bạn",
+          "lines": [
+            "Magnet plus.",
+            "Mọi vật phẩm trên màn hình bay về phía bạn. Khỏi đi vòng."
+          ]
+        },
+        "mirror": {
+          "how": "THÂN TÀU  ·  THẦN THOẠI",
+          "what": "Dội lại 60 % đạn, có dẫn đường",
+          "lines": [
+            "Mirror!",
+            "Sáu trên mười phát dội ngược lại, và tự săn mục tiêu."
+          ]
+        },
+        "ghost": {
+          "how": "THÂN TÀU  ·  HIẾM",
+          "what": "Bất khả xâm phạm 1,5 giây sau khi trúng",
+          "lines": [
+            "Ghost.",
+            "Trúng một phát, bạn bất khả xâm phạm trong một giây rưỡi."
+          ]
+        },
+        "nova": {
+          "how": "THÂN TÀU  ·  THẦN THOẠI",
+          "what": "Khiên vỡ: cả màn hình nổ tung",
+          "lines": [
+            "Nova. Nhìn khiên kìa.",
+            "Khi nó vỡ, mọi thứ trên màn hình đều trúng đòn. Cả trùm."
+          ]
+        },
+        "satellite": {
+          "how": "THÂN TÀU  ·  THẦN THOẠI",
+          "what": "Drone bắn bản sao súng trước của bạn",
+          "lines": [
+            "Satellite.",
+            "Một drone nhỏ bay kèm, bắn bản sao súng trước của bạn."
+          ]
+        },
+        "timewarp": {
+          "how": "THÂN TÀU  ·  THẦN THOẠI",
+          "what": "Trúng đạn: địch chậm lại một lúc",
+          "lines": [
+            "Timewarp!",
+            "Trúng đạn, kẻ địch bò chậm rì còn bạn thì không."
+          ]
+        },
+        "gambler": {
+          "how": "THÂN TÀU  ·  THẦN THOẠI",
+          "what": "Mỗi phát là một súng ngẫu nhiên",
+          "lines": [
+            "Gambler.",
+            "Từng phát một là một súng ngẫu nhiên. Hỗn loạn thuần túy."
+          ]
+        },
+        "glass": {
+          "how": "THÂN TÀU  ·  NGUYỀN RỦA",
+          "what": "Gấp đôi sát thương, nửa thân tàu",
+          "lines": [
+            "Và Glass. Một mod nguyền rủa.",
+            "Gấp đôi sát thương, nửa thân tàu. Thấy mình may mắn không?"
+          ]
+        }
+      },
+      "outro": [
+        "Đó là toàn bộ Cẩm nang thực địa. Bảy tập.",
+        "Kirian có trên Steam. Chết đi, giữ lại tất cả, và thử hết chúng."
+      ]
+    }
+  }
+}

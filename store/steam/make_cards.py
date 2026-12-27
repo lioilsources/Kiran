@@ -30,6 +30,9 @@ CYAN = (74, 222, 232)
 JA_BLACK = '/System/Library/Fonts/ヒラギノ角ゴシック W9.ttc'
 JA_BOLD = '/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc'
 KO = '/System/Library/Fonts/AppleSDGothicNeo.ttc'
+# Chinese: the same faces the Field Guide uses (bin/guide_cut.py).
+ZH = {'zh_CN': ('/System/Library/Fonts/Hiragino Sans GB.ttc', 2),
+      'zh_TW': ('/System/Library/Fonts/STHeiti Medium.ttc', 0)}
 MAX_W = 1700  # widest a line may run before it is set smaller
 # Where a card's block centres, as a fraction of the height. Upright, a
 # little above the middle: TikTok and Shorts lay captions over the bottom.
@@ -45,6 +48,9 @@ def font(size, black, lang=None):
     if lang == 'ko':
         # Apple SD Gothic Neo: index 6 Bold (its heaviest), 4 SemiBold.
         return ImageFont.truetype(KO, size, index=6 if black else 4)
+    if lang in ZH:
+        path, index = ZH[lang]
+        return ImageFont.truetype(path, size, index=index)
     return ImageFont.truetype(FONT, size, index=FACE_BLACK if black else FACE_BOLD)
 
 

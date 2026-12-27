@@ -1,5 +1,5 @@
 {
-  "_doc": "Trailer cards and voice-over per language. cards[i] = [main, accent|null] in the order of make_cards.CARDS; end = [line2, line3] under the KIRIAN wordmark; vo[i] = the spoken line for card i, vo[6] for the end card. tts_lang = the TTS service language code where the key is not one. voice = TTS voice (custom:ol1n-mikes is Olin's clone), engine = TTS engine, null = no TTS for that language (cards only).",
+  "_doc": "Trailer cards and voice-over per language. cards[i] = [main, accent|null] in the order of make_cards.CARDS; end = [line2, line3] under the KIRIAN wordmark; vo[i] = the spoken line for card i, vo[6] for the end card. tts_lang = the TTS service language code where the key is not one. voice = TTS voice (custom:ol1n-mikes is Olin's clone), engine = TTS engine, null = no TTS for that language (cards only). vo_lang = speak another language's voice-over under these cards (Chinese keeps the English voice).",
   "en": {
     "voice": "kokoro:am_michael", "engine": "kokoro",
     "cards": [["DIE. KEEP EVERYTHING.", null], ["PROGRESS IS PERMANENT", "ONLY YOUR HULL RESETS"], ["POWER IS FINITE", "EVERY LOADOUT IS A TRADE"], ["20 NODES. 4 BOSSES", "EACH BUILT ON THE LAST"], ["24 VISUAL STYLES", "ALL INCLUDED"], ["LOCAL TWO-PLAYER CO-OP", null]],
@@ -71,5 +71,15 @@
     "cards": [["죽어도, 모든 것을 지켜라.", null], ["진행은 영구적이다", "초기화되는 건 기체뿐"], ["에너지는 유한하다", "모든 장비는 선택의 대가"], ["20개의 노드, 4명의 보스", "각 보스는 이전 보스 위에 세워진다"], ["24가지 비주얼 스타일", "모두 포함"], ["로컬 2인 협동 플레이", null]],
     "end": ["지금 STEAM에서 출시", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"],
     "vo": ["죽어도, 모든 것을 지켜라.", "진행은 영구적이다. 초기화되는 건 기체뿐.", "에너지는 유한하다. 모든 장비는 선택의 대가.", "스무 개의 노드. 네 명의 보스, 각 보스는 이전 보스 위에 세워진다.", "스물네 가지 비주얼 스타일. 모두 포함.", "로컬 이인 협동 플레이.", "키리안. 지금 스팀에서 출시."]
+  },
+  "zh_CN": {
+    "voice": null, "engine": null, "vo_lang": "en",
+    "cards": [["死了，也什么都不丢。", null], ["进度永久保留", "只有机体会重置"], ["能量有限", "每套装备都是取舍"], ["20 个节点，4 个 BOSS", "一个比一个强"], ["24 种视觉风格", "全部包含"], ["本地双人合作", null]],
+    "end": ["现已登陆 STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"]
+  },
+  "zh_TW": {
+    "voice": null, "engine": null, "vo_lang": "en",
+    "cards": [["死了，也什麼都不丟。", null], ["進度永久保留", "只有機體會重置"], ["能量有限", "每套裝備都是取捨"], ["20 個節點，4 個 BOSS", "一個比一個強"], ["24 種視覺風格", "全部包含"], ["本地雙人合作", null]],
+    "end": ["現已登陸 STEAM", "WINDOWS  ·  MACOS  ·  LINUX  ·  STEAM DECK"]
   }
 }

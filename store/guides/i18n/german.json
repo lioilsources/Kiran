@@ -1,0 +1,631 @@
+{
+  "tts_lang": "de",
+  "series": "KIRIAN: DAS FELDHANDBUCH",
+  "ui": {
+    "episode": "FOLGE {n}",
+    "on_steam": "JETZT AUF STEAM",
+    "platforms": "PC  ·  MAC  ·  LINUX  ·  STEAM DECK",
+    "next": "ALS NÄCHSTES: {next}"
+  },
+  "episodes": {
+    "sigils": {
+      "title": "SIGILS: DIE GRUNDLAGEN",
+      "tagline": "ZEICHNE DEINE MOVES",
+      "tag": "SIGILS",
+      "layer": "GAMEPAD: RECHTER STICK ZEICHNET, SCHULTERTASTEN WÄHLEN DIE EBENE",
+      "next": "HULL-SIGILS",
+      "intro": [
+        "Willkommen beim Kirian-Feldhandbuch! Ich bin Jax.",
+        "Ich bin Mira. Schnapp dir ein Gamepad: Der rechte Stick zielt nicht, er zeichnet. Diese Zeichen sind Sigils."
+      ],
+      "items": {
+        "sidestep": {
+          "how": "KEINE TASTE",
+          "what": "Bewegt dich: Ausweichen, Sprints, Loopings",
+          "tag": "EBENE 1  ·  POSITION",
+          "lines": [
+            "Keine Taste gedrückt: Das ist die Hull-Ebene.",
+            "Hull-Sigils bewegen dein Schiff. Hier ein Sidestep."
+          ]
+        },
+        "volley": {
+          "how": "LB HALTEN",
+          "what": "Trifft härter: Strahlen, Minen, Stürme",
+          "tag": "EBENE 2  ·  ANGRIFF",
+          "lines": [
+            "Halt LB, und du zeichnest Arms.",
+            "Arms-Sigils sind Angriffe. Volley: fünf geladene Strahlen."
+          ]
+        },
+        "warden": {
+          "how": "RB HALTEN",
+          "what": "Deine Staffel: Flügelleute, Wächter",
+          "tag": "EBENE 3  ·  VERTEIDIGUNG",
+          "lines": [
+            "Halt RB für die Wing-Ebene.",
+            "Wing ruft Begleiter. Dieser Warden blockt Schüsse für dich."
+          ]
+        },
+        "loop": {
+          "how": "KREIS = RUNDHERUM",
+          "what": "Nach vorn greift an, nach hinten deckt",
+          "tag": "DIE REGEL",
+          "lines": [
+            "Merkst du das Muster?",
+            "Gleiche Form, gleiche Idee in jeder Ebene. Ein Kreis heißt rundherum."
+          ]
+        },
+        "storm": {
+          "how": "DER BALKEN UNTER DEM PAD",
+          "what": "Größere Sigils kosten mehr",
+          "tag": "DIE KOSTEN",
+          "lines": [
+            "Jedes Sigil kostet Ladung.",
+            "Kämpf gut, der Balken füllt sich. Dann hau ihn für was Riesiges raus."
+          ]
+        }
+      },
+      "outro": [
+        "Das sind die Grundlagen. Als Nächstes: Hull-Sigils, eins nach dem anderen.",
+        "Kirian gibt's auf Steam, Deck inklusive. Wir sehen uns im Feld."
+      ]
+    },
+    "hull": {
+      "title": "HULL-SIGILS",
+      "tagline": "BEWEG DICH WIE EIN PROFI",
+      "tag": "HULL  ·  KEINE TASTE",
+      "layer": "KEINE SCHULTERTASTE + MIT DEM RECHTEN STICK ZEICHNEN",
+      "next": "ARMS-SIGILS",
+      "intro": [
+        "Feldhandbuch, Folge zwei. Hull-Sigils.",
+        "Keine Taste, einfach zeichnen. Sie bewegen dein Schiff, und die besten machen dich unberührbar."
+      ],
+      "items": {
+        "hop": {
+          "how": "SCHNIPPEN",
+          "what": "Ein kurzer Hüpfer in Schnipprichtung",
+          "lines": [
+            "Hop! Ein Schnipper, mehr nicht.",
+            "Das billigste Ausweichen überhaupt."
+          ]
+        },
+        "sidestep": {
+          "how": "LINIE QUER",
+          "what": "Ein langes Gleiten übers Feld",
+          "lines": [
+            "Sidestep, eine Linie quer.",
+            "Halber Bildschirm in einer halben Sekunde."
+          ]
+        },
+        "strike": {
+          "how": "LINIE NACH VORN",
+          "what": "Vorstoß mit drei schweren Schüssen",
+          "lines": [
+            "Strike, von hinten nach vorn!",
+            "Rein, drei schwere Schüsse, und wieder raus."
+          ]
+        },
+        "retreat": {
+          "how": "LINIE NACH HINTEN",
+          "what": "Rückzug mit Feuerschutz",
+          "lines": [
+            "Retreat, von vorn nach hinten.",
+            "Zurückfallen, die Kanonen reden weiter."
+          ]
+        },
+        "dash": {
+          "how": "DIAGONALE",
+          "what": "In der Mitte unberührbar",
+          "lines": [
+            "Dash, von Ecke zu Ecke.",
+            "Mitten durch ihr Feuer. Auf halber Strecke unberührbar."
+          ]
+        },
+        "roll": {
+          "how": "VIERTELDREHUNG",
+          "what": "Eine Fassrolle, unberührbar",
+          "lines": [
+            "Roll, eine Vierteldrehung.",
+            "Eine Fassrolle. Kugeln fliegen glatt durch."
+          ]
+        },
+        "shadow": {
+          "how": "HALBKREIS OBEN HERUM",
+          "what": "Unter einem Gegner einrasten, weiterfeuern",
+          "lines": [
+            "Shadow, Halbkreis oben herum.",
+            "Klemmt dich unter den nächsten Gegner, und du feuerst weiter."
+          ]
+        },
+        "echo": {
+          "how": "HALBKREIS UNTEN HERUM",
+          "what": "Ein Geist wiederholt deine letzten zwei Sekunden",
+          "lines": [
+            "Echo, Halbkreis unten herum.",
+            "Ein Schattenschiff wiederholt deine letzten zwei Sekunden. Doppelte Kanonen."
+          ]
+        },
+        "loop": {
+          "how": "VOLLER KREIS",
+          "what": "Looping nach oben, Schüsse gehen darunter durch",
+          "lines": [
+            "Loop! Ein voller Kreis.",
+            "Hoch und drüber. Ihre Schüsse gehen unter dir durch."
+          ]
+        },
+        "slalom": {
+          "how": "ZICKZACK",
+          "what": "Eine S-Kurve mit Fächerfeuer",
+          "lines": [
+            "Slalom: Zeichne ein Z.",
+            "Eine S-Kurve übers Feld, mit Fächerfeuer."
+          ]
+        },
+        "corkscrew": {
+          "how": "ZWEI KREISE",
+          "what": "Nach vorn drehen, rundum feuern",
+          "lines": [
+            "Und Corkscrew, zwei volle Kreise!",
+            "Drehend nach vorn, Feuer überall, und nichts kann dich treffen."
+          ]
+        }
+      },
+      "outro": [
+        "Das war Hull. Als Nächstes: Arms-Sigils.",
+        "Kirian, auf Steam. Los, tanz."
+      ]
+    },
+    "arms": {
+      "title": "ARMS-SIGILS",
+      "tagline": "TRIFF HÄRTER",
+      "tag": "ARMS  ·  LB HALTEN",
+      "layer": "LB HALTEN + MIT DEM RECHTEN STICK ZEICHNEN",
+      "next": "WING-SIGILS",
+      "intro": [
+        "Willkommen beim Kirian-Feldhandbuch. Ich bin Jax.",
+        "Und ich bin Mira. Heute Arms-Sigils: LB halten, mit dem rechten Stick zeichnen, und deine Kanonen machen was Neues."
+      ],
+      "items": {
+        "snapshot": {
+          "how": "SCHNIPPEN",
+          "what": "Ein schwerer Schuss in Schnipprichtung",
+          "lines": [
+            "Snapshot! Einfach den Stick schnippen.",
+            "Ein schwerer Schuss, genau dorthin, wo du schnippst."
+          ]
+        },
+        "broadside": {
+          "how": "LINIE QUER",
+          "what": "Eine Salve aus beiden Flanken",
+          "lines": [
+            "Broadside: eine gerade Linie quer.",
+            "Beide Flanken eröffnen das Feuer. Gemacht für Schwärme von der Seite."
+          ]
+        },
+        "volley": {
+          "how": "LINIE NACH VORN",
+          "what": "Fünf geladene Strahlen nach vorn",
+          "lines": [
+            "Volley, von hinten nach vorn.",
+            "Fünf geladene Strahlen nach vorn. Damit schmilzt jeder Boss."
+          ]
+        },
+        "caltrop": {
+          "how": "LINIE NACH HINTEN",
+          "what": "Eine Mine, die Schüsse schluckt und dann hochgeht",
+          "lines": [
+            "Caltrop, von vorn nach hinten.",
+            "Eine Mine, die Kugeln frisst und dann hochgeht."
+          ]
+        },
+        "frenzy": {
+          "how": "VIERTELDREHUNG",
+          "what": "Kanonen feuern drei Sekunden schneller",
+          "lines": [
+            "Frenzy, eine Vierteldrehung.",
+            "Schnellere Kanonen für drei Sekunden. Heb's dir für eine frische Welle auf."
+          ]
+        },
+        "stasis": {
+          "how": "HALBKREIS OBEN HERUM",
+          "what": "Gegner und ihre Schüsse auf halbem Tempo",
+          "lines": [
+            "Stasis! Halbkreis oben herum.",
+            "Alles läuft auf halbem Tempo. Atmen, zielen, ausweichen."
+          ]
+        },
+        "halo": {
+          "how": "HALBKREIS UNTEN HERUM",
+          "what": "Schild lädt 4x schneller, nichts kommt durch",
+          "lines": [
+            "Halo, Halbkreis unten herum.",
+            "Nichts kommt durch, und der Schild lädt viermal schneller."
+          ]
+        },
+        "radial": {
+          "how": "VOLLER KREIS",
+          "what": "Ein Ring aus sechzehn Schüssen",
+          "lines": [
+            "Radial: ein voller Kreis.",
+            "Sechzehn Schüsse im Ring. Umzingelt? Nicht mehr lange."
+          ]
+        },
+        "storm": {
+          "how": "ZWEI KREISE",
+          "what": "Alle Kanonen auf Anschlag, gratis",
+          "lines": [
+            "Und der Große. Storm, zwei volle Kreise!",
+            "Alle Kanonen auf Anschlag, gratis. Sieh dir das an!"
+          ]
+        }
+      },
+      "outro": [
+        "Das war Arms. Nächstes Mal: Wing-Sigils, deine Staffel.",
+        "Kirian gibt's auf Steam. Schnapp dir einen Controller und zeichne Chaos."
+      ]
+    },
+    "wing": {
+      "title": "WING-SIGILS",
+      "tagline": "DEINE STAFFEL",
+      "tag": "WING  ·  RB HALTEN",
+      "layer": "RB HALTEN + MIT DEM RECHTEN STICK ZEICHNEN",
+      "next": "MODS: FORM DES FEUERS",
+      "intro": [
+        "Feldhandbuch, Folge vier. Wing-Sigils.",
+        "Halt RB und zeichne. Du bist da draußen nicht allein: Diese rufen und lenken deine Staffel."
+      ],
+      "items": {
+        "wingman": {
+          "how": "LINIE QUER",
+          "what": "Ein Flügelmann auf der gezeichneten Seite",
+          "lines": [
+            "Wingman! Eine Linie quer.",
+            "Ein Flügelmann kommt auf die Seite, zu der du gezeichnet hast."
+          ]
+        },
+        "hunter": {
+          "how": "LINIE NACH VORN",
+          "what": "Fliegt voraus und sucht sich Ziele",
+          "lines": [
+            "Hunter, von hinten nach vorn.",
+            "Er fliegt voraus und schaltet Ziele für dich aus."
+          ]
+        },
+        "warden": {
+          "how": "LINIE NACH HINTEN",
+          "what": "Fängt die Schüsse ab, die dir gelten",
+          "lines": [
+            "Warden, von vorn nach hinten.",
+            "Dein Bodyguard. Er frisst die Schüsse, die dir gelten."
+          ]
+        },
+        "ping": {
+          "how": "SCHNIPPEN",
+          "what": "Begleiter feuern, wohin du schnippst",
+          "lines": [
+            "Ping, nur ein Schnipper.",
+            "Alle Begleiter bündeln ihr Feuer, wohin du zeigst."
+          ]
+        },
+        "formation": {
+          "how": "VIERTELDREHUNG",
+          "what": "Wechselt zwischen breit und Keil",
+          "lines": [
+            "Formation, eine Vierteldrehung.",
+            "Breit, um das Feld abzudecken, Keil, um durchzubrechen."
+          ]
+        },
+        "whirl": {
+          "how": "VOLLER KREIS",
+          "what": "Begleiter kreisen um dich und schlucken Schüsse",
+          "lines": [
+            "Whirl, ein voller Kreis.",
+            "Begleiter umkreisen dich und schlucken das Feuer."
+          ]
+        },
+        "sacrifice": {
+          "how": "HALBKREIS UNTEN HERUM",
+          "what": "Sie stürzen sich rein, explodieren, geben Ladung zurück",
+          "lines": [
+            "Und Sacrifice, Halbkreis unten herum.",
+            "Sie stürzen sich rein und explodieren, und du kriegst deine Ladung zurück."
+          ]
+        }
+      },
+      "outro": [
+        "Das waren alle drei Ebenen. Als Nächstes: Mods, zuerst die Form des Feuers.",
+        "Kirian gibt's auf Steam. Bring Freunde mit. Oder zeichne dir welche."
+      ]
+    },
+    "mods_fire": {
+      "title": "MODS: FORM DES FEUERS",
+      "tagline": "MEHR KUGELN, MEHR WINKEL",
+      "tag": "MOD",
+      "layer": "MODS IM HANGAR EINBAUEN: FRONT, SEITE, GENERATOR, RUMPF",
+      "next": "MODS: SCHUSSTRICKS",
+      "intro": [
+        "Feldhandbuch, Folge fünf. Mods!",
+        "Du findest sie beim Spielen und baust sie im Hangar ein. Zuerst die, die die Form deines Feuers ändern."
+      ],
+      "items": {
+        "double": {
+          "how": "JEDE WAFFE  ·  GEWÖHNLICH",
+          "what": "Zwei parallele Ströme",
+          "lines": [
+            "Double: das tägliche Brot.",
+            "Zwei Ströme statt einem. Und es stapelt sich."
+          ]
+        },
+        "triple": {
+          "how": "JEDE WAFFE  ·  SELTEN",
+          "what": "Ein Fächer aus drei Schüssen",
+          "lines": [
+            "Triple!",
+            "Ein Dreifachfächer. Breite Wellen, hier ist euer Meister."
+          ]
+        },
+        "hydra": {
+          "how": "JEDE WAFFE  ·  MYTHISCH",
+          "what": "Ein Fächer aus fünf Schüssen",
+          "lines": [
+            "Hydra. Mythisch.",
+            "Fünf Köpfe, fünf Schüsse, der ganze Bildschirm abgedeckt."
+          ]
+        },
+        "salvo": {
+          "how": "JEDE WAFFE  ·  SELTEN",
+          "what": "Zwei Schüsse pro Abzug",
+          "lines": [
+            "Salvo.",
+            "Jeder Abzug feuert zweimal. Stapel es für mehr."
+          ]
+        },
+        "wide": {
+          "how": "LASER  ·  GEWÖHNLICH",
+          "what": "Ein Extrastrahl, mehr Schaden",
+          "lines": [
+            "Wide, nur für Laser.",
+            "Ein zweiter Strahl und zwanzig Prozent mehr Biss."
+          ]
+        },
+        "crossfire": {
+          "how": "SEITENWAFFEN  ·  SELTEN",
+          "what": "Seitenschüsse kreuzen sich vorn",
+          "lines": [
+            "Crossfire, für die Seitenwaffen.",
+            "Beide Flügel zielen nach innen. Alles davor wird erwischt."
+          ]
+        },
+        "rearguard": {
+          "how": "SEITENWAFFEN  ·  MYTHISCH",
+          "what": "Jeder Seitenschuss feuert auch nach hinten",
+          "lines": [
+            "Rearguard!",
+            "Seitenwaffen schießen auch nach hinten. Keiner schleicht sich vorbei."
+          ]
+        },
+        "orbit": {
+          "how": "BLASEN  ·  MYTHISCH",
+          "what": "Blasen kreisen um dein Schiff",
+          "lines": [
+            "Orbit, nur für Blasenkanonen.",
+            "Deine Blasen kreisen ums Schiff wie ein lebender Schild."
+          ]
+        }
+      },
+      "outro": [
+        "Nächstes Mal: Schusstricks. Krits, Ketten und Abpraller.",
+        "Kirian gibt's auf Steam. Jede Ausrüstung ist ein Tauschgeschäft."
+      ]
+    },
+    "mods_shots": {
+      "title": "MODS: SCHUSSTRICKS",
+      "tagline": "WAS JEDER SCHUSS KANN",
+      "tag": "MOD",
+      "layer": "SELTENE UND MYTHISCHE MODS FALLEN VON BOSSEN",
+      "next": "MODS: ENERGIE & RUMPF",
+      "intro": [
+        "Feldhandbuch, Folge sechs. Schusstricks.",
+        "Gleiche Kanonen, ganz andere Kugeln. Werfen wir sie auf einen Boss."
+      ],
+      "items": {
+        "rate_plus": {
+          "how": "JEDE WAFFE  ·  SELTEN",
+          "what": "Feuert 60 % schneller",
+          "lines": [
+            "Rate plus.",
+            "Sechzig Prozent schneller. Simpel und immer gut."
+          ]
+        },
+        "overdrive": {
+          "how": "JEDE WAFFE  ·  MYTHISCH",
+          "what": "Doppelte Feuerrate, feuert auf Pump",
+          "lines": [
+            "Overdrive!",
+            "Doppelte Feuerrate, und es feuert weiter, auch wenn deine Energie leer ist."
+          ]
+        },
+        "heavy_plus": {
+          "how": "JEDE WAFFE  ·  SELTEN",
+          "what": "Größer, langsamer, 50 % härter",
+          "lines": [
+            "Heavy plus.",
+            "Größere, langsamere Schüsse, die um die Hälfte härter treffen."
+          ]
+        },
+        "deadeye": {
+          "how": "JEDE WAFFE  ·  MYTHISCH",
+          "what": "40 % Krits, 5x gegen Bosse",
+          "lines": [
+            "Deadeye. Der Bosskiller.",
+            "Vierzig Prozent Kritchance, und Krits gegen Bosse treffen fünfmal so hart."
+          ]
+        },
+        "lance": {
+          "how": "JEDE WAFFE  ·  MYTHISCH",
+          "what": "Schüsse durchbohren alles",
+          "lines": [
+            "Lance!",
+            "Jeder Schuss geht durch alles in einer Linie."
+          ]
+        },
+        "seeker": {
+          "how": "JEDE WAFFE  ·  SELTEN",
+          "what": "Starke Zielsuche",
+          "lines": [
+            "Seeker.",
+            "Schüsse jagen ihre Ziele. Zielen optional."
+          ]
+        },
+        "chain": {
+          "how": "JEDE WAFFE  ·  MYTHISCH",
+          "what": "Treffer teilen sich dreifach, dreimal",
+          "lines": [
+            "Chain. Pass auf.",
+            "Jeder Treffer teilt sich in drei, und das dreimal. Massen schmelzen."
+          ]
+        },
+        "pinball": {
+          "how": "JEDE WAFFE  ·  MYTHISCH",
+          "what": "Schüsse prallen dreimal ab",
+          "lines": [
+            "Pinball!",
+            "Schüsse prallen von den Wänden ab, sogar oben. Dreimal."
+          ]
+        },
+        "frost": {
+          "how": "JEDE WAFFE  ·  SELTEN",
+          "what": "Treffer bremsen das Ziel",
+          "lines": [
+            "Frost.",
+            "Jeder Treffer kühlt das Ziel eine Sekunde lang ab."
+          ]
+        },
+        "furnace": {
+          "how": "JEDE WAFFE  ·  FLUCH",
+          "what": "80 % Schaden, riesige Energiekosten",
+          "lines": [
+            "Furnace. Ein Fluch!",
+            "Achtzig Prozent mehr Schaden, aber er frisst deinen Generator bei lebendigem Leib."
+          ]
+        }
+      },
+      "outro": [
+        "Als Nächstes: Energie- und Rumpf-Mods.",
+        "Kirian, auf Steam. Los, mach einen Boss kaputt."
+      ]
+    },
+    "mods_power": {
+      "title": "MODS: ENERGIE & RUMPF",
+      "tagline": "FÜTTER DIE KANONEN, ÜBERLEBE DEN STURM",
+      "tag": "MOD",
+      "layer": "GENERATOR- UND RUMPF-SLOTS: JE EINER AUF DER FALCON",
+      "intro": [
+        "Feldhandbuch, Folge sieben. Energie und Rumpf.",
+        "Die stillen Mods. Bis du getroffen wirst. Also lassen wir uns heute vom Boss treffen."
+      ],
+      "items": {
+        "reactor": {
+          "how": "GENERATOR  ·  MYTHISCH",
+          "what": "2,2x Energie; zu große Kanonen feuern trotzdem",
+          "lines": [
+            "Reactor, der mythische Generator.",
+            "Mehr als doppelte Energie, und auch Kanonen, die zu groß dafür sind, feuern."
+          ]
+        },
+        "surge": {
+          "how": "GENERATOR  ·  SELTEN",
+          "what": "Eine Sekunde voll: nächste Schüsse doppelt",
+          "lines": [
+            "Surge.",
+            "Halt den Generator eine Sekunde voll, und der nächste Schuss jeder Kanone trifft doppelt."
+          ]
+        },
+        "siphon": {
+          "how": "GENERATOR  ·  SELTEN",
+          "what": "Jeder Abschuss füllt den Generator",
+          "lines": [
+            "Siphon.",
+            "Jeder Abschuss füllt deinen Generator auf. Weiter abschießen, weiter feuern."
+          ]
+        },
+        "flux": {
+          "how": "GENERATOR  ·  MYTHISCH",
+          "what": "Alle Kanonen kosten 40 % weniger Energie",
+          "lines": [
+            "Flux. Mythisch, und zwar deshalb.",
+            "Jede Kanone kostet vierzig Prozent weniger Energie. Der einzige Mod, der den Preis senkt."
+          ]
+        },
+        "magnet_plus": {
+          "how": "RUMPF  ·  SELTEN",
+          "what": "Jedes Extra fliegt zu dir",
+          "lines": [
+            "Magnet plus.",
+            "Jedes Extra auf dem Bildschirm kommt zu dir. Keine Umwege."
+          ]
+        },
+        "mirror": {
+          "how": "RUMPF  ·  MYTHISCH",
+          "what": "60 % der Schüsse prallen zurück, gelenkt",
+          "lines": [
+            "Mirror!",
+            "Sechs von zehn Schüssen prallen direkt zurück, und sie jagen."
+          ]
+        },
+        "ghost": {
+          "how": "RUMPF  ·  SELTEN",
+          "what": "Nach einem Treffer 1,5 s unberührbar",
+          "lines": [
+            "Ghost.",
+            "Steck einen Treffer ein, und du bist anderthalb Sekunden unberührbar."
+          ]
+        },
+        "nova": {
+          "how": "RUMPF  ·  MYTHISCH",
+          "what": "Schild bricht: der Bildschirm explodiert",
+          "lines": [
+            "Nova. Achte auf den Schild.",
+            "Wenn er bricht, wird alles auf dem Bildschirm getroffen. Bosse auch."
+          ]
+        },
+        "satellite": {
+          "how": "RUMPF  ·  MYTHISCH",
+          "what": "Eine Drohne feuert eine Kopie deiner Frontwaffe",
+          "lines": [
+            "Satellite.",
+            "Eine kleine Drohne fliegt mit und feuert eine Kopie deiner Frontwaffe."
+          ]
+        },
+        "timewarp": {
+          "how": "RUMPF  ·  MYTHISCH",
+          "what": "Treffer: Gegner werden kurz langsamer",
+          "lines": [
+            "Timewarp!",
+            "Wirst du getroffen, kriechen die Gegner, du aber nicht."
+          ]
+        },
+        "gambler": {
+          "how": "RUMPF  ·  MYTHISCH",
+          "what": "Jeder Schuss ist eine zufällige Waffe",
+          "lines": [
+            "Gambler.",
+            "Jeder einzelne Schuss ist eine zufällige Waffe. Pures Chaos."
+          ]
+        },
+        "glass": {
+          "how": "RUMPF  ·  FLUCH",
+          "what": "Doppelter Schaden, halber Rumpf",
+          "lines": [
+            "Und Glass. Ein Fluch.",
+            "Doppelter Schaden, halber Rumpf. Fühlst du dich glücklich?"
+          ]
+        }
+      },
+      "outro": [
+        "Das war das ganze Feldhandbuch. Sieben Folgen.",
+        "Kirian gibt's auf Steam. Stirb, behalte alles, und probier sie alle aus."
+      ]
+    }
+  }
+}
