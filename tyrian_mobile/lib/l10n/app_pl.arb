@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, pełne koło.",
   "guideWhirlMira": "Towarzysze krążą wokół ciebie i połykają ogień wroga.",
   "guideSacrificeJax": "I Sacrifice, półkole dołem.",
-  "guideSacrificeMira": "Nurkują, wybuchają, a ładunek wraca do ciebie."
+  "guideSacrificeMira": "Nurkują, wybuchają, a ładunek wraca do ciebie.",
+  "demoEndTitle": "KONIEC DEMA",
+  "demoFullGame": "Pełna gra ma wszystkie 20 misji, wszystkie skórki, arenę i tryb kooperacji. Twoje postępy zostaną zachowane.",
+  "demoGetFull": "ZDOBĄDŹ PEŁNĄ GRĘ",
+  "demoLocked": "PEŁNA GRA",
+  "webDemoReplay": "ZAGRAJ PONOWNIE"
 }

@@ -1327,7 +1327,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'വീണ്ടും കളിക്കൂ';
 
   @override
   String get hintWeapon => 'ആയുധം';
@@ -1849,4 +1849,17 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'അവർ കുതിച്ചുചെന്ന് പൊട്ടിത്തെറിക്കും, ചാർജ് തിരികെ കിട്ടും.';
+
+  @override
+  String get demoEndTitle => 'ഡെമോ കഴിഞ്ഞു';
+
+  @override
+  String get demoFullGame =>
+      'പൂർണ്ണ ഗെയിമിൽ 20 ദൗത്യങ്ങളും എല്ലാ സ്കിന്നുകളും അരീനയും കോ-ഓപ്പും ഉണ്ട്. നിങ്ങളുടെ പുരോഗതി നിലനിൽക്കും.';
+
+  @override
+  String get demoGetFull => 'പൂർണ്ണ ഗെയിം നേടൂ';
+
+  @override
+  String get demoLocked => 'പൂർണ്ണ ഗെയിം';
 }

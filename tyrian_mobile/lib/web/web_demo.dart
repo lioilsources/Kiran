@@ -1,27 +1,27 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 
-import 'open_store_stub.dart'
+import 'open_store_io.dart'
     if (dart.library.js_interop) 'open_store_web.dart' as impl;
 
-/// The browser build is a demo next to the store apps (DevConventions plan 06,
-/// 5b): one skin, the first level, then links to the stores. Campaign, arena
-/// and LAN co-op stay in the apps.
-const bool webDemo = kIsWeb;
-
-/// The only skin the demo plays; the others show their previews and lead to
-/// the store when tapped.
-const String webDemoSkin = 'default';
-
-/// Level 1 is three parts (Sector._parts); the demo ends after them.
-const int webDemoSectors = 3;
-
+/// Where a demo sends the player for the full game. The browser build is a
+/// demo next to the store apps (DevConventions plan 06, 5b), the Steam demo
+/// one next to the game on Steam. What they contain: lib/game/demo.dart.
 const String appStoreUrl = 'https://apps.apple.com/app/id6774868017';
 const String playStoreUrl =
     'https://play.google.com/store/apps/details?id=com.ab.kiran';
 
-/// Opens [url] in a new browser tab. No-op outside the browser.
-void openUrl(String url) => impl.openUrl(url);
+/// The Steam client's own page for the full game, and the web page for when
+/// nothing answers steam:// links.
+const String steamClientUrl = 'steam://store/5258090';
+const String steamWebUrl = 'https://store.steampowered.com/app/5258090/';
 
-/// The store that fits the visitor's device: App Store on Apple devices,
-/// Google Play everywhere else.
-String get storeUrl => impl.isAppleDevice() ? appStoreUrl : playStoreUrl;
+/// Opens [url] in a new browser tab, or on a desktop in whatever handles it;
+/// [fallback] when nothing does. No-op on phones.
+void openUrl(String url, {String? fallback}) =>
+    impl.openUrl(url, fallback: fallback);
+
+/// Leads to the full game: the Steam page, or in the browser the store that
+/// fits the visitor's device (App Store on Apple devices, else Google Play).
+void openFullGame() => kIsWeb
+    ? openUrl(impl.isAppleDevice() ? appStoreUrl : playStoreUrl)
+    : openUrl(steamClientUrl, fallback: steamWebUrl);

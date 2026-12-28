@@ -15,8 +15,8 @@ import 'l10n/l10n.dart';
 import 'l10n/language_choice.dart';
 
 import 'game/platform_config.dart' as platform;
-import 'web/web_demo.dart';
-import 'ui/web_demo_end.dart';
+import 'game/demo.dart';
+import 'ui/demo_end.dart';
 import 'game/tyrian_game.dart';
 import 'ui/arena_panel.dart';
 import 'game/capture_director.dart';
@@ -288,7 +288,9 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   // Auto-host state (active from ComCenter through gameplay)
   CoopHost? _autoHost;
-  bool _showWebDemoEnd = false;
+
+  /// The end of the demo (lib/game/demo.dart) is on screen.
+  bool _showDemoEnd = false;
   CoopDiscovery? _autoDiscovery;
   // Nearby (Multipeer) players who accepted the host's advertisement
   StreamSubscription<MultipeerEvent>? _nearbySub;
@@ -420,9 +422,13 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           setState(() => _showCampaignResult = true);
           return;
         }
-        if (webDemo && _game.currentSectorIndex + 1 >= webDemoSectors) {
-          // The browser demo ends with the first level (lib/web/web_demo.dart).
-          setState(() => _showWebDemoEnd = true);
+        if (demo case final d?
+            when _game.currentSectorIndex + 1 >= d.sectors) {
+          // Saved past the demo's last sector, where the full game goes on.
+          _game.currentSectorIndex++;
+          _game.saveProgress();
+          _game.abandonMission();
+          setState(() => _showDemoEnd = true);
           return;
         }
         if (_game.coopRole != CoopRole.client) {
@@ -667,6 +673,17 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     if (!_runInProgress) _game.resetForNewGame();
     _runInProgress = true;
 
+    // The run has already flown out of the demo.
+    if (demo case final d? when _game.currentSectorIndex >= d.sectors) {
+      if (mounted) {
+        setState(() {
+          _screen = _ScreenState.game;
+          _showDemoEnd = true;
+        });
+      }
+      return;
+    }
+
     // Plan 32 Q1: until the ComCenter has been seen once there is nothing to
     // buy in it, so the tap on a skin is the START press.
     if (ComCenterGate.skipComCenter) {
@@ -866,6 +883,29 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     });
   }
 
+  /// The way back into the demo from its end.
+  (String, VoidCallback)? get _demoAgain {
+    if (_game.mode == GameMode.campaign) {
+      return (context.l10n.campaign, () {
+        setState(() {
+          _showDemoEnd = false;
+          _showCampaignMap = true;
+        });
+      });
+    }
+    // A run from deep in the full game is not the demo's to rewind.
+    if (_game.currentSectorIndex > demo!.sectors) return null;
+    return (context.l10n.webDemoReplay, () {
+      // Back to the first sector with the loadout earned so far, through the
+      // ComCenter like any sector change.
+      setState(() => _showDemoEnd = false);
+      _game.currentSectorIndex = -1;
+      _game.advanceToNextSector();
+      _game.openComCenter();
+      _game.saveProgress();
+    });
+  }
+
   /// The lesson behind the sigil task the last node failed on, or null.
   CurriculumStep? get _missedSigil {
     final r = _game.lastNodeResult;
@@ -928,6 +968,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       _showCampaignMap = false;
       _showCampaignResult = false;
       _showPauseSkinSelector = false;
+      _showDemoEnd = false;
       _clientWaiting = false;
     });
   }
@@ -1013,9 +1054,9 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             Builder(builder: (context) {
               // A controller turns a phone, and the menu with it.
               MediaQuery.sizeOf(context);
-              final campaign = webDemo ? null : _startCampaign;
+              final campaign = demo?.missions == 0 ? null : _startCampaign;
               final arena =
-                  !webDemo && _game.sigilsAvailable ? _openArena : null;
+                  demo == null && _game.sigilsAvailable ? _openArena : null;
               void play() {
                 _game.refreshSprites();
                 _startAsAutoHost();
@@ -1104,11 +1145,13 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
             // Boss HP bar (visible while a phased boss is on the field)
             if (!_showComCenter && !_showCampaignMap && !_showCampaignResult &&
+                !_showDemoEnd &&
                 !_clientWaiting && _game.state != GameState.gameOver)
               BossHealthBar(game: _game),
 
             // OSD HUD
             if (!_showComCenter && !_showCampaignMap && !_showCampaignResult &&
+                !_showDemoEnd &&
                 !_clientWaiting && _game.state != GameState.gameOver)
               OsdPanel(
                 game: _game,
@@ -1145,10 +1188,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 onStart: _onComCenterStart,
                 // No LAN in a browser: the web demo is single-player.
                 // TapFun runs on a server: no LAN to find anyone on.
-                onJoin: webDemo || platform.tapfunBuild || _game.mode == GameMode.campaign
+                onJoin: demo != null || platform.tapfunBuild || _game.mode == GameMode.campaign
                     ? null
                     : _showJoinDialog,
-                onHost: webDemo || platform.tapfunBuild || _game.mode == GameMode.campaign
+                onHost: demo != null || platform.tapfunBuild || _game.mode == GameMode.campaign
                     ? null
                     : _startHosting,
               ),
@@ -1179,6 +1222,13 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                     ? null
                     : () => _startLesson(_missedSigil!),
                 onContinue: () {
+                  if (demo?.isLastMission(_game.lastNodeResult!.nodeIndex) ??
+                      false) {
+                    return setState(() {
+                      _showCampaignResult = false;
+                      _showDemoEnd = true;
+                    });
+                  }
                   final next = _game.pendingLesson;
                   if (next != null) return _startLesson(next);
                   setState(() {
@@ -1194,16 +1244,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             if (_clientWaiting)
               _buildWaitingOverlay(),
 
-            if (_showWebDemoEnd)
-              WebDemoEnd(onReplay: () {
-                // Back to the first sector with the loadout earned so far,
-                // through the ComCenter like any sector change.
-                setState(() => _showWebDemoEnd = false);
-                _game.currentSectorIndex = -1;
-                _game.advanceToNextSector();
-                _game.openComCenter();
-                _game.saveProgress();
-              }),
+            if (_showDemoEnd)
+              DemoEnd(again: _demoAgain, onMainMenu: _quitToMainMenu),
 
             // Game Over
             if (_game.state == GameState.gameOver)

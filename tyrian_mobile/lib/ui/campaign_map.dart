@@ -19,6 +19,7 @@ import 'sigil_glyph.dart';
 import 'skin_selector.dart' show SkinShopSection, SkinShopSectionState;
 import 'ui_theme.dart';
 import '../l10n/l10n.dart';
+import '../web/web_demo.dart' show openFullGame;
 
 /// Vertical spacing between nodes on the route.
 const double _nodeGap = 96;
@@ -53,6 +54,9 @@ class CampaignMapScreen extends StatefulWidget {
   /// Starts the campaign over from mission 1.
   final Future<void> Function()? onRestart;
 
+  /// Where a mission beyond the demo leads instead.
+  final VoidCallback onFullGame;
+
   const CampaignMapScreen({
     super.key,
     required this.game,
@@ -60,6 +64,7 @@ class CampaignMapScreen extends StatefulWidget {
     required this.onBack,
     this.onLesson,
     this.onRestart,
+    this.onFullGame = openFullGame,
   });
 
   @override
@@ -284,6 +289,7 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
   }
 
   void _launchFocused() {
+    if (Campaign.beyondDemo(_focus)) return widget.onFullGame();
     if (!_state.isUnlocked(_focus)) return;
     final first = _lessonFirst;
     if (first != null) return widget.onLesson!(first);
@@ -601,6 +607,8 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
   Widget _buildBriefing(CampaignState state) {
     final node = kCampaignNodes[_focus];
     final open = state.isUnlocked(_focus);
+    final beyond = Campaign.beyondDemo(_focus);
+    final live = open || beyond;
     final done = state.isCompleted(_focus);
     final lesson = _lessonFirst;
 
@@ -646,7 +654,9 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
                 theme: _theme)
           else
             Text(
-              context.l10n.nodeLockedHint,
+              beyond
+                  ? context.l10n.demoFullGame
+                  : context.l10n.nodeLockedHint,
               style: _theme.styled(TextStyle(
                 color: _theme.textSecondary,
                 fontSize: 12,
@@ -657,15 +667,15 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
           SizedBox(
             width: double.infinity,
             child: InkWell(
-              onTap: open ? _launchFocused : null,
+              onTap: live ? _launchFocused : null,
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 11),
                 decoration: BoxDecoration(
-                  color: open ? _theme.surfaceLight : Colors.transparent,
+                  color: live ? _theme.surfaceLight : Colors.transparent,
                   borderRadius: BorderRadius.circular(_theme.cornerRadius),
                   border: Border.all(
-                    color: open ? _theme.accent : _theme.accentDim,
-                    width: open ? 2 : 1,
+                    color: live ? _theme.accent : _theme.accentDim,
+                    width: live ? 2 : 1,
                   ),
                 ),
                 child: Center(
@@ -676,9 +686,11 @@ class _CampaignMapScreenState extends State<CampaignMapScreen> {
                             : lesson != null
                                 ? context.l10n.lessonStart(lesson.title)
                                 : context.l10n.launch)
-                        : context.l10n.locked,
+                        : beyond
+                            ? context.l10n.demoGetFull
+                            : context.l10n.locked,
                     style: _theme.styled(TextStyle(
-                      color: open ? _theme.accent : _theme.textSecondary,
+                      color: live ? _theme.accent : _theme.textSecondary,
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 3,

@@ -1307,7 +1307,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'ફરી રમો';
 
   @override
   String get hintWeapon => 'હથિયાર';
@@ -1802,4 +1802,17 @@ class AppLocalizationsGu extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'એ ઝંપલાવીને ફાટે છે, અને તમારો ચાર્જ પાછો મળે છે.';
+
+  @override
+  String get demoEndTitle => 'ડેમો પૂરો થયો';
+
+  @override
+  String get demoFullGame =>
+      'સંપૂર્ણ ગેમમાં તમામ 20 મિશન, બધી સ્કિન, અખાડો અને કો-ઓપ છે. તમારી પ્રગતિ જળવાઈ રહેશે.';
+
+  @override
+  String get demoGetFull => 'સંપૂર્ણ ગેમ મેળવો';
+
+  @override
+  String get demoLocked => 'સંપૂર્ણ ગેમ';
 }

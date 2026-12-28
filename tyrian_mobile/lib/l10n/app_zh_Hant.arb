@@ -498,5 +498,10 @@
   "guideGoFirstS": "換你了，一路衝到 S！",
   "guideAlone": "沒有僚機能聽到你。先召喚一架吧。",
   "guideBroken": "連鎖斷了，重新開始吧。",
-  "guideDoneSystem": "就是這樣。這招是你的了。"
+  "guideDoneSystem": "就是這樣。這招是你的了。",
+  "demoEndTitle": "試玩版結束",
+  "demoFullGame": "完整版包含全部20個任務、所有外觀、競技場和合作模式。你的進度會保留。",
+  "demoGetFull": "取得完整版",
+  "demoLocked": "完整版",
+  "webDemoReplay": "再玩一次"
 }

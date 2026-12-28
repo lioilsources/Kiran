@@ -1331,7 +1331,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'TORNA A JUGAR';
 
   @override
   String get hintWeapon => 'Arma';
@@ -1848,4 +1848,17 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Es llancen i esclaten, i tu recuperes càrrega.';
+
+  @override
+  String get demoEndTitle => 'FI DE LA DEMO';
+
+  @override
+  String get demoFullGame =>
+      'El joc complet té les 20 missions, tots els aspectes, l\'arena i el cooperatiu. Conserves el teu progrés.';
+
+  @override
+  String get demoGetFull => 'ACONSEGUEIX EL JOC COMPLET';
+
+  @override
+  String get demoLocked => 'JOC COMPLET';
 }

@@ -502,5 +502,9 @@
   "guideWhirlJax": "Whirl, celý kruh.",
   "guideWhirlMira": "Companioni krouží kolem tebe a polykají palbu.",
   "guideSacrificeJax": "A Sacrifice, půlkruh spodem.",
-  "guideSacrificeMira": "Vrhnou se vpřed, vybuchnou a vrátí ti náboj."
+  "guideSacrificeMira": "Vrhnou se vpřed, vybuchnou a vrátí ti náboj.",
+  "demoEndTitle": "KONEC DEMA",
+  "demoFullGame": "Plná hra má všech 20 misí, všechny vzhledy, arénu a co-op. Postup ti zůstane.",
+  "demoGetFull": "ZÍSKAT PLNOU HRU",
+  "demoLocked": "PLNÁ HRA"
 }

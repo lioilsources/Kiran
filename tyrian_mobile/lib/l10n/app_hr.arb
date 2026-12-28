@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, puni krug.",
   "guideWhirlMira": "Pratitelji kruže oko tebe i gutaju neprijateljsku vatru.",
   "guideSacrificeJax": "I Sacrifice, polukrug odozdo.",
-  "guideSacrificeMira": "Obruše se, eksplodiraju i vrate ti naboj."
+  "guideSacrificeMira": "Obruše se, eksplodiraju i vrate ti naboj.",
+  "demoEndTitle": "KRAJ DEMA",
+  "demoFullGame": "Puna igra ima svih 20 misija, sve izglede, arenu i co-op. Tvoj napredak ostaje sačuvan.",
+  "demoGetFull": "NABAVI PUNU IGRU",
+  "demoLocked": "PUNA IGRA",
+  "webDemoReplay": "IGRAJ PONOVNO"
 }

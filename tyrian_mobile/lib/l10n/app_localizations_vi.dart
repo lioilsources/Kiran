@@ -1304,7 +1304,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'CHƠI LẠI';
 
   @override
   String get hintWeapon => 'Vũ khí';
@@ -1817,4 +1817,17 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Họ lao vào và phát nổ, còn bạn nhận lại năng lượng.';
+
+  @override
+  String get demoEndTitle => 'HẾT BẢN DEMO';
+
+  @override
+  String get demoFullGame =>
+      'Bản đầy đủ có toàn bộ 20 nhiệm vụ, mọi giao diện, đấu trường và chơi co-op. Tiến trình của bạn được giữ nguyên.';
+
+  @override
+  String get demoGetFull => 'TẢI BẢN ĐẦY ĐỦ';
+
+  @override
+  String get demoLocked => 'BẢN ĐẦY ĐỦ';
 }

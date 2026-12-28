@@ -1323,7 +1323,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'HRAŤ ZNOVA';
 
   @override
   String get hintWeapon => 'Zbraň';
@@ -1824,4 +1824,17 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Vrhnú sa vpred, vybuchnú a vrátia ti náboj.';
+
+  @override
+  String get demoEndTitle => 'KONIEC DEMA';
+
+  @override
+  String get demoFullGame =>
+      'Plná hra má všetkých 20 misií, všetky vzhľady, arénu a co-op. Postup ti zostane.';
+
+  @override
+  String get demoGetFull => 'ZÍSKAŤ PLNÚ HRU';
+
+  @override
+  String get demoLocked => 'PLNÁ HRA';
 }

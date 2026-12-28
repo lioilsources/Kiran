@@ -1332,7 +1332,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'ИГРАТЬ СНОВА';
 
   @override
   String get hintWeapon => 'Оружие';
@@ -1847,4 +1847,17 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Они пикируют и взрываются, а заряд возвращается к тебе.';
+
+  @override
+  String get demoEndTitle => 'КОНЕЦ ДЕМОВЕРСИИ';
+
+  @override
+  String get demoFullGame =>
+      'В полной игре все 20 миссий, все скины, арена и кооператив. Твой прогресс сохранится.';
+
+  @override
+  String get demoGetFull => 'ПОЛУЧИТЬ ПОЛНУЮ ИГРУ';
+
+  @override
+  String get demoLocked => 'ПОЛНАЯ ИГРА';
 }

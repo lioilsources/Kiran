@@ -1309,7 +1309,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'আবার খেলুন';
 
   @override
   String get hintWeapon => 'অস্ত্র';
@@ -1808,4 +1808,17 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'ওরা ঝাঁপিয়ে পড়ে ফাটে, আর তুমি চার্জ ফেরত পাও।';
+
+  @override
+  String get demoEndTitle => 'ডেমো শেষ';
+
+  @override
+  String get demoFullGame =>
+      'সম্পূর্ণ গেমে আছে ২০টি মিশনের সবগুলো, সব স্কিন, অ্যারেনা ও কো-অপ। আপনার অগ্রগতি থেকে যাবে।';
+
+  @override
+  String get demoGetFull => 'সম্পূর্ণ গেম নিন';
+
+  @override
+  String get demoLocked => 'সম্পূর্ণ গেম';
 }

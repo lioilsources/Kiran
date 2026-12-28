@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'challenge.dart';
 import 'capture_director.dart';
+import 'demo.dart';
 import 'duel_space.dart';
 import 'frame_capture.dart';
 import 'game_config.dart' as config;
@@ -317,7 +318,9 @@ class TyrianGame extends FlameGame
   CurriculumStep? get pendingLesson {
     final c = campaign;
     if (c == null || !sigilsAvailable) return null;
-    return CampaignCurriculum.pending(c.completed, c.lessons);
+    final s = CampaignCurriculum.pending(c.completed, c.lessons);
+    // The lesson after a demo's last mission belongs to the next one.
+    return s != null && (demo?.isLastMission(s.afterNode) ?? false) ? null : s;
   }
 
   /// The sigil campaign node [index] asks for, or null.
@@ -1775,6 +1778,11 @@ class TyrianGame extends FlameGame
   void jumpToSector(int index) {
     if (index < 0) return;
     if (mode == GameMode.campaign && index >= Campaign.nodeCount) return;
+    final d = demo;
+    if (d != null &&
+        index >= (mode == GameMode.campaign ? d.missions : d.sectors)) {
+      return;
+    }
     loadSector(index);
   }
 

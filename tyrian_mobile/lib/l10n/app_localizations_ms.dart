@@ -1324,7 +1324,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'MAIN SEMULA';
 
   @override
   String get hintWeapon => 'Senjata';
@@ -1849,4 +1849,17 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Mereka menjunam dan meletup, dan cas anda dipulangkan.';
+
+  @override
+  String get demoEndTitle => 'TAMAT DEMO';
+
+  @override
+  String get demoFullGame =>
+      'Permainan penuh mempunyai semua 20 misi, semua kulit, arena dan co-op. Kemajuan anda dikekalkan.';
+
+  @override
+  String get demoGetFull => 'DAPATKAN PERMAINAN PENUH';
+
+  @override
+  String get demoLocked => 'PERMAINAN PENUH';
 }

@@ -1336,7 +1336,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'JOACĂ DIN NOU';
 
   @override
   String get hintWeapon => 'Armă';
@@ -1852,4 +1852,17 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Plonjează și explodează, iar tu îți recapeți încărcarea.';
+
+  @override
+  String get demoEndTitle => 'SFÂRȘITUL DEMO-ULUI';
+
+  @override
+  String get demoFullGame =>
+      'Jocul complet are toate cele 20 de misiuni, toate skinurile, arena și modul co-op. Progresul tău se păstrează.';
+
+  @override
+  String get demoGetFull => 'OBȚINE JOCUL COMPLET';
+
+  @override
+  String get demoLocked => 'JOCUL COMPLET';
 }

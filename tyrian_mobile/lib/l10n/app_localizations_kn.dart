@@ -1320,7 +1320,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'ಮತ್ತೆ ಆಡಿ';
 
   @override
   String get hintWeapon => 'ಆಯುಧ';
@@ -1836,4 +1836,17 @@ class AppLocalizationsKn extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'ಅವರು ಧುಮುಕಿ ಸ್ಫೋಟಿಸುತ್ತಾರೆ, ನಿಮ್ಮ ಚಾರ್ಜ್ ವಾಪಸ್ ಸಿಗುತ್ತದೆ.';
+
+  @override
+  String get demoEndTitle => 'ಡೆಮೊ ಮುಗಿಯಿತು';
+
+  @override
+  String get demoFullGame =>
+      'ಪೂರ್ಣ ಗೇಮ್‌ನಲ್ಲಿ ಎಲ್ಲಾ 20 ಮಿಷನ್‌ಗಳು, ಎಲ್ಲಾ ಸ್ಕಿನ್‌ಗಳು, ಅರೀನಾ ಮತ್ತು ಕೋ-ಆಪ್ ಇವೆ. ನಿಮ್ಮ ಪ್ರಗತಿ ಹಾಗೆಯೇ ಉಳಿಯುತ್ತದೆ.';
+
+  @override
+  String get demoGetFull => 'ಪೂರ್ಣ ಗೇಮ್ ಪಡೆಯಿರಿ';
+
+  @override
+  String get demoLocked => 'ಪೂರ್ಣ ಗೇಮ್';
 }

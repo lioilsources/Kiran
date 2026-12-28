@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, een hele cirkel.",
   "guideWhirlMira": "Gezellen cirkelen om je heen en slokken het vuur op.",
   "guideSacrificeJax": "En Sacrifice, halve cirkel onderlangs.",
-  "guideSacrificeMira": "Ze duiken erin en ontploffen, en jij krijgt je lading terug."
+  "guideSacrificeMira": "Ze duiken erin en ontploffen, en jij krijgt je lading terug.",
+  "demoEndTitle": "EINDE VAN DE DEMO",
+  "demoFullGame": "De volledige game heeft alle 20 missies, alle skins, de arena en co-op. Je voortgang blijft behouden.",
+  "demoGetFull": "VOLLEDIGE GAME HALEN",
+  "demoLocked": "VOLLEDIGE GAME",
+  "webDemoReplay": "OPNIEUW SPELEN"
 }

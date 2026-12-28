@@ -1281,7 +1281,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'もう一度プレイ';
 
   @override
   String get hintWeapon => '武器';
@@ -1755,4 +1755,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guideSacrificeMira => '突っ込んで自爆、チャージが戻ってくる。';
+
+  @override
+  String get demoEndTitle => 'デモはここまで';
+
+  @override
+  String get demoFullGame =>
+      '製品版には全20ミッション、すべてのスキン、アリーナ、協力プレイを収録。進行状況は引き継がれます。';
+
+  @override
+  String get demoGetFull => '製品版を入手';
+
+  @override
+  String get demoLocked => '製品版';
 }

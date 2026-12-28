@@ -1320,7 +1320,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'العب مجددًا';
 
   @override
   String get hintWeapon => 'السلاح';
@@ -1809,4 +1809,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guideSacrificeMira => 'ينقضّون وينفجرون، وتستعيد شحنتك.';
+
+  @override
+  String get demoEndTitle => 'نهاية النسخة التجريبية';
+
+  @override
+  String get demoFullGame =>
+      'تضم اللعبة الكاملة جميع المهام العشرين وكل المظاهر والحلبة واللعب التعاوني. وسيبقى تقدمك محفوظًا.';
+
+  @override
+  String get demoGetFull => 'احصل على اللعبة الكاملة';
+
+  @override
+  String get demoLocked => 'اللعبة الكاملة';
 }

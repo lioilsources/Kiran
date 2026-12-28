@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, tam bir daire.",
   "guideWhirlMira": "Yoldaşlar etrafında döner, gelen ateşi yutar.",
   "guideSacrificeJax": "Ve Sacrifice, alttan yarım daire.",
-  "guideSacrificeMira": "Dalıp patlarlar, şarjın da sana geri döner."
+  "guideSacrificeMira": "Dalıp patlarlar, şarjın da sana geri döner.",
+  "demoEndTitle": "DEMONUN SONU",
+  "demoFullGame": "Tam oyunda 20 görevin tümü, bütün görünümler, arena ve co-op var. İlerlemen korunur.",
+  "demoGetFull": "TAM OYUNU AL",
+  "demoLocked": "TAM OYUN",
+  "webDemoReplay": "TEKRAR OYNA"
 }

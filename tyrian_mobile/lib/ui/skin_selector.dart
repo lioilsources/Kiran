@@ -14,6 +14,7 @@ import '../services/skin_registry.dart';
 import '../services/skin_store_service.dart';
 import '../services/telemetry_service.dart';
 import '../game/challenge.dart';
+import '../game/demo.dart';
 import '../game/platform_config.dart' as platform;
 import '../game/telemetry_probe.dart';
 import '../input/gamepad_input.dart';
@@ -873,7 +874,10 @@ class SkinCard extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
                       child: Text(
-                        price ?? context.l10n.locked,
+                        price ??
+                            (demo != null
+                                ? context.l10n.demoLocked
+                                : context.l10n.locked),
                         textAlign: TextAlign.center,
                         maxLines: dense ? 1 : null,
                         style: TextStyle(

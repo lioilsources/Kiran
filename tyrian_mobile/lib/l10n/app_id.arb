@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, satu lingkaran penuh.",
   "guideWhirlMira": "Pendamping mengitarimu dan menelan tembakan yang datang.",
   "guideSacrificeJax": "Dan Sacrifice, setengah lingkaran lewat bawah.",
-  "guideSacrificeMira": "Mereka menukik dan meledak, lalu muatanmu kembali."
+  "guideSacrificeMira": "Mereka menukik dan meledak, lalu muatanmu kembali.",
+  "demoEndTitle": "DEMO SELESAI",
+  "demoFullGame": "Game lengkap berisi semua 20 misi, semua skin, arena, dan co-op. Progresmu tetap tersimpan.",
+  "demoGetFull": "DAPATKAN GAME LENGKAP",
+  "demoLocked": "GAME LENGKAP",
+  "webDemoReplay": "MAIN LAGI"
 }

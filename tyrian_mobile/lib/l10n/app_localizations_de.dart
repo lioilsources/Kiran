@@ -1339,7 +1339,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'NOCHMAL SPIELEN';
 
   @override
   String get hintWeapon => 'Waffe';
@@ -1867,4 +1867,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Sie stürzen sich rein, explodieren, und du kriegst Ladung zurück.';
+
+  @override
+  String get demoEndTitle => 'ENDE DER DEMO';
+
+  @override
+  String get demoFullGame =>
+      'Das vollständige Spiel bietet alle 20 Missionen, alle Skins, die Arena und Koop. Dein Fortschritt bleibt erhalten.';
+
+  @override
+  String get demoGetFull => 'VOLLVERSION HOLEN';
+
+  @override
+  String get demoLocked => 'VOLLVERSION';
 }

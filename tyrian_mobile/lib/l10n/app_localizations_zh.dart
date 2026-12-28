@@ -1279,7 +1279,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => '再玩一次';
 
   @override
   String get hintWeapon => '武器';
@@ -1753,6 +1753,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guideSacrificeMira => '它们俯冲过去自爆，能量还给你。';
+
+  @override
+  String get demoEndTitle => '试玩版结束';
+
+  @override
+  String get demoFullGame => '完整版包含全部20个任务、所有外观、竞技场和合作模式。你的进度会保留。';
+
+  @override
+  String get demoGetFull => '获取完整版';
+
+  @override
+  String get demoLocked => '完整版';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3020,6 +3032,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get hintStreamKeys => '按 E：兩道或三道彈流。Q 減少';
 
   @override
+  String get webDemoReplay => '再玩一次';
+
+  @override
   String get hintWeapon => '武器';
 
   @override
@@ -3491,4 +3506,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get guideSacrificeMira => '它們俯衝過去自爆，能量還給你。';
+
+  @override
+  String get demoEndTitle => '試玩版結束';
+
+  @override
+  String get demoFullGame => '完整版包含全部20個任務、所有外觀、競技場和合作模式。你的進度會保留。';
+
+  @override
+  String get demoGetFull => '取得完整版';
+
+  @override
+  String get demoLocked => '完整版';
 }

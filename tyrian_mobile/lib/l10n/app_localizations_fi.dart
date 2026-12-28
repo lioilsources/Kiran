@@ -1324,7 +1324,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'PELAA UUDELLEEN';
 
   @override
   String get hintWeapon => 'Ase';
@@ -1844,4 +1844,17 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Ne syöksyvät ja räjähtävät, ja sinä saat latausta takaisin.';
+
+  @override
+  String get demoEndTitle => 'DEMO PÄÄTTYI';
+
+  @override
+  String get demoFullGame =>
+      'Täydessä pelissä on kaikki 20 tehtävää, kaikki ulkoasut, areena ja yhteispeli. Edistymisesi säilyy.';
+
+  @override
+  String get demoGetFull => 'HANKI KOKO PELI';
+
+  @override
+  String get demoLocked => 'KOKO PELI';
 }

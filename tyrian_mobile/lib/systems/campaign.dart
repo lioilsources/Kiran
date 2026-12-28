@@ -3,6 +3,7 @@ import 'dart:math';
 import '../entities/boss.dart';
 import '../entities/vessel.dart';
 import '../game/challenge.dart';
+import '../game/demo.dart';
 import '../game/game_config.dart' as config;
 import '../game/tyrian_game.dart';
 import '../l10n/l10n.dart';
@@ -594,7 +595,8 @@ class CampaignState {
         lessons = lessons ?? {},
         vessel = vessel ?? {};
 
-  bool isUnlocked(int node) => node >= 0 && node <= currentNode;
+  bool isUnlocked(int node) =>
+      node >= 0 && node <= currentNode && !Campaign.beyondDemo(node);
   bool isCompleted(int node) => completed.contains(node);
   int starsFor(int node) => stars[node]?.length ?? 0;
   bool get isFinished => completed.length >= kCampaignNodes.length;
@@ -671,6 +673,9 @@ String _starId(int node, String id) =>
 
 abstract final class Campaign {
   static int get nodeCount => kCampaignNodes.length;
+
+  /// The node is on the map but only the full game flies it.
+  static bool beyondDemo(int node) => node >= (demo?.missions ?? nodeCount);
 
   static int levelForNode(int index) =>
       kCampaignNodes[index.clamp(0, kCampaignNodes.length - 1)].level;
