@@ -17,8 +17,8 @@ import 'idle_anim.dart';
 import 'vessel.dart';
 import '../l10n/l10n.dart';
 
-/// A piece bolted onto a composite boss. Each campaign boss keeps the ones
-/// before it and gains the next, so the silhouette grows across the campaign.
+/// A piece bolted onto a composite boss. Later campaign bosses carry more of
+/// them, so the silhouette grows across the campaign.
 enum PartKind {
   /// Aimed pot shots from the flank.
   turret,
@@ -34,8 +34,7 @@ enum PartKind {
   cannon,
 }
 
-/// Parts in the order bosses acquire them: boss 1 flies with the turret,
-/// boss 2 adds the shield pod, and so on.
+/// Parts in the order bosses acquire them.
 const List<PartKind> kBossPartProgression = [
   PartKind.turret,
   PartKind.shieldPod,
@@ -43,6 +42,7 @@ const List<PartKind> kBossPartProgression = [
   PartKind.cannon,
 ];
 
+/// The arena's dial. Campaign bosses take their parts from [kCampaignBosses].
 List<PartKind> bossPartsForOrdinal(int ordinal) =>
     kBossPartProgression.take(ordinal.clamp(0, kBossPartProgression.length)).toList();
 
@@ -55,11 +55,22 @@ class BossSpec {
   /// Pieces to bolt on. Empty for the endless boss, which is a bare core.
   final List<PartKind> parts;
 
+  /// Shots in a phase-3 fan, 3 or 5, and whether every third volley trails an
+  /// aimed burst. The first campaign bosses do less (Prompts/41 §4.2).
+  final int phase3Fan;
+  final bool phase3Burst;
+
+  /// Lunges at the ship in a duel.
+  final bool dives;
+
   const BossSpec({
     required this.ordinal,
     required this.weapDamage,
     required this.rechargeFrames,
     this.parts = const [],
+    this.phase3Fan = 5,
+    this.phase3Burst = true,
+    this.dives = true,
   });
 }
 
@@ -146,6 +157,7 @@ class Boss extends Hostile {
       keepOut: config.duelKeepOut,
       homeV: low ? 0.72 : config.duelBossHomeV,
       calm: training && game.arena.calmBoss,
+      dives: spec.dives,
       bandTop: low ? 0.55 : null,
       bandBottom: low ? 0.88 : null,
       seed: spec.ordinal * 7919 + spec.parts.length,
@@ -362,9 +374,11 @@ class Boss extends Hostile {
       case 2:
         _fireSpread(const [-4.0, 0.0, 4.0]);
       default:
-        _fireSpread(const [-6.0, -3.0, 0.0, 3.0, 6.0]);
+        _fireSpread(spec.phase3Fan <= 3
+            ? const [-6.0, 0.0, 6.0]
+            : const [-6.0, -3.0, 0.0, 3.0, 6.0]);
         _volleys++;
-        if (_volleys % 3 == 0) {
+        if (spec.phase3Burst && _volleys % 3 == 0) {
           _burstLeft = 3;
           _burstCD = 0;
         }

@@ -46,25 +46,6 @@ class SkinStoreService extends ChangeNotifier {
   bool _bundlePending = false;
   String? _justPurchasedSkinId;
   StreamSubscription<List<PurchaseDetails>>? _purchaseSub;
-  ValueListenable<bool>? _pass;
-  Future<void> Function()? _restorePass;
-
-  /// Ol1n Pass products share the store's purchase stream, but RevenueCat
-  /// finishes them; completing one here could lose it before it is recorded.
-  static bool isPassProduct(String productId) =>
-      productId.startsWith('com.ol1n.pass.') || productId.startsWith('pass_');
-
-  /// The player owns Ol1n Pass, which unlocks every paid skin.
-  bool get hasPass => _pass?.value ?? false;
-
-  /// Makes [hasPass] a second way to own every skin, and [restore] part of
-  /// Restore Purchases.
-  void attachPass(ValueListenable<bool> hasPass,
-      {Future<void> Function()? restore}) {
-    _pass?.removeListener(notifyListeners);
-    _pass = hasPass..addListener(notifyListeners);
-    _restorePass = restore;
-  }
 
   /// Tester builds (the Firebase App Distribution APK) unlock every skin:
   /// Play Billing only works for installs from Play, so a sideloaded tester
@@ -91,7 +72,7 @@ class SkinStoreService extends ChangeNotifier {
     if (skinById(skinId)?.productId == null) return true;
     // Any step of the bundle unlocks every paid skin, including ones added
     // to kSkins after it was bought.
-    return hasPass || ownsAllSkins || _unlocked.contains(skinId);
+    return ownsAllSkins || _unlocked.contains(skinId);
   }
 
   /// Paid skins bought one by one: the count the bundle ladder credits.
@@ -105,7 +86,7 @@ class SkinStoreService extends ChangeNotifier {
   /// return the offered step's product. Recomputed on every read, so a single
   /// skin purchase moves the offer down without a restart.
   SkinsAllOffer? get skinsAllOffer {
-    if (!supported || ownsAllSkins || hasPass) return null;
+    if (!supported || ownsAllSkins) return null;
     final owned = ownedPaidSkins;
     final step = setLadderIndex(owned, kSkinsAllLadder);
     if (step < 0) return null;
@@ -255,16 +236,12 @@ class SkinStoreService extends ChangeNotifier {
     try {
       await _backend.restorePurchases();
     } catch (_) {}
-    try {
-      await _restorePass?.call();
-    } catch (_) {}
   }
 
   Future<void> _onPurchaseUpdates(List<PurchaseDetails> purchases) async {
     var unlockedChanged = false;
     var bundlesChanged = false;
     for (final purchase in purchases) {
-      if (isPassProduct(purchase.productID)) continue;
       final skin = _skinForProduct(purchase.productID);
       final bundle = isSkinsAllProduct(purchase.productID);
       switch (purchase.status) {
@@ -327,7 +304,6 @@ class SkinStoreService extends ChangeNotifier {
   @override
   void dispose() {
     _purchaseSub?.cancel();
-    _pass?.removeListener(notifyListeners);
     super.dispose();
   }
 }

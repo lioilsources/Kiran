@@ -1,5 +1,7 @@
-import 'dart:math' show atan2;
+import 'dart:math' show atan2, max;
 import 'dart:ui' as ui;
+
+import 'glow_sprite.dart';
 
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
@@ -291,6 +293,7 @@ class HostileBatchRenderer extends Component
 class ProjectileBatchRenderer extends Component
     with HasGameReference<TyrianGame> {
   final Map<ui.Image, _AtlasBatch> _batches = {};
+  final GlowBatch _enemyGlow = GlowBatch();
   Paint get _paint => _spriteBatchPaint..filterQuality = config.spriteFilterQuality;
 
   @override
@@ -304,6 +307,21 @@ class ProjectileBatchRenderer extends Component
     for (final b in _batches.values) {
       b.clear();
     }
+
+    // Enemy shots glow, under their sprites, so they read on any background
+    // (dogfood 2026-12-23: they were easy to miss).
+    _enemyGlow.clear();
+    for (final p in game.enemyProjectiles) {
+      if (!p.active || p.sprite == null) continue;
+      final r = max(p.size.x, p.size.y) * p.drawScale * config.enemyShotGlowScale;
+      _enemyGlow.add(
+        p.position.x + p.size.x / 2,
+        p.position.y + p.size.y / 2,
+        max(r, config.enemyShotGlowMin),
+        config.enemyShotGlowColor,
+      );
+    }
+    _enemyGlow.render(canvas);
 
     // Player projectiles (from vessel devices)
     for (final v in game.allVessels) {

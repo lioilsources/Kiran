@@ -3,11 +3,13 @@ import 'dart:ui' as ui;
 
 import 'package:flame/components.dart';
 import 'package:flame/flame.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import 'boss_loop.dart';
 
 import '../game/game_config.dart' as config;
+import '../rendering/bg_zones.dart';
 import 'skin_registry.dart';
 
 /// Voronoi fragment metadata for a single piece of a shattered sprite.
@@ -38,13 +40,31 @@ class AssetLibrary {
   /// instead. See _ShipPreviewPainter in ui/com_center.dart.
   int _generation = 0;
   int get generation => _generation;
-  final List<ui.Image> _bgLayers = [];
-  List<ui.Image> get bgLayers => _bgLayers;
 
-  /// Flame cache keys backing [_bgLayers], index-aligned. Needed so a zone swap
-  /// evicts exactly the images it replaced — shared layers appear in both the
-  /// old and the new key set and are therefore never disposed.
-  final List<String> _bgKeys = [];
+  /// The parallax strips of the resident zone: per layer, its tiles in strip
+  /// order (Prompts/39 §3.1). A skin without `backgrounds/strips.json` gets one
+  /// tile per layer, the same file the game drew before strips existed.
+  BgStrips _bgStrips = BgStrips.empty;
+  BgStrips get bgStrips => _bgStrips;
+
+  /// Bumped every time [bgStrips] is replaced, so the renderer can tell a new
+  /// set from the one it is already drawing.
+  int _bgVersion = 0;
+  int get bgVersion => _bgVersion;
+
+  /// Flame cache keys backing [_bgStrips]. Needed so a zone swap evicts
+  /// exactly the images it replaced — tiles shared by both zones are in both
+  /// key sets and are never disposed.
+  final Set<String> _bgKeys = {};
+
+  /// Keys a zone swap replaced while the renderer may still be drawing them:
+  /// a tile scrolling off the bottom stays on screen for a while after the
+  /// new zone's tiles start arriving from the top. Disposed by
+  /// [releaseRetiredBackgrounds] once the renderer no longer holds them.
+  final Set<String> _bgRetired = {};
+
+  /// Parsed `strips.json` of the current skin; null when it has none.
+  Map<String, dynamic>? _stripsMeta;
 
   /// Art zone currently resident. -1 = none; reset by [loadSkin].
   int _bgZone = -1;
@@ -69,6 +89,10 @@ class AssetLibrary {
   /// pipeline/cmd/modicons). Keyed by ModSpec.id. A skin without its own
   /// sheet borrows default's, so the hangar never mixes icons and text.
   final Map<String, Sprite> _modIcons = {};
+
+  /// Weapon family icons for the loadout chips (`ui/weapon_icons.webp` +
+  /// `.json`, same format), keyed by WeaponFamily name plus `gen`.
+  final Map<String, Sprite> _weaponIcons = {};
 
   /// Voronoi fragment metadata per sprite name.
   /// Key = sprite name (e.g. "falcon1"), Value = list of FragmentInfo.
@@ -98,8 +122,11 @@ class AssetLibrary {
   Future<void> loadSkin(String skinId) async {
     _sprites.clear();
     _images.clear();
-    _bgLayers.clear();
+    _bgStrips = BgStrips.empty;
+    _bgVersion++;
     _bgKeys.clear();
+    _bgRetired.clear();
+    _stripsMeta = null;
     _bgZone = -1;
     // _desiredZone is deliberately NOT reset: a skin change mid-run must land on
     // the sector the player is actually in.
@@ -204,77 +231,161 @@ class AssetLibrary {
   /// sector index via `Sector.zoneForIndex` — index stopped being a proxy for
   /// zone once one level could span several sectors.
   ///
-  /// layer_0/layer_1 ship per-zone variants; layer_2/layer_3 are usually shared
-  /// and stay resident across the swap, though a curated skin may give them
-  /// per-zone files too. Each of the four slots resolves independently
-  /// through zone WebP → shared WebP → legacy PNG, so a skin without zone art
-  /// still gets a complete four-layer set and this becomes a no-op for it after
-  /// the first call.
+  /// A skin with `strips.json` gets its strips: the zone's scenes for layers
+  /// 0 and 1, the density tier's pool for layers 2 and 3. Any layer without a
+  /// strip resolves independently through zone WebP → shared WebP → legacy
+  /// PNG, so a skin without zone art still gets a complete four-layer set and
+  /// this becomes a no-op for it after the first call.
   ///
-  /// Safe to call from a synchronous path without awaiting: the live [bgLayers]
-  /// list — which ParallaxBackground aliases — is only mutated once every new
-  /// image has decoded, so a torn layer set is never observable.
+  /// Safe to call from a synchronous path without awaiting: [bgStrips] is
+  /// replaced only once every new image has decoded, so a torn layer set is
+  /// never observable.
   Future<void> loadZoneBackgrounds(int zone) async {
     _desiredZone = zone;
-    if (zone == _bgZone && _bgLayers.isNotEmpty) return;
+    if (zone == _bgZone && !_bgStrips.isEmpty) return;
     final seq = ++_bgLoadSeq;
 
-    final next = <ui.Image>[];
-    final keys = <String>[];
+    _stripsMeta ??= await _loadStripsMeta();
+    final lanes = <List<ui.Image>>[];
+    final keys = <String>{};
     for (int i = 0; i < 4; i++) {
-      for (final key in _layerKeys(i, zone)) {
+      final lane = <ui.Image>[];
+      for (final key in _stripKeys(i, zone)) {
         final img = await _tryLoadImage(key);
         if (img != null) {
-          next.add(img);
+          lane.add(img);
           keys.add(key);
-          break;
         }
       }
+      if (lane.isEmpty) {
+        for (final key in _layerKeys(i, zone)) {
+          final img = await _tryLoadImage(key);
+          if (img != null) {
+            lane.add(img);
+            keys.add(key);
+            break;
+          }
+        }
+      }
+      if (lane.isNotEmpty) lanes.add(lane);
     }
 
     if (seq != _bgLoadSeq) return; // superseded mid-flight
 
-    // Order matters, and there must be no await between these steps:
-    // Flame.images.clear() disposes the image it evicts, so the new set has to
-    // be installed before the old keys are dropped. Dart schedules no frame
-    // inside a synchronous block, so the swap is atomic from the renderer's
-    // point of view. Breaking this yields an intermittent "Cannot use a
-    // disposed Image" under sector-jump spam.
-    final stale = [
-      for (final k in _bgKeys)
-        if (!keys.contains(k)) k,
-    ];
-    _bgLayers
-      ..clear()
-      ..addAll(next);
+    // Order matters, and there must be no await between these steps: the new
+    // set is installed before anything old can be disposed, and Dart schedules
+    // no frame inside a synchronous block, so the swap is atomic from the
+    // renderer's point of view. Breaking this yields an intermittent "Cannot
+    // use a disposed Image" under sector-jump spam. Replaced keys are only
+    // retired here: the renderer may still have their tiles on screen.
+    for (final k in _bgKeys) {
+      if (!keys.contains(k)) _bgRetired.add(k);
+    }
+    _bgRetired.removeAll(keys);
+    _bgStrips = BgStrips(lanes);
+    _bgVersion++;
     _bgKeys
       ..clear()
       ..addAll(keys);
     _bgZone = zone;
-    for (final k in stale) {
+  }
+
+  /// Dispose the tiles a zone swap replaced, except those in [inUse] — the
+  /// images the renderer still has on screen. Cheap when nothing is retired.
+  void releaseRetiredBackgrounds(Set<ui.Image> inUse) {
+    if (_bgRetired.isEmpty) return;
+    final gone = <String>[];
+    for (final k in _bgRetired) {
+      final img = Flame.images.containsKey(k)
+          ? Flame.images.fromCache(k)
+          : null;
+      if (img == null || !inUse.contains(img)) gone.add(k);
+    }
+    for (final k in gone) {
+      _bgRetired.remove(k);
       Flame.images.clear(k);
     }
   }
 
+  /// Replace the strips outright, for tests that feed the renderer their own
+  /// tiles. Nothing is disposed.
+  @visibleForTesting
+  void debugSetStrips(List<List<ui.Image>> lanes) {
+    _bgStrips = BgStrips(lanes);
+    _bgVersion++;
+  }
+
+  Future<Map<String, dynamic>?> _loadStripsMeta() async {
+    final path = 'skins/$_skinId/backgrounds/strips.json';
+    if (!await _assetExists(path)) return null;
+    try {
+      return jsonDecode(await rootBundle.loadString('assets/$path'))
+          as Map<String, dynamic>;
+    } catch (e) {
+      print('strips.json unreadable for $_skinId: $e');
+      return null;
+    }
+  }
+
+  /// The tiles of layer [i]'s strip in art [zone], from `strips.json`: layers
+  /// 0 and 1 list the scenes of each level, layers 2 and 3 a pool per density
+  /// tier. Empty when the skin has no strips for that layer.
+  List<String> _stripKeys(int i, int zone) =>
+      stripKeysFor(_stripsMeta, _skinId, i, zone);
+
+  /// [_stripKeys] without the library, for tests.
+  @visibleForTesting
+  static List<String> stripKeysFor(
+    Map<String, dynamic>? meta,
+    String skin,
+    int i,
+    int zone,
+  ) {
+    final layers = meta?['layers'];
+    if (layers is! List || i >= layers.length) return const [];
+    final layer = layers[i];
+    if (layer is! Map) return const [];
+    final List rows;
+    final int at;
+    if (layer['levels'] is List) {
+      rows = layer['levels'] as List;
+      at = zone;
+    } else if (layer['tiers'] is List) {
+      rows = layer['tiers'] as List;
+      at = BgZones.densityFor(zone + 1);
+    } else {
+      return const [];
+    }
+    if (rows.isEmpty) return const [];
+    final row = rows[at.clamp(0, rows.length - 1)];
+    if (row is! List) return const [];
+    return [for (final f in row) 'skins/$skin/backgrounds/$f'];
+  }
+
   /// Where layer [i] of art [zone] may live, best first.
   List<String> _layerKeys(int i, int zone) => [
-        'skins/$_skinId/backgrounds/layer_${i}_z$zone.webp',
-        'skins/$_skinId/backgrounds/layer_$i.webp',
-        'skins/$_skinId/backgrounds/layer_$i.png',
-      ];
+    'skins/$_skinId/backgrounds/layer_${i}_z$zone.webp',
+    'skins/$_skinId/backgrounds/layer_$i.webp',
+    'skins/$_skinId/backgrounds/layer_$i.png',
+  ];
 
   /// A private copy of art [zone]'s layers for a menu that shows a zone the
-  /// game is not in. Outside Flame's cache and [bgLayers], so browsing zones
+  /// game is not in. Outside Flame's cache and [bgStrips], so browsing zones
   /// never touches what the flight draws. The caller disposes the images.
   Future<List<ui.Image>> decodeZoneLayers(int zone) async {
     final layers = <ui.Image>[];
+    _stripsMeta ??= await _loadStripsMeta();
     for (int i = 0; i < 4; i++) {
-      for (final key in _layerKeys(i, zone)) {
+      for (final key in [
+        ..._stripKeys(i, zone).take(1),
+        ..._layerKeys(i, zone),
+      ]) {
         if (!await _assetExists(key)) continue;
         try {
           final data = await rootBundle.load('assets/$key');
-          final codec =
-              await ui.instantiateImageCodec(data.buffer.asUint8List());
+          final codec = await ui.instantiateImageCodec(
+            data.buffer.asUint8List(),
+          );
           layers.add((await codec.getNextFrame()).image);
           codec.dispose();
           break;
@@ -312,9 +423,22 @@ class AssetLibrary {
   }
 
   Future<void> _loadModIcons() async {
-    _modIcons.clear();
-    for (final skin in {_skinId, 'default'}) {
-      final base = 'skins/$skin/ui/mod_icons';
+    await _loadIconSheet('mod_icons', _modIcons);
+    // A skin without weapon icons keeps its own shot sprites rather than
+    // borrowing default's drawings in a style that is not its own.
+    await _loadIconSheet('weapon_icons', _weaponIcons, borrow: false);
+  }
+
+  /// Loads one icon sheet of the skin, or of default when the skin has none
+  /// and [borrow] allows it.
+  Future<void> _loadIconSheet(
+    String name,
+    Map<String, Sprite> into, {
+    bool borrow = true,
+  }) async {
+    into.clear();
+    for (final skin in {_skinId, if (borrow) 'default'}) {
+      final base = 'skins/$skin/ui/$name';
       if (!await _assetExists('$base.json') ||
           !await _assetExists('$base.webp')) {
         continue;
@@ -329,7 +453,7 @@ class AssetLibrary {
         final icons = meta['icons'] as Map<String, dynamic>;
         for (final e in icons.entries) {
           final i = e.value as int;
-          _modIcons[e.key] = Sprite(
+          into[e.key] = Sprite(
             image,
             srcPosition: Vector2((i % cols) * cell, (i ~/ cols) * cell),
             srcSize: Vector2.all(cell),
@@ -337,11 +461,18 @@ class AssetLibrary {
         }
         return;
       } catch (e) {
-        print('Mod icon sheet failed [$skin]: $e');
-        _modIcons.clear();
+        print('Icon sheet failed [$skin/$name]: $e');
+        into.clear();
       }
     }
   }
+
+  /// The loadout icon of a weapon family (`bubble`, …, `gen`), or null.
+  Sprite? weaponIcon(String id) => _weaponIcons[id];
+
+  @visibleForTesting
+  void debugSetWeaponIcon(String id, Sprite? sprite) =>
+      sprite == null ? _weaponIcons.remove(id) : _weaponIcons[id] = sprite;
 
   /// The icon of mod [id] in this skin, or null to fall back to its name.
   Sprite? modIcon(String id) => _modIcons[id];
@@ -444,9 +575,13 @@ class AssetLibrary {
     final img = await _tryLoadImage('skins/$skinId/boss_loop.webp');
     if (img == null) return null;
     try {
-      final j = jsonDecode(
-              await rootBundle.loadString('assets/skins/$skinId/boss_loop.json'))
-          as Map<String, dynamic>;
+      final j =
+          jsonDecode(
+                await rootBundle.loadString(
+                  'assets/skins/$skinId/boss_loop.json',
+                ),
+              )
+              as Map<String, dynamic>;
       return BossLoop.fromJson(img, j);
     } catch (e) {
       print('Boss loop load failed: $e');
@@ -496,4 +631,12 @@ class AssetLibrary {
   List<Sprite> get vesselFrames => _vesselFrames;
 
   ui.Image? getImage(String name) => _images[name];
+}
+
+/// The parallax tiles of one art zone: per layer, its tiles in strip order.
+class BgStrips {
+  final List<List<ui.Image>> lanes;
+  const BgStrips(this.lanes);
+  static const empty = BgStrips([]);
+  bool get isEmpty => lanes.isEmpty;
 }

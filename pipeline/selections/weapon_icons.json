@@ -1,0 +1,12 @@
+{
+  "asteroids": {"gen": "v3", "starg": "v3"},
+  "axelay": {"gen": "v3", "laser": "v3"},
+  "blazing_lazers": {"blaster": "v1"},
+  "fantasy_zone": {"vulcan": "v4"},
+  "geometry_wars": {"vulcan": "v2"},
+  "luftrausers": {"laser": "v2"},
+  "nex_machina": {"gen": "v5"},
+  "nuclear_throne": {"blaster": "v5"},
+  "river_raid": {"laser": null, "vulcan": null},
+  "thunder_force": {"starg": null, "vulcan": "v4"}
+}

@@ -1,0 +1,1584 @@
+{
+  "_doc": "Kirian Field Guide: short how-to videos, two commentators over real play. bin/guide_takes.py films an episode's take (PromoDirector), bin/guide_voice.py voices its lines on SPARK, bin/guide_cut.py cuts the landscape (YouTube) and upright (TikTok/Shorts) versions. Lines are short on purpose: one item's lines must fit the few seconds its footage runs.",
+  "series": "KIRIAN FIELD GUIDE",
+  "voices": {
+    "jax": {
+      "voice": "kokoro:am_michael",
+      "engine": "kokoro",
+      "name": "JAX",
+      "color": "#ffb347"
+    },
+    "mira": {
+      "voice": "kokoro:af_heart",
+      "engine": "kokoro",
+      "name": "MIRA",
+      "color": "#7fd8ff"
+    }
+  },
+  "episodes": {
+    "sigils": {
+      "n": 1,
+      "title": "SIGILS 101",
+      "tagline": "DRAW YOUR MOVES",
+      "tag": "SIGILS",
+      "layer": "GAMEPAD: RIGHT STICK DRAWS, SHOULDERS PICK THE LAYER",
+      "next": "HULL SIGILS",
+      "music": "tyrian_mobile/assets/skins/rtype/music/theme_2.ogg",
+      "take": {
+        "scenario": "boss",
+        "defines": {
+          "PROMO_SKINS": "rtype,galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars",
+          "PROMO_SWITCH": "3",
+          "PROMO_SECONDS": "150",
+          "PROMO_BOSS_KILL": "999",
+          "PROMO_DAMAGE": "0.25",
+          "PROMO_SIGIL_REST": "7",
+          "PROMO_SIGIL_LEAD": "10",
+          "PROMO_SIGILS": "sidestep,volley,warden,loop,storm"
+        }
+      },
+      "intro": [
+        [
+          "jax",
+          "Welcome to the Kirian Field Guide! I'm Jax."
+        ],
+        [
+          "mira",
+          "I'm Mira. Grab a gamepad: the right stick doesn't aim, it draws. Those drawings are sigils."
+        ]
+      ],
+      "items": [
+        {
+          "key": "sidestep",
+          "name": "HULL",
+          "how": "NO BUTTON",
+          "what": "Moves you: dodges, dashes, loops",
+          "lines": [
+            [
+              "jax",
+              "No button held: that's the Hull layer."
+            ],
+            [
+              "mira",
+              "Hull sigils move your ship. Here, a sidestep."
+            ]
+          ],
+          "dots": [
+            3,
+            4,
+            5
+          ],
+          "tag": "LAYER 1  ·  POSITION"
+        },
+        {
+          "key": "volley",
+          "name": "ARMS",
+          "how": "HOLD LB",
+          "what": "Hits harder: rays, mines, storms",
+          "lines": [
+            [
+              "jax",
+              "Hold LB, and you're drawing Arms."
+            ],
+            [
+              "mira",
+              "Arms sigils are attacks. Volley: five charged rays."
+            ]
+          ],
+          "dots": [
+            7,
+            4,
+            1
+          ],
+          "tag": "LAYER 2  ·  ATTACK"
+        },
+        {
+          "key": "warden",
+          "name": "WING",
+          "how": "HOLD RB",
+          "what": "Your squadron: wingmen, wardens",
+          "lines": [
+            [
+              "jax",
+              "Hold RB for the Wing layer."
+            ],
+            [
+              "mira",
+              "Wing calls in companions. This warden blocks shots for you."
+            ]
+          ],
+          "dots": [
+            1,
+            4,
+            7
+          ],
+          "tag": "LAYER 3  ·  DEFENCE"
+        },
+        {
+          "key": "loop",
+          "name": "SAME SHAPE, SAME IDEA",
+          "how": "CIRCLE = ALL AROUND",
+          "what": "Forward attacks, back covers",
+          "lines": [
+            [
+              "jax",
+              "Notice a pattern?"
+            ],
+            [
+              "mira",
+              "Same shape, same idea in every layer. A circle means all around."
+            ]
+          ],
+          "dots": [
+            1,
+            2,
+            5,
+            8,
+            7,
+            6,
+            3,
+            0,
+            1
+          ],
+          "tag": "THE RULE"
+        },
+        {
+          "key": "storm",
+          "name": "CHARGE",
+          "how": "THE BAR UNDER THE PAD",
+          "what": "Bigger sigils cost more",
+          "lines": [
+            [
+              "jax",
+              "Every sigil costs charge."
+            ],
+            [
+              "mira",
+              "Fight well, the bar fills. Then spend it on something huge."
+            ]
+          ],
+          "dots": [
+            1,
+            2,
+            5,
+            8,
+            7,
+            6,
+            3,
+            0,
+            1,
+            2,
+            5,
+            8,
+            7,
+            6,
+            3,
+            0,
+            1
+          ],
+          "tag": "THE COST"
+        }
+      ],
+      "outro": [
+        [
+          "jax",
+          "That's the basics. Next: Hull sigils, one by one."
+        ],
+        [
+          "mira",
+          "Kirian is on Steam, Deck included. See you in the field."
+        ]
+      ]
+    },
+    "hull": {
+      "n": 2,
+      "title": "HULL SIGILS",
+      "tagline": "MOVE LIKE A PRO",
+      "tag": "HULL  ·  NO BUTTON",
+      "layer": "NO SHOULDER HELD + DRAW WITH THE RIGHT STICK",
+      "next": "ARMS SIGILS",
+      "music": "tyrian_mobile/assets/skins/galaga/music/theme_3.ogg",
+      "take": {
+        "scenario": "boss",
+        "defines": {
+          "PROMO_SKINS": "galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars,rtype",
+          "PROMO_SWITCH": "3",
+          "PROMO_SECONDS": "150",
+          "PROMO_BOSS_KILL": "999",
+          "PROMO_DAMAGE": "0.25",
+          "PROMO_SIGIL_REST": "5.5",
+          "PROMO_SIGIL_LEAD": "8",
+          "PROMO_SIGILS": "hop,sidestep,strike,retreat,dash,roll,shadow,echo,loop,slalom,corkscrew"
+        }
+      },
+      "intro": [
+        [
+          "jax",
+          "Field Guide, episode two. Hull sigils."
+        ],
+        [
+          "mira",
+          "No button held, just draw. These move your ship, and the best ones make you untouchable."
+        ]
+      ],
+      "items": [
+        {
+          "key": "hop",
+          "name": "HOP",
+          "how": "FLICK",
+          "what": "A quick hop the way you flick",
+          "lines": [
+            [
+              "jax",
+              "Hop! A flick, nothing more."
+            ],
+            [
+              "mira",
+              "The cheapest dodge there is."
+            ]
+          ],
+          "dots": null
+        },
+        {
+          "key": "sidestep",
+          "name": "SIDESTEP",
+          "how": "LINE ACROSS",
+          "what": "A long slide across the field",
+          "lines": [
+            [
+              "jax",
+              "Sidestep, a line across."
+            ],
+            [
+              "mira",
+              "Half the screen in half a second."
+            ]
+          ],
+          "dots": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "strike",
+          "name": "STRIKE",
+          "how": "LINE FORWARD",
+          "what": "Lunge in with three heavy shots",
+          "lines": [
+            [
+              "jax",
+              "Strike, back to front!"
+            ],
+            [
+              "mira",
+              "Lunge in, three heavy shots, and back out."
+            ]
+          ],
+          "dots": [
+            7,
+            4,
+            1
+          ]
+        },
+        {
+          "key": "retreat",
+          "name": "RETREAT",
+          "how": "LINE BACK",
+          "what": "Fall back with covering fire",
+          "lines": [
+            [
+              "jax",
+              "Retreat, front to back."
+            ],
+            [
+              "mira",
+              "Fall back, guns still talking."
+            ]
+          ],
+          "dots": [
+            1,
+            4,
+            7
+          ]
+        },
+        {
+          "key": "dash",
+          "name": "DASH",
+          "how": "DIAGONAL",
+          "what": "Untouchable in the middle",
+          "lines": [
+            [
+              "jax",
+              "Dash, corner to corner."
+            ],
+            [
+              "mira",
+              "Straight through their fire. Untouchable midway."
+            ]
+          ],
+          "dots": [
+            6,
+            4,
+            2
+          ]
+        },
+        {
+          "key": "roll",
+          "name": "ROLL",
+          "how": "QUARTER TURN",
+          "what": "A barrel roll, untouchable",
+          "lines": [
+            [
+              "jax",
+              "Roll, a quarter turn."
+            ],
+            [
+              "mira",
+              "A barrel roll. Bullets pass right through."
+            ]
+          ],
+          "dots": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "key": "shadow",
+          "name": "SHADOW",
+          "how": "HALF CIRCLE OVER",
+          "what": "Lock under an enemy, keep firing",
+          "lines": [
+            [
+              "jax",
+              "Shadow, half circle over the top."
+            ],
+            [
+              "mira",
+              "It locks you under the nearest enemy and keeps you firing."
+            ]
+          ],
+          "dots": [
+            3,
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "key": "echo",
+          "name": "ECHO",
+          "how": "HALF CIRCLE UNDER",
+          "what": "A ghost replays your last two seconds",
+          "lines": [
+            [
+              "jax",
+              "Echo, half circle underneath."
+            ],
+            [
+              "mira",
+              "A shadow ship replays your last two seconds. Double the guns."
+            ]
+          ],
+          "dots": [
+            3,
+            6,
+            7,
+            8,
+            5
+          ]
+        },
+        {
+          "key": "loop",
+          "name": "LOOP",
+          "how": "FULL CIRCLE",
+          "what": "Loop over the top, shots pass beneath",
+          "lines": [
+            [
+              "jax",
+              "Loop! One full circle."
+            ],
+            [
+              "mira",
+              "Up and over. Their shots pass beneath you."
+            ]
+          ],
+          "dots": [
+            1,
+            2,
+            5,
+            8,
+            7,
+            6,
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "key": "slalom",
+          "name": "SLALOM",
+          "how": "ZIGZAG",
+          "what": "An S-curve with fanned fire",
+          "lines": [
+            [
+              "jax",
+              "Slalom: draw a Z."
+            ],
+            [
+              "mira",
+              "An S-curve across the field, spraying a fan."
+            ]
+          ],
+          "dots": [
+            0,
+            1,
+            2,
+            4,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "key": "corkscrew",
+          "name": "CORKSCREW",
+          "how": "TWO CIRCLES",
+          "what": "Spin forward, fire all around",
+          "lines": [
+            [
+              "jax",
+              "And Corkscrew, two full circles!"
+            ],
+            [
+              "mira",
+              "Spinning forward, firing everywhere, and nothing can touch you."
+            ]
+          ],
+          "dots": [
+            1,
+            2,
+            5,
+            8,
+            7,
+            6,
+            3,
+            0,
+            1,
+            2,
+            5,
+            8,
+            7,
+            6,
+            3,
+            0,
+            1
+          ]
+        }
+      ],
+      "outro": [
+        [
+          "jax",
+          "That's the Hull. Next up: Arms sigils."
+        ],
+        [
+          "mira",
+          "Kirian, on Steam. Go dance."
+        ]
+      ]
+    },
+    "arms": {
+      "n": 3,
+      "title": "ARMS SIGILS",
+      "tagline": "HIT HARDER",
+      "layer": "HOLD LB + DRAW WITH THE RIGHT STICK",
+      "music": "tyrian_mobile/assets/skins/default/music/theme_4.ogg",
+      "take": {
+        "scenario": "boss",
+        "defines": {
+          "PROMO_SKINS": "geometry_wars,rtype,galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox",
+          "PROMO_SWITCH": "3",
+          "PROMO_SECONDS": "110",
+          "PROMO_BOSS_KILL": "999",
+          "PROMO_DAMAGE": "0.25",
+          "PROMO_SIGIL_REST": "6.5",
+          "PROMO_SIGIL_LEAD": "8",
+          "PROMO_SIGILS": "snapshot,broadside,volley,caltrop,frenzy,stasis,halo,radial,storm"
+        }
+      },
+      "intro": [
+        [
+          "jax",
+          "Welcome to the Kirian Field Guide. I'm Jax."
+        ],
+        [
+          "mira",
+          "And I'm Mira. Today, Arms sigils: hold LB, draw on the right stick, and your guns do something new."
+        ]
+      ],
+      "items": [
+        {
+          "key": "snapshot",
+          "name": "SNAPSHOT",
+          "how": "FLICK",
+          "what": "One heavy shot where you flick",
+          "lines": [
+            [
+              "jax",
+              "Snapshot! Just flick the stick."
+            ],
+            [
+              "mira",
+              "One heavy shot, exactly where you flick."
+            ]
+          ],
+          "dots": null
+        },
+        {
+          "key": "broadside",
+          "name": "BROADSIDE",
+          "how": "LINE ACROSS",
+          "what": "A salvo out of both flanks",
+          "lines": [
+            [
+              "jax",
+              "Broadside: a line straight across."
+            ],
+            [
+              "mira",
+              "Both flanks open fire. Made for side swarms."
+            ]
+          ],
+          "dots": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "volley",
+          "name": "VOLLEY",
+          "how": "LINE FORWARD",
+          "what": "Five charged rays forward",
+          "lines": [
+            [
+              "jax",
+              "Volley, back to front."
+            ],
+            [
+              "mira",
+              "Five charged rays forward. That's your boss melter."
+            ]
+          ],
+          "dots": [
+            7,
+            4,
+            1
+          ]
+        },
+        {
+          "key": "caltrop",
+          "name": "CALTROP",
+          "how": "LINE BACK",
+          "what": "A mine that swallows shots, then blows",
+          "lines": [
+            [
+              "jax",
+              "Caltrop, front to back."
+            ],
+            [
+              "mira",
+              "A mine that eats bullets, then blows up."
+            ]
+          ],
+          "dots": [
+            1,
+            4,
+            7
+          ]
+        },
+        {
+          "key": "frenzy",
+          "name": "FRENZY",
+          "how": "QUARTER TURN",
+          "what": "Guns fire faster for three seconds",
+          "lines": [
+            [
+              "jax",
+              "Frenzy, a quarter turn."
+            ],
+            [
+              "mira",
+              "Faster guns for three seconds. Use it on a fresh wave."
+            ]
+          ],
+          "dots": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "key": "stasis",
+          "name": "STASIS",
+          "how": "HALF CIRCLE OVER",
+          "what": "Enemies and their shots at half speed",
+          "lines": [
+            [
+              "jax",
+              "Stasis! Half circle over the top."
+            ],
+            [
+              "mira",
+              "Everything slows to half speed. Breathe, aim, dodge."
+            ]
+          ],
+          "dots": [
+            3,
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "key": "halo",
+          "name": "HALO",
+          "how": "HALF CIRCLE UNDER",
+          "what": "Shield at 4x recharge, nothing gets through",
+          "lines": [
+            [
+              "jax",
+              "Halo, half circle underneath."
+            ],
+            [
+              "mira",
+              "Nothing gets through, and the shield refills four times faster."
+            ]
+          ],
+          "dots": [
+            3,
+            6,
+            7,
+            8,
+            5
+          ]
+        },
+        {
+          "key": "radial",
+          "name": "RADIAL",
+          "how": "FULL CIRCLE",
+          "what": "A ring of sixteen shots",
+          "lines": [
+            [
+              "jax",
+              "Radial: one full circle."
+            ],
+            [
+              "mira",
+              "Sixteen shots in a ring. Surrounded? Not for long."
+            ]
+          ],
+          "dots": [
+            1,
+            2,
+            5,
+            8,
+            7,
+            6,
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "key": "storm",
+          "name": "STORM",
+          "how": "TWO CIRCLES",
+          "what": "Every gun flat out, for free",
+          "lines": [
+            [
+              "jax",
+              "And the big one. Storm, two full circles!"
+            ],
+            [
+              "mira",
+              "Every gun flat out, for free. Look at that!"
+            ]
+          ],
+          "dots": [
+            1,
+            2,
+            5,
+            8,
+            7,
+            6,
+            3,
+            0,
+            1,
+            2,
+            5,
+            8,
+            7,
+            6,
+            3,
+            0,
+            1
+          ]
+        }
+      ],
+      "outro": [
+        [
+          "jax",
+          "That's Arms. Next time: Wing sigils, your squadron."
+        ],
+        [
+          "mira",
+          "Kirian is on Steam. Grab a controller and go draw some chaos."
+        ]
+      ],
+      "tag": "ARMS  ·  HOLD LB",
+      "next": "WING SIGILS"
+    },
+    "wing": {
+      "n": 4,
+      "title": "WING SIGILS",
+      "tagline": "YOUR SQUADRON",
+      "tag": "WING  ·  HOLD RB",
+      "layer": "HOLD RB + DRAW WITH THE RIGHT STICK",
+      "next": "MODS: SHAPE OF FIRE",
+      "music": "tyrian_mobile/assets/skins/lords_of_thunder/music/theme_2.ogg",
+      "take": {
+        "scenario": "boss",
+        "defines": {
+          "PROMO_SKINS": "lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars,rtype,galaga,nex_machina",
+          "PROMO_SWITCH": "3",
+          "PROMO_SECONDS": "150",
+          "PROMO_BOSS_KILL": "999",
+          "PROMO_DAMAGE": "0.25",
+          "PROMO_SIGIL_REST": "6.5",
+          "PROMO_SIGIL_LEAD": "8",
+          "PROMO_SIGILS": "wingman,hunter,warden,ping,formation,whirl,sacrifice"
+        }
+      },
+      "intro": [
+        [
+          "jax",
+          "Field Guide, episode four. Wing sigils."
+        ],
+        [
+          "mira",
+          "Hold RB and draw. You're not alone out there: these call and command your squadron."
+        ]
+      ],
+      "items": [
+        {
+          "key": "wingman",
+          "name": "WINGMAN",
+          "how": "LINE ACROSS",
+          "what": "A wingman on the flank you drew to",
+          "lines": [
+            [
+              "jax",
+              "Wingman! A line across."
+            ],
+            [
+              "mira",
+              "A wingman joins on whichever side you drew toward."
+            ]
+          ],
+          "dots": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "hunter",
+          "name": "HUNTER",
+          "how": "LINE FORWARD",
+          "what": "Flies ahead and picks targets",
+          "lines": [
+            [
+              "jax",
+              "Hunter, back to front."
+            ],
+            [
+              "mira",
+              "It flies ahead and picks off targets for you."
+            ]
+          ],
+          "dots": [
+            7,
+            4,
+            1
+          ]
+        },
+        {
+          "key": "warden",
+          "name": "WARDEN",
+          "how": "LINE BACK",
+          "what": "Takes the shots meant for you",
+          "lines": [
+            [
+              "jax",
+              "Warden, front to back."
+            ],
+            [
+              "mira",
+              "Your bodyguard. It eats the shots meant for you."
+            ]
+          ],
+          "dots": [
+            1,
+            4,
+            7
+          ]
+        },
+        {
+          "key": "ping",
+          "name": "PING",
+          "how": "FLICK",
+          "what": "Companions focus where you flick",
+          "lines": [
+            [
+              "jax",
+              "Ping, just a flick."
+            ],
+            [
+              "mira",
+              "Every companion focuses fire where you point."
+            ]
+          ],
+          "dots": null
+        },
+        {
+          "key": "formation",
+          "name": "FORMATION",
+          "how": "QUARTER TURN",
+          "what": "Switch wide and wedge",
+          "lines": [
+            [
+              "jax",
+              "Formation, a quarter turn."
+            ],
+            [
+              "mira",
+              "Wide to cover the field, wedge to punch through."
+            ]
+          ],
+          "dots": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "key": "whirl",
+          "name": "WHIRL",
+          "how": "FULL CIRCLE",
+          "what": "Companions circle you, eating shots",
+          "lines": [
+            [
+              "jax",
+              "Whirl, a full circle."
+            ],
+            [
+              "mira",
+              "Companions orbit you and swallow incoming fire."
+            ]
+          ],
+          "dots": [
+            1,
+            2,
+            5,
+            8,
+            7,
+            6,
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "key": "sacrifice",
+          "name": "SACRIFICE",
+          "how": "HALF CIRCLE UNDER",
+          "what": "They dive, explode, refund charge",
+          "lines": [
+            [
+              "jax",
+              "And Sacrifice, half circle under."
+            ],
+            [
+              "mira",
+              "They dive in and explode, and you get your charge back."
+            ]
+          ],
+          "dots": [
+            3,
+            6,
+            7,
+            8,
+            5
+          ]
+        }
+      ],
+      "outro": [
+        [
+          "jax",
+          "That's all three layers. Next: mods, starting with the shape of fire."
+        ],
+        [
+          "mira",
+          "Kirian is on Steam. Bring friends. Or draw some."
+        ]
+      ]
+    },
+    "mods_fire": {
+      "n": 5,
+      "title": "MODS: SHAPE OF FIRE",
+      "tagline": "MORE BULLETS, MORE ANGLES",
+      "tag": "MOD",
+      "layer": "FIT MODS IN THE HANGAR: FRONT, SIDE, GENERATOR, HULL",
+      "next": "MODS: SHOT TRICKS",
+      "music": "tyrian_mobile/assets/skins/geometry_wars/music/theme_1.ogg",
+      "take": {
+        "scenario": "skins",
+        "defines": {
+          "PROMO_SKINS": "tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars,rtype,galaga,nex_machina,lords_of_thunder,ikaruga,axelay,default",
+          "PROMO_SWITCH": "3",
+          "PROMO_SECONDS": "53",
+          "PROMO_LEVEL": "6",
+          "PROMO_DAMAGE": "0.3",
+          "PROMO_MODS": "front:double|Vulcan Cannon,Small Vulcan;front:triple|Vulcan Cannon,Small Vulcan;front:hydra|Blaster,Star Gun;front:salvo|Blaster,Star Gun;front:wide|Laser,Small Laser;side:crossfire|Laser,Small Laser;side:rearguard|Vulcan Cannon,Small Vulcan;front:orbit,side:orbit|Bubble Gun,Small Bubble",
+          "PROMO_MOD_EVERY": "6",
+          "PROMO_GUN_LEVEL": "6"
+        }
+      },
+      "intro": [
+        [
+          "jax",
+          "Field Guide, episode five. Mods!"
+        ],
+        [
+          "mira",
+          "You find them in runs and fit them in the hangar. First up: the ones that change the shape of your fire."
+        ]
+      ],
+      "items": [
+        {
+          "key": "double",
+          "name": "DOUBLE",
+          "how": "ANY GUN  ·  COMMON",
+          "what": "Two parallel streams",
+          "seg": "front:double|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "Double: the bread and butter."
+            ],
+            [
+              "mira",
+              "Two streams instead of one. And it stacks."
+            ]
+          ]
+        },
+        {
+          "key": "triple",
+          "name": "TRIPLE",
+          "how": "ANY GUN  ·  RARE",
+          "what": "A three-shot fan",
+          "seg": "front:triple|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "Triple!"
+            ],
+            [
+              "mira",
+              "A three-way fan. Wide waves, meet your match."
+            ]
+          ]
+        },
+        {
+          "key": "hydra",
+          "name": "HYDRA",
+          "how": "ANY GUN  ·  MYTHIC",
+          "what": "A five-shot fan",
+          "seg": "front:hydra|Blaster,Star Gun",
+          "lines": [
+            [
+              "jax",
+              "Hydra. Mythic."
+            ],
+            [
+              "mira",
+              "Five heads, five shots, the whole screen covered."
+            ]
+          ]
+        },
+        {
+          "key": "salvo",
+          "name": "SALVO",
+          "how": "ANY GUN  ·  RARE",
+          "what": "Two shots per pull",
+          "seg": "front:salvo|Blaster,Star Gun",
+          "lines": [
+            [
+              "jax",
+              "Salvo."
+            ],
+            [
+              "mira",
+              "Every trigger pull fires twice. Stack it for more."
+            ]
+          ]
+        },
+        {
+          "key": "wide",
+          "name": "WIDE",
+          "how": "LASER  ·  COMMON",
+          "what": "An extra beam, more damage",
+          "seg": "front:wide|Laser,Small Laser",
+          "lines": [
+            [
+              "jax",
+              "Wide, for lasers only."
+            ],
+            [
+              "mira",
+              "A second beam and twenty percent more bite."
+            ]
+          ]
+        },
+        {
+          "key": "crossfire",
+          "name": "CROSSFIRE",
+          "how": "SIDE GUNS  ·  RARE",
+          "what": "Side guns cross in front",
+          "seg": "side:crossfire|Laser,Small Laser",
+          "lines": [
+            [
+              "jax",
+              "Crossfire, on the side guns."
+            ],
+            [
+              "mira",
+              "Both wings aim inward. Everything in front gets caught."
+            ]
+          ]
+        },
+        {
+          "key": "rearguard",
+          "name": "REARGUARD",
+          "how": "SIDE GUNS  ·  MYTHIC",
+          "what": "Every side shot also fires back",
+          "seg": "side:rearguard|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "Rearguard!"
+            ],
+            [
+              "mira",
+              "Side guns shoot backwards too. Nothing sneaks past."
+            ]
+          ]
+        },
+        {
+          "key": "orbit",
+          "name": "ORBIT",
+          "how": "BUBBLE  ·  MYTHIC",
+          "what": "Bubbles circle your ship",
+          "seg": "front:orbit,side:orbit|Bubble Gun,Small Bubble",
+          "lines": [
+            [
+              "jax",
+              "Orbit, bubble guns only."
+            ],
+            [
+              "mira",
+              "Your bubbles circle the ship like a living shield."
+            ]
+          ]
+        }
+      ],
+      "outro": [
+        [
+          "jax",
+          "Next time: shot tricks. Crits, chains, and bounces."
+        ],
+        [
+          "mira",
+          "Kirian is on Steam. Every loadout is a trade."
+        ]
+      ]
+    },
+    "mods_shots": {
+      "n": 6,
+      "title": "MODS: SHOT TRICKS",
+      "tagline": "WHAT EACH SHOT DOES",
+      "tag": "MOD",
+      "layer": "RARE AND MYTHIC MODS DROP FROM BOSSES",
+      "next": "MODS: POWER & HULL",
+      "music": "tyrian_mobile/assets/skins/nex_machina/music/theme_3.ogg",
+      "take": {
+        "scenario": "boss",
+        "defines": {
+          "PROMO_SKINS": "nex_machina,lords_of_thunder,ikaruga,axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars,rtype,galaga",
+          "PROMO_SWITCH": "3",
+          "PROMO_SECONDS": "65",
+          "PROMO_BOSS_KILL": "999",
+          "PROMO_DAMAGE": "0.5",
+          "PROMO_MODS": "front:rate_plus|Vulcan Cannon,Small Vulcan;front:overdrive|Vulcan Cannon,Small Vulcan;front:heavy_plus|Blaster,Star Gun;front:deadeye|Blaster,Star Gun;front:lance|Laser,Small Laser;front:seeker|Bubble Gun,Small Bubble;front:chain|Vulcan Cannon,Small Vulcan;front:pinball|Blaster,Star Gun;front:frost|Bubble Gun,Small Bubble;front:furnace|Laser,Small Laser",
+          "PROMO_MOD_EVERY": "6",
+          "PROMO_GUN_LEVEL": "6"
+        }
+      },
+      "intro": [
+        [
+          "jax",
+          "Field Guide, episode six. Shot tricks."
+        ],
+        [
+          "mira",
+          "Same guns, very different bullets. Let's throw them at a boss."
+        ]
+      ],
+      "items": [
+        {
+          "key": "rate_plus",
+          "name": "RATE+",
+          "how": "ANY GUN  ·  RARE",
+          "what": "Fires 60 % faster",
+          "seg": "front:rate_plus|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "Rate plus."
+            ],
+            [
+              "mira",
+              "Sixty percent faster. Simple, and always good."
+            ]
+          ]
+        },
+        {
+          "key": "overdrive",
+          "name": "OVERDRIVE",
+          "how": "ANY GUN  ·  MYTHIC",
+          "what": "Twice the rate, fires on debt",
+          "seg": "front:overdrive|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "Overdrive!"
+            ],
+            [
+              "mira",
+              "Double rate, and it keeps firing even when your power runs dry."
+            ]
+          ]
+        },
+        {
+          "key": "heavy_plus",
+          "name": "HEAVY+",
+          "how": "ANY GUN  ·  RARE",
+          "what": "Bigger, slower, 50 % harder",
+          "seg": "front:heavy_plus|Blaster,Star Gun",
+          "lines": [
+            [
+              "jax",
+              "Heavy plus."
+            ],
+            [
+              "mira",
+              "Bigger, slower shots that hit half again as hard."
+            ]
+          ]
+        },
+        {
+          "key": "deadeye",
+          "name": "DEADEYE",
+          "how": "ANY GUN  ·  MYTHIC",
+          "what": "40 % crits, 5x on bosses",
+          "seg": "front:deadeye|Blaster,Star Gun",
+          "lines": [
+            [
+              "jax",
+              "Deadeye. The boss killer."
+            ],
+            [
+              "mira",
+              "Forty percent crit chance, and crits on bosses hit five times as hard."
+            ]
+          ]
+        },
+        {
+          "key": "lance",
+          "name": "LANCE",
+          "how": "ANY GUN  ·  MYTHIC",
+          "what": "Shots pierce everything",
+          "seg": "front:lance|Laser,Small Laser",
+          "lines": [
+            [
+              "jax",
+              "Lance!"
+            ],
+            [
+              "mira",
+              "Every shot goes through everything in a line."
+            ]
+          ]
+        },
+        {
+          "key": "seeker",
+          "name": "SEEKER",
+          "how": "ANY GUN  ·  RARE",
+          "what": "Strong homing",
+          "seg": "front:seeker|Bubble Gun,Small Bubble",
+          "lines": [
+            [
+              "jax",
+              "Seeker."
+            ],
+            [
+              "mira",
+              "Shots hunt their targets. Aim optional."
+            ]
+          ]
+        },
+        {
+          "key": "chain",
+          "name": "CHAIN",
+          "how": "ANY GUN  ·  MYTHIC",
+          "what": "Hits fork three ways, three times",
+          "seg": "front:chain|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "Chain. Watch this."
+            ],
+            [
+              "mira",
+              "Every hit forks into three, three times over. Crowds melt."
+            ]
+          ]
+        },
+        {
+          "key": "pinball",
+          "name": "PINBALL",
+          "how": "ANY GUN  ·  MYTHIC",
+          "what": "Shots bounce three times",
+          "seg": "front:pinball|Blaster,Star Gun",
+          "lines": [
+            [
+              "jax",
+              "Pinball!"
+            ],
+            [
+              "mira",
+              "Shots bounce off the walls, even the top. Three times."
+            ]
+          ]
+        },
+        {
+          "key": "frost",
+          "name": "FROST",
+          "how": "ANY GUN  ·  RARE",
+          "what": "Hits slow the target",
+          "seg": "front:frost|Bubble Gun,Small Bubble",
+          "lines": [
+            [
+              "jax",
+              "Frost."
+            ],
+            [
+              "mira",
+              "Every hit chills the target for a second."
+            ]
+          ]
+        },
+        {
+          "key": "furnace",
+          "name": "FURNACE",
+          "how": "ANY GUN  ·  CURSE",
+          "what": "80 % damage, huge power cost",
+          "seg": "front:furnace|Laser,Small Laser",
+          "lines": [
+            [
+              "jax",
+              "Furnace. A curse!"
+            ],
+            [
+              "mira",
+              "Eighty percent more damage, but it eats your generator alive."
+            ]
+          ]
+        }
+      ],
+      "outro": [
+        [
+          "jax",
+          "Next: power and hull mods."
+        ],
+        [
+          "mira",
+          "Kirian, on Steam. Go break a boss."
+        ]
+      ]
+    },
+    "mods_power": {
+      "n": 7,
+      "title": "MODS: POWER & HULL",
+      "tagline": "FUEL THE GUNS, SURVIVE THE STORM",
+      "tag": "MOD",
+      "layer": "GENERATOR AND HULL RACKS: ONE SOCKET EACH ON THE FALCON",
+      "next": null,
+      "music": "tyrian_mobile/assets/skins/axelay/music/theme_2.ogg",
+      "take": {
+        "scenario": "boss",
+        "defines": {
+          "PROMO_SKINS": "axelay,default,tempest,star_fox,blazing_lazers,abadox,luftrausers,gradius_v,fantasy_zone,thunder_force,twinbee,zaxxon,geometry_wars,rtype,galaga,nex_machina,lords_of_thunder,ikaruga",
+          "PROMO_SWITCH": "3",
+          "PROMO_SECONDS": "90",
+          "PROMO_BOSS_KILL": "999",
+          "PROMO_DAMAGE": "0.5",
+          "PROMO_GUN_LEVEL": "6",
+          "PROMO_HURT": "true",
+          "PROMO_MODS": "gen:reactor|Laser,Small Laser;gen:surge|Vulcan Cannon,Small Vulcan;gen:siphon;gen:flux|Blaster,Star Gun;hull:magnet_plus;hull:mirror;hull:ghost;hull:nova|Vulcan Cannon,Small Vulcan;hull:satellite;hull:timewarp;hull:gambler|Blaster,Star Gun;hull:glass|Vulcan Cannon,Small Vulcan",
+          "PROMO_MOD_EVERY": "6"
+        }
+      },
+      "intro": [
+        [
+          "jax",
+          "Field Guide, episode seven. Power and hull."
+        ],
+        [
+          "mira",
+          "The quiet mods. Until you get hit. So today, we're letting the boss hit us."
+        ]
+      ],
+      "items": [
+        {
+          "key": "reactor",
+          "name": "REACTOR",
+          "how": "GENERATOR  ·  MYTHIC",
+          "what": "2.2x power; oversized guns fire anyway",
+          "seg": "gen:reactor|Laser,Small Laser",
+          "lines": [
+            [
+              "jax",
+              "Reactor, the mythic generator."
+            ],
+            [
+              "mira",
+              "More than double the power, and guns too big for it still fire."
+            ]
+          ]
+        },
+        {
+          "key": "surge",
+          "name": "SURGE",
+          "how": "GENERATOR  ·  RARE",
+          "what": "Full for a second: next shots hit double",
+          "seg": "gen:surge|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "Surge."
+            ],
+            [
+              "mira",
+              "Keep the generator full for a second, and every gun's next shot hits double."
+            ]
+          ]
+        },
+        {
+          "key": "siphon",
+          "name": "SIPHON",
+          "how": "GENERATOR  ·  RARE",
+          "what": "Every kill refills the generator",
+          "seg": "gen:siphon",
+          "lines": [
+            [
+              "jax",
+              "Siphon."
+            ],
+            [
+              "mira",
+              "Every kill tops your generator up. Keep killing, keep firing."
+            ]
+          ]
+        },
+        {
+          "key": "flux",
+          "name": "FLUX",
+          "how": "GENERATOR  ·  MYTHIC",
+          "what": "All guns cost 40 % less power",
+          "seg": "gen:flux|Blaster,Star Gun",
+          "lines": [
+            [
+              "jax",
+              "Flux. Mythic, and here's why."
+            ],
+            [
+              "mira",
+              "Every gun costs forty percent less power. The only mod that cuts the price."
+            ]
+          ]
+        },
+        {
+          "key": "magnet_plus",
+          "name": "MAGNET+",
+          "how": "HULL  ·  RARE",
+          "what": "Every pickup flies to you",
+          "seg": "hull:magnet_plus",
+          "lines": [
+            [
+              "jax",
+              "Magnet plus."
+            ],
+            [
+              "mira",
+              "Every pickup on the screen comes to you. No detours."
+            ]
+          ]
+        },
+        {
+          "key": "mirror",
+          "name": "MIRROR",
+          "how": "HULL  ·  MYTHIC",
+          "what": "60 % of shots bounce back, guided",
+          "seg": "hull:mirror",
+          "lines": [
+            [
+              "jax",
+              "Mirror!"
+            ],
+            [
+              "mira",
+              "Six shots in ten bounce right back, and they hunt."
+            ]
+          ]
+        },
+        {
+          "key": "ghost",
+          "name": "GHOST",
+          "how": "HULL  ·  RARE",
+          "what": "Untouchable for 1.5 s after a hit",
+          "seg": "hull:ghost",
+          "lines": [
+            [
+              "jax",
+              "Ghost."
+            ],
+            [
+              "mira",
+              "Take a hit, and you're untouchable for a second and a half."
+            ]
+          ]
+        },
+        {
+          "key": "nova",
+          "name": "NOVA",
+          "how": "HULL  ·  MYTHIC",
+          "what": "Shield breaks: the screen explodes",
+          "seg": "hull:nova|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "Nova. Watch the shield."
+            ],
+            [
+              "mira",
+              "When it breaks, everything on screen gets hit. Bosses too."
+            ]
+          ]
+        },
+        {
+          "key": "satellite",
+          "name": "SATELLITE",
+          "how": "HULL  ·  MYTHIC",
+          "what": "A drone fires a copy of your front gun",
+          "seg": "hull:satellite",
+          "lines": [
+            [
+              "jax",
+              "Satellite."
+            ],
+            [
+              "mira",
+              "A little drone rides along, firing a copy of your front gun."
+            ]
+          ]
+        },
+        {
+          "key": "timewarp",
+          "name": "TIMEWARP",
+          "how": "HULL  ·  MYTHIC",
+          "what": "Hit: enemies slow down for a moment",
+          "seg": "hull:timewarp",
+          "lines": [
+            [
+              "jax",
+              "Timewarp!"
+            ],
+            [
+              "mira",
+              "Get hit, and the enemies crawl while you don't."
+            ]
+          ]
+        },
+        {
+          "key": "gambler",
+          "name": "GAMBLER",
+          "how": "HULL  ·  MYTHIC",
+          "what": "Every shot is a random gun",
+          "seg": "hull:gambler|Blaster,Star Gun",
+          "lines": [
+            [
+              "jax",
+              "Gambler."
+            ],
+            [
+              "mira",
+              "Every single shot is a random gun. Pure chaos."
+            ]
+          ]
+        },
+        {
+          "key": "glass",
+          "name": "GLASS",
+          "how": "HULL  ·  CURSE",
+          "what": "Double damage, half the hull",
+          "seg": "hull:glass|Vulcan Cannon,Small Vulcan",
+          "lines": [
+            [
+              "jax",
+              "And Glass. A curse."
+            ],
+            [
+              "mira",
+              "Double damage, half the hull. Feeling lucky?"
+            ]
+          ]
+        }
+      ],
+      "outro": [
+        [
+          "jax",
+          "That's the whole Field Guide. Seven episodes."
+        ],
+        [
+          "mira",
+          "Kirian is on Steam. Die, keep everything, and go try them all."
+        ]
+      ]
+    }
+  }
+}

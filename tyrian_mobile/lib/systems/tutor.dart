@@ -6,6 +6,7 @@ import '../entities/hostile.dart';
 import '../game/platform_config.dart' as platform;
 import '../game/tyrian_game.dart';
 import '../input/last_input.dart';
+import '../input/pad_scheme.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
 import '../ui/com_center.dart' show swapHintVisible;
@@ -149,6 +150,11 @@ class Tutor {
     if (!_touch && LastInput.keyboardMouse) {
       _once('flyMouse', l.tutFlyMouse, delay: afterTitle);
     }
+    // Nothing on screen says which trigger fires.
+    if (!_touch && LastInput.pad) {
+      _once('flyPad', l.tutFlyPad(PadSettings.southpaw ? 'LT' : 'RT'),
+          delay: afterTitle);
+    }
     // The second set is worth a word once there is one to fly.
     if (_touch && swapHintVisible(game.vessel, touch: true)) {
       _once('two', l.swapHint, delay: afterTitle + 1);
@@ -163,7 +169,7 @@ class Tutor {
     // A campaign node states its own objectives.
     if (game.mode == GameMode.campaign &&
         game.currentSectorIndex < kCampaignNodes.length) {
-      final goals = kCampaignNodes[game.currentSectorIndex].objectives;
+      final goals = game.objectivesFor(game.currentSectorIndex);
       if (goals.isNotEmpty) {
         return goals.map((o) => o.localizedText(l)).join(' · ');
       }

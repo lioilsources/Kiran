@@ -58,4 +58,12 @@ void main() {
       expect((saturated.b * 255).round(), greaterThan(60));
     });
   });
+
+  test('red-enemy skins escalate cold, the rest hot', () {
+    final hot = BgZones.tintFor(19, 'default')!;
+    final cold = BgZones.tintFor(19, 'galaga')!;
+    expect(hot.r, greaterThan(hot.b));
+    expect(cold.b, greaterThan(cold.r));
+    expect(BgZones.tintFor(5, 'galaga'), isNull);
+  });
 }

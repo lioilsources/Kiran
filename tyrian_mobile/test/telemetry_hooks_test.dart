@@ -7,8 +7,13 @@ import 'package:tyrian_mobile/game/telemetry_probe.dart';
 import 'package:tyrian_mobile/game/tyrian_game.dart';
 import 'package:tyrian_mobile/l10n/l10n.dart';
 import 'package:tyrian_mobile/services/telemetry_service.dart';
+import 'package:tyrian_mobile/systems/campaign.dart';
+import 'package:tyrian_mobile/systems/campaign_curriculum.dart';
 import 'package:tyrian_mobile/systems/dev_type.dart';
 import 'package:tyrian_mobile/systems/mods/mods_state.dart';
+import 'package:tyrian_mobile/systems/sigils/sigil_recognizer.dart';
+import 'package:tyrian_mobile/systems/sigils/sigil_spec.dart';
+import 'package:tyrian_mobile/systems/training/campaign_lesson.dart';
 import 'package:tyrian_mobile/ui/com_center.dart';
 
 /// The game's own hooks (Prompts/33 T2) produce events that pass the
@@ -129,5 +134,25 @@ void main() {
     expect(close['buys'], 1);
     expect(close['exit'], 'start');
     expect(close['left_affordable'], isTrue);
+  });
+
+  test('a lesson reports how far it got, once', () {
+    final g = game()
+      ..campaign = CampaignState(completed: {0})
+      ..lessonRun = CampaignLesson(CampaignCurriculum.steps.first);
+    TelemetryProbe.lessonStart(g);
+    expect(last('lesson_start')['lesson'], 'hop');
+    expect(last('lesson_start')['again'], isFalse);
+    final run = g.lessonRun!..onDemo();
+    while (run.phase == CampaignLessonPhase.watch) {
+      run.confirm();
+    }
+    run.onReading(const SigilReading(
+        spec: null, drawn: [], layer: SigilLayer.hull, drawTime: 0.2));
+    TelemetryProbe.lessonEnd(g, 'menu');
+    TelemetryProbe.lessonEnd(g, 'quit');
+    expect(t.queued.where((e) => e.name == 'lesson_end'), hasLength(1));
+    final e = last('lesson_end');
+    expect((e['result'], e['phase'], e['misses']), ('menu', 'trace', 1));
   });
 }

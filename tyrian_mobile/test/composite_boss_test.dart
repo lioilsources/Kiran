@@ -127,13 +127,6 @@ void main() {
   });
 
   group('boss waves on the map', () {
-    test('a campaign boss node carries the ordinal it is drawn for', () {
-      for (final node in kCampaignNodes.where((n) => n.isBoss)) {
-        expect(bossPartsForOrdinal(node.bossOrdinal!), hasLength(node.bossOrdinal!),
-            reason: node.caption);
-      }
-    });
-
     test('the boss enters after the last wave has flown', () {
       final s = Campaign.buildNodeContent(4);
       final lastWaveEnd = s.fleets

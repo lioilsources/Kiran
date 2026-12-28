@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tyrian_mobile/entities/boss.dart';
 import 'package:tyrian_mobile/entities/hostile.dart';
 import 'package:tyrian_mobile/game/game_config.dart' as config;
 import 'package:tyrian_mobile/services/asset_library.dart';
@@ -39,7 +38,7 @@ void main() {
       for (final node in kCampaignNodes) {
         expect(
           NodePreview(node.index).bossParts,
-          node.isBoss ? bossPartsForOrdinal(node.bossOrdinal!) : isEmpty,
+          node.bossParts,
           reason: node.caption,
         );
       }

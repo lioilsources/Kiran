@@ -209,6 +209,13 @@ const Color hostileGlowL4      = Color(0xFFFF2200); // red    (collision dmg 13â
 const Color hostileGlowBoss    = Color(0xFFFF00CC); // magenta (collision dmg 19+)
 const Color structureGlowColor = Color(0xCCAAAAAA); // light gray
 
+// Enemy shots and pickups glow so they read on any background: a dark halo
+// for pale grounds, the colour added on top for dark ones (GlowSprite).
+const Color enemyShotGlowColor = Color(0xFFFF4A3A); // hot red-orange
+const double enemyShotGlowScale = 1.1; // glow radius per the shot's longer side
+const double enemyShotGlowMin = 9.0; // smallest glow radius, logical px
+const double pickupGlowScale = 0.95; // glow radius per the pickup's side
+
 // --- Sigils: right-stick combat (Prompts/28) --------------------------------
 // The catalogue's own numbers (cost, duration, phase windows, paths) live in
 // systems/sigils/sigil_catalog.dart; these are the knobs of the systems.

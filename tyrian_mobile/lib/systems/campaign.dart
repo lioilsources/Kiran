@@ -3,11 +3,14 @@ import 'dart:math';
 import '../entities/boss.dart';
 import '../entities/vessel.dart';
 import '../game/challenge.dart';
+import '../game/game_config.dart' as config;
 import '../game/tyrian_game.dart';
 import '../l10n/l10n.dart';
 import '../rendering/bg_zones.dart';
+import 'campaign_curriculum.dart';
 import 'dev_type.dart';
 import 'sector.dart';
+import 'sigils/sigil_streak.dart';
 import 'weapon_family.dart';
 
 /// What an objective measures. Evaluation lives in campaign_tracker.dart;
@@ -29,6 +32,9 @@ enum ObjectiveKind {
   bossPartDestroyed,
   allBossParts,
   bossUnderTime,
+
+  /// Use the sigil just learned, [ObjectiveSpec.amount] times in a row.
+  castSigil,
 }
 
 /// One task on a campaign node. [required] tasks gate the next node; the rest
@@ -46,12 +52,16 @@ class ObjectiveSpec {
   /// Weapon this task wants in [slot], by `DevType.name`.
   final String? weaponName;
 
+  /// The lesson a [ObjectiveKind.castSigil] task puts to use.
+  final CurriculumStep? step;
+
   const ObjectiveSpec(this.id, this.kind, this.text,
       {this.required = false,
       this.amount = 0,
       this.family,
       this.slot,
-      this.weaponName});
+      this.weaponName,
+      this.step});
 
   /// [text] in the player's language. [text] itself stays English: it is
   /// what the tests and logs quote.
@@ -94,6 +104,8 @@ class ObjectiveSpec {
         return l.objStripBoss;
       case 'bossfast':
         return l.objBossUnder(amount);
+      case 'sigil':
+        return _practiceText(l, step!);
     }
     return text;
   }
@@ -119,7 +131,8 @@ class ObjectiveSpec {
         amount = n,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   /// Same, as a star — a higher bar than the required count.
   const ObjectiveSpec.sweep(int n)
@@ -130,7 +143,8 @@ class ObjectiveSpec {
         amount = n,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   const ObjectiveSpec.untouched()
       : id = 'untouched',
@@ -140,7 +154,8 @@ class ObjectiveSpec {
         amount = 0,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   const ObjectiveSpec.hull(int percent)
       : id = 'hull',
@@ -150,7 +165,8 @@ class ObjectiveSpec {
         amount = percent,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   /// Kills whose final blow came from a given weapon family — the elemental
   /// death effect is the feedback, so this teaches what each gun does.
@@ -162,7 +178,8 @@ class ObjectiveSpec {
         amount = n,
         family = f,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   /// Kills landed by whatever sits in the side slots. Teaches that the side
   /// guns are doing work, not decoration.
@@ -174,7 +191,8 @@ class ObjectiveSpec {
         amount = n,
         family = null,
         slot = WeaponSlot.leftGun,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   /// Fly the node with a named gun mounted — read off the ship at launch, so
   /// it is a shopping instruction rather than something to chase mid-flight.
@@ -189,7 +207,8 @@ class ObjectiveSpec {
         amount = 0,
         family = null,
         slot = inSlot,
-        weaponName = weapon;
+        weaponName = weapon,
+        step = null;
 
   /// Any side gun at all, in either slot.
   const ObjectiveSpec.armSides({this.required = false})
@@ -199,7 +218,8 @@ class ObjectiveSpec {
         amount = 0,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   /// A slot upgraded to at least [level] — the shop's other half.
   const ObjectiveSpec.upgraded(WeaponSlot s, int level, String label,
@@ -210,7 +230,8 @@ class ObjectiveSpec {
         amount = level,
         family = null,
         slot = s,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   /// Pickups caught — the drops a cleared fleet leaves behind.
   const ObjectiveSpec.collect(int n)
@@ -221,7 +242,8 @@ class ObjectiveSpec {
         amount = n,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   /// Fleets wiped to the last ship, which is what makes them drop at all.
   const ObjectiveSpec.wipeFleets(int n, {this.required = false})
@@ -231,7 +253,8 @@ class ObjectiveSpec {
         amount = n,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   const ObjectiveSpec.noRam()
       : id = 'noram',
@@ -241,7 +264,8 @@ class ObjectiveSpec {
         amount = 0,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   const ObjectiveSpec.under(int seconds)
       : id = 'fast',
@@ -251,7 +275,8 @@ class ObjectiveSpec {
         amount = seconds,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   /// Shoot every bolted-on piece off the boss yourself. Pieces that die with
   /// the core do not count, so this means dismantling it first.
@@ -263,7 +288,8 @@ class ObjectiveSpec {
         amount = 0,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 
   /// Kill the boss core within [seconds] of it arriving — timed from the
   /// core's spawn, not the node's start, so the waves before it don't count.
@@ -276,8 +302,30 @@ class ObjectiveSpec {
         amount = seconds,
         family = null,
         slot = null,
-        weaponName = null;
+        weaponName = null,
+        step = null;
 }
+
+/// The curriculum's task in a mission (Prompts/40 §3.8). Not part of the
+/// node table: it is there only for a pilot who has sigils and has just
+/// learned one (TyrianGame.objectivesFor). A gate, or a star for a trick.
+ObjectiveSpec practiceObjective(CurriculumStep p) => ObjectiveSpec(
+    'sigil', ObjectiveKind.castSigil, 'Use ${p.title} ×${p.needed}',
+    required: p.required, amount: p.needed, step: p);
+
+String _practiceText(AppLocalizations l, CurriculumStep p) => switch (p.rule!) {
+      PracticeRule.shape => l.objSigilRow(
+          CampaignCurriculum.sigilsOf(p).map((s) => s.name).join(' / '),
+          p.needed),
+      PracticeRule.layer => l.objLayerRow(p.title, p.needed),
+      PracticeRule.ping => l.objPing(p.needed),
+      PracticeRule.gear => l.objGear(p.needed),
+      PracticeRule.graze => l.objGraze(p.needed),
+      PracticeRule.chain =>
+        p.required ? l.objChain(p.needed) : l.objFlowS,
+      PracticeRule.mega => l.objMega,
+      PracticeRule.through => l.objThrough(p.needed),
+    };
 
 class CampaignNode {
   final int index;
@@ -294,6 +342,11 @@ class CampaignNode {
       {this.bossOrdinal, this.objectives = const [ObjectiveSpec.clear]});
 
   bool get isBoss => bossOrdinal != null;
+
+  /// This node's boss, or null.
+  CampaignBoss? get boss =>
+      bossOrdinal == null ? null : kCampaignBosses[bossOrdinal! - 1];
+  List<PartKind> get bossParts => boss?.parts ?? const [];
   int get zone => BgZones.forLevel(level);
 
   Iterable<ObjectiveSpec> get requiredObjectives =>
@@ -301,6 +354,70 @@ class CampaignNode {
   Iterable<ObjectiveSpec> get starObjectives =>
       objectives.where((o) => !o.required);
 }
+
+/// How strong a campaign boss is. The one place its numbers live
+/// (Prompts/41): the four bosses grow by steps, each adding something new.
+class CampaignBoss {
+  /// Seconds of clean fire its core should take.
+  final double ttk;
+
+  /// HP the core never goes under: [ttk] at the DPS a pilot is likely to
+  /// bring to that mission. A stronger ship meets more, at the same [ttk].
+  final int hpFloor;
+
+  /// Share of the full boss shot (75 at these levels).
+  final double damageMul;
+
+  /// Phase-1 cadence, 40 fps frames.
+  final int rechargeFrames;
+  final List<PartKind> parts;
+  final int phase3Fan;
+  final bool phase3Burst;
+  final bool dives;
+
+  const CampaignBoss({
+    required this.ttk,
+    required this.hpFloor,
+    required this.damageMul,
+    required this.rechargeFrames,
+    this.parts = const [],
+    this.phase3Fan = 5,
+    this.phase3Burst = true,
+    this.dives = true,
+  });
+}
+
+/// Bosses 1 to 4 (nodes 5, 10, 15 and 20), at Challenge.normal.
+const List<CampaignBoss> kCampaignBosses = [
+  // A bare core that only hovers and sweeps: the fight itself is the lesson.
+  CampaignBoss(
+      ttk: 16,
+      hpFloor: 2500,
+      damageMul: 0.4,
+      rechargeFrames: 130,
+      phase3Fan: 3,
+      phase3Burst: false,
+      dives: false),
+  CampaignBoss(
+      ttk: 20,
+      hpFloor: 5000,
+      damageMul: 0.6,
+      rechargeFrames: 124,
+      parts: [PartKind.turret],
+      phase3Burst: false),
+  CampaignBoss(
+      ttk: 24,
+      hpFloor: 9000,
+      damageMul: 0.8,
+      rechargeFrames: 118,
+      parts: [PartKind.turret, PartKind.shieldPod]),
+  CampaignBoss(
+      ttk: 30,
+      hpFloor: 14000,
+      damageMul: 1,
+      rechargeFrames: 106,
+      parts: kBossPartProgression),
+];
 
 /// The twenty nodes of the campaign, in play order. Nodes 0-17 are the
 /// eighteen hand-authored parts (levels 1-6); 18-19 are campaign-only level-7
@@ -340,7 +457,7 @@ const List<CampaignNode> kCampaignNodes = [
   CampaignNode(4, 'Inner Zone II', 2, bossOrdinal: 1, objectives: [
     ObjectiveSpec.clear,
     ObjectiveSpec.kills(22, required: true),
-    ObjectiveSpec.strip(),
+    ObjectiveSpec.hull(50),
     ObjectiveSpec.untouched(),
     ObjectiveSpec.bossUnder(25),
   ]),
@@ -456,6 +573,9 @@ class CampaignState {
   final Map<int, Set<String>> stars;
   Map<String, dynamic> vessel;
 
+  /// Curriculum lessons passed (Prompts/40), by [CurriculumStep.id].
+  final Set<String> lessons;
+
   /// Fixed when the campaign is created and never changed by the menu: a
   /// run's stars and clears were earned at one challenge, and switching it
   /// halfway would make them say nothing. Saves older than this field load
@@ -467,9 +587,11 @@ class CampaignState {
     Set<int>? completed,
     Map<int, Set<String>>? stars,
     Map<String, dynamic>? vessel,
+    Set<String>? lessons,
     this.challenge = Challenge.normal,
   })  : completed = completed ?? {},
         stars = stars ?? {},
+        lessons = lessons ?? {},
         vessel = vessel ?? {};
 
   bool isUnlocked(int node) => node >= 0 && node <= currentNode;
@@ -494,10 +616,32 @@ class CampaignState {
           for (final e in stars.entries) '${e.key}': e.value.toList()..sort(),
         },
         'vessel': vessel,
+        'lessons': lessons.toList()..sort(),
+        'curriculum': _curriculum,
         'challenge': challenge.id,
       };
 
+  /// Which curriculum the save's lessons were written by: 2 since the whole
+  /// campaign teaches.
+  static const _curriculum = 2;
+
+  /// The save came from before the curriculum with missions already flown:
+  /// the map says once that they count as learned.
+  bool upgraded = false;
+
+  static Set<String> _lessonsOf(Map<String, dynamic> m) {
+    final done = {
+      for (final v in (m['completed'] as List?) ?? const []) (v as num).toInt(),
+    };
+    if (m['lessons'] is! List) return CampaignCurriculum.fromProgress(done);
+    final had = {for (final v in m['lessons'] as List) v as String};
+    return m['curriculum'] == null
+        ? CampaignCurriculum.upgrade(done, had)
+        : had;
+  }
+
   factory CampaignState.fromJson(Map<String, dynamic> m) => CampaignState(
+        lessons: _lessonsOf(m),
         challenge: Challenge.fromId(m['challenge'] as String?),
         currentNode: (m['currentNode'] as num?)?.toInt() ?? 0,
         completed: {
@@ -507,12 +651,23 @@ class CampaignState {
         stars: {
           for (final e in ((m['stars'] as Map?) ?? const {}).entries)
             int.parse(e.key as String): {
-              for (final s in (e.value as List)) s as String,
+              for (final s in (e.value as List))
+                _starId(int.parse(e.key as String), s as String),
             },
         },
         vessel: Map<String, dynamic>.from((m['vessel'] as Map?) ?? const {}),
-      );
+      )..upgraded = m['curriculum'] == null &&
+          ((m['completed'] as List?)?.isNotEmpty ?? false);
 }
+
+/// Boss 1 lost its parts (Prompts/41), and its star for shooting them off
+/// became one for the hull left: who earned the old one keeps a star.
+String _starId(int node, String id) =>
+    id == 'strip' &&
+            node < kCampaignNodes.length &&
+            kCampaignNodes[node].bossParts.isEmpty
+        ? 'hull'
+        : id;
 
 abstract final class Campaign {
   static int get nodeCount => kCampaignNodes.length;
@@ -536,18 +691,19 @@ abstract final class Campaign {
   static Sector buildNode(int index, TyrianGame game) {
     final node = kCampaignNodes[index];
     final s = buildNodeContent(index);
-    final n = node.bossOrdinal;
-    if (n != null) {
-      // Shorter target time-to-kill than the endless boss: a boss node should
-      // still feel like a minute-long session, not a siege. The pieces carry
-      // HP of their own on top of the core's, so the core's own target stays
-      // deliberately modest.
+    final boss = node.boss;
+    if (boss != null) {
       Sector.addBossWave(s,
-          ordinal: n,
-          dps: max(poweredDps(game.vessel), 100.0),
-          ttk: 15.0 + 4.0 * n,
-          hpFloor: 6000 + 4000 * n,
-          parts: bossPartsForOrdinal(n));
+          ordinal: node.bossOrdinal!,
+          dps: max(sustainedDps(game.vessel), 100.0),
+          ttk: boss.ttk,
+          hpFloor: boss.hpFloor,
+          parts: boss.parts,
+          damageMul: boss.damageMul,
+          rechargeFrames: boss.rechargeFrames,
+          phase3Fan: boss.phase3Fan,
+          phase3Burst: boss.phase3Burst,
+          dives: boss.dives);
     }
     return s;
   }
@@ -594,5 +750,21 @@ abstract final class Campaign {
     final s = v.satellite;
     if (s != null) total += v.effectiveDps(s);
     return total;
+  }
+
+  /// [poweredDps] cut to what the generator recharges with the trigger held:
+  /// what the ship really deals, and what a boss's HP is sized to
+  /// (Prompts/42). Guns that cannot fire at all ask for no power here.
+  static double sustainedDps(Vessel v) {
+    var guns = 0.0, need = 0.0;
+    for (final d in v.devices) {
+      if (d.slot == WeaponSlot.generator || !v.canPower(d)) continue;
+      guns += v.effectiveDps(d);
+      final p = v.planFor(d);
+      if (p.cooldown > 0) need += p.pwrNeed / p.cooldown;
+    }
+    final gen = v.genPower * config.originalFps;
+    if (need <= gen) return poweredDps(v);
+    return poweredDps(v) - guns * (1 - gen / need);
   }
 }

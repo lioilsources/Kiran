@@ -14,6 +14,9 @@ class SigilMeter {
   bool infinite = false;
 
   int flow = 0;
+
+  /// FLOW counts. The campaign opens it with its own lesson (Prompts/40).
+  bool flowOpen = true;
   double _idle = 0;
   double _decay = 0;
   final List<SigilKind> _recent = [];
@@ -49,7 +52,7 @@ class SigilMeter {
   /// A sigil went off. FLOW grows when it differs from the two before it;
   /// a mirrored one is the same sigil.
   void onCast(SigilKind k) {
-    if (!_recent.contains(k)) flow = math.min(config.flowMax, flow + 1);
+    if (flowOpen && !_recent.contains(k)) flow = math.min(config.flowMax, flow + 1);
     _recent.add(k);
     if (_recent.length > 2) _recent.removeAt(0);
     _idle = 0;

@@ -447,18 +447,30 @@ func parseLayerName(name string) (layer, zone int, ok bool) {
 // temporary files are involved. Note the argument order: -o must come before
 // the "--" separator, otherwise cwebp reads "-o" and "-" as further input files
 // and silently produces nothing.
-func saveWebP(path string, img image.Image, opaque bool) error {
-	var src bytes.Buffer
-	if err := png.Encode(&src, img); err != nil {
-		return fmt.Errorf("encode png for %s: %w", path, err)
-	}
+// SaveOverlayWebP writes an overlay of background set V: 384x768 at a lower
+// quality. Overlays are drawn at 60 % behind the ships and are four fifths
+// of a skin's background bytes; at this size set V fits the size budget of
+// Prompts/39 §3.1. The renderer scales by the image's own width.
+func SaveOverlayWebP(path string, img image.Image) error {
+	return encodeWebP(path, ResizeExact(img, 384, 768), []string{"-q", "75", "-m", "6", "-metadata", "none", "-alpha_q", "70", "-alpha_filter", "best"})
+}
 
+func saveWebP(path string, img image.Image, opaque bool) error {
 	args := []string{"-q", "82", "-m", "6", "-metadata", "none"}
 	if opaque {
 		args = append(args, "-noalpha")
 	} else {
 		args = append(args, "-alpha_q", "90", "-alpha_filter", "best")
 	}
+	return encodeWebP(path, img, args)
+}
+
+func encodeWebP(path string, img image.Image, args []string) error {
+	var src bytes.Buffer
+	if err := png.Encode(&src, img); err != nil {
+		return fmt.Errorf("encode png for %s: %w", path, err)
+	}
+
 	args = append(args, "-o", "-", "--", "-")
 
 	cmd := exec.Command("cwebp", args...)

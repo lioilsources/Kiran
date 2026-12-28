@@ -129,10 +129,17 @@ Cold start, or a new session after more than 30 minutes in the background.
 | `start` | enum | `cold`, `resume` |
 | `session_band_first` | bool | the first session of this install in its `session_band` (counted on the device) |
 | `days_band_first` | bool | the first session of this install in its `days_band` (counted on the device) |
+| `day_first` | bool | the first `app_open` of this install on its local day (DAU) |
+| `week_first` | bool | the first `app_open` of this install in its local week, Monday to Sunday (WAU) |
+| `month_first` | bool | the first `app_open` of this install in its local month (MAU) |
+| `install_week` | int, optional | install week, Monday-based weeks since 1970 (week 1 starts 1970-01-05); only with `day_first` and never for pilots from before measuring |
+| `day_index` | int, optional | days since install, 0–400; same condition as `install_week` |
 
 `session_band_first` and `days_band_first` give exact counts of installs
 that reached their 2nd, 3rd, 6th and 11th session and day 1, 2, 7 and 30,
-without any id.
+without any id. `day_first`, `week_first` and `month_first` give daily,
+weekly and monthly active installs, and `install_week` with `day_index`
+weekly cohort retention (ol1n_telemetry 0.3 pulse, LIVEOPS §6.2 and D10).
 
 ### `menu_ready`
 
@@ -219,6 +226,30 @@ The sector being flown ends.
 | `boss` | bool | a boss was on the field |
 | `switches` | int | weapons swapped in flight (sigil swaps) |
 
+### `lesson_start`
+
+A campaign lesson (JAX and MIRA teaching a sigil after a mission) begins.
+During a lesson the common `mode` reads `arena`.
+
+| Property | Type | Values |
+|---|---|---|
+| `lesson` | enum | the lesson, from `CampaignCurriculum.steps`: `hop`, `sidestep`, `strike`, `retreat`, `arms`, … `finale` |
+| `again` | bool | already passed earlier, repeated by choice |
+
+### `lesson_end`
+
+The lesson ends. A `lesson_start` with no `lesson_end` in its session: the
+player left the app in the middle of it.
+
+| Property | Type | Values |
+|---|---|---|
+| `lesson` | enum | as in `lesson_start` |
+| `again` | bool | as in `lesson_start` |
+| `result` | enum | `done` (passed), `menu` (left to the main menu), `quit` (quit to desktop) |
+| `phase` | enum | how far it got: `watch` (the demonstration), `trace` (drawing with the world standing still), `rules`, `live` (three in a row at full speed), `done` |
+| `secs` | int | seconds since it began, pauses included |
+| `misses` | int | drawings that read wrong and rows of successes that broke |
+
 ### `session_pause`
 
 The app goes to the background or closes.
@@ -260,6 +291,9 @@ everywhere; split by `line` and `platform` where useful):
    `menu`, `background`, `quit`); for deaths, breakdown by `cause` and
    `boss`, and median `secs`. A second table for `mode = campaign` by
    `index`.
+7. **Lessons.** Per `lesson` with `again = false`: `lesson_start` against
+   `lesson_end` with `result = done`, the `phase` of the rest, median `secs`
+   and `misses`; broken down by `input`.
 
 Load times: `menu_ready.ms` and `skin_tap.load_ms` (where `result = play`),
 p50/p90 by `platform`.

@@ -68,8 +68,7 @@ class NodePreview {
 
   Set<String> get enemySprites => {for (final w in _waves) w.sprite};
   bool get hasAsteroids => _rocks.isNotEmpty;
-  List<PartKind> get bossParts =>
-      node.isBoss ? bossPartsForOrdinal(node.bossOrdinal!) : const [];
+  List<PartKind> get bossParts => node.bossParts;
 
   /// Every ship and rock on the field [t] seconds in.
   Iterable<PreviewActor> actorsAt(double t) sync* {

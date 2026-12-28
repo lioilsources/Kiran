@@ -14,6 +14,9 @@ import '../l10n/l10n.dart';
 import '../systems/mods/hull_spec.dart';
 import '../systems/mods/mod_rewards.dart';
 import 'mod_text.dart';
+import '../rendering/sigil_hud.dart';
+import '../systems/campaign_curriculum.dart';
+import 'sigil_glyph.dart';
 
 /// The objective list, shown twice: as a briefing on the map (no progress
 /// yet) and as the score sheet on the result card.
@@ -111,6 +114,12 @@ class CampaignResultCard extends StatefulWidget {
   final VoidCallback onContinue;
   final VoidCallback onRetry;
 
+  /// The sigil lesson this clear opened: CONTINUE leads into it.
+  final CurriculumStep? newLesson;
+
+  /// Repeats the lesson of a sigil task that was not met.
+  final VoidCallback? onLessonAgain;
+
   const CampaignResultCard({
     super.key,
     required this.node,
@@ -120,6 +129,8 @@ class CampaignResultCard extends StatefulWidget {
     this.reward = ModReward.nothing,
     required this.onContinue,
     required this.onRetry,
+    this.newLesson,
+    this.onLessonAgain,
   });
 
   @override
@@ -127,6 +138,42 @@ class CampaignResultCard extends StatefulWidget {
 }
 
 class _CampaignResultCardState extends State<CampaignResultCard> {
+  /// What the lesson behind CONTINUE teaches.
+  Widget _sigilBlock(BuildContext context, CurriculumStep step) {
+    final sigils = CampaignCurriculum.sigilsOf(step);
+    final hue = SigilHud.layerColors[step.spec?.layer] ??
+        const Color(0xFFFFE070);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: hue.withAlpha(24),
+        borderRadius: BorderRadius.circular(_theme.cornerRadius),
+        border: Border.all(color: hue.withAlpha(150)),
+      ),
+      child: Row(children: [
+        if (step.spec case final spec?) ...[
+          SigilGlyph(spec: spec, size: 52),
+          const SizedBox(width: 12),
+        ],
+        Expanded(
+          child: Text(
+            sigils.isEmpty
+                ? '${context.l10n.newSkill}\n${step.title}'
+                : '${context.l10n.newSigil}\n'
+                    '${sigils.map((s) => s.name).join(' · ')}',
+            style: _theme.styled(TextStyle(
+              color: hue,
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 2,
+            )),
+          ),
+        ),
+      ]),
+    );
+  }
+
   /// The mods as cards in their rarity colour, then any new hull.
   Widget _rewardBlock(BuildContext context) {
     final l = context.l10n;
@@ -221,6 +268,8 @@ class _CampaignResultCardState extends State<CampaignResultCard> {
         if (widget.result.requiredMet) (context.l10n.continueButton, widget.onContinue),
         (widget.result.requiredMet ? context.l10n.replayNode : context.l10n.retry,
             widget.onRetry),
+        if (widget.onLessonAgain != null)
+          (context.l10n.lessonAgain, widget.onLessonAgain!),
       ];
 
   @override
@@ -349,6 +398,10 @@ class _CampaignResultCardState extends State<CampaignResultCard> {
                     ),
                   ],
                 ),
+                if (widget.newLesson case final step?) ...[
+                  const SizedBox(height: 12),
+                  _sigilBlock(context, step),
+                ],
                 if (!widget.reward.isEmpty) ...[
                   const SizedBox(height: 12),
                   _rewardBlock(context),

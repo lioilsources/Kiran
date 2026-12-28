@@ -2,7 +2,9 @@ import '../entities/boss.dart';
 import '../entities/hostile.dart';
 import '../entities/vessel.dart';
 import 'campaign.dart';
+import 'campaign_curriculum.dart';
 import 'dev_type.dart';
+import 'sigils/sigil_streak.dart';
 import 'weapon_family.dart';
 
 /// One objective's outcome at the end of a node.
@@ -94,6 +96,16 @@ class CampaignTracker {
 
   LaunchLoadout launchLoadout = const LaunchLoadout.empty();
 
+  /// The curriculum's gate in this node (Prompts/40), set at launch; null
+  /// when the node asks for no sigil.
+  SigilStreak? practice;
+  CurriculumStep? practiceStep;
+
+  void startPractice(CurriculumStep? step) {
+    practiceStep = step;
+    practice = step?.streak();
+  }
+
   /// Start counting for [index]; called from TyrianGame.loadSector, which is
   /// the only way a node begins — a retry included.
   void beginNode(int index, {int credits = 0}) {
@@ -108,6 +120,7 @@ class CampaignTracker {
     bossSpawnedAt = null;
     bossKilledAt = null;
     creditsAtStart = credits;
+    startPractice(null);
     launchLoadout = const LaunchLoadout.empty();
   }
 
@@ -173,12 +186,24 @@ class CampaignTracker {
     for (final spec in node.objectives) {
       out.add(_grade(spec, node, vessel, hullDamage, elapsed));
     }
+    final p = practice;
+    if (p != null) {
+      // First: without it nothing else on the card matters.
+      out.insert(
+          0,
+          ObjectiveStatus(practiceObjective(practiceStep!),
+              p.done ? p.needed : p.best, p.needed, p.done));
+    }
     return NodeResult(node.index, out);
   }
 
   ObjectiveStatus _grade(ObjectiveSpec spec, CampaignNode node, Vessel vessel,
       bool hullDamage, double elapsed) {
     switch (spec.kind) {
+      case ObjectiveKind.castSigil:
+        // Never in the node table; [evaluate] grades it from [practice].
+        return ObjectiveStatus(spec, 0, spec.amount, false);
+
       case ObjectiveKind.completeNode:
         // Only reached once the sector is complete, so this is the anchor
         // every other task hangs off.
@@ -240,9 +265,7 @@ class CampaignTracker {
         return ObjectiveStatus(spec, ok ? 1 : 0, 1, ok);
 
       case ObjectiveKind.allBossParts:
-        final wanted = node.bossOrdinal == null
-            ? const <PartKind>[]
-            : bossPartsForOrdinal(node.bossOrdinal!);
+        final wanted = node.bossParts;
         final downed =
             wanted.where(bossPartsDowned.contains).length;
         return ObjectiveStatus(spec, downed, wanted.length,

@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,7 @@ import '../systems/dev_type.dart';
 import '../systems/device.dart';
 import '../l10n/l10n.dart';
 import '../ui/format.dart';
+import '../rendering/glow_sprite.dart';
 import 'vessel.dart';
 
 /// Collectable types from VBA CollType enum
@@ -26,8 +28,7 @@ enum CollType {
 }
 
 /// Ported from Collectable.cls — pickup items/bonuses.
-class Collectable extends PositionComponent
-    with HasGameReference<TyrianGame> {
+class Collectable extends PositionComponent with HasGameReference<TyrianGame> {
   String caption;
   CollType cType;
   int value;
@@ -41,9 +42,9 @@ class Collectable extends PositionComponent
     this.trace,
     Vector2? position,
   }) : super(
-          position: position ?? Vector2.zero(),
-          size: Vector2(config.iconWidth, config.iconHeight),
-        );
+         position: position ?? Vector2.zero(),
+         size: Vector2(config.iconWidth, config.iconHeight),
+       );
 
   @override
   Future<void> onLoad() async {
@@ -58,8 +59,12 @@ class Collectable extends PositionComponent
     _sprite = AssetLibrary.instance.getIcon(_iconNameForType());
   }
 
+  /// Seconds alive, for the glow's pulse.
+  double _age = 0;
+
   @override
   void update(double dt) {
+    _age += dt;
     // MAGNET: inside the radius the pickup leaves its path and comes to the
     // ship. Host only; the client sees it through snapshots.
     if (game.coopRole != CoopRole.client) {
@@ -111,42 +116,61 @@ class Collectable extends PositionComponent
     switch (cType) {
       case CollType.frontWepUpgrade:
         // VB6: creates Bubble Gun if slot empty
-        var d = vessel.devices.where((d) => d.slot == WeaponSlot.frontGun).firstOrNull;
+        var d = vessel.devices
+            .where((d) => d.slot == WeaponSlot.frontGun)
+            .firstOrNull;
         d ??= vessel.equipWeapon(DevType.bubbleGun, WeaponSlot.frontGun);
         note = weapon(d, l.slotFront);
       case CollType.leftWepUpgrade:
         // VB6: creates Small Bubble if slot empty
-        var d = vessel.devices.where((d) => d.slot == WeaponSlot.leftGun).firstOrNull;
+        var d = vessel.devices
+            .where((d) => d.slot == WeaponSlot.leftGun)
+            .firstOrNull;
         d ??= vessel.equipWeapon(DevType.smallBubble, WeaponSlot.leftGun);
         note = weapon(d, l.slotLeft);
       case CollType.rightWepUpgrade:
         // VB6: creates Small Bubble if slot empty
-        var d = vessel.devices.where((d) => d.slot == WeaponSlot.rightGun).firstOrNull;
+        var d = vessel.devices
+            .where((d) => d.slot == WeaponSlot.rightGun)
+            .firstOrNull;
         d ??= vessel.equipWeapon(DevType.smallBubble, WeaponSlot.rightGun);
         note = weapon(d, l.slotRight);
       case CollType.healthUpgrade:
         // VB6: if HP > 50% max: +25% HP, hpMax +5% (linear +50 above 2000)
         if (vessel.hp > vessel.hpMax * 0.5) {
-          vessel.hp = (vessel.hp + (vessel.hpMax * 0.25).round()).clamp(0, vessel.hpMax * 2);
+          vessel.hp = (vessel.hp + (vessel.hpMax * 0.25).round()).clamp(
+            0,
+            vessel.hpMax * 2,
+          );
           if (vessel.hpMax < 2000) {
             vessel.hpMax = (vessel.hpMax * 1.05).round();
           } else {
             vessel.hpMax += 50;
           }
         } else {
-          vessel.hp = (vessel.hp + (vessel.hpMax * 0.50).round()).clamp(0, vessel.hpMax);
+          vessel.hp = (vessel.hp + (vessel.hpMax * 0.50).round()).clamp(
+            0,
+            vessel.hpMax,
+          );
         }
         note = l.pickupRepair(vessel.hp - hpBefore);
       case CollType.shieldUpgrade:
         // VB6: <1500: +30% shield, shieldMax ×1.10, regen ×1.1
         // VB6: >=1500: +35% shield, shieldMax rounded to nearest 25, regen ×1.025
         if (vessel.shieldMax < 1500) {
-          vessel.shield = (vessel.shield + vessel.shieldMax * 0.30).clamp(0, vessel.shieldMax * 2);
+          vessel.shield = (vessel.shield + vessel.shieldMax * 0.30).clamp(
+            0,
+            vessel.shieldMax * 2,
+          );
           vessel.shieldMax *= 1.10;
           vessel.shieldRegen *= 1.1;
         } else {
-          vessel.shield = (vessel.shield + vessel.shieldMax * 0.35).clamp(0, vessel.shieldMax * 2);
-          vessel.shieldMax = ((vessel.shieldMax + 25) / 25).roundToDouble() * 25;
+          vessel.shield = (vessel.shield + vessel.shieldMax * 0.35).clamp(
+            0,
+            vessel.shieldMax * 2,
+          );
+          vessel.shieldMax =
+              ((vessel.shieldMax + 25) / 25).roundToDouble() * 25;
           vessel.shieldRegen *= 1.025;
         }
         note = l.pickupShield((vessel.shield - shieldBefore).round());
@@ -196,6 +220,17 @@ class Collectable extends PositionComponent
       canvas.translate(-size.x / 2, -size.y / 2);
     }
 
+    // A pickup glows in its own colour like the ship does, pulsing, so it
+    // is seen on any background (dogfood 2026-12-23).
+    final pulse = 0.75 + 0.25 * math.sin(_age * 2 * math.pi * 1.6);
+    GlowSprite.draw(
+      canvas,
+      Offset(size.x / 2, size.y / 2),
+      math.max(size.x, size.y) * config.pickupGlowScale,
+      _colorForType(),
+      strength: pulse,
+    );
+
     if (_sprite != null) {
       _sprite!.render(canvas, size: size);
       return;
@@ -233,14 +268,20 @@ class Collectable extends PositionComponent
 
   String _iconNameForType() {
     switch (cType) {
-      case CollType.healthUpgrade: return 'icon_life';
-      case CollType.shieldUpgrade: return 'icon_shield';
+      case CollType.healthUpgrade:
+        return 'icon_life';
+      case CollType.shieldUpgrade:
+        return 'icon_shield';
       case CollType.frontWepUpgrade:
       case CollType.leftWepUpgrade:
-      case CollType.rightWepUpgrade: return 'icon_bomb';
-      case CollType.generatorUpgrade: return 'icon_gen';
-      case CollType.bonusCredit: return 'icon_credit';
-      default: return '';
+      case CollType.rightWepUpgrade:
+        return 'icon_bomb';
+      case CollType.generatorUpgrade:
+        return 'icon_gen';
+      case CollType.bonusCredit:
+        return 'icon_credit';
+      default:
+        return '';
     }
   }
 
@@ -267,14 +308,22 @@ class Collectable extends PositionComponent
 
   String _labelForType() {
     switch (cType) {
-      case CollType.frontWepUpgrade: return 'W';
-      case CollType.leftWepUpgrade: return 'L';
-      case CollType.rightWepUpgrade: return 'R';
-      case CollType.healthUpgrade: return 'H';
-      case CollType.shieldUpgrade: return 'S';
-      case CollType.generatorUpgrade: return 'G';
-      case CollType.bonusCredit: return '\$';
-      case CollType.none: return '?';
+      case CollType.frontWepUpgrade:
+        return 'W';
+      case CollType.leftWepUpgrade:
+        return 'L';
+      case CollType.rightWepUpgrade:
+        return 'R';
+      case CollType.healthUpgrade:
+        return 'H';
+      case CollType.shieldUpgrade:
+        return 'S';
+      case CollType.generatorUpgrade:
+        return 'G';
+      case CollType.bonusCredit:
+        return '\$';
+      case CollType.none:
+        return '?';
     }
   }
 }

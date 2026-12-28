@@ -37,6 +37,9 @@ class Projectile extends PositionComponent with HasGameReference {
   /// An enemy shot that already paid a graze (Prompts/28 §6.1) — once each.
   bool grazed = false;
 
+  /// It already paid for passing under a ship in its phase: once each, too.
+  bool phased = false;
+
   // ── Mod state, reset on every activation ──
   /// The plan that fired this shot; null for enemy shots.
   ShotPlan? plan;

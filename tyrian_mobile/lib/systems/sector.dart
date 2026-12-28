@@ -7,6 +7,7 @@ import '../entities/boss.dart';
 import '../entities/hostile.dart';
 import '../entities/structure.dart';
 import '../entities/collectable.dart';
+import 'campaign.dart';
 import 'fleet.dart';
 import 'path_system.dart';
 import '../l10n/l10n.dart';
@@ -139,7 +140,14 @@ class Sector extends Component with HasGameReference<TyrianGame> {
       final n = s.level ~/ 5 - 1; // boss ordinal: level 10 → 1, 15 → 2, ...
       addBossWave(s,
           ordinal: n,
-          dps: max(game.vessel.lastMaxDps, 100.0),
+          // The ship as it is, not lastMaxDps: that peak counts guns the
+          // generator cannot feed and never drops, so a pilot who changed to a
+          // new tier met a boss built for the old, upgraded gun.
+          dps: max(Campaign.sustainedDps(game.vessel), 100.0),
+          // No boss kills before its third hit; hull and shield only grow from
+          // pickups, while the VB6 damage curve jumps past level 20.
+          maxDamage: max(
+              75, (game.vessel.hpMax + game.vessel.shieldMax) ~/ 3),
           ttk: 20.0 + 3.0 * n, // target time-to-kill grows forever
           hpFloor: 10000 + 5000 * n);
     }
@@ -247,20 +255,32 @@ class Sector extends Component with HasGameReference<TyrianGame> {
   /// boss premium, and cadence tightens toward a floor. Kill credit is a
   /// bounded bounty (creditOverride) so the DPS-scaled HP can't inflate the
   /// economy.
+  ///
+  /// The rest shapes the campaign's bosses ([kCampaignBosses]); left alone it
+  /// is the endless boss.
   static void addBossWave(Sector s,
       {required int ordinal,
       required double dps,
       required double ttk,
       required int hpFloor,
-      List<PartKind> parts = const []}) {
+      List<PartKind> parts = const [],
+      double damageMul = 1,
+      int? maxDamage,
+      int? rechargeFrames,
+      int phase3Fan = 5,
+      bool phase3Burst = true,
+      bool dives = true}) {
     final n = ordinal;
     final w = config.gameWidth;
     final h = config.gameHeight;
 
     final bossHp = max((dps * ttk).round(), hpFloor);
     final dcf = _damageCoefficient(s.level);
-    final bossDmg = (9 * 5.555 * dcf * 1.5).round().clamp(30, 9999);
-    final recharge = (130 - 6 * n).clamp(40, 130);
+    final bossDmg = (9 * 5.555 * dcf * 1.5 * damageMul)
+        .round()
+        .clamp(30, max(30, maxDamage ?? 9999))
+        .toInt();
+    final recharge = rechargeFrames ?? (130 - 6 * n).clamp(40, 130);
     final collisionDmg = 20 + 2 * n;
     final bounty = 5000 + 5000 * n;
 
@@ -294,6 +314,9 @@ class Sector extends Component with HasGameReference<TyrianGame> {
         weapDamage: bossDmg,
         rechargeFrames: recharge,
         parts: parts,
+        phase3Fan: phase3Fan,
+        phase3Burst: phase3Burst,
+        dives: dives,
       ),
       hpOverride: bossHp,
       collisionDmgOverride: collisionDmg,

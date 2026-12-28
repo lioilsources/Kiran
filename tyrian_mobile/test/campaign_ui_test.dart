@@ -103,6 +103,38 @@ void main() {
       expect(launched, 2);
     });
 
+    testWidgets('starting over takes two presses and only with progress',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(844, 390));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      var restarts = 0;
+      Widget map(CampaignState s) => host(CampaignMapScreen(
+            key: ValueKey(s),
+            game: gameAt(s),
+            onLaunch: (_) {},
+            onBack: () {},
+            onRestart: () async => restarts++,
+          ));
+
+      await tester.pumpWidget(map(CampaignState()));
+      expect(find.textContaining('NEW CAMPAIGN'), findsNothing);
+
+      await tester.pumpWidget(map(CampaignState()..markCompleted(0)));
+      await tester.tap(find.textContaining('NEW CAMPAIGN'));
+      await tester.pump();
+      expect(restarts, 0);
+      // Left alone it disarms.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.tap(find.textContaining('NEW CAMPAIGN'));
+      await tester.pump();
+      expect(restarts, 0);
+      await tester.tap(find.textContaining('PRESS AGAIN'));
+      await tester.pumpAndSettle();
+      expect(restarts, 1);
+      expect(tester.takeException(), isNull);
+      expect(tester.getRect(find.text('FLY AGAIN')).bottom, lessThanOrEqualTo(390));
+    });
+
     testWidgets('a mid-campaign route paints without overflowing',
         (tester) async {
       await tester.binding.setSurfaceSize(const Size(400, 800));

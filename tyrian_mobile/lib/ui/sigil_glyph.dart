@@ -26,6 +26,15 @@ class SigilGlyph extends StatelessWidget {
       );
 }
 
+/// The glyph for painters that draw it among other things.
+void paintSigilGlyph(Canvas canvas, Offset centre, double size, SigilSpec spec,
+    {bool dim = false}) {
+  canvas.save();
+  canvas.translate(centre.dx - size / 2, centre.dy - size / 2);
+  _GlyphPainter(spec, dim).paint(canvas, Size.square(size));
+  canvas.restore();
+}
+
 class _GlyphPainter extends CustomPainter {
   final SigilSpec spec;
   final bool dim;

@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 3.11.0
+version: 3.15.0
 
 environment:
   sdk: ^3.11.1
@@ -77,21 +77,6 @@ dependencies:
   # plugin, iOS + macOS only; see packages/multipeer_coop.
   multipeer_coop:
     path: packages/multipeer_coop
-  # Ol1n Pass: one purchase that unlocks every Ol1n app. Off unless the build
-  # gets the RC_* keys — see lib/services/pass_access.dart.
-  ol1n_pass:
-    git:
-      url: https://github.com/lioilsources/Pass.git
-      ref: 800f2f04c52a6c24af671bb4e442b1a5e649bf34
-      path: ol1n_pass
-
-dependency_overrides:
-  # ol1n_pass needs secure storage on iOS only; keep the native desktop
-  # implementations (libsecret on Linux) out of the Steam builds.
-  flutter_secure_storage_linux:
-    path: packages/flutter_secure_storage_stub_linux
-  flutter_secure_storage_windows:
-    path: packages/flutter_secure_storage_stub_windows
 
 dev_dependencies:
   flutter_test:
@@ -134,6 +119,13 @@ flutter:
     # sprites/ is deliberately absent: those PNGs are the masters that
     # tool/pack_atlas.dart packs into atlas.png, and the atlas is what the
     # game loads. Shipping both put 75 MB of duplicates in the bundle.
+    - assets/ui/guide/
+    - assets/voice/en/
+    - assets/voice/es/
+    - assets/voice/fr/
+    - assets/voice/it/
+    - assets/voice/ja/
+    - assets/voice/pt/
     - assets/skins/default/ui/
     - assets/skins/default/sfx/
     - assets/skins/default/music/

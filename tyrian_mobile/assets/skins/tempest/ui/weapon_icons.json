@@ -1,0 +1,12 @@
+{
+  "cell": 128,
+  "cols": 8,
+  "icons": {
+    "blaster": 0,
+    "bubble": 1,
+    "gen": 2,
+    "laser": 3,
+    "starg": 4,
+    "vulcan": 5
+  }
+}

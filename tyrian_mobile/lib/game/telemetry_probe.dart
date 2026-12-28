@@ -59,6 +59,35 @@ abstract final class TelemetryProbe {
   static void sectorEnd(TyrianGame g, String result) => _t.sectorEnded(result,
       secs: g.elapsed.round(), part: partOf(g), boss: g.bossActive);
 
+  static final Stopwatch _lesson = Stopwatch();
+  static bool _lessonAgain = false;
+
+  /// A campaign lesson begins (Prompts/40 §4).
+  static void lessonStart(TyrianGame g) {
+    final run = g.lessonRun;
+    if (run == null) return;
+    _lesson
+      ..reset()
+      ..start();
+    _lessonAgain = g.campaign?.lessons.contains(run.step.id) ?? false;
+    _t.track('lesson_start', {'lesson': run.step.id, 'again': _lessonAgain});
+  }
+
+  /// It ends: passed, left for the menu, or quit with the game. Once.
+  static void lessonEnd(TyrianGame g, String result) {
+    final run = g.lessonRun;
+    if (run == null || !_lesson.isRunning) return;
+    _lesson.stop();
+    _t.track('lesson_end', {
+      'lesson': run.step.id,
+      'again': _lessonAgain,
+      'result': run.finished ? 'done' : result,
+      'phase': run.phase.name,
+      'secs': min(86400, _lesson.elapsed.inSeconds),
+      'misses': min(100000, run.misses),
+    });
+  }
+
   /// Buys and upgrades the pilot could pay for right now.
   static ({int buys, int upgrades}) affordable(Vessel v) {
     var buys = 0, upgrades = 0;
@@ -117,7 +146,10 @@ abstract final class TelemetryProbe {
   /// Quit from a menu or the window closing: end the sector, then the session.
   static Future<void> quit(String screen) async {
     final g = _game;
-    if (g != null) sectorEnd(g, 'quit');
+    if (g != null) {
+      lessonEnd(g, 'quit');
+      sectorEnd(g, 'quit');
+    }
     await _t.appQuitting(screen: screen, index: g == null ? 0 : _index(g));
   }
 }

@@ -195,6 +195,24 @@ void main() {
       }
     });
 
+    test('the strip star is there exactly where the boss has parts', () {
+      for (final n in kCampaignNodes.where((n) => n.isBoss)) {
+        expect(n.objectives.any((o) => o.kind == ObjectiveKind.allBossParts),
+            n.bossParts.isNotEmpty,
+            reason: n.caption);
+      }
+    });
+
+    test('a timed boss star leaves a third over the fight it is meant to be',
+        () {
+      for (final n in kCampaignNodes.where((n) => n.isBoss)) {
+        final o = n.objectives
+            .firstWhere((o) => o.kind == ObjectiveKind.bossUnderTime);
+        expect(o.amount, greaterThanOrEqualTo(n.boss!.ttk * 1.3),
+            reason: n.caption);
+      }
+    });
+
     test('only boss nodes ask for boss parts', () {
       for (final n in kCampaignNodes) {
         for (final o in n.objectives) {

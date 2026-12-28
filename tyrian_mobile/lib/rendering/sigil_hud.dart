@@ -10,10 +10,12 @@ import '../game/game_config.dart' as config;
 import '../game/platform_config.dart' as platform;
 import '../game/tyrian_game.dart';
 import '../l10n/l10n.dart';
+import '../systems/campaign_curriculum.dart';
 import '../systems/sigils/sigil_accuracy.dart';
 import '../systems/sigils/sigil_catalog.dart';
 import '../systems/sigils/sigil_grid.dart';
 import '../systems/sigils/sigil_hints.dart';
+import '../systems/sigils/sigil_streak.dart';
 import '../systems/sigils/sigil_recognizer.dart';
 import '../systems/sigils/sigil_spec.dart';
 
@@ -117,6 +119,29 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
           ..color = hue);
 
     _sideInfo(canvas, c, caster);
+    _practice(canvas, c);
+  }
+
+  /// The campaign's gate while it is open: how many in a row so far.
+  void _practice(Canvas canvas, Offset c) {
+    final p = game.campaignTracker?.practice;
+    if (p == null || p.done || game.mode != GameMode.campaign) return;
+    _label(
+        canvas,
+        _tally(p),
+        Offset(c.dx + radius + 10, c.dy - radius - 76),
+        14,
+        const Color(0xFFFFE070),
+        bold: true,
+        rightAligned: true);
+  }
+
+  String _tally(SigilStreak p) {
+    final name = game.campaignTracker!.practiceStep!.title;
+    final free = p.inARow || (p.rule == PracticeRule.chain && p.needed <= 3);
+    return free
+        ? L10n.current.practiceCount(name, p.count, p.needed)
+        : '$name ${p.count}/${p.needed}';
   }
 
   /// A ship-space point on the pad, as the thumb drew it: through the frame
@@ -187,7 +212,7 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
   }
 
   void _result(Canvas canvas, Offset c, SigilReading r, SigilCaster caster) {
-    final ok = r.cast && !caster.lastDry;
+    final ok = r.cast && !caster.lastDry && !caster.lastLocked;
     final col = ok ? layerColors[r.layer]! : missColor;
     if (r.ideal.isNotEmpty) {
       final reach = SigilAccuracy.reach(r.trail);
@@ -203,7 +228,9 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
     String title, sub;
     if (r.cast) {
       title = r.spec!.name;
-      sub = caster.lastDry
+      sub = caster.lastLocked
+          ? l.sigilLocked(CampaignCurriculum.opensAfterMission(r.spec!))
+          : caster.lastDry
           ? l.sigilDry
           : (caster.lastBusy ? l.sigilBusy : '$pct · $ms');
     } else {
@@ -230,6 +257,7 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
       SigilHint.hop => SigilCatalog.of(SigilKind.hop),
       SigilHint.loop => SigilCatalog.of(SigilKind.loop),
       SigilHint.stream => null,
+      SigilHint.practice => SigilHints.instance.spec,
     };
     if (spec != null) {
       final dots = SigilRecognizer.idealFor(spec, flickDot: 1, drawn: spec.shape ?? const [1]);
@@ -240,6 +268,7 @@ class SigilHud extends Component with HasGameReference<TyrianGame> {
       SigilHint.hop => pad ? l.hintHop : l.hintHopKeys,
       SigilHint.loop => pad ? l.hintLoop : l.hintLoopKeys,
       SigilHint.stream => pad ? l.hintStream : l.hintStreamKeys,
+      SigilHint.practice => l.objSigilRow(spec!.name, 3),
     };
     final top = c.dy - radius - 52;
     if (spec != null) _label(canvas, spec.name, Offset(c.dx, top), 15, gold, bold: true);

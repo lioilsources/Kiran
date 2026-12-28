@@ -47,6 +47,7 @@ class DuelBrain {
     this.keepOut = 140,
     this.homeV = 0.28,
     this.calm = false,
+    this.dives = true,
     this.bandTop,
     this.bandBottom,
     int seed = 0,
@@ -65,6 +66,9 @@ class DuelBrain {
 
   /// Only hovers: the arena is teaching something.
   final bool calm;
+
+  /// False for the campaign's first boss: it never lunges (Prompts/41).
+  final bool dives;
 
   /// A band of the screen to keep to, 0..1 of its height, instead of the
   /// phase's.
@@ -112,7 +116,10 @@ class DuelBrain {
       ? const [DuelMove.hover]
       : [
         for (final m in minOrdinal.keys)
-          if (ordinal >= minOrdinal[m]! && phase >= minPhase[m]!) m,
+          if (ordinal >= minOrdinal[m]! &&
+              phase >= minPhase[m]! &&
+              (dives || m != DuelMove.dive))
+            m,
       ];
 
   /// The lowest the boss's centre goes in [phase]: the top third, the top
