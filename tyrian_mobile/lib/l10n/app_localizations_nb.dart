@@ -1320,7 +1320,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'SPILL IGJEN';
 
   @override
   String get hintWeapon => 'Våpen';
@@ -1829,4 +1829,17 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'De stuper inn og eksploderer, og du får ladningen tilbake.';
+
+  @override
+  String get demoEndTitle => 'DEMOEN ER SLUTT';
+
+  @override
+  String get demoFullGame =>
+      'Fullversjonen har alle 20 oppdragene, alle skins, arenaen og co-op. Du beholder fremgangen din.';
+
+  @override
+  String get demoGetFull => 'SKAFF FULLVERSJONEN';
+
+  @override
+  String get demoLocked => 'FULLVERSJON';
 }

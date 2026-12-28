@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../game/demo.dart';
 import '../web/web_demo.dart';
 import 'set_ladder.dart';
 import 'skin_registry.dart';
@@ -67,7 +68,7 @@ class SkinStoreService extends ChangeNotifier {
   bool get ownsAllSkins => _bundles.isNotEmpty;
 
   bool isUnlocked(String skinId) {
-    if (webDemo) return skinId == webDemoSkin;
+    if (demo case final d?) return d.skins.contains(skinId);
     if (!supported) return true;
     if (skinById(skinId)?.productId == null) return true;
     // Any step of the bundle unlocks every paid skin, including ones added
@@ -182,9 +183,9 @@ class SkinStoreService extends ChangeNotifier {
   }
 
   Future<void> buy(String skinId) async {
-    // The web demo sells nothing: a locked skin leads to the store app.
-    if (webDemo) {
-      openUrl(storeUrl);
+    // A demo sells nothing: a locked skin leads to the full game.
+    if (demo != null) {
+      openFullGame();
       return;
     }
     if (!supported || isUnlocked(skinId) || _busy) return;

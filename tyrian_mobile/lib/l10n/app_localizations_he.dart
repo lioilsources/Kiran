@@ -1303,7 +1303,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'לשחק שוב';
 
   @override
   String get hintWeapon => 'נשק';
@@ -1793,4 +1793,17 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get guideSacrificeMira => 'הם צוללים ומתפוצצים, והטעינה חוזרת אליך.';
+
+  @override
+  String get demoEndTitle => 'סוף הדמו';
+
+  @override
+  String get demoFullGame =>
+      'במשחק המלא יש את כל 20 המשימות, כל הסקינים, הזירה ומשחק שיתופי. ההתקדמות שלך נשמרת.';
+
+  @override
+  String get demoGetFull => 'להשגת המשחק המלא';
+
+  @override
+  String get demoLocked => 'המשחק המלא';
 }

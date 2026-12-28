@@ -498,5 +498,10 @@
   "guideGoFirstS": "Sua vez, até o S!",
   "guideAlone": "Não tem ninguém para ouvir. Chame um companheiro primeiro.",
   "guideBroken": "A corrente quebrou. Comece de novo.",
-  "guideDoneSystem": "É isso aí. Agora é seu."
+  "guideDoneSystem": "É isso aí. Agora é seu.",
+  "demoEndTitle": "FIM DA DEMO",
+  "demoFullGame": "O jogo completo tem todas as 20 missões, todos os visuais, a arena e o modo cooperativo. Seu progresso é mantido.",
+  "demoGetFull": "OBTER O JOGO COMPLETO",
+  "demoLocked": "JOGO COMPLETO",
+  "webDemoReplay": "JOGAR DE NOVO"
 }

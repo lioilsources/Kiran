@@ -1326,7 +1326,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'ÚJRA JÁTSZOM';
 
   @override
   String get hintWeapon => 'Fegyver';
@@ -1847,4 +1847,17 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Lecsapnak, felrobbannak, te pedig visszakapod a töltésed.';
+
+  @override
+  String get demoEndTitle => 'A DEMÓ VÉGE';
+
+  @override
+  String get demoFullGame =>
+      'A teljes játékban benne van mind a 20 küldetés, az összes skin, az aréna és a co-op. Az előrehaladásod megmarad.';
+
+  @override
+  String get demoGetFull => 'A TELJES JÁTÉK MEGSZERZÉSE';
+
+  @override
+  String get demoLocked => 'TELJES JÁTÉK';
 }

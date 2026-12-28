@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, עיגול שלם.",
   "guideWhirlMira": "המלווים מקיפים אותך ובולעים את האש.",
   "guideSacrificeJax": "ועכשיו Sacrifice, חצי עיגול מלמטה.",
-  "guideSacrificeMira": "הם צוללים ומתפוצצים, והטעינה חוזרת אליך."
+  "guideSacrificeMira": "הם צוללים ומתפוצצים, והטעינה חוזרת אליך.",
+  "demoEndTitle": "סוף הדמו",
+  "demoFullGame": "במשחק המלא יש את כל 20 המשימות, כל הסקינים, הזירה ומשחק שיתופי. ההתקדמות שלך נשמרת.",
+  "demoGetFull": "להשגת המשחק המלא",
+  "demoLocked": "המשחק המלא",
+  "webDemoReplay": "לשחק שוב"
 }

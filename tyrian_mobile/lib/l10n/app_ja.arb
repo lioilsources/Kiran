@@ -498,5 +498,10 @@
   "guideGoFirstS": "さあ、Sまで一気に行け！",
   "guideAlone": "聞いてくれる味方がいません。先に僚機を呼んで。",
   "guideBroken": "チェーンが切れました。最初からつないで。",
-  "guideDoneSystem": "それだ。もう自分のものだな。"
+  "guideDoneSystem": "それだ。もう自分のものだな。",
+  "demoEndTitle": "デモはここまで",
+  "demoFullGame": "製品版には全20ミッション、すべてのスキン、アリーナ、協力プレイを収録。進行状況は引き継がれます。",
+  "demoGetFull": "製品版を入手",
+  "demoLocked": "製品版",
+  "webDemoReplay": "もう一度プレイ"
 }

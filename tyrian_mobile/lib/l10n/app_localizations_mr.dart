@@ -1308,7 +1308,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'पुन्हा खेळा';
 
   @override
   String get hintWeapon => 'शस्त्र';
@@ -1812,4 +1812,17 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'ते सूर मारून फुटतात, आणि तुमचा चार्ज परत मिळतो.';
+
+  @override
+  String get demoEndTitle => 'डेमो संपला';
+
+  @override
+  String get demoFullGame =>
+      'पूर्ण गेममध्ये सर्व 20 मोहिमा, सर्व स्किन, अरेना आणि को-ऑप आहे. तुमची प्रगती कायम राहील.';
+
+  @override
+  String get demoGetFull => 'पूर्ण गेम मिळवा';
+
+  @override
+  String get demoLocked => 'पूर्ण गेम';
 }

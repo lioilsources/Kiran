@@ -3196,6 +3196,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'They dive in and explode, and you get your charge back.'**
   String get guideSacrificeMira;
+
+  /// No description provided for @demoEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'END OF THE DEMO'**
+  String get demoEndTitle;
+
+  /// No description provided for @demoFullGame.
+  ///
+  /// In en, this message translates to:
+  /// **'The full game has all 20 missions, every skin, the arena and co-op. Your progress comes with you.'**
+  String get demoFullGame;
+
+  /// No description provided for @demoGetFull.
+  ///
+  /// In en, this message translates to:
+  /// **'GET THE FULL GAME'**
+  String get demoGetFull;
+
+  /// No description provided for @demoLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'FULL GAME'**
+  String get demoLocked;
 }
 
 class _AppLocalizationsDelegate

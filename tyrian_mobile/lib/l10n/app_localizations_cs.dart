@@ -1811,4 +1811,17 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Vrhnou se vpřed, vybuchnou a vrátí ti náboj.';
+
+  @override
+  String get demoEndTitle => 'KONEC DEMA';
+
+  @override
+  String get demoFullGame =>
+      'Plná hra má všech 20 misí, všechny vzhledy, arénu a co-op. Postup ti zůstane.';
+
+  @override
+  String get demoGetFull => 'ZÍSKAT PLNOU HRU';
+
+  @override
+  String get demoLocked => 'PLNÁ HRA';
 }

@@ -1313,7 +1313,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'دوبارہ کھیلیں';
 
   @override
   String get hintWeapon => 'ہتھیار';
@@ -1822,4 +1822,17 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'وہ غوطہ لگا کر پھٹتے ہیں، اور آپ کا چارج واپس آ جاتا ہے۔';
+
+  @override
+  String get demoEndTitle => 'ڈیمو ختم';
+
+  @override
+  String get demoFullGame =>
+      'مکمل گیم میں تمام 20 مشن، سب اسکنز، میدان اور کو-آپ شامل ہیں۔ آپ کی پیش رفت برقرار رہے گی۔';
+
+  @override
+  String get demoGetFull => 'مکمل گیم حاصل کریں';
+
+  @override
+  String get demoLocked => 'مکمل گیم';
 }

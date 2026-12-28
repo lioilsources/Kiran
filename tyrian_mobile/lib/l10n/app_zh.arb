@@ -498,5 +498,10 @@
   "guideGoFirstS": "该你了，一路冲到 S！",
   "guideAlone": "没有僚机能听到你。先召唤一架吧。",
   "guideBroken": "连锁断了，重新开始吧。",
-  "guideDoneSystem": "就是这样。这招归你了。"
+  "guideDoneSystem": "就是这样。这招归你了。",
+  "demoEndTitle": "试玩版结束",
+  "demoFullGame": "完整版包含全部20个任务、所有外观、竞技场和合作模式。你的进度会保留。",
+  "demoGetFull": "获取完整版",
+  "demoLocked": "完整版",
+  "webDemoReplay": "再玩一次"
 }

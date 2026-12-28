@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, cel krog.",
   "guideWhirlMira": "Spremljevalci krožijo okoli tebe in požirajo ogenj.",
   "guideSacrificeJax": "In Sacrifice, polkrog spodaj.",
-  "guideSacrificeMira": "Zaletijo se, eksplodirajo in ti vrnejo naboj."
+  "guideSacrificeMira": "Zaletijo se, eksplodirajo in ti vrnejo naboj.",
+  "demoEndTitle": "KONEC DEMA",
+  "demoFullGame": "Polna igra ima vseh 20 misij, vse videze, areno in co-op. Tvoj napredek se ohrani.",
+  "demoGetFull": "PRIDOBI POLNO IGRO",
+  "demoLocked": "POLNA IGRA",
+  "webDemoReplay": "IGRAJ ZNOVA"
 }

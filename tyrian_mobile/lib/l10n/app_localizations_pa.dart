@@ -1313,7 +1313,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'ਦੁਬਾਰਾ ਖੇਡੋ';
 
   @override
   String get hintWeapon => 'ਹਥਿਆਰ';
@@ -1823,4 +1823,17 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'ਉਹ ਗੋਤਾ ਲਾ ਕੇ ਫਟਦੇ ਹਨ, ਅਤੇ ਤੁਹਾਡਾ ਚਾਰਜ ਮੁੜ ਆਉਂਦਾ ਹੈ।';
+
+  @override
+  String get demoEndTitle => 'ਡੈਮੋ ਖ਼ਤਮ';
+
+  @override
+  String get demoFullGame =>
+      'ਪੂਰੀ ਗੇਮ ਵਿੱਚ ਸਾਰੇ 20 ਮਿਸ਼ਨ, ਸਾਰੀਆਂ ਸਕਿਨਾਂ, ਅਰੀਨਾ ਅਤੇ ਕੋ-ਆਪ ਹਨ। ਤੁਹਾਡੀ ਤਰੱਕੀ ਬਣੀ ਰਹੇਗੀ।';
+
+  @override
+  String get demoGetFull => 'ਪੂਰੀ ਗੇਮ ਲਵੋ';
+
+  @override
+  String get demoLocked => 'ਪੂਰੀ ਗੇਮ';
 }

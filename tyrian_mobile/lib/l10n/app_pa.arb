@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, ਇੱਕ ਪੂਰਾ ਚੱਕਰ।",
   "guideWhirlMira": "ਸਾਥੀ ਤੁਹਾਡੇ ਦੁਆਲੇ ਘੁੰਮ ਕੇ ਆਉਂਦੀਆਂ ਗੋਲੀਆਂ ਨਿਗਲ ਜਾਂਦੇ ਹਨ।",
   "guideSacrificeJax": "ਅਤੇ ਹੁਣ Sacrifice, ਹੇਠੋਂ ਅੱਧਾ ਚੱਕਰ।",
-  "guideSacrificeMira": "ਉਹ ਗੋਤਾ ਲਾ ਕੇ ਫਟਦੇ ਹਨ, ਅਤੇ ਤੁਹਾਡਾ ਚਾਰਜ ਮੁੜ ਆਉਂਦਾ ਹੈ।"
+  "guideSacrificeMira": "ਉਹ ਗੋਤਾ ਲਾ ਕੇ ਫਟਦੇ ਹਨ, ਅਤੇ ਤੁਹਾਡਾ ਚਾਰਜ ਮੁੜ ਆਉਂਦਾ ਹੈ।",
+  "demoEndTitle": "ਡੈਮੋ ਖ਼ਤਮ",
+  "demoFullGame": "ਪੂਰੀ ਗੇਮ ਵਿੱਚ ਸਾਰੇ 20 ਮਿਸ਼ਨ, ਸਾਰੀਆਂ ਸਕਿਨਾਂ, ਅਰੀਨਾ ਅਤੇ ਕੋ-ਆਪ ਹਨ। ਤੁਹਾਡੀ ਤਰੱਕੀ ਬਣੀ ਰਹੇਗੀ।",
+  "demoGetFull": "ਪੂਰੀ ਗੇਮ ਲਵੋ",
+  "demoLocked": "ਪੂਰੀ ਗੇਮ",
+  "webDemoReplay": "ਦੁਬਾਰਾ ਖੇਡੋ"
 }

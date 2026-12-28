@@ -1316,7 +1316,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'TEKRAR OYNA';
 
   @override
   String get hintWeapon => 'Silah';
@@ -1823,4 +1823,17 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Dalıp patlarlar, şarjın da sana geri döner.';
+
+  @override
+  String get demoEndTitle => 'DEMONUN SONU';
+
+  @override
+  String get demoFullGame =>
+      'Tam oyunda 20 görevin tümü, bütün görünümler, arena ve co-op var. İlerlemen korunur.';
+
+  @override
+  String get demoGetFull => 'TAM OYUNU AL';
+
+  @override
+  String get demoLocked => 'TAM OYUN';
 }

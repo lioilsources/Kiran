@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, täysi ympyrä.",
   "guideWhirlMira": "Kumppanit kiertävät sinua ja nielevät laukaukset.",
   "guideSacrificeJax": "Ja Sacrifice, puoliympyrä alakautta.",
-  "guideSacrificeMira": "Ne syöksyvät ja räjähtävät, ja sinä saat latausta takaisin."
+  "guideSacrificeMira": "Ne syöksyvät ja räjähtävät, ja sinä saat latausta takaisin.",
+  "demoEndTitle": "DEMO PÄÄTTYI",
+  "demoFullGame": "Täydessä pelissä on kaikki 20 tehtävää, kaikki ulkoasut, areena ja yhteispeli. Edistymisesi säilyy.",
+  "demoGetFull": "HANKI KOKO PELI",
+  "demoLocked": "KOKO PELI",
+  "webDemoReplay": "PELAA UUDELLEEN"
 }

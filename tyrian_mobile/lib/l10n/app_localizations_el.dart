@@ -1333,7 +1333,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'ΠΑΙΞΕ ΞΑΝΑ';
 
   @override
   String get hintWeapon => 'Όπλο';
@@ -1851,4 +1851,17 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Βουτάνε, σκάνε, κι εσύ παίρνεις πίσω τη φόρτισή σου.';
+
+  @override
+  String get demoEndTitle => 'ΤΕΛΟΣ ΤΟΥ DEMO';
+
+  @override
+  String get demoFullGame =>
+      'Το πλήρες παιχνίδι έχει και τις 20 αποστολές, όλες τις εμφανίσεις, την αρένα και co-op. Η πρόοδός σου διατηρείται.';
+
+  @override
+  String get demoGetFull => 'ΑΠΟΚΤΗΣΕ ΤΟ ΠΛΗΡΕΣ ΠΑΙΧΝΙΔΙ';
+
+  @override
+  String get demoLocked => 'ΠΛΗΡΕΣ ΠΑΙΧΝΙΔΙ';
 }

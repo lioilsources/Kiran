@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, en hel cirkel.",
   "guideWhirlMira": "Följeslagarna kretsar runt dig och sväljer skotten.",
   "guideSacrificeJax": "Och Sacrifice, en halvcirkel på undersidan.",
-  "guideSacrificeMira": "De dyker in och exploderar, och du får tillbaka laddningen."
+  "guideSacrificeMira": "De dyker in och exploderar, och du får tillbaka laddningen.",
+  "demoEndTitle": "DEMOT ÄR SLUT",
+  "demoFullGame": "Hela spelet har alla 20 uppdrag, alla skins, arenan och co-op. Du behåller dina framsteg.",
+  "demoGetFull": "SKAFFA HELA SPELET",
+  "demoLocked": "HELA SPELET",
+  "webDemoReplay": "SPELA IGEN"
 }

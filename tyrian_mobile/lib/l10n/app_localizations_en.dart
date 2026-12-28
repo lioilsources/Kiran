@@ -1828,4 +1828,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'They dive in and explode, and you get your charge back.';
+
+  @override
+  String get demoEndTitle => 'END OF THE DEMO';
+
+  @override
+  String get demoFullGame =>
+      'The full game has all 20 missions, every skin, the arena and co-op. Your progress comes with you.';
+
+  @override
+  String get demoGetFull => 'GET THE FULL GAME';
+
+  @override
+  String get demoLocked => 'FULL GAME';
 }

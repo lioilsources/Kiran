@@ -1320,7 +1320,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'IGRAJ PONOVNO';
 
   @override
   String get hintWeapon => 'Oružje';
@@ -1827,4 +1827,17 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get guideSacrificeMira => 'Obruše se, eksplodiraju i vrate ti naboj.';
+
+  @override
+  String get demoEndTitle => 'KRAJ DEMA';
+
+  @override
+  String get demoFullGame =>
+      'Puna igra ima svih 20 misija, sve izglede, arenu i co-op. Tvoj napredak ostaje sačuvan.';
+
+  @override
+  String get demoGetFull => 'NABAVI PUNU IGRU';
+
+  @override
+  String get demoLocked => 'PUNA IGRA';
 }

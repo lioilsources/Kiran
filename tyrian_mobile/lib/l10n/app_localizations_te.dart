@@ -1318,7 +1318,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'మళ్లీ ఆడండి';
 
   @override
   String get hintWeapon => 'ఆయుధం';
@@ -1833,4 +1833,17 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'వాళ్లు దూకి పేలిపోతారు, మీ ఛార్జ్ మీకు తిరిగొస్తుంది.';
+
+  @override
+  String get demoEndTitle => 'డెమో ముగిసింది';
+
+  @override
+  String get demoFullGame =>
+      'పూర్తి గేమ్‌లో మొత్తం 20 మిషన్లు, అన్ని స్కిన్‌లు, అరేనా, కో-ఆప్ ఉన్నాయి. మీ పురోగతి అలాగే ఉంటుంది.';
+
+  @override
+  String get demoGetFull => 'పూర్తి గేమ్ పొందండి';
+
+  @override
+  String get demoLocked => 'పూర్తి గేమ్';
 }

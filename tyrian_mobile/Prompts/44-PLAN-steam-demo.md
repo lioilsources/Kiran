@@ -3,12 +3,12 @@
 Rozhodnutí vlastníka (28. 12. 2026): Kirian dostane na Steamu demo a kratší AI disclosure.
 Demo má na stránce s jednou recenzí ukázat hru dřív, než za ni člověk zaplatí.
 
-## Co demo obsahuje (návrh, rozhoduje vlastník)
+## Co demo obsahuje (schváleno 28. 12. 2026)
 
 - **Kampaň: mise 1–5** včetně prvního bosse a lekcí s JAXem a MIROU. Pátá mise je první
   boss (`kCampaignNodes`), takže demo má vlastní vrchol.
 - **Endless: první 3 sektory** (dnešní `webDemoSectors`).
-- **3 skiny z 24**, ostatní jsou ve výběru vidět zamčené s textem „v plné hře“.
+- **3 skiny z 24** (Kiran, Arcade Formation, Neon Grid), ostatní jsou ve výběru vidět zamčené s textem „v plné hře“.
 - Bez arény a LAN co-opu.
 - Konec dema: obrazovka „Pokračuj v plné hře“. Postup se přenese.
 
@@ -18,6 +18,16 @@ Plná hra ukládá do složky podle `CompanyName` a `ProductName` (Windows), `AP
 (Linux) a bundle id (macOS). Když je demo nezmění, čte plná hra stejný soubor a postup se
 přenese sám. Ověřit na každém systému, i opačný směr: demo nesmí poškodit pozici plné hry
 (sektor za hranicí dema, zamčený skin jako vybraný).
+
+## Stav
+
+- **Fáze 0 a 1 hotové (28. 12. 2026):** `lib/game/demo.dart`, `lib/ui/demo_end.dart`,
+  testy `test/demo_test.dart`. Mise 6 a dál vedou na mapě do obchodu, zamčený skin také.
+  Endless se po 3. sektoru uloží na začátek 4., kde plná hra pokračuje.
+- **Na skutečném buildu neověřeno:** odkaz `steam://store/…` na Windows, Linuxu a v sandboxu
+  macOS, a přenos uložené hry mezi demem a plnou hrou na každém systému.
+- Demo builduj **bez `TELEMETRY_KEY`**: statistika nepozná demo od plné hry a nová hodnota
+  by byla změna zásad soukromí.
 
 ## Fáze
 

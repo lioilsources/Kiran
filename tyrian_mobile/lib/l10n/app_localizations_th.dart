@@ -1292,7 +1292,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'เล่นอีกครั้ง';
 
   @override
   String get hintWeapon => 'อาวุธ';
@@ -1787,4 +1787,17 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'พวกมันพุ่งเข้าไประเบิด แล้วคุณได้พลังงานคืน';
+
+  @override
+  String get demoEndTitle => 'จบเดโมแล้ว';
+
+  @override
+  String get demoFullGame =>
+      'เกมเต็มมีครบทั้ง 20 ภารกิจ ทุกสกิน สนามฝึก และโหมดโคออป ความคืบหน้าของคุณจะยังอยู่';
+
+  @override
+  String get demoGetFull => 'รับเกมเต็ม';
+
+  @override
+  String get demoLocked => 'เกมเต็ม';
 }

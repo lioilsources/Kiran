@@ -1283,7 +1283,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => '다시 플레이';
 
   @override
   String get hintWeapon => '무기';
@@ -1757,4 +1757,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guideSacrificeMira => '동료기가 돌진해 폭발하고, 충전을 돌려받아요.';
+
+  @override
+  String get demoEndTitle => '데모 종료';
+
+  @override
+  String get demoFullGame =>
+      '정식 버전에는 20개 임무 전체, 모든 스킨, 아레나, 협동 플레이가 있습니다. 진행 상황은 그대로 이어집니다.';
+
+  @override
+  String get demoGetFull => '정식 버전 받기';
+
+  @override
+  String get demoLocked => '정식 버전';
 }

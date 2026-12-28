@@ -1334,7 +1334,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'JOGAR DE NOVO';
 
   @override
   String get hintWeapon => 'Arma';
@@ -1851,6 +1851,19 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'Eles mergulham e explodem, e você recebe sua carga de volta.';
+
+  @override
+  String get demoEndTitle => 'FIM DA DEMO';
+
+  @override
+  String get demoFullGame =>
+      'O jogo completo tem todas as 20 missões, todos os visuais, a arena e o modo cooperativo. Seu progresso é mantido.';
+
+  @override
+  String get demoGetFull => 'OBTER O JOGO COMPLETO';
+
+  @override
+  String get demoLocked => 'JOGO COMPLETO';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -3169,6 +3182,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get hintStreamKeys => 'Prime E: dois ou três fluxos. Q recua um';
 
   @override
+  String get webDemoReplay => 'JOGAR NOVAMENTE';
+
+  @override
   String get hintWeapon => 'Arma';
 
   @override
@@ -3688,4 +3704,17 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get guideSacrificeMira =>
       'Mergulham e explodem, e tu recuperas carga.';
+
+  @override
+  String get demoEndTitle => 'FIM DA DEMO';
+
+  @override
+  String get demoFullGame =>
+      'O jogo completo tem todas as 20 missões, todos os aspetos, a arena e o modo cooperativo. O teu progresso mantém-se.';
+
+  @override
+  String get demoGetFull => 'OBTER O JOGO COMPLETO';
+
+  @override
+  String get demoLocked => 'JOGO COMPLETO';
 }

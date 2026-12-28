@@ -1332,7 +1332,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'மீண்டும் விளையாடு';
 
   @override
   String get hintWeapon => 'ஆயுதம்';
@@ -1855,4 +1855,17 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'அவை பாய்ந்து வெடிக்கும், உங்கள் சார்ஜ் திரும்பக் கிடைக்கும்.';
+
+  @override
+  String get demoEndTitle => 'டெமோ முடிந்தது';
+
+  @override
+  String get demoFullGame =>
+      'முழு விளையாட்டில் 20 பணிகளும், எல்லா ஸ்கின்களும், அரங்கமும், கூட்டு ஆட்டமும் உள்ளன. உங்கள் முன்னேற்றம் அப்படியே இருக்கும்.';
+
+  @override
+  String get demoGetFull => 'முழு விளையாட்டைப் பெறு';
+
+  @override
+  String get demoLocked => 'முழு விளையாட்டு';
 }

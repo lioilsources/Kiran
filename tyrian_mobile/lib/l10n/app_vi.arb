@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, một vòng tròn trọn vẹn.",
   "guideWhirlMira": "Bạn đồng hành bay vòng quanh bạn và nuốt đạn bay tới.",
   "guideSacrificeJax": "Và Sacrifice, nửa vòng phía dưới.",
-  "guideSacrificeMira": "Họ lao vào và phát nổ, còn bạn nhận lại năng lượng."
+  "guideSacrificeMira": "Họ lao vào và phát nổ, còn bạn nhận lại năng lượng.",
+  "demoEndTitle": "HẾT BẢN DEMO",
+  "demoFullGame": "Bản đầy đủ có toàn bộ 20 nhiệm vụ, mọi giao diện, đấu trường và chơi co-op. Tiến trình của bạn được giữ nguyên.",
+  "demoGetFull": "TẢI BẢN ĐẦY ĐỦ",
+  "demoLocked": "BẢN ĐẦY ĐỦ",
+  "webDemoReplay": "CHƠI LẠI"
 }

@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, ein ganzer Kreis.",
   "guideWhirlMira": "Begleiter kreisen um dich und schlucken das Feuer.",
   "guideSacrificeJax": "Und Sacrifice, Halbkreis unten durch.",
-  "guideSacrificeMira": "Sie stürzen sich rein, explodieren, und du kriegst Ladung zurück."
+  "guideSacrificeMira": "Sie stürzen sich rein, explodieren, und du kriegst Ladung zurück.",
+  "demoEndTitle": "ENDE DER DEMO",
+  "demoFullGame": "Das vollständige Spiel bietet alle 20 Missionen, alle Skins, die Arena und Koop. Dein Fortschritt bleibt erhalten.",
+  "demoGetFull": "VOLLVERSION HOLEN",
+  "demoLocked": "VOLLVERSION",
+  "webDemoReplay": "NOCHMAL SPIELEN"
 }

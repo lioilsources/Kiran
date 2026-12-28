@@ -1328,7 +1328,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get webDemoGetApp => 'GET THE APP';
 
   @override
-  String get webDemoReplay => 'PLAY AGAIN';
+  String get webDemoReplay => 'SPELA IGEN';
 
   @override
   String get hintWeapon => 'Vapen';
@@ -1839,4 +1839,17 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get guideSacrificeMira =>
       'De dyker in och exploderar, och du får tillbaka laddningen.';
+
+  @override
+  String get demoEndTitle => 'DEMOT ÄR SLUT';
+
+  @override
+  String get demoFullGame =>
+      'Hela spelet har alla 20 uppdrag, alla skins, arenan och co-op. Du behåller dina framsteg.';
+
+  @override
+  String get demoGetFull => 'SKAFFA HELA SPELET';
+
+  @override
+  String get demoLocked => 'HELA SPELET';
 }

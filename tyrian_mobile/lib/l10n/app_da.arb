@@ -498,5 +498,10 @@
   "guideWhirlJax": "Whirl, en hel cirkel.",
   "guideWhirlMira": "Ledsagerne kredser om dig og sluger skuddene.",
   "guideSacrificeJax": "Og Sacrifice, en halvcirkel nedenunder.",
-  "guideSacrificeMira": "De styrtdykker og eksploderer, og du får din ladning igen."
+  "guideSacrificeMira": "De styrtdykker og eksploderer, og du får din ladning igen.",
+  "demoEndTitle": "DEMOEN ER SLUT",
+  "demoFullGame": "Det fulde spil har alle 20 missioner, alle skins, arenaen og co-op. Du beholder dine fremskridt.",
+  "demoGetFull": "HENT DET FULDE SPIL",
+  "demoLocked": "FULDT SPIL",
+  "webDemoReplay": "SPIL IGEN"
 }
