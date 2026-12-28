@@ -86,7 +86,7 @@ class _MainMenuState extends State<MainMenu> {
   List<_Option> get _options => [
     _Option.difficulty,
     _Option.language,
-    if (platform.isDesktop) _Option.quit,
+    if (platform.canQuit) _Option.quit,
   ];
 
   @override
@@ -297,7 +297,7 @@ class _MainMenuState extends State<MainMenu> {
         // The keyboard has no Start, so Tab also brings the cursor along.
         _cycleMode(HardwareKeyboard.instance.isShiftPressed ? -1 : 1);
         _enter(_Zone.modes);
-      case LogicalKeyboardKey.escape when platform.isDesktop:
+      case LogicalKeyboardKey.escape when platform.canQuit:
         _quit();
       default:
         return KeyEventResult.ignored;
