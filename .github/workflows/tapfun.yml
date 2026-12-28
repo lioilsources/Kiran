@@ -16,6 +16,7 @@ on:
     paths:
       - '.github/workflows/tapfun.yml'
       - 'tyrian_mobile/tool/package_tapfun.ps1'
+      - 'tyrian_mobile/tool/bundle_vcruntime.ps1'
 
 permissions:
   contents: read
@@ -63,6 +64,11 @@ jobs:
         run: flutter build windows --release --dart-define=TAPFUN=true
         env:
           CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
+
+      - name: Bundle the Visual C++ runtime
+        working-directory: tyrian_mobile
+        shell: pwsh
+        run: tool/bundle_vcruntime.ps1
 
       - name: Package
         working-directory: tyrian_mobile

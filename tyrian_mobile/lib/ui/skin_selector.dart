@@ -196,7 +196,7 @@ class _SkinSelectorState extends State<SkinSelector> {
     },
   );
 
-  bool get _hasQuit => widget.showQuit && platform.isDesktop;
+  bool get _hasQuit => widget.showQuit && platform.canQuit;
   bool get _hasCampaign => widget.onCampaign != null;
   bool get _hasArena => widget.onArena != null;
 

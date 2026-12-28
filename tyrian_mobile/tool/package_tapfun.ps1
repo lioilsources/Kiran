@@ -2,7 +2,8 @@
 # Kirian\Kirian.exe and what it needs. See docs/TAPFUN.md.
 #
 #   flutter build windows --release --dart-define=TAPFUN=true
-#   pwsh tool/package_tapfun.ps1 -Version 3.10.7
+#   pwsh tool/bundle_vcruntime.ps1
+#   pwsh tool/package_tapfun.ps1 -Version 3.15.0
 #
 # The folder and exe names never change between builds (TapFun's form keeps
 # the path); only the ZIP carries the version.
@@ -32,12 +33,10 @@ foreach ($font in 'PressStart2P-Regular.ttf', 'VT323-Regular.ttf', 'ShareTechMon
     if (-not (Test-Path $f)) { throw "font not bundled: $font" }
 }
 
-# The VC++ runtime beside the exe, so a clean Windows needs no redistributable
-# (app-local deployment, allowed by the Visual C++ redistributable licence).
+# The VC++ runtime must sit beside the exe (tool/bundle_vcruntime.ps1), so a
+# clean Windows needs no redistributable.
 foreach ($dll in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll') {
-    $from = Join-Path $env:WINDIR "System32\$dll"
-    if (-not (Test-Path $from)) { throw "missing $from" }
-    Copy-Item $from $stage -Force
+    if (-not (Test-Path (Join-Path $stage $dll))) { throw "missing $dll, run tool/bundle_vcruntime.ps1 first" }
 }
 
 # Nothing that is not the game: debug symbols, link leftovers, Steam files,

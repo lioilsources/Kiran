@@ -1077,7 +1077,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                   setState(() => _showPauseSkinSelector = true);
                 },
                 onMainMenu: _quitToMainMenu,
-                onQuit: platform.isDesktop
+                onQuit: platform.canQuit
                     ? () async {
                         await TelemetryProbe.quit('pause');
                         await windowManager.destroy();

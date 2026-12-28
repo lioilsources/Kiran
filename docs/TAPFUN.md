@@ -15,7 +15,8 @@ Ručně na Windows:
 ```
 cd tyrian_mobile
 flutter build windows --release --dart-define=TAPFUN=true
-pwsh tool/package_tapfun.ps1 -Version 3.10.7
+pwsh tool/bundle_vcruntime.ps1
+pwsh tool/package_tapfun.ps1 -Version 3.15.0
 ```
 
 ## Údaje do formuláře TapFun
@@ -30,13 +31,15 @@ pwsh tool/package_tapfun.ps1 -Version 3.10.7
 
 - Bez LAN co-opu: tlačítka JOIN a HOST v ComCenteru nejsou, žádné sockety ani discovery.
 - Vždy fullscreen, F11 ani Alt+Enter ho nevypnou.
+- Bez ukončení hry: menu ani pauza ho nenabízejí a Esc v menu hru nezavře (`canQuit`).
+  Hráč končí v prohlížeči.
 - Bez telemetrie (žádný `TELEMETRY_*`, a `tapfunBuild` ji vypíná i s klíčem).
 - `google_fonts` nic nestahuje (`allowRuntimeFetching = false`). Písma skinů jsou
   přibalená z `assets/google_fonts/` (licence OFL, viz `NOTICE.txt`). Do pubspec je přidá až
   workflow, takže ostatní buildy a testy se nemění. Ruční build: přidej
   `- assets/google_fonts/` do `flutter: assets:` sám.
-- Vedle exe jsou `msvcp140.dll`, `vcruntime140.dll` a `vcruntime140_1.dll`, takže není potřeba
-  VC++ redistributable.
+- Vedle exe jsou knihovny Visual C++ (`tool/bundle_vcruntime.ps1`, stejně jako v ostatních
+  Windows buildech), takže není potřeba VC++ redistributable.
 
 Steamworks SDK hra nepoužívá v žádném buildu, takže TapFun varianta nemusí nic odstraňovat.
 Odkazy ven se na Windows neotevírají ani ve Steam buildu.
