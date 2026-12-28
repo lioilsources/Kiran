@@ -1,0 +1,47 @@
+# 44 — Plán: demo na Steamu
+
+Rozhodnutí vlastníka (28. 12. 2026): Kirian dostane na Steamu demo a kratší AI disclosure.
+Demo má na stránce s jednou recenzí ukázat hru dřív, než za ni člověk zaplatí.
+
+## Co demo obsahuje (návrh, rozhoduje vlastník)
+
+- **Kampaň: mise 1–5** včetně prvního bosse a lekcí s JAXem a MIROU. Pátá mise je první
+  boss (`kCampaignNodes`), takže demo má vlastní vrchol.
+- **Endless: první 3 sektory** (dnešní `webDemoSectors`).
+- **3 skiny z 24**, ostatní jsou ve výběru vidět zamčené s textem „v plné hře“.
+- Bez arény a LAN co-opu.
+- Konec dema: obrazovka „Pokračuj v plné hře“. Postup se přenese.
+
+## Uložená hra
+
+Plná hra ukládá do složky podle `CompanyName` a `ProductName` (Windows), `APPLICATION_ID`
+(Linux) a bundle id (macOS). Když je demo nezmění, čte plná hra stejný soubor a postup se
+přenese sám. Ověřit na každém systému, i opačný směr: demo nesmí poškodit pozici plné hry
+(sektor za hranicí dema, zamčený skin jako vybraný).
+
+## Fáze
+
+0. **Přepínač `STEAM_DEMO`** (`--dart-define`) vedle `webDemo`. Limity na jednom místě
+   (`lib/game/demo.dart`), web demo je používá také. Testy: mise 6 je zamčená, konec po misi 5,
+   zamčené skiny, uložená hra oběma směry.
+1. **Obrazovky:** konec dema a zamčené položky ve všech jazycích, ovládání padem i klávesnicí.
+   Odkaz do obchodu otevře stránku ve Steamu; ověřit, že na Windows a Linuxu odkaz funguje.
+2. **Steamworks:** základní aplikace → All associated packages, DLC, demos and tools → Add Demo.
+   Demo má vlastní App ID, depoty a dotazník o obsahu. Vlastní stránku nepotřebuje, tlačítko
+   „Stáhnout demo“ bude na stránce hry. Založení a případné potvrzení v mobilu dělá vlastník.
+3. **CI:** `steam-deploy.yml` umí demo jako druhou aplikaci (vlastní App ID, stejný build účet
+   s právy na demo). Nikdy ne na `default` samo.
+4. **Kontrola Valve**, pak vydání na slovo vlastníka. Po vydání dema se musí znovu zveřejnit
+   stránka hry, jinak se tlačítko neobjeví.
+5. **Oznámení:** Steam dovolí jednou, do dvou týdnů od vydání, poslat zprávu lidem, kteří mají
+   hru na seznamu přání. Poslat až s novými snímky a trailery na stránce.
+
+## Neověřeno
+
+Poplatek za demo a délka kontroly Valve v dokumentaci k demům nejsou. Ověřit ve fázi 2, než se
+cokoli založí.
+
+## Hotovo, když
+
+Demo jde stáhnout ze stránky hry, končí po prvním bossovi, postup se přenese do plné hry a gate
+i CI jsou zelené.
