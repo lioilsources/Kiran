@@ -24,6 +24,14 @@ přenese sám. Ověřit na každém systému, i opačný směr: demo nesmí poš
 - **Fáze 0 a 1 hotové (28. 12. 2026):** `lib/game/demo.dart`, `lib/ui/demo_end.dart`,
   testy `test/demo_test.dart`. Mise 6 a dál vedou na mapě do obchodu, zamčený skin také.
   Endless se po 3. sektoru uloží na začátek 4., kde plná hra pokračuje.
+- **Fáze 2 rozpracovaná (28. 12. 2026):** aplikace „Kirian Demo“ založená, App ID 6005440,
+  bez poplatku a bez vlastní stránky v obchodě. Depoty 6005441 (Windows), 6005442 (Linux),
+  6005443 (macOS), spouštění a Linux runtime (sniper) jsou stejné jako u plné hry.
+  Technické nastavení čeká na zveřejnění ve Steamworks, bez něj nejde nahrát build.
+  Zbývá: dotazník o obsahu, obrázky pro výběry a knihovnu, ikony, vývojář a vydavatel,
+  datum vydání, systémové požadavky, podpůrné programy.
+- **Fáze 3 v CI:** `steam-deploy.yml` spuštěný ručně se zaškrtnutým `demo` staví a nahraje demo.
+  První běh nech bez `releaseBranch`.
 - **Na skutečném buildu neověřeno:** odkaz `steam://store/…` na Windows, Linuxu a v sandboxu
   macOS, a přenos uložené hry mezi demem a plnou hrou na každém systému.
 - Demo builduj **bez `TELEMETRY_KEY`**: statistika nepozná demo od plné hry a nová hodnota
@@ -46,10 +54,10 @@ přenese sám. Ověřit na každém systému, i opačný směr: demo nesmí poš
 5. **Oznámení:** Steam dovolí jednou, do dvou týdnů od vydání, poslat zprávu lidem, kteří mají
    hru na seznamu přání. Poslat až s novými snímky a trailery na stránce.
 
-## Neověřeno
+## Kontrola Valve
 
-Poplatek za demo a délka kontroly Valve v dokumentaci k demům nejsou. Ověřit ve fázi 2, než se
-cokoli založí.
+Podle Steamworks (28. 12. 2026): stránka a obrázky 2–3 pracovní dny, build až 14 pracovních dnů.
+Poplatek se při založení dema neplatil.
 
 ## Hotovo, když
 

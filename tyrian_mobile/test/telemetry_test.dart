@@ -206,7 +206,6 @@ void main() {
         'release-macos.yml',
         'release-windows.yml',
         'release-linux.yml',
-        'steam-deploy.yml',
       ]) {
         final src = File('../.github/workflows/$f').readAsStringSync();
         final builds =
@@ -219,6 +218,30 @@ void main() {
                   contains(r'TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}')),
               reason: f);
         }
+      }
+    });
+
+    // One workflow builds two Steam apps. The full game must get the key; the
+    // demo must not, because the statistics cannot tell the two apart.
+    test('Steam gives the key to the full game and never to the demo', () {
+      final src =
+          File('../.github/workflows/steam-deploy.yml').readAsStringSync();
+      for (final name in const ['TELEMETRY_KEY', 'TELEMETRY_HOST']) {
+        expect(src,
+            contains('  $name: \${{ !inputs.demo && secrets.$name || \'\' }}'));
+        // The line above is the only place that reads the secret.
+        expect('secrets.$name'.allMatches(src), hasLength(1), reason: name);
+      }
+      final builds =
+          RegExp(r'flutter build \w+ --release[^\n]*').allMatches(src).toList();
+      expect(builds, hasLength(3));
+      for (final b in builds) {
+        expect(
+            b.group(0),
+            allOf(
+                contains(r'STEAM_DEMO=${{ env.STEAM_DEMO }}'),
+                contains(r'TELEMETRY_KEY=${{ env.TELEMETRY_KEY }}'),
+                contains(r'TELEMETRY_HOST=${{ env.TELEMETRY_HOST }}')));
       }
     });
 
