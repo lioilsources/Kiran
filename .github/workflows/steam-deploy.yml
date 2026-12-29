@@ -271,6 +271,10 @@ jobs:
       # Game Center, which a Developer ID app cannot use (Steam.entitlements).
       - name: Build macOS (release)
         working-directory: tyrian_mobile
+        # Unsigned here, signed below: Xcode 27 refuses the Game Center
+        # entitlement without a development certificate.
+        env:
+          FLUTTER_XCODE_CODE_SIGNING_ALLOWED: 'NO'
         run: flutter build macos --release --dart-define=STEAM_BUILD=true --dart-define=STEAM_DEMO=${{ env.STEAM_DEMO }} --dart-define=TELEMETRY_KEY=${{ env.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ env.TELEMETRY_HOST }}
 
       # The bundle folder name is not part of the signature, so renaming before

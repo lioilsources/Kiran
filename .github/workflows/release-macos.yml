@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - 'v*'
+  # A trial build: nothing is uploaded without a tag.
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -38,14 +40,27 @@ jobs:
 
       - name: Build macOS (release)
         working-directory: tyrian_mobile
+        # Unsigned here, signed below: Xcode 27 refuses the Game Center
+        # entitlement without a development certificate.
+        env:
+          FLUTTER_XCODE_CODE_SIGNING_ALLOWED: 'NO'
         run: flutter build macos --release --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
 
+      # Ad hoc, without Game Center: only Apple's certificates may carry it.
+      - name: Sign ad hoc
+        run: tyrian_mobile/tool/sign_macos_steam.sh tyrian_mobile/build/macos/Build/Products/Release/tyrian_mobile.app -
+
+      # ditto keeps the frameworks' symlinks; `zip -r` follows them, which
+      # doubles the size and breaks the signature.
       - name: Package as ZIP
+        env:
+          ZIP: Kiran-${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'trial' }}-macOS.zip
         run: |
-          cd "tyrian_mobile/build/macos/Build/Products/Release"
-          zip -r "$OLDPWD/Kiran-${{ github.ref_name }}-macOS.zip" "tyrian_mobile.app"
+          ditto -c -k --keepParent tyrian_mobile/build/macos/Build/Products/Release/tyrian_mobile.app "$ZIP"
+          ls -lh "$ZIP"
 
       - name: Upload to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: Kiran-${{ github.ref_name }}-macOS.zip
