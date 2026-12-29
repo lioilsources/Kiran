@@ -26,7 +26,8 @@ Cíl: kampaň jde na telefonu na výšku dohrát, povinné úkoly jsou splniteln
 | A | hotovo; mise 15 a 20 jdou na výšku dohrát. Střela v pruhu dílu proletí nad jádrem až k němu: spodní hrana jádra je níž než pod, takže samotné „překrývá obojí“ by nestačilo |
 | B | hotovo; mise 1 chce 16 sestřelů, s mířením jich padne 21 |
 | C | hotovo; zámek „jednou" je záznam mise v kampani, ne `ModsState.claim`: ten patří účtu a po restartu kampaně by zbraň už nedal. Mise 7 je v pořádku, ale nákupní simulace `b70` teď koupí v misi 11 Blaster a na povinný Star Gun mise 12 jí chybí 3 208 kreditů: rozhodne vlastník |
-| D až F | čeká |
+| D | hotovo; boss 1 `b70` 18,5 s, boss 2 23,2 s. Boss se přeměří při zavření obchodu (`Sector.refitBoss`) |
+| E a F | čeká |
 
 ## 1. Jak se měřilo
 

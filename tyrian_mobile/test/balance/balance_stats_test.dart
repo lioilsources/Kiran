@@ -223,7 +223,7 @@ void main() {
         }
 
         final dpsCache = <String, List<double>>{};
-        // [sustained, powered, raw (no power limit), genPerSec, needPerSec, generator phantom dps]
+        // [sustained, powered, raw (no power limit), genPerSec, needPerSec, generator's share, 0 since Prompts/45 D]
         List<double> dpsOf(Lo lo) => dpsCache.putIfAbsent(lo.key, () {
           applyLo(lo);
           var raw = 0.0, need = 0.0;
@@ -239,12 +239,12 @@ void main() {
             raw,
             v().genPower * config.originalFps,
             need,
-            v().getDevice(WeaponSlot.generator)!.dps,
+            0.0,
           ];
         });
 
-        // What the guns really deal: the game's sustained DPS minus the
-        // generator's phantom shot that poweredDps still counts.
+        // What the guns really deal: the game's sustained DPS, less the
+        // generator's share. The column stays so old measurements read alike.
         double realDps(Lo lo) => dpsOf(lo)[0] - dpsOf(lo)[5];
 
         const stock = Lo(0, 0, -1, 0, -1, 0, 0, 0);

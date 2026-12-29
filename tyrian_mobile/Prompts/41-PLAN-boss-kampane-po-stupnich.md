@@ -30,7 +30,7 @@ Hráč v misi 5:
 |---|---|
 | Trup a štít | 125 + 100, tedy 225 bodů, než štít doroste |
 | Zbraň | Bubble Gun, třída 0. Další třídu otevře až boss 1 |
-| Palebná síla (`poweredDps`) | 133 holá loď, 144 až 250 po 1 až 7 vylepšeních |
+| Palebná síla (`poweredDps`) | 133 holá loď, 144 až 250 po 1 až 7 vylepšeních (generátor tu počítal jako zbraň; od Prompts/45 D ukazuje holá loď 93, což je i to, co opravdu střílí) |
 | Na co má | bonusy misí 1 až 4 dají 7 000 kreditů a k tomu sestřely. Vylepšení stojí 2 000, 2 500, 3 125, 3 906… |
 
 ## 2. Zadání vlastníka

@@ -54,6 +54,24 @@ class Sector extends Component with HasGameReference<TyrianGame> {
   /// level, so every part of one level shares a backdrop.
   late final int zone;
 
+  /// Adds this sector's boss, sized to the ship as it is when called.
+  void Function(Sector)? _bossFit;
+
+  void fitBoss(void Function(Sector) add) {
+    _bossFit = add;
+    add(this);
+  }
+
+  /// Size the boss again, to what the shop has just sold. The sector is built
+  /// before the ComCenter opens, so without this a pilot who saved up for the
+  /// last shop met a boss built for the old gun (Prompts/45 §D).
+  void refitBoss() {
+    final add = _bossFit;
+    if (add == null || fleets.any((f) => f.started)) return;
+    fleets.removeWhere((f) => f.bossSpec != null);
+    add(this);
+  }
+
   bool complete = false;
   double elapsed = 0;
   double completeTime = 0;
@@ -138,7 +156,7 @@ class Sector extends Component with HasGameReference<TyrianGame> {
     // so the hand-authored parts (levels 1-6) stay untouched.
     if (s.level % 5 == 0 && s.level >= 10) {
       final n = s.level ~/ 5 - 1; // boss ordinal: level 10 → 1, 15 → 2, ...
-      addBossWave(s,
+      s.fitBoss((s) => addBossWave(s,
           ordinal: n,
           // The ship as it is, not lastMaxDps: that peak counts guns the
           // generator cannot feed and never drops, so a pilot who changed to a
@@ -149,7 +167,7 @@ class Sector extends Component with HasGameReference<TyrianGame> {
           maxDamage: max(
               75, (game.vessel.hpMax + game.vessel.shieldMax) ~/ 3),
           ttk: 20.0 + 3.0 * n, // target time-to-kill grows forever
-          hpFloor: 10000 + 5000 * n);
+          hpFloor: 10000 + 5000 * n));
     }
     return s;
   }

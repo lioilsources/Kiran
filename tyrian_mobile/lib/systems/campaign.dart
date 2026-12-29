@@ -701,7 +701,7 @@ abstract final class Campaign {
     final s = buildNodeContent(index);
     final boss = node.boss;
     if (boss != null) {
-      Sector.addBossWave(s,
+      s.fitBoss((s) => Sector.addBossWave(s,
           ordinal: node.bossOrdinal!,
           dps: max(sustainedDps(game.vessel), 100.0),
           ttk: boss.ttk,
@@ -711,7 +711,7 @@ abstract final class Campaign {
           rechargeFrames: boss.rechargeFrames,
           phase3Fan: boss.phase3Fan,
           phase3Burst: boss.phase3Burst,
-          dives: boss.dives);
+          dives: boss.dives));
     }
     return s;
   }
@@ -758,15 +758,13 @@ abstract final class Campaign {
   }
 
   /// DPS of the weapons the generator can actually sustain. `Vessel.totalDps`
-  /// counts every device, including ones the ComCenter reports as "off".
+  /// counts every gun, including ones the ComCenter reports as "off". The
+  /// generator deals nothing: its device has a damage and a cooldown of its
+  /// own, which used to add a gun nobody carries (Prompts/45 §D).
   static double poweredDps(Vessel v) {
     double total = 0;
     for (final d in v.devices) {
-      if (d.slot == WeaponSlot.generator) {
-        if (d.pwrNeed > v.genMax) continue;
-        total += d.dps;
-        continue;
-      }
+      if (d.slot == WeaponSlot.generator) continue;
       // With mods: what the plan sustains, so a modded ship meets a boss
       // with HP to match and the time window stays a fair ask.
       if (!v.canPower(d)) continue;

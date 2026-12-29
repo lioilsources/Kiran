@@ -65,7 +65,8 @@ void main() {
     final pool = v.hpMax + v.shieldMax;
     int hits(CampaignNode n) => (pool / bossOf(n, g).bossSpec!.weapDamage).ceil();
 
-    expect(bossOf(nodes.first, g).hpOverride! / dps, lessThan(20));
+    expect(dps, closeTo(93.3, 0.1), reason: 'the generator is not a gun');
+    expect(bossOf(nodes.first, g).hpOverride! / dps, lessThan(27));
     expect([for (final n in nodes) hits(n)], [8, 5, 4, 3]);
   });
 
@@ -87,6 +88,45 @@ void main() {
     final back = CampaignState.fromJson(m);
     expect(back.stars[4], {'hull', 'bossfast'});
     expect(back.stars[9], {'strip'}, reason: 'boss 2 still has a part');
+  });
+
+  test('the generator adds nothing to a boss its guns do not', () {
+    int coreAt(int gen) {
+      final v = stock()..fitWeapon(DevType.smallVulcan, WeaponSlot.leftGun);
+      final front = v.getDevice(WeaponSlot.frontGun)!;
+      while (front.level < 4) {
+        front.upgrade();
+      }
+      final g = v.getDevice(WeaponSlot.generator)!;
+      v.genPower = 100; // both generators feed the guns
+      while (g.level < gen) {
+        g.upgrade();
+      }
+      v.genPower = 100;
+      return bossOf(nodes.first, gameWith(v)).hpOverride!;
+    }
+
+    expect(coreAt(0), greaterThan(kCampaignBosses.first.hpFloor));
+    expect(coreAt(5), coreAt(0));
+  });
+
+  test('what the shop sells before a boss counts into its HP', () {
+    final v = stock();
+    final g = gameWith(v);
+    final s = Campaign.buildNode(nodes.first.index, g);
+    Fleet boss() => s.fleets.singleWhere((f) => f.bossSpec != null);
+    final before = boss();
+    v.genPower = 100;
+    v.fitWeapon(DevType.vulcanCannon, WeaponSlot.frontGun);
+    s.refitBoss();
+    expect(boss().hpOverride!, greaterThan(before.hpOverride!));
+    expect(boss().enterTime, before.enterTime);
+    expect(boss().id, before.id);
+
+    final fought = boss();
+    s.fleets.first.started = true;
+    s.refitBoss();
+    expect(boss(), same(fought), reason: 'never once the mission flies');
   });
 
   Fleet endless(int level, Vessel v) =>
