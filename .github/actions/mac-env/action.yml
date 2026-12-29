@@ -1,0 +1,24 @@
+name: Self-hosted Mac environment
+description: >
+  Xcode through DEVELOPER_DIR and caches inside the runner's own folder, as in
+  release-ios.yml. Does nothing on a GitHub-hosted runner.
+inputs:
+  developer-dir:
+    description: Xcode to use; empty = the runner's own DEVELOPER_DIR
+    default: ''
+runs:
+  using: composite
+  steps:
+    - if: runner.environment == 'self-hosted'
+      shell: bash
+      env:
+        WANTED_DIR: ${{ inputs.developer-dir }}
+      run: |
+        DIR=${WANTED_DIR:-${DEVELOPER_DIR:-}}
+        [ -x "$DIR/usr/bin/xcodebuild" ] || { echo "::error::No Xcode at '$DIR'"; exit 1; }
+        CACHE=$(dirname "$RUNNER_TEMP")/_cache
+        mkdir -p "$CACHE"
+        {
+          echo "DEVELOPER_DIR=$DIR"
+          echo "PUB_CACHE=$CACHE/pub"
+        } >> "$GITHUB_ENV"

@@ -238,9 +238,17 @@ jobs:
   build-macos:
     name: Build macOS depot
     if: ${{ vars.STEAM_MACOS_ENABLED == 'true' }}
-    runs-on: macos-15
+    # Hosted Macs can be out of reach for hours. The self-hosted M2 instead:
+    #   gh variable set MACOS_RUNNER --body '["self-hosted","m2-ios"]'
+    # Deleting the variable goes back to GitHub's.
+    runs-on: ${{ fromJSON(vars.MACOS_RUNNER || '"macos-15"') }}
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/mac-env
+        with:
+          developer-dir: ${{ vars.IOS_DEVELOPER_DIR }}
 
       - uses: subosito/flutter-action@v2
         with:
@@ -281,12 +289,15 @@ jobs:
           KEYCHAIN_PATH=$RUNNER_TEMP/devid.keychain-db
           KEYCHAIN_PASSWORD=$(uuidgen)
           echo -n "$P12_BASE64" | base64 --decode > $RUNNER_TEMP/devid.p12
+          security delete-keychain $KEYCHAIN_PATH 2>/dev/null || true
           security create-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
           security set-keychain-settings -lut 21600 $KEYCHAIN_PATH
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
           security import $RUNNER_TEMP/devid.p12 -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k $KEYCHAIN_PATH
           security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
-          security list-keychain -d user -s $KEYCHAIN_PATH
+          # Prepend: on a self-hosted Mac the owner's keychains stay on the list.
+          eval "OLD=($(security list-keychains -d user | tr -d ' '))"
+          security list-keychains -d user -s $KEYCHAIN_PATH "${OLD[@]}"
           rm $RUNNER_TEMP/devid.p12
           IDENTITY=$(security find-identity -v -p codesigning $KEYCHAIN_PATH | grep -o '"Developer ID Application: [^"]*"' | head -1 | tr -d '"')
           [ -n "$IDENTITY" ] || { echo "No Developer ID Application identity in the .p12" >&2; exit 1; }
@@ -324,6 +335,18 @@ jobs:
           name: steam-depot-macos
           path: steam-depot-macos.tgz
           if-no-files-found: error
+
+      # Leave a self-hosted Mac as it was, also after a failed step.
+      - name: Clean up signing
+        if: always()
+        run: |
+          KEYCHAIN_PATH=$RUNNER_TEMP/devid.keychain-db
+          eval "OLD=($(security list-keychains -d user | tr -d ' '))"
+          KEEP=(); for k in "${OLD[@]}"; do [ "$k" = "$KEYCHAIN_PATH" ] || KEEP+=("$k"); done
+          [ ${#KEEP[@]} -gt 0 ] || KEEP=(~/Library/Keychains/login.keychain-db)
+          security list-keychains -d user -s "${KEEP[@]}"
+          security delete-keychain $KEYCHAIN_PATH 2>/dev/null || true
+          rm -f $RUNNER_TEMP/devid.p12 $RUNNER_TEMP/AuthKey.p8 $RUNNER_TEMP/Kirian-notarize.zip
 
   deploy:
     name: Upload depots to Steam
