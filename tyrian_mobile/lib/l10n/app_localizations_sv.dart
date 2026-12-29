@@ -463,6 +463,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => 'Sköld';
+
+  @override
   String get power => 'EN';
 
   @override

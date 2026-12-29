@@ -482,6 +482,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get slotGen => 'مولّد';
 
   @override
+  String get slotShield => 'الدرع';
+
+  @override
   String get power => 'طاقة';
 
   @override

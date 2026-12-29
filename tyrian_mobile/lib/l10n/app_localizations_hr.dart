@@ -468,6 +468,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => 'Štit';
+
+  @override
   String get power => 'EN';
 
   @override

@@ -466,6 +466,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => 'Schild';
+
+  @override
   String get power => 'EN';
 
   @override

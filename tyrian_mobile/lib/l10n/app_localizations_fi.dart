@@ -463,6 +463,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => 'Suoja';
+
+  @override
   String get power => 'EN';
 
   @override

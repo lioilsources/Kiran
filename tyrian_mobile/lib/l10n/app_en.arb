@@ -325,6 +325,7 @@
   "slotLeft": "Left",
   "slotRight": "Right",
   "slotGen": "Gen",
+  "slotShield": "Shield",
   "power": "PWR",
   "launchMission": "LAUNCH MISSION",
   "startMission": "START MISSION",

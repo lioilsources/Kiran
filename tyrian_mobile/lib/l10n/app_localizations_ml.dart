@@ -465,6 +465,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get slotGen => 'ജനറേറ്റർ';
 
   @override
+  String get slotShield => 'പരിച';
+
+  @override
   String get power => 'PWR';
 
   @override

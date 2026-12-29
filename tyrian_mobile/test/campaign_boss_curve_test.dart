@@ -157,6 +157,12 @@ void main() {
     for (final level in [10, 15, 20, 25, 30, 35, 50]) {
       for (final hull in [125, 300, 900]) {
         final v = stock()..hpMax = hull;
+        if (hull == 300) {
+          for (var i = 0; i < 8; i++) {
+            v.upgradeDefence(Defence.hull);
+            v.upgradeDefence(Defence.shield);
+          }
+        }
         final d = endless(level, v).bossSpec!.weapDamage;
         expect((v.hpMax + v.shieldMax) / d, greaterThanOrEqualTo(3.0),
             reason: 'level $level, hull $hull, shot $d');

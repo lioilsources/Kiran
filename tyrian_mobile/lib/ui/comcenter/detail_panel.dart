@@ -33,6 +33,12 @@ class GunDetail extends CcDetail {
   const GunDetail(this.slot, [this.type]);
 }
 
+/// The hull or the shield, sold beside the generator.
+class PartDetail extends CcDetail {
+  final Defence part;
+  const PartDetail(this.part);
+}
+
 /// The selected socket or ship and what the vault's cursor stands on.
 class HangarDetail extends CcDetail {
   const HangarDetail();
@@ -82,6 +88,7 @@ class DetailPanel extends StatelessWidget {
     final (text, actions) = switch (detail) {
       GunDetail(slot: WeaponSlot.generator) => (_generator(l), <Widget>[]),
       GunDetail(:final slot, :final type) => (_gun(l, slot, type), <Widget>[]),
+      PartDetail(:final part) => (_part(l, part), <Widget>[]),
       HangarDetail() => _hangar(l),
       SkinDetail(:final skin) => (_skin(l, skin), <Widget>[]),
       LaunchDetail(:final title, :final lines) => (
@@ -214,6 +221,37 @@ class DetailPanel extends StatelessWidget {
         color: load > 100 ? s.theme.danger : Colors.white,
       ),
       if (d.level < Device.maxLevel) ..._price(l, d.price),
+    ];
+  }
+
+  List<Widget> _part(AppLocalizations l, Defence part) {
+    final hull = part == Defence.hull;
+    final c = hull ? s.theme.danger : s.accent;
+    final max = v.defenceAtMax(part);
+    const step = config.defenceStep;
+    String next(num now, num then, [String unit = '']) =>
+        max ? '$now$unit' : '$now → $then$unit';
+    final regen = v.shieldRegen * config.originalFps;
+    return [
+      s.txt(
+        hull ? l.rackHull : l.slotShield,
+        size: CcStyle.title,
+        bold: true,
+        color: c,
+      ),
+      s.txt('${l.levelShort(v.defence[part]!)} / ${Device.maxLevel}'),
+      if (hull)
+        s.txt('${l.hudHp} ${next(v.hpMax, (v.hpMax * step).round())}')
+      else ...[
+        s.txt(
+          '${l.hudShield} '
+          '${next(v.shieldMax.round(), (v.shieldMax * step).round())}',
+        ),
+        s.txt(
+          '+${next(num.parse(regen.toStringAsFixed(1)), num.parse((regen * step).toStringAsFixed(1)), '/s')}',
+        ),
+      ],
+      if (!max) ..._price(l, v.defencePrice(part)),
     ];
   }
 

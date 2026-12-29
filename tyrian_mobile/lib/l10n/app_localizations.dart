@@ -905,6 +905,12 @@ abstract class AppLocalizations {
   /// **'Gen'**
   String get slotGen;
 
+  /// No description provided for @slotShield.
+  ///
+  /// In en, this message translates to:
+  /// **'Shield'**
+  String get slotShield;
+
   /// No description provided for @power.
   ///
   /// In en, this message translates to:

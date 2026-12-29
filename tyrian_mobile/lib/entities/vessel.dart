@@ -27,6 +27,9 @@ import '../systems/sigils/sigil_spec.dart';
 import '../ui/float_text.dart';
 import '../l10n/l10n.dart';
 
+/// What the ComCenter sells for the ship itself.
+enum Defence { hull, shield }
+
 /// Ported from Vessel.cls — the player's ship.
 class Vessel extends PositionComponent
     with HasGameReference<TyrianGame> {
@@ -39,6 +42,10 @@ class Vessel extends PositionComponent
   double shield = 100;
   double shieldMax = 100;
   double shieldRegen = 0.1;
+
+  /// Steps of hull and shield bought in the ComCenter: they set the price of
+  /// the next one. What they did to the ship is in the stat fields.
+  final Map<Defence, int> defence = {for (final d in Defence.values) d: 0};
   double genValue = 100;
   double genMax = 100;
   double genPower = 4;
@@ -297,6 +304,9 @@ class Vessel extends PositionComponent
     hpMax = 125;
     shieldMax = 100;
     shieldRegen = 0.1;
+    for (final d in Defence.values) {
+      defence[d] = 0;
+    }
     genMax = 100;
     genPower = 4;
     lvlNum = 1;
@@ -341,6 +351,7 @@ class Vessel extends PositionComponent
         'nextWeaponLevel': nextWeaponLevel,
         'weapons': devices.map((d) => d.toJson()).toList(),
         'hangar': hangar.map((d) => d.toJson()).toList(),
+        'defence': {for (final e in defence.entries) e.key.name: e.value},
         'hull': hull.id,
         'racks': {for (final r in racks.values) r.kind.name: r.toJson()},
       }..addAll(_baseStats());
@@ -367,6 +378,11 @@ class Vessel extends PositionComponent
     hp = (state['hp'] as num?)?.toInt() ?? hpMax;
     shieldMax = (state['shieldMax'] as num?)?.toDouble() ?? shieldMax;
     shield = (state['shield'] as num?)?.toDouble() ?? shieldMax;
+    // Saves from before the shop sold them have no key.
+    final bought = (state['defence'] as Map?) ?? const {};
+    for (final d in Defence.values) {
+      defence[d] = (bought[d.name] as num?)?.toInt() ?? 0;
+    }
     genMax = (state['genMax'] as num?)?.toDouble() ?? genMax;
     genPower = (state['genPower'] as num?)?.toDouble() ?? genPower;
     // Weapon unlock tier: derive from score (VB6 WepLevScores), then take
@@ -1489,6 +1505,35 @@ class Vessel extends PositionComponent
     credit += gained;
     removeWeapon(slot);
     return gained;
+  }
+
+  bool defenceAtMax(Defence d) => defence[d]! >= Device.maxLevel;
+
+  /// Price of the next step of [d], rounded step by step as a device's is.
+  int defencePrice(Defence d) {
+    var price = config.defencePrice;
+    for (var i = 0; i < defence[d]!; i++) {
+      price = (price * (1 + config.defenceUpgCost)).round();
+    }
+    return price;
+  }
+
+  /// One step of [d]: a tenth more, on top of whatever pickups added. The
+  /// hull and mod multipliers stay outside it. Charging is the caller's job.
+  void upgradeDefence(Defence d) {
+    if (defenceAtMax(d)) return;
+    defence[d] = defence[d]! + 1;
+    switch (d) {
+      case Defence.hull:
+        final was = hpMax;
+        hpMax = (hpMax * config.defenceStep).round();
+        hp += hpMax - was;
+      case Defence.shield:
+        final was = shieldMax;
+        shieldMax *= config.defenceStep;
+        shieldRegen *= config.defenceStep;
+        shield += shieldMax - was;
+    }
   }
 
   /// Sell a hangar entry for its current price. Returns the credits gained.

@@ -48,6 +48,9 @@ import 'package:tyrian_mobile/systems/mods/mods_state.dart';
 /// A ship loadout: tier -1 = empty slot.
 class Lo {
   final int ft, fl, lt, ll, rt, rl, gl, unlock;
+
+  /// Steps of hull and shield bought in the ComCenter.
+  final int hs, ss;
   const Lo(
     this.ft,
     this.fl,
@@ -56,8 +59,10 @@ class Lo {
     this.rt,
     this.rl,
     this.gl,
-    this.unlock,
-  );
+    this.unlock, [
+    this.hs = 0,
+    this.ss = 0,
+  ]);
   Lo copy({
     int? ft,
     int? fl,
@@ -67,6 +72,8 @@ class Lo {
     int? rl,
     int? gl,
     int? unlock,
+    int? hs,
+    int? ss,
   }) => Lo(
     ft ?? this.ft,
     fl ?? this.fl,
@@ -76,12 +83,14 @@ class Lo {
     rl ?? this.rl,
     gl ?? this.gl,
     unlock ?? this.unlock,
+    hs ?? this.hs,
+    ss ?? this.ss,
   );
   String get key => '$ft.$fl|$lt.$ll|$rt.$rl|g$gl';
   String get label {
     String g(int t, int l, List<DevType> c) => t < 0 ? '-' : '${c[t].name} $l';
     return 'F:${g(ft, fl, DevType.frontWeapons)} L:${g(lt, ll, DevType.sideWeapons)} '
-        'R:${g(rt, rl, DevType.sideWeapons)} G:$gl';
+        'R:${g(rt, rl, DevType.sideWeapons)} G:$gl H:$hs S:$ss';
   }
 }
 
@@ -218,8 +227,29 @@ void main() {
           for (var i = 0; i < lo.gl; i++) {
             g.upgrade();
           }
+          for (var i = 0; i < lo.hs; i++) {
+            v().upgradeDefence(Defence.hull);
+          }
+          for (var i = 0; i < lo.ss; i++) {
+            v().upgradeDefence(Defence.shield);
+          }
           v().nextWeaponLevel = lo.unlock;
           v().resetVessel();
+        }
+
+        // How much the greedy shop minds its defence (Prompts/45 §F): 1 puts a
+        // tenth of hull and shield level with a tenth of the DPS, 0 buys guns
+        // only, and the difference is what defence costs them.
+        final defWeight =
+            double.tryParse(Platform.environment['BAL_DEFENCE'] ?? '') ?? 0.5;
+        final buyDefence = defWeight > 0;
+        final defLadder = <int>[];
+        {
+          final d = Vessel()..newGame();
+          for (var i = 0; i < Device.maxLevel; i++) {
+            defLadder.add(d.defencePrice(Defence.hull));
+            d.upgradeDefence(Defence.hull);
+          }
         }
 
         final dpsCache = <String, List<double>>{};
@@ -460,8 +490,21 @@ void main() {
                   () {},
                 ));
               }
+              if (buyDefence) {
+                if (lo.hs < Device.maxLevel) {
+                  out.add((lo.copy(hs: lo.hs + 1), defLadder[lo.hs], () {}));
+                }
+                if (lo.ss < Device.maxLevel) {
+                  out.add((lo.copy(ss: lo.ss + 1), defLadder[lo.ss], () {}));
+                }
+              }
               return out;
             }
+
+            // Hull plus shield, as bought.
+            double pool(Lo l) =>
+                125 * pow(config.defenceStep, l.hs).toDouble() +
+                100 * pow(config.defenceStep, l.ss);
 
             var reqOk = true;
             void force(
@@ -489,15 +532,19 @@ void main() {
                 force((l) => l.gl >= lo.gl + 1, candidates);
               }
             }
-            // Greedy: best DPS gain per credit until nothing affordable helps.
+            // Greedy: best gain per credit until nothing affordable helps. A
+            // gun's gain is its share of the DPS, a defence step's its share
+            // of hull and shield: a fight is won by the product of the two.
             for (var guard = 0; guard < 400; guard++) {
               final cur = realDps(lo);
               (Lo, int, void Function())? best;
               var bestScore = 0.0;
               for (final c in candidates()) {
                 if (c.$2 > credit) continue;
-                final gain = realDps(c.$1) - cur;
-                if (gain <= 1e-6) continue;
+                final gain =
+                    (realDps(c.$1) - cur) / cur +
+                    defWeight * (pool(c.$1) / pool(lo) - 1);
+                if (gain <= 1e-9) continue;
                 final score = gain / max(c.$2, 1);
                 if (score > bestScore) {
                   bestScore = score;
@@ -654,6 +701,9 @@ void main() {
             'sector_s',
             'pod_hp_left_pct',
             'boss_core_hp_left_pct',
+            'hp_start',
+            'shield_start',
+            'regen_start',
           ]),
         );
         final fleetF = File('${outDir.path}/raw_fleet_runs.csv').openWrite();
@@ -688,6 +738,11 @@ void main() {
 
         final shotMark = Expando<bool>();
 
+        // What earlier missions' pickups made of the ship, per loadout line, as
+        // factors on hull, shield and recharge. The aiming bot's haul counts.
+        final carried = <String, List<double>>{
+          for (final t in ['b70', 'b100']) t: [1, 1, 1],
+        };
         Future<void> run(
           String mode,
           int idx,
@@ -700,6 +755,14 @@ void main() {
           game.mode = campaign ? GameMode.campaign : GameMode.endless;
           game.resetForNewGame();
           applyLo(lo);
+          final had = campaign ? carried[scen] : null;
+          if (had != null) {
+            v().hpMax = (v().hpMax * had[0]).round();
+            v().shieldMax *= had[1];
+            v().shieldRegen *= had[2];
+            v().resetVessel();
+          }
+          final hp0 = v().hpMax, sh0 = v().shieldMax, rg0 = v().shieldRegen;
           if (campaign) {
             game.campaignTracker = CampaignTracker();
             game.campaign = CampaignState(
@@ -1015,8 +1078,16 @@ void main() {
               lastBoss == null
                   ? null
                   : 100.0 * max(0, lastBoss.hp) / lastBoss.hpMax,
+              hp0,
+              sh0,
+              rg0 * config.originalFps,
             ]),
           );
+          if (had != null && bot == 'aim') {
+            had[0] *= v().hpMax / hp0;
+            had[1] *= v().shieldMax / sh0;
+            had[2] *= v().shieldRegen / rg0;
+          }
           for (var fi = 0; fi < fleets.length; fi++) {
             final rs = recs.values.where((r) => r.fleet == fi).toList();
             final core = rs.where((r) => !r.part).toList();

@@ -141,6 +141,12 @@ const double upgCooldownDivisor = 1.02;
 const double upgPwrGenMultiplier = 1.255;
 const double upgGenMaxMultiplier = 1.2;
 
+// Hull and shield sold in the ComCenter (Prompts/45 §F). VB6 sold neither:
+// both grew from pickups only. The price ladder is the generator's.
+const double defenceStep = 1.10;
+const int defencePrice = 2000;
+const double defenceUpgCost = 0.35;
+
 // --- Adaptive music ---------------------------------------------------------
 // The soundtrack is N intensity tiers (theme_1..theme_N) plus a one-shot
 // heroic `intro` per sector. MusicDirector computes a live "threat" score each

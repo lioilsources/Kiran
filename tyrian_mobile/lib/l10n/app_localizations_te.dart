@@ -463,6 +463,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get slotGen => 'జనరేటర్';
 
   @override
+  String get slotShield => 'కవచం';
+
+  @override
   String get power => 'PWR';
 
   @override

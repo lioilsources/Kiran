@@ -472,6 +472,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get slotGen => 'Ген';
 
   @override
+  String get slotShield => 'Щит';
+
+  @override
   String get power => 'ЕН';
 
   @override
