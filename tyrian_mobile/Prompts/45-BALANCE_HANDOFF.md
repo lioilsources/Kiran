@@ -23,7 +23,8 @@ Cíl: kampaň jde na telefonu na výšku dohrát, povinné úkoly jsou splniteln
 | Krok | Stav |
 |---|---|
 | Sonda v repu | hotovo; na `main` dala stejné výsledky jako přílohy |
-| A až F | čeká |
+| A | hotovo; mise 15 a 20 jdou na výšku dohrát. Střela v pruhu dílu proletí nad jádrem až k němu: spodní hrana jádra je níž než pod, takže samotné „překrývá obojí“ by nestačilo |
+| B až F | čeká |
 
 ## 1. Jak se měřilo
 

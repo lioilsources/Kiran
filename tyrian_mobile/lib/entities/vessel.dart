@@ -886,6 +886,12 @@ class Vessel extends PositionComponent
         }
       }
     }
+
+    // A shielded boss is one body with one way in: beams and homing shots go
+    // for the pod, whichever piece of it was nearest.
+    final t = closestEnemy;
+    final boss = t is Boss ? t : (t is BossPart ? t.core : null);
+    if (boss != null && boss.screensParts) closestEnemy = boss.shieldPod;
   }
 
   void _updateProjectiles(Device d, double dt) {
@@ -1041,6 +1047,25 @@ class Vessel extends PositionComponent
     ));
   }
 
+  /// What a shot over a shielded core meets instead of it: the piece it
+  /// overlaps, the pod first. [onward] when it overlaps none yet but one lies
+  /// ahead in its column — the shot flies on, or the core's lower edge would
+  /// eat everything meant for the pieces mounted higher up.
+  ({BossPart? part, bool onward}) _throughShield(Boss b, Projectile p) {
+    BossPart? hit;
+    var onward = false;
+    for (final q in b.parts) {
+      if (q.isDead || p.pierced.contains(q)) continue;
+      if (p.x2 <= q.position.x || p.position.x >= q.x2) continue;
+      if (p.y2 > q.position.y && p.position.y < q.y2) {
+        if (hit == null || q.kind == PartKind.shieldPod) hit = q;
+      } else if (p.speed < 0 ? p.position.y >= q.y2 : p.y2 <= q.position.y) {
+        onward = true;
+      }
+    }
+    return (part: hit, onward: onward);
+  }
+
   /// Port of Vessel.ProcessEnemies — collision detection
   bool _checkProjectileCollisions(Device d, Projectile projectile) {
     final px1 = projectile.position.x;
@@ -1055,13 +1080,21 @@ class Vessel extends PositionComponent
       if (px2 < fleet.minX || px1 > fleet.maxX) continue;
 
       // Narrow phase: per hostile
-      for (final h in fleet.hostiles) {
+      for (var h in fleet.hostiles) {
         if (h.isDead) continue;
         if (projectile.pierced.isNotEmpty && projectile.pierced.contains(h)) {
           continue;
         }
         if (_aabbOverlap(px1, py1, px2, py2,
             h.position.x, h.position.y, h.x2, h.y2)) {
+          if (h is Boss && h.screensParts) {
+            final way = _throughShield(h, projectile);
+            if (way.part != null) {
+              h = way.part!;
+            } else if (way.onward) {
+              continue;
+            }
+          }
           h.lastHitX = projectile.position.x + projectile.size.x / 2;
           h.lastHitY = projectile.position.y + projectile.size.y / 2;
           final (dmg, crit) = _rollHit(d, projectile, h);

@@ -142,7 +142,28 @@ class Boss extends Hostile {
   @override
   Future<void> onLoad() async {
     await super.onLoad();
-    if (game.duel.geometry) _enterDuel();
+    if (game.duel.geometry) {
+      _enterDuel();
+    } else {
+      _parkCentred();
+    }
+  }
+
+  /// Bend the flight's entrance so it ends with the core's centre on the
+  /// middle of the field. The authored path moves the sprite's left edge and
+  /// its swing stops short of a full turn, which used to park the core hard
+  /// against the right side, its shield pod half out of the ship's reach.
+  void _parkCentred() {
+    final t = trace;
+    if (t == null || t.nodes.length < 2) return;
+    final last = t.nodes.length - 1;
+    final half = size.x / 2;
+    final off = config.gameWidth / 2 - half - t.nodes[last].x;
+    for (var i = 0; i <= last; i++) {
+      final n = t.nodes[i];
+      final k = i / last;
+      t.nodes[i] = PathNode(n.x - half * (1 - k) + off * k, n.y);
+    }
   }
 
   void _enterDuel() {
@@ -230,6 +251,19 @@ class Boss extends Hostile {
   /// No damage reaches the core while a shield pod is up.
   bool get shielded =>
       parts.any((p) => p.kind == PartKind.shieldPod && !p.isDead);
+
+  /// Shielded in the flight, where the ship only ever shoots from below: the
+  /// core must not stand between a shot and the pieces. A duel flies round
+  /// the boss and keeps its own rules.
+  bool get screensParts => shielded && !duel;
+
+  /// The living shield pod, or null.
+  BossPart? get shieldPod {
+    for (final p in parts) {
+      if (p.kind == PartKind.shieldPod && !p.isDead) return p;
+    }
+    return null;
+  }
 
   bool get _thrusterAlive =>
       parts.any((p) => p.kind == PartKind.thruster && !p.isDead);
@@ -352,10 +386,14 @@ class Boss extends Hostile {
     }
 
     // Swap to a faster, wider strafe; steer toward the far half of the screen
-    // so the cycle path never leads off the edge.
+    // and no further than the room there, so the cycle path never leads off
+    // the edge.
     final w = config.gameWidth;
-    final dxMag = p == 2 ? w * 0.30 : w * 0.38;
-    final dx = (trace?.current?.x ?? position.x) < w / 2 ? dxMag : -dxMag;
+    final x = trace?.current?.x ?? position.x;
+    final right = x + size.x / 2 < w / 2;
+    final room = max(0.0, right ? w - size.x - x : x);
+    final dxMag = min(p == 2 ? w * 0.30 : w * 0.38, room);
+    final dx = right ? dxMag : -dxMag;
     final m = strafeStepsMult;
     if (p == 2) {
       cyclePath((280 * m).round(), dx.round(), 0, PathType.cosinus);
