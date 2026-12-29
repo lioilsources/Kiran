@@ -2021,6 +2021,7 @@ class TyrianGame extends FlameGame
       vessel2!.resetPosition();
       vessel2!.position.x += 60;
     }
+    currentSector?.refitBoss();
     state = GameState.playing;
     touchReset();
     // Notify client that game is starting

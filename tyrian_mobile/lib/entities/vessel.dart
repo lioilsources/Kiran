@@ -1551,11 +1551,11 @@ class Vessel extends PositionComponent
     return info;
   }
 
-  /// Total DPS across all weapons
+  /// Total DPS across all weapons; the generator is not one.
   double get totalDps {
     double total = 0;
     for (final d in devices) {
-      total += d.slot == WeaponSlot.generator ? d.dps : effectiveDps(d);
+      if (d.slot != WeaponSlot.generator) total += effectiveDps(d);
     }
     final s = satellite;
     if (s != null) total += effectiveDps(s);

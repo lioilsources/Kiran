@@ -16,8 +16,10 @@ class DpsPreview {
 
   static double powered(Vessel v) => Campaign.poweredDps(v);
 
-  /// [d]'s share of [powered] once fitted: nothing if it cannot be powered.
-  double _gun(Device d) => v.canPower(d) ? v.effectiveDps(d) : 0;
+  /// [d]'s share of [powered] once fitted: nothing if it cannot be powered,
+  /// or is the generator.
+  double _gun(Device d) =>
+      d.slot != WeaponSlot.generator && v.canPower(d) ? v.effectiveDps(d) : 0;
 
   /// Powered DPS with [candidate] fitted in [slot] instead of what is there.
   double withDevice(WeaponSlot slot, Device candidate) {

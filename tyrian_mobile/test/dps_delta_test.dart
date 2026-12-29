@@ -108,6 +108,15 @@ void main() {
     }
   });
 
+  test('a stock ship reads 93 DPS in the HUD and STATS, not 133', () {
+    final v = Vessel()..newGame();
+    expect(DpsPreview.powered(v).round(), 93);
+    expect(v.totalDps.round(), 93);
+    final gen = v.getDevice(WeaponSlot.generator)!;
+    expect(DpsPreview(v).chip(WeaponSlot.generator, DevType.generatorBasic,
+        fitted: gen)!.value, 0);
+  });
+
   test('STATS and HUD basis leave out guns that cannot fire', () {
     final v = ship();
     final full = DpsPreview.powered(v);
