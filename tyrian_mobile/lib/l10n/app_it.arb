@@ -56,6 +56,7 @@
   "nodeFailed": "MISSIONE FALLITA",
   "weaponTierUnlocked": "NUOVO LIVELLO ARMI",
   "onSaleInComCenter": "In vendita nel Centro di comando.",
+  "weaponGift": "{weapon}: un regalo, ti aspetta nell'hangar.",
   "requiredTasksHint": "Gli obiettivi obbligatori decidono la missione. Rigiocala: ciò che hai guadagnato resta tuo.",
   "objClear": "Ripulisci il settore",
   "objKills": "{count, plural, =1{Abbatti 1 nemico} other{Abbatti {count} nemici}}",

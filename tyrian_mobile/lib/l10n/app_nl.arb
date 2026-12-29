@@ -56,6 +56,7 @@
   "nodeFailed": "KNOOPPUNT MISLUKT",
   "weaponTierUnlocked": "WAPENNIVEAU ONTGRENDELD",
   "onSaleInComCenter": "Te koop in het Commandocentrum.",
+  "weaponGift": "{weapon}: een cadeau, ligt klaar in de hangar.",
   "requiredTasksHint": "De verplichte taken bepalen het knooppunt. Vlieg het opnieuw — wat je hebt verdiend, houd je.",
   "objClear": "Zuiver de sector",
   "objKills": "{count, plural, one{Schiet 1 vijand neer} other{Schiet {count} vijanden neer}}",

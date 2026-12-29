@@ -56,6 +56,7 @@
   "nodeFailed": "ČVOR NEUSPJEO",
   "weaponTierUnlocked": "OTKLJUČANA RAZINA ORUŽJA",
   "onSaleInComCenter": "U prodaji u Zapovjednom centru.",
+  "weaponGift": "{weapon}: dar, čeka u hangaru.",
   "requiredTasksHint": "O čvoru odlučuju obvezni zadaci. Letite ponovno — ono što ste zaradili ostaje vam.",
   "objClear": "Očistite sektor",
   "objKills": "{count, plural, one{Srušite {count} neprijatelja} few{Srušite {count} neprijatelja} other{Srušite {count} neprijatelja}}",

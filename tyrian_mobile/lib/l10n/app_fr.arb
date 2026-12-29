@@ -56,6 +56,7 @@
   "nodeFailed": "MISSION ÉCHOUÉE",
   "weaponTierUnlocked": "NOUVEAU PALIER D'ARMES",
   "onSaleInComCenter": "En vente au Centre de commandement.",
+  "weaponGift": "{weapon} : un cadeau, il t'attend dans le hangar.",
   "requiredTasksHint": "Les tâches obligatoires décident de la mission. Rejouez-la : ce que vous avez gagné reste acquis.",
   "objClear": "Nettoyer le secteur",
   "objKills": "{count, plural, =1{Abattre 1 ennemi} other{Abattre {count} ennemis}}",

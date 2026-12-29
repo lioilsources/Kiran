@@ -56,6 +56,7 @@
   "nodeFailed": "নোড ব্যর্থ",
   "weaponTierUnlocked": "নতুন অস্ত্র স্তর আনলক",
   "onSaleInComCenter": "কমান্ড সেন্টারে বিক্রি হচ্ছে।",
+  "weaponGift": "{weapon}: আপনার উপহার, হ্যাঙ্গারে অপেক্ষা করছে।",
   "requiredTasksHint": "আবশ্যিক কাজগুলোই নোডের ফল ঠিক করে। আবার উড়ুন — যা অর্জন করেছেন তা আপনারই থাকবে।",
   "objClear": "সেক্টর পরিষ্কার করুন",
   "objKills": "{count, plural, one{{count}টি শত্রু ভূপাতিত করুন} other{{count}টি শত্রু ভূপাতিত করুন}}",

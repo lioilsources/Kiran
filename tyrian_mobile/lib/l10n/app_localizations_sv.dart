@@ -192,6 +192,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get onSaleInComCenter => 'Till salu i Ledningscentralen.';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: en gåva, den väntar i hangaren.';
+  }
+
+  @override
   String get requiredTasksHint =>
       'De obligatoriska uppgifterna avgör noden. Flyg den igen — det du tjänat behåller du.';
 

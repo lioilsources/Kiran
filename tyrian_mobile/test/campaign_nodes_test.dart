@@ -377,6 +377,30 @@ void main() {
       expect(v.nextWeaponLevel, 2);
     });
 
+    test('boss 1 leaves one Vulcan Cannon in the hangar, once a campaign', () {
+      int owned(Vessel v) => [...v.devices, ...v.hangar]
+          .where((d) => d.name == DevType.vulcanCannon.name)
+          .length;
+      final v = Vessel();
+      expect(Campaign.applyBossGift(bossNode(1), v, firstWin: true),
+          'Vulcan Cannon');
+      expect(v.hangar.single.name, 'Vulcan Cannon');
+      expect(v.hangar.single.slot, WeaponSlot.frontGun);
+      expect(v.hangar.single.level, 0);
+
+      expect(Campaign.applyBossGift(bossNode(1), v, firstWin: false), isNull);
+      expect(owned(v), 1, reason: 'a replay adds nothing');
+
+      v.fitWeapon(DevType.vulcanCannon, WeaponSlot.frontGun);
+      v.sellFitted(WeaponSlot.frontGun);
+      expect(Campaign.applyBossGift(bossNode(1), v, firstWin: false), isNull);
+      expect(owned(v), 0, reason: 'sold is sold: a replay is not a bank');
+
+      expect(Campaign.applyBossGift(bossNode(2), v, firstWin: true), isNull);
+      expect(Campaign.applyBossGift(kCampaignNodes[0], v, firstWin: true),
+          isNull);
+    });
+
     test('every tier the bosses hand out is actually stocked by the shop', () {
       for (final n in kCampaignNodes.where((n) => n.isBoss)) {
         final tier = Campaign.tierForBossOrdinal(n.bossOrdinal!);

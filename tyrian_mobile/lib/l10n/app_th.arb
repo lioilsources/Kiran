@@ -56,6 +56,7 @@
   "nodeFailed": "ภารกิจล้มเหลว",
   "weaponTierUnlocked": "ปลดล็อกอาวุธระดับใหม่",
   "onSaleInComCenter": "วางขายแล้วที่ศูนย์บัญชาการ",
+  "weaponGift": "{weapon}: ของขวัญ รออยู่ในโรงเก็บ",
   "requiredTasksHint": "ภารกิจบังคับเป็นตัวตัดสินผล บินอีกครั้งได้เลย — สิ่งที่ได้มาจะยังอยู่กับคุณ",
   "objClear": "เคลียร์เซกเตอร์",
   "objKills": "{count, plural, other{ยิงศัตรูตก {count} ลำ}}",

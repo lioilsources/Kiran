@@ -193,6 +193,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onSaleInComCenter => 'Megvásárolható a Parancsnoki központban.';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: ajándék, a hangárban várja.';
+  }
+
+  @override
   String get requiredTasksHint =>
       'A kötelező feladatok döntenek a csomópontról. Repüljön újra — amit megszerzett, megmarad.';
 

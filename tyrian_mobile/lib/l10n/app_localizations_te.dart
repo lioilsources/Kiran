@@ -193,6 +193,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get onSaleInComCenter => 'కామ్ సెంటర్‌లో అమ్మకానికి ఉంది.';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: బహుమతి, హ్యాంగర్‌లో వేచి ఉంది.';
+  }
+
+  @override
   String get requiredTasksHint =>
       'అవసరమైన పనులే నోడ్ ఫలితాన్ని నిర్ణయిస్తాయి. మళ్లీ ఎగరండి — మీరు సంపాదించింది మీ వద్దే ఉంటుంది.';
 

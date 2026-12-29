@@ -193,6 +193,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onSaleInComCenter => 'À venda no Centro de Comando.';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: um presente, à sua espera no hangar.';
+  }
+
+  @override
   String get requiredTasksHint =>
       'As tarefas obrigatórias decidem a missão. Voe de novo: o que você ganhou fica com você.';
 
@@ -2053,6 +2058,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get onSaleInComCenter => 'À venda no Centro de Comando.';
+
+  @override
+  String weaponGift(String weapon) {
+    return '$weapon: um presente, à sua espera no hangar.';
+  }
 
   @override
   String get requiredTasksHint =>

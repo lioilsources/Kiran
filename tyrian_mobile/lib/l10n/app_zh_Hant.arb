@@ -56,6 +56,7 @@
   "nodeFailed": "任務失敗",
   "weaponTierUnlocked": "新武器等級解鎖",
   "onSaleInComCenter": "已在指揮中心開賣。",
+  "weaponGift": "{weapon}：贈禮，已放入機庫。",
   "requiredTasksHint": "任務成敗取決於必要目標。再飛一次吧 — 你獲得的東西都會保留。",
   "objClear": "肅清此區",
   "objKills": "{count, plural, other{擊落 {count} 架敵機}}",

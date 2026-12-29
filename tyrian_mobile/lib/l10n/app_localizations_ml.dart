@@ -193,6 +193,11 @@ class AppLocalizationsMl extends AppLocalizations {
   String get onSaleInComCenter => 'കോം സെന്ററിൽ വിൽപ്പനയ്ക്കുണ്ട്.';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: സമ്മാനം, ഹാംഗറിൽ കാത്തിരിക്കുന്നു.';
+  }
+
+  @override
   String get requiredTasksHint =>
       'ആവശ്യമായ ടാസ്കുകൾ നോഡിന്റെ ഫലം തീരുമാനിക്കും. വീണ്ടും പറക്കൂ — നേടിയത് നിങ്ങളോടൊപ്പം തന്നെ നിൽക്കും.';
 

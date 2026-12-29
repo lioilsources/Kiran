@@ -56,6 +56,7 @@
   "nodeFailed": "ਨੋਡ ਅਸਫਲ",
   "weaponTierUnlocked": "ਹਥਿਆਰਾਂ ਦਾ ਨਵਾਂ ਪੱਧਰ ਅਨਲੌਕ",
   "onSaleInComCenter": "ਕਮਾਂਡ ਸੈਂਟਰ ਵਿੱਚ ਵਿਕਰੀ ਲਈ।",
+  "weaponGift": "{weapon}: ਤੋਹਫ਼ਾ, ਹੈਂਗਰ ਵਿੱਚ ਉਡੀਕ ਕਰ ਰਿਹਾ ਹੈ।",
   "requiredTasksHint": "ਲਾਜ਼ਮੀ ਕੰਮ ਹੀ ਨੋਡ ਦਾ ਫ਼ੈਸਲਾ ਕਰਦੇ ਹਨ। ਮੁੜ ਉੱਡੋ — ਜੋ ਕਮਾਇਆ ਉਹ ਤੁਹਾਡੇ ਕੋਲ ਰਹੇਗਾ।",
   "objClear": "ਸੈਕਟਰ ਸਾਫ਼ ਕਰੋ",
   "objKills": "{count, plural, one{{count} ਦੁਸ਼ਮਣ ਨੂੰ ਡੇਗੋ} other{{count} ਦੁਸ਼ਮਣਾਂ ਨੂੰ ਡੇਗੋ}}",

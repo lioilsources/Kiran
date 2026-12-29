@@ -56,6 +56,7 @@
   "nodeFailed": "ミッション失敗",
   "weaponTierUnlocked": "新たな武器ランク解放",
   "onSaleInComCenter": "司令センターで販売中。",
+  "weaponGift": "{weapon}：贈り物です。格納庫にあります。",
   "requiredTasksHint": "ミッションの成否は必須目標で決まります。もう一度飛びましょう — 獲得したものは失われません。",
   "objClear": "セクターを制圧する",
   "objKills": "{count, plural, other{敵を{count}機撃墜する}}",

@@ -56,6 +56,7 @@
   "nodeFailed": "CSOMÓPONT ELBUKVA",
   "weaponTierUnlocked": "ÚJ FEGYVERSZINT FELOLDVA",
   "onSaleInComCenter": "Megvásárolható a Parancsnoki központban.",
+  "weaponGift": "{weapon}: ajándék, a hangárban várja.",
   "requiredTasksHint": "A kötelező feladatok döntenek a csomópontról. Repüljön újra — amit megszerzett, megmarad.",
   "objClear": "Tisztítsa meg a szektort",
   "objKills": "{count, plural, one{Lőjön le 1 ellenséget} other{Lőjön le {count} ellenséget}}",

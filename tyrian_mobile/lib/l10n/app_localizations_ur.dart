@@ -192,6 +192,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get onSaleInComCenter => 'کمانڈ سینٹر میں دستیاب۔';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: تحفہ، ہینگر میں منتظر ہے۔';
+  }
+
+  @override
   String get requiredTasksHint =>
       'لازمی کام ہی نوڈ کا فیصلہ کرتے ہیں۔ دوبارہ اڑیں — جو کمایا وہ آپ کے پاس رہے گا۔';
 

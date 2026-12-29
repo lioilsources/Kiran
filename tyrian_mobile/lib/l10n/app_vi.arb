@@ -56,6 +56,7 @@
   "nodeFailed": "THẤT BẠI",
   "weaponTierUnlocked": "MỞ KHÓA BẬC VŨ KHÍ",
   "onSaleInComCenter": "Đã có bán tại Trung tâm Chỉ huy.",
+  "weaponGift": "{weapon}: quà tặng, đang chờ trong xưởng.",
   "requiredTasksHint": "Các nhiệm vụ bắt buộc quyết định kết quả. Hãy bay lại — những gì bạn kiếm được vẫn còn nguyên.",
   "objClear": "Dọn sạch khu vực",
   "objKills": "{count, plural, other{Bắn hạ {count} kẻ địch}}",

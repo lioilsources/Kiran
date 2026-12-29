@@ -192,6 +192,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get onSaleInComCenter => 'কমান্ড সেন্টারে বিক্রি হচ্ছে।';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: আপনার উপহার, হ্যাঙ্গারে অপেক্ষা করছে।';
+  }
+
+  @override
   String get requiredTasksHint =>
       'আবশ্যিক কাজগুলোই নোডের ফল ঠিক করে। আবার উড়ুন — যা অর্জন করেছেন তা আপনারই থাকবে।';
 

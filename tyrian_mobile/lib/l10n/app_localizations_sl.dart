@@ -193,6 +193,11 @@ class AppLocalizationsSl extends AppLocalizations {
   String get onSaleInComCenter => 'Naprodaj v Poveljniškem centru.';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: darilo, čaka v hangarju.';
+  }
+
+  @override
   String get requiredTasksHint =>
       'O vozlišču odločajo obvezne naloge. Letite znova — kar ste pridobili, vam ostane.';
 

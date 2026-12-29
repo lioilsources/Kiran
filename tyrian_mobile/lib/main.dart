@@ -1214,6 +1214,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                 creditsEarned: _game.vessel.credit -
                     (_game.campaignTracker?.creditsAtStart ?? 0),
                 unlocked: _game.lastNodeUnlock,
+                gift: _game.lastNodeGift,
                 reward: _game.lastNodeReward,
                 newLesson: _game.lastNodeResult!.requiredMet
                     ? _game.pendingLesson

@@ -56,6 +56,7 @@
   "nodeFailed": "WĘZEŁ NIEZALICZONY",
   "weaponTierUnlocked": "ODBLOKOWANO POZIOM BRONI",
   "onSaleInComCenter": "W sprzedaży w Centrum Dowodzenia.",
+  "weaponGift": "{weapon}: prezent, czeka w hangarze.",
   "requiredTasksHint": "O węźle decydują zadania obowiązkowe. Leć jeszcze raz — to, co zdobyłeś, zostaje z tobą.",
   "objClear": "Oczyść sektor",
   "objKills": "{count, plural, one{Zestrzel 1 wroga} few{Zestrzel {count} wrogów} many{Zestrzel {count} wrogów} other{Zestrzel {count} wroga}}",

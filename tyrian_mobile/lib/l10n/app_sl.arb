@@ -56,6 +56,7 @@
   "nodeFailed": "VOZLIŠČE NI OPRAVLJENO",
   "weaponTierUnlocked": "ODKLENJENA STOPNJA OROŽJA",
   "onSaleInComCenter": "Naprodaj v Poveljniškem centru.",
+  "weaponGift": "{weapon}: darilo, čaka v hangarju.",
   "requiredTasksHint": "O vozlišču odločajo obvezne naloge. Letite znova — kar ste pridobili, vam ostane.",
   "objClear": "Očistite sektor",
   "objKills": "{count, plural, one{Sestrelite {count} sovražnika} two{Sestrelite {count} sovražnika} few{Sestrelite {count} sovražnike} other{Sestrelite {count} sovražnikov}}",

@@ -542,6 +542,8 @@ void main() {
             credit += income(i, rate);
             // Boss unlocks the next tier for the following nodes.
             final ord = kCampaignNodes[i].bossOrdinal;
+            // Boss 1 leaves a Vulcan Cannon in the hangar (Prompts/45 §C).
+            if (ord == 1) owned[0][1] ??= 0;
             if (ord != null)
               lo = lo.copy(
                 unlock: max(lo.unlock, Campaign.tierForBossOrdinal(ord)),

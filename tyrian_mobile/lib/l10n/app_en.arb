@@ -110,6 +110,14 @@
   "nodeFailed": "NODE FAILED",
   "weaponTierUnlocked": "WEAPON TIER UNLOCKED",
   "onSaleInComCenter": "On sale in the Com Center.",
+  "weaponGift": "{weapon}: a gift, waiting in your hangar.",
+  "@weaponGift": {
+    "placeholders": {
+      "weapon": {
+        "type": "String"
+      }
+    }
+  },
   "requiredTasksHint": "The required tasks decide the node. Fly it again — what you earned stays with you.",
   "objClear": "Clear the sector",
   "objKills": "{count, plural, =1{Shoot down 1 hostile} other{Shoot down {count} hostiles}}",

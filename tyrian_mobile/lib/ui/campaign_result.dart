@@ -107,6 +107,9 @@ class CampaignResultCard extends StatefulWidget {
   /// Weapons this node's boss just opened in the shop, if any.
   final String? unlocked;
 
+  /// The gun the boss put into the hangar, if any.
+  final String? gift;
+
   /// Mods and hulls the node paid out (Prompts/27 §4).
   final ModReward reward;
 
@@ -126,6 +129,7 @@ class CampaignResultCard extends StatefulWidget {
     required this.result,
     required this.creditsEarned,
     this.unlocked,
+    this.gift,
     this.reward = ModReward.nothing,
     required this.onContinue,
     required this.onRetry,
@@ -444,6 +448,16 @@ class _CampaignResultCardState extends State<CampaignResultCard> {
                             fontSize: 11,
                           )),
                         ),
+                        if (widget.gift case final gift?) ...[
+                          const SizedBox(height: 6),
+                          Text(
+                            context.l10n.weaponGift(gift),
+                            style: _theme.styled(TextStyle(
+                              color: _theme.textPrimary,
+                              fontSize: 13,
+                            )),
+                          ),
+                        ],
                       ],
                     ),
                   ),

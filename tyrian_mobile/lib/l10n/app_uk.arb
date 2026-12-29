@@ -56,6 +56,7 @@
   "nodeFailed": "ВУЗОЛ ПРОВАЛЕНО",
   "weaponTierUnlocked": "ВІДКРИТО РІВЕНЬ ЗБРОЇ",
   "onSaleInComCenter": "У продажу в Командному центрі.",
+  "weaponGift": "{weapon}: подарунок, чекає в ангарі.",
   "requiredTasksHint": "Долю вузла вирішують обов'язкові завдання. Летіть знову — здобуте залишається з вами.",
   "objClear": "Очистіть сектор",
   "objKills": "{count, plural, one{Збийте {count} ворога} few{Збийте {count} ворогів} many{Збийте {count} ворогів} other{Збийте {count} ворога}}",

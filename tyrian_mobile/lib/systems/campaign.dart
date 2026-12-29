@@ -10,6 +10,7 @@ import '../l10n/l10n.dart';
 import '../rendering/bg_zones.dart';
 import 'campaign_curriculum.dart';
 import 'dev_type.dart';
+import 'device.dart';
 import 'sector.dart';
 import 'sigils/sigil_streak.dart';
 import 'weapon_family.dart';
@@ -737,6 +738,23 @@ abstract final class Campaign {
     if (tier <= v.nextWeaponLevel) return null;
     v.nextWeaponLevel = tier;
     return '${DevType.frontWeapons[tier].name} · ${DevType.sideWeapons[tier].name}';
+  }
+
+  /// The gun a campaign boss hands over the first time it falls: mission 7
+  /// asks for it by name, and nothing told a pilot to save up (Prompts/45).
+  static const _bossGift = {1: DevType.vulcanCannon};
+
+  /// Put that gun into the hangar and return its name; null when there is
+  /// none. [firstWin] is the campaign's own record of the node, not a key in
+  /// `ModsState.claimed`: that one is the account's and outlives a restarted
+  /// campaign, which has to be given the gun again.
+  static String? applyBossGift(CampaignNode node, Vessel v,
+      {required bool firstWin}) {
+    final gift = _bossGift[node.bossOrdinal];
+    if (gift == null || !firstWin) return null;
+    if (v.ownsWeapon(gift.name, WeaponSlot.frontGun)) return null;
+    v.hangar.add(Device.fromType(gift, WeaponSlot.frontGun)..parentVessel = v);
+    return gift.name;
   }
 
   /// DPS of the weapons the generator can actually sustain. `Vessel.totalDps`

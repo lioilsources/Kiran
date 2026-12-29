@@ -56,6 +56,7 @@
   "nodeFailed": "નોડ નિષ્ફળ",
   "weaponTierUnlocked": "હથિયારનું નવું સ્તર અનલૉક",
   "onSaleInComCenter": "કમાન્ડ સેન્ટરમાં વેચાણ પર.",
+  "weaponGift": "{weapon}: ભેટ, હેંગરમાં રાહ જુએ છે.",
   "requiredTasksHint": "જરૂરી કાર્યો જ નોડનો નિર્ણય કરે છે. ફરી ઉડો — જે કમાયું તે તમારું જ રહેશે.",
   "objClear": "સેક્ટર સાફ કરો",
   "objKills": "{count, plural, one{{count} દુશ્મનને તોડી પાડો} other{{count} દુશ્મનોને તોડી પાડો}}",

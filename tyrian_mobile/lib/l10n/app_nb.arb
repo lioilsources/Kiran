@@ -56,6 +56,7 @@
   "nodeFailed": "NODE MISLYKTES",
   "weaponTierUnlocked": "VÅPENNIVÅ LÅST OPP",
   "onSaleInComCenter": "Til salgs i Kommandosentralen.",
+  "weaponGift": "{weapon}: en gave, den venter i hangaren.",
   "requiredTasksHint": "De påkrevde oppgavene avgjør noden. Fly den igjen — det du har tjent, beholder du.",
   "objClear": "Rydd sektoren",
   "objKills": "{count, plural, one{Skyt ned 1 fiende} other{Skyt ned {count} fiender}}",

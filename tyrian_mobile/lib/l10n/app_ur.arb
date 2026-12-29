@@ -56,6 +56,7 @@
   "nodeFailed": "نوڈ ناکام",
   "weaponTierUnlocked": "ہتھیاروں کا نیا درجہ کھل گیا",
   "onSaleInComCenter": "کمانڈ سینٹر میں دستیاب۔",
+  "weaponGift": "{weapon}: تحفہ، ہینگر میں منتظر ہے۔",
   "requiredTasksHint": "لازمی کام ہی نوڈ کا فیصلہ کرتے ہیں۔ دوبارہ اڑیں — جو کمایا وہ آپ کے پاس رہے گا۔",
   "objClear": "سیکٹر صاف کریں",
   "objKills": "{count, plural, one{1 دشمن مار گرائیں} other{{count} دشمن مار گرائیں}}",

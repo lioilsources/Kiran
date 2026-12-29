@@ -190,6 +190,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onSaleInComCenter => '已在指挥中心开卖。';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon：赠礼，已放入机库。';
+  }
+
+  @override
   String get requiredTasksHint => '任务成败取决于必要目标。再飞一次吧 — 你获得的东西都会保留。';
 
   @override
@@ -1951,6 +1956,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get onSaleInComCenter => '已在指揮中心開賣。';
+
+  @override
+  String weaponGift(String weapon) {
+    return '$weapon：贈禮，已放入機庫。';
+  }
 
   @override
   String get requiredTasksHint => '任務成敗取決於必要目標。再飛一次吧 — 你獲得的東西都會保留。';

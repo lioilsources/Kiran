@@ -56,6 +56,7 @@
   "nodeFailed": "MISSÃO FRACASSADA",
   "weaponTierUnlocked": "NOVO NÍVEL DE ARMAS",
   "onSaleInComCenter": "À venda no Centro de Comando.",
+  "weaponGift": "{weapon}: um presente, à sua espera no hangar.",
   "requiredTasksHint": "As tarefas obrigatórias decidem a missão. Voe de novo: o que você ganhou fica com você.",
   "objClear": "Limpe o setor",
   "objKills": "{count, plural, =1{Abata 1 inimigo} other{Abata {count} inimigos}}",

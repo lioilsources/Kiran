@@ -56,6 +56,7 @@
   "nodeFailed": "ନୋଡ ବିଫଳ",
   "weaponTierUnlocked": "ଅସ୍ତ୍ରର ନୂଆ ସ୍ତର ଅନଲକ",
   "onSaleInComCenter": "କମାଣ୍ଡ ସେଣ୍ଟରରେ ବିକ୍ରି ହେଉଛି।",
+  "weaponGift": "{weapon}: ଉପହାର, ହ୍ୟାଙ୍ଗରରେ ଅପେକ୍ଷା କରୁଛି।",
   "requiredTasksHint": "ଆବଶ୍ୟକ କାମ ହିଁ ନୋଡର ଫଳ ସ୍ଥିର କରେ। ପୁଣି ଉଡନ୍ତୁ — ଯାହା ରୋଜଗାର କଲେ ତାହା ଆପଣଙ୍କ ପାଖରେ ରହିବ।",
   "objClear": "ସେକ୍ଟର ସଫା କରନ୍ତୁ",
   "objKills": "{count, plural, one{{count}ଟି ଶତ୍ରୁ ଖସାନ୍ତୁ} other{{count}ଟି ଶତ୍ରୁ ଖସାନ୍ତୁ}}",

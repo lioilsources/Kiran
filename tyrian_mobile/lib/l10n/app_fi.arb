@@ -56,6 +56,7 @@
   "nodeFailed": "SOLMU EPÄONNISTUI",
   "weaponTierUnlocked": "ASETASO AVATTU",
   "onSaleInComCenter": "Myynnissä Komentokeskuksessa.",
+  "weaponGift": "{weapon}: lahja, odottaa hallissa.",
   "requiredTasksHint": "Pakolliset tehtävät ratkaisevat solmun. Lennä se uudelleen — ansaitsemasi jää sinulle.",
   "objClear": "Tyhjennä sektori",
   "objKills": "{count, plural, one{Ammu alas 1 vihollinen} other{Ammu alas {count} vihollista}}",

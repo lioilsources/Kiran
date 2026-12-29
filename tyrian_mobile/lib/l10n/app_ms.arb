@@ -56,6 +56,7 @@
   "nodeFailed": "NOD GAGAL",
   "weaponTierUnlocked": "TAHAP SENJATA DIBUKA",
   "onSaleInComCenter": "Dijual di Pusat Kawalan.",
+  "weaponGift": "{weapon}: hadiah, menunggu di hangar.",
   "requiredTasksHint": "Tugasan wajib menentukan nod. Terbangkannya lagi — apa yang anda peroleh kekal milik anda.",
   "objClear": "Bersihkan sektor",
   "objKills": "{count, plural, other{Tembak jatuh {count} musuh}}",
