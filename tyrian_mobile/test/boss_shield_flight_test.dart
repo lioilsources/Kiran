@@ -1,5 +1,4 @@
 import 'package:flame/game.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tyrian_mobile/entities/boss.dart';
@@ -11,7 +10,6 @@ import 'package:tyrian_mobile/services/audio_log.dart';
 import 'package:tyrian_mobile/systems/campaign.dart';
 import 'package:tyrian_mobile/systems/campaign_tracker.dart';
 import 'package:tyrian_mobile/systems/dev_type.dart';
-import 'package:tyrian_mobile/systems/device.dart';
 
 /// The shielded bosses of the flight (Prompts/45 §A): a phone held upright
 /// and co-op fight them without a duel, from below, and the pod is what
