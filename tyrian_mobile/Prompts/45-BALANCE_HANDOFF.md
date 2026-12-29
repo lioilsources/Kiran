@@ -27,7 +27,8 @@ Cíl: kampaň jde na telefonu na výšku dohrát, povinné úkoly jsou splniteln
 | B | hotovo; mise 1 chce 16 sestřelů, s mířením jich padne 21 |
 | C | hotovo; zámek „jednou" je záznam mise v kampani, ne `ModsState.claim`: ten patří účtu a po restartu kampaně by zbraň už nedal. Mise 7 je v pořádku, ale nákupní simulace `b70` teď koupí v misi 11 Blaster a na povinný Star Gun mise 12 jí chybí 3 208 kreditů: rozhodne vlastník |
 | D | hotovo; boss 1 `b70` 18,5 s, boss 2 23,2 s. Boss se přeměří při zavření obchodu (`Sector.refitBoss`) |
-| E a F | čeká |
+| E | hotovo; tři poslední vlny přilétají dřív (mise 16: 32 → 29,4 s, mise 18: 32 → 29,5 s, mise 20: 34 → 29,5 s), aby se skript vešel do 60 s. Hvězda mise 18 chce 26 sestřelů z 30 |
+| F | čeká |
 
 ## 1. Jak se měřilo
 
