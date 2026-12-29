@@ -25,10 +25,10 @@ Cíl: kampaň jde na telefonu na výšku dohrát, povinné úkoly jsou splniteln
 | Sonda v repu | hotovo; na `main` dala stejné výsledky jako přílohy |
 | A | hotovo; mise 15 a 20 jdou na výšku dohrát. Střela v pruhu dílu proletí nad jádrem až k němu: spodní hrana jádra je níž než pod, takže samotné „překrývá obojí“ by nestačilo |
 | B | hotovo; mise 1 chce 16 sestřelů, s mířením jich padne 21 |
-| C | hotovo; zámek „jednou" je záznam mise v kampani, ne `ModsState.claim`: ten patří účtu a po restartu kampaně by zbraň už nedal. Mise 7 je v pořádku, ale nákupní simulace `b70` teď koupí v misi 11 Blaster a na povinný Star Gun mise 12 jí chybí 3 208 kreditů: rozhodne vlastník |
+| C | hotovo; zámek „jednou" je záznam mise v kampani, ne `ModsState.claim`: ten patří účtu a po restartu kampaně by zbraň už nedal. Mise 7 je v pořádku, ale nákupní simulace `b70` teď koupí v misi 11 Blaster a na povinný Star Gun mise 12 jí chybí 3 208 kreditů. Vyřešeno rozhodnutím 9 |
 | D | hotovo; boss 1 `b70` 18,5 s, boss 2 23,2 s. Boss se přeměří při zavření obchodu (`Sector.refitBoss`) |
 | E | hotovo; tři poslední vlny přilétají dřív (mise 16: 32 → 29,4 s, mise 18: 32 → 29,5 s, mise 20: 34 → 29,5 s), aby se skript vešel do 60 s. Hvězda mise 18 chce 26 sestřelů z 30 |
-| F | hotovo; ceny čekají na potvrzení vlastníka. Na telefonu na výšku dva nové řádky, v širokém rozložení stojí trup a štít vedle generátoru, protože výška na šest řádků nestačí. Sonda: `BAL_DEFENCE` je váha obrany v nákupní simulaci (výchozí 0,5; 0 = jen zbraně) |
+| F | hotovo, ceny potvrzené (rozhodnutí 7). Na telefonu na výšku dva nové řádky, v širokém rozložení stojí trup a štít vedle generátoru, protože výška na šest řádků nestačí. Sonda: `BAL_DEFENCE` je váha obrany v nákupní simulaci (výchozí 0,5; 0 = jen zbraně) |
 
 Měření F, výbava `b70`, bot `aim`, výdrž ve špičce podle `vydrz_s_peak5`:
 
@@ -39,7 +39,7 @@ Měření F, výbava `b70`, bot `aim`, výdrž ve špičce podle `vydrz_s_peak5`
 | 16 | 9 + 7 | 979 → 620 | 8,6 → 9,5 s |
 | 18 | 9 + 8 | 997 → 654 | 20,7 → 7,6 s |
 
-Od mise 14 výdrž neroste, protože slabší zbraně nechávají nepřátele déle střílet. Pokles DPS přehání simulace: utrácí po malých částkách a na Blaster za 60 000 nenašetří. Mise 19 pak `b70` nevyjde (19 sestřelů, potřeba 21). Poloviční cena (1 000) na DPS nic nezmění, jen přidá 2 až 3 stupně.
+Od mise 14 výdrž neroste, protože slabší zbraně nechávají nepřátele déle střílet. Pokles DPS přehání simulace: utrácí po malých částkách a na Blaster za 60 000 nenašetří. Mise 19 pak `b70` nevyjde (19 sestřelů, potřeba 21); s dárkem od bosse 2 už ano (37 ze 44). Poloviční cena (1 000) na DPS nic nezmění, jen přidá 2 až 3 stupně.
 
 ## 1. Jak se měřilo
 
@@ -73,6 +73,11 @@ Rozhodnutí z 2026-12-29 („1 a 2 a 3 a 4 vysvetli 5 a+b 6 b“, po vysvětlen�
 | 4 | Generátor v čísle DPS (úkol D) | Vynechat z HP bosse i z DPS v HUD a STATS |
 | 5 | Těžké vlny Falcon X-III (úkol E) | Obojí: prodloužit dráhu o 40 % a ubrat kusy ve vlně |
 | 6 | Obrana lodi (úkol F) | Rovnou prodávat HP a štít v ComCenteru, v kampani i v nekonečné hře |
+| 7 | Cena trupu a štítu | 2 000, každý další stupeň o 35 % dražší |
+| 8 | Limit `bossfast` u bosse 4 | 40 → 45 s |
+| 9 | Povinný Star Gun v misi 12 | Boss 2 ho dá hráči do hangáru, na stranu, kde chybí |
+
+Rozhodnutí 7 až 9 jsou z odpovědi „1 a 2 a 3 a“ po měření úkolů A až F.
 
 Rozhodnutí z Prompts/41, která tenhle handoff nemění: HP bosse roste s palebnou silou hráče naplno; boss 1 je holé jádro.
 
