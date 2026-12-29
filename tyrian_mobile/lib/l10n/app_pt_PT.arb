@@ -56,6 +56,7 @@
   "nodeFailed": "NÓ FALHADO",
   "weaponTierUnlocked": "NÍVEL DE ARMAS DESBLOQUEADO",
   "onSaleInComCenter": "À venda no Centro de Comando.",
+  "weaponGift": "{weapon}: um presente, à sua espera no hangar.",
   "requiredTasksHint": "As tarefas obrigatórias decidem o nó. Volte a voá-lo — o que ganhou fica consigo.",
   "objClear": "Limpe o setor",
   "objKills": "{count, plural, one{Abata 1 inimigo} other{Abata {count} inimigos}}",

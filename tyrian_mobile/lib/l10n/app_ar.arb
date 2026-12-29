@@ -56,6 +56,7 @@
   "nodeFailed": "فشلت العقدة",
   "weaponTierUnlocked": "فُتح مستوى أسلحة جديد",
   "onSaleInComCenter": "متوفر للبيع في مركز القيادة.",
+  "weaponGift": "{weapon}: هدية لك، تنتظرك في الحظيرة.",
   "requiredTasksHint": "المهام المطلوبة هي التي تحسم العقدة. حلّق فيها مجددًا — ما كسبته يبقى معك.",
   "objClear": "طهّر القطاع",
   "objKills": "{count, plural, zero{أسقط {count} عدو} one{أسقط عدوًا واحدًا} two{أسقط عدوّين} few{أسقط {count} أعداء} many{أسقط {count} عدوًا} other{أسقط {count} عدو}}",

@@ -56,6 +56,7 @@
   "nodeFailed": "MISSION GESCHEITERT",
   "weaponTierUnlocked": "NEUE WAFFENSTUFE",
   "onSaleInComCenter": "Jetzt im Kommandozentrum erhältlich.",
+  "weaponGift": "{weapon}: ein Geschenk, liegt im Hangar bereit.",
   "requiredTasksHint": "Die Pflichtaufgaben entscheiden über die Mission. Flieg sie nochmal — was du verdient hast, behältst du.",
   "objClear": "Säubere den Sektor",
   "objKills": "{count, plural, =1{Schieße 1 Gegner ab} other{Schieße {count} Gegner ab}}",

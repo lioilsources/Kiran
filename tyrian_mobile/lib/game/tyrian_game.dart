@@ -214,6 +214,9 @@ class TyrianGame extends FlameGame
   /// Null when the node opened nothing.
   String? lastNodeUnlock;
 
+  /// The gun the last boss put into the hangar, for the result card.
+  String? lastNodeGift;
+
   /// Mods and hulls the node that just finished paid out, for the result card.
   ModReward lastNodeReward = ModReward.nothing;
 
@@ -1690,9 +1693,12 @@ class TyrianGame extends FlameGame
       );
       lastNodeResult = result;
       lastNodeUnlock = null;
+      lastNodeGift = null;
       lastNodeReward = ModReward.nothing;
       if (result.requiredMet) {
         lastNodeUnlock = Campaign.applyBossUnlock(node, vessel);
+        lastNodeGift = Campaign.applyBossGift(node, vessel,
+            firstWin: !(campaign?.isCompleted(currentSectorIndex) ?? false));
         final c = campaign;
         final finishes = c != null &&
             {...c.completed, currentSectorIndex}.length >= Campaign.nodeCount;

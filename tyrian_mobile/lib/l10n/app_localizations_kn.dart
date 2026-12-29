@@ -192,6 +192,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get onSaleInComCenter => 'ಕಾಮ್ ಸೆಂಟರ್‌ನಲ್ಲಿ ಮಾರಾಟಕ್ಕಿದೆ.';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: ಉಡುಗೊರೆ, ಹ್ಯಾಂಗರ್‌ನಲ್ಲಿ ಕಾಯುತ್ತಿದೆ.';
+  }
+
+  @override
   String get requiredTasksHint =>
       'ಅಗತ್ಯ ಕಾರ್ಯಗಳು ನೋಡ್‌ನ ಫಲಿತಾಂಶ ನಿರ್ಧರಿಸುತ್ತವೆ. ಮತ್ತೆ ಹಾರಿ — ನೀವು ಗಳಿಸಿದ್ದು ನಿಮ್ಮೊಂದಿಗೇ ಉಳಿಯುತ್ತದೆ.';
 

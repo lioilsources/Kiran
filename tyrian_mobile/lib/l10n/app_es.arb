@@ -56,6 +56,7 @@
   "nodeFailed": "MISIÓN FALLIDA",
   "weaponTierUnlocked": "NUEVO NIVEL DE ARMAS",
   "onSaleInComCenter": "A la venta en el Centro de Mando.",
+  "weaponGift": "{weapon}: un regalo, te espera en el hangar.",
   "requiredTasksHint": "Las tareas obligatorias deciden la misión. Vuela otra vez: lo que ganaste se queda contigo.",
   "objClear": "Limpia el sector",
   "objKills": "{count, plural, =1{Derriba 1 enemigo} other{Derriba {count} enemigos}}",

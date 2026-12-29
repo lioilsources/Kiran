@@ -56,6 +56,7 @@
   "nodeFailed": "KNUDE MISLYKKET",
   "weaponTierUnlocked": "VÅBENNIVEAU LÅST OP",
   "onSaleInComCenter": "Til salg i Kommandocentralen.",
+  "weaponGift": "{weapon}: en gave, den venter i hangaren.",
   "requiredTasksHint": "De påkrævede opgaver afgør knuden. Flyv den igen — det, du har tjent, beholder du.",
   "objClear": "Ryd sektoren",
   "objKills": "{count, plural, one{Skyd 1 fjende ned} other{Skyd {count} fjender ned}}",

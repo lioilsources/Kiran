@@ -226,6 +226,7 @@ void main() {
         result: resultFor(boss, cleared: true),
         creditsEarned: 28960,
         unlocked: 'Vulcan Cannon · Small Vulcan',
+        gift: 'Vulcan Cannon',
         onContinue: () {},
         onRetry: () {},
       )));
@@ -233,6 +234,8 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('WEAPON TIER UNLOCKED'), findsOneWidget);
       expect(find.text('Vulcan Cannon · Small Vulcan'), findsOneWidget);
+      expect(find.text('Vulcan Cannon: a gift, waiting in your hangar.'),
+          findsOneWidget);
     });
   });
 }

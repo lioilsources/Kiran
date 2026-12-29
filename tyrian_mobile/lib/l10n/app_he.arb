@@ -56,6 +56,7 @@
   "nodeFailed": "הצומת נכשל",
   "weaponTierUnlocked": "דרגת נשק חדשה נפתחה",
   "onSaleInComCenter": "למכירה במרכז הפיקוד.",
+  "weaponGift": "{weapon}: מתנה, ממתינה בהאנגר.",
   "requiredTasksHint": "משימות החובה מכריעות את הצומת. טוסו שוב — מה שהרווחתם נשאר אצלכם.",
   "objClear": "טהרו את הגזרה",
   "objKills": "{count, plural, one{הפילו אויב אחד} two{הפילו {count} אויבים} other{הפילו {count} אויבים}}",

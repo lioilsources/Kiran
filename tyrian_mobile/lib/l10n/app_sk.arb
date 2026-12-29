@@ -56,6 +56,7 @@
   "nodeFailed": "UZOL NESPLNENÝ",
   "weaponTierUnlocked": "ODOMKNUTÁ ÚROVEŇ ZBRANÍ",
   "onSaleInComCenter": "Na predaj vo Veliteľskom centre.",
+  "weaponGift": "{weapon}: darček, čaká v hangári.",
   "requiredTasksHint": "O uzle rozhodujú povinné úlohy. Leťte ho znova — čo ste získali, vám zostane.",
   "objClear": "Vyčistite sektor",
   "objKills": "{count, plural, one{Zostreľte 1 nepriateľa} few{Zostreľte {count} nepriateľov} many{Zostreľte {count} nepriateľa} other{Zostreľte {count} nepriateľov}}",

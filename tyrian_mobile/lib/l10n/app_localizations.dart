@@ -515,6 +515,12 @@ abstract class AppLocalizations {
   /// **'On sale in the Com Center.'**
   String get onSaleInComCenter;
 
+  /// No description provided for @weaponGift.
+  ///
+  /// In en, this message translates to:
+  /// **'{weapon}: a gift, waiting in your hangar.'**
+  String weaponGift(String weapon);
+
   /// No description provided for @requiredTasksHint.
   ///
   /// In en, this message translates to:

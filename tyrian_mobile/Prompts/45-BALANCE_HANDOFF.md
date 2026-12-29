@@ -25,7 +25,8 @@ Cíl: kampaň jde na telefonu na výšku dohrát, povinné úkoly jsou splniteln
 | Sonda v repu | hotovo; na `main` dala stejné výsledky jako přílohy |
 | A | hotovo; mise 15 a 20 jdou na výšku dohrát. Střela v pruhu dílu proletí nad jádrem až k němu: spodní hrana jádra je níž než pod, takže samotné „překrývá obojí“ by nestačilo |
 | B | hotovo; mise 1 chce 16 sestřelů, s mířením jich padne 21 |
-| C až F | čeká |
+| C | hotovo; zámek „jednou" je záznam mise v kampani, ne `ModsState.claim`: ten patří účtu a po restartu kampaně by zbraň už nedal |
+| D až F | čeká |
 
 ## 1. Jak se měřilo
 

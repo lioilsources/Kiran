@@ -190,6 +190,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onSaleInComCenter => '사령부에서 판매 중.';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: 선물입니다. 격납고에 있습니다.';
+  }
+
+  @override
   String get requiredTasksHint =>
       '필수 목표가 임무의 성패를 결정합니다. 다시 출격하세요 — 얻은 것은 그대로 남습니다.';
 

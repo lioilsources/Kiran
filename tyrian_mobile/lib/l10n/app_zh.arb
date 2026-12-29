@@ -56,6 +56,7 @@
   "nodeFailed": "任务失败",
   "weaponTierUnlocked": "新武器等级解锁",
   "onSaleInComCenter": "已在指挥中心开卖。",
+  "weaponGift": "{weapon}：赠礼，已放入机库。",
   "requiredTasksHint": "任务成败取决于必要目标。再飞一次吧 — 你获得的东西都会保留。",
   "objClear": "肃清此区",
   "objKills": "{count, plural, other{击落 {count} 架敌机}}",

@@ -56,6 +56,7 @@
   "nodeFailed": "GÖREV BAŞARISIZ",
   "weaponTierUnlocked": "YENİ SİLAH SEVİYESİ",
   "onSaleInComCenter": "Komuta Merkezi'nde satışta.",
+  "weaponGift": "{weapon}: hediye, hangarda bekliyor.",
   "requiredTasksHint": "Görevin sonucunu zorunlu hedefler belirler. Tekrar uç — kazandıkların sende kalır.",
   "objClear": "Sektörü temizle",
   "objKills": "{count, plural, other{{count} düşman düşür}}",

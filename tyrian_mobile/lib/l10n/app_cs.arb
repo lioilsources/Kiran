@@ -56,6 +56,7 @@
   "nodeFailed": "MISE SELHALA",
   "weaponTierUnlocked": "NOVÁ ÚROVEŇ ZBRANÍ",
   "onSaleInComCenter": "K mání ve Velitelském centru.",
+  "weaponGift": "{weapon}: dárek, čeká v hangáru.",
   "requiredTasksHint": "O misi rozhodují povinné úkoly. Leť znovu — co jsi získal, ti zůstane.",
   "objClear": "Vyčisti sektor",
   "objKills": "{count, plural, =1{Sestřel 1 nepřítele} few{Sestřel {count} nepřátele} other{Sestřel {count} nepřátel}}",

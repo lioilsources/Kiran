@@ -192,6 +192,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onSaleInComCenter => 'Myynnissä Komentokeskuksessa.';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: lahja, odottaa hallissa.';
+  }
+
+  @override
   String get requiredTasksHint =>
       'Pakolliset tehtävät ratkaisevat solmun. Lennä se uudelleen — ansaitsemasi jää sinulle.';
 

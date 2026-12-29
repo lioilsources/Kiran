@@ -56,6 +56,7 @@
   "nodeFailed": "NODE FALLIT",
   "weaponTierUnlocked": "NIVELL D'ARMES DESBLOQUEJAT",
   "onSaleInComCenter": "A la venda al Centre de comandament.",
+  "weaponGift": "{weapon}: un regal, t'espera a l'hangar.",
   "requiredTasksHint": "Les tasques obligatòries decideixen el node. Torna-hi a volar — el que has guanyat és teu.",
   "objClear": "Neteja el sector",
   "objKills": "{count, plural, one{Abat 1 enemic} other{Abat {count} enemics}}",

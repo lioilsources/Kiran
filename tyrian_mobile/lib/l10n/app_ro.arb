@@ -56,6 +56,7 @@
   "nodeFailed": "NOD EȘUAT",
   "weaponTierUnlocked": "NIVEL DE ARME DEBLOCAT",
   "onSaleInComCenter": "De vânzare în Centrul de comandă.",
+  "weaponGift": "{weapon}: un cadou, vă așteaptă în hangar.",
   "requiredTasksHint": "Sarcinile obligatorii decid nodul. Zburați-l din nou — ce ați câștigat rămâne al vostru.",
   "objClear": "Curățați sectorul",
   "objKills": "{count, plural, one{Doborâți 1 inamic} few{Doborâți {count} inamici} other{Doborâți {count} de inamici}}",

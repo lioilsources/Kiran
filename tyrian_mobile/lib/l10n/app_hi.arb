@@ -56,6 +56,7 @@
   "nodeFailed": "नोड विफल",
   "weaponTierUnlocked": "हथियार का नया स्तर अनलॉक",
   "onSaleInComCenter": "कमांड सेंटर में बिक्री पर।",
+  "weaponGift": "{weapon}: उपहार, हैंगर में इंतज़ार कर रहा है।",
   "requiredTasksHint": "ज़रूरी काम ही नोड का फ़ैसला करते हैं। फिर उड़ें — जो कमाया, वह आपके पास रहेगा।",
   "objClear": "सेक्टर साफ़ करें",
   "objKills": "{count, plural, one{{count} दुश्मन को मार गिराएँ} other{{count} दुश्मनों को मार गिराएँ}}",

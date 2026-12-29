@@ -192,6 +192,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onSaleInComCenter => 'Đã có bán tại Trung tâm Chỉ huy.';
 
   @override
+  String weaponGift(String weapon) {
+    return '$weapon: quà tặng, đang chờ trong xưởng.';
+  }
+
+  @override
   String get requiredTasksHint =>
       'Các nhiệm vụ bắt buộc quyết định kết quả. Hãy bay lại — những gì bạn kiếm được vẫn còn nguyên.';
 

@@ -56,6 +56,7 @@
   "nodeFailed": "NODEN MISSLYCKADES",
   "weaponTierUnlocked": "VAPENNIVÅ UPPLÅST",
   "onSaleInComCenter": "Till salu i Ledningscentralen.",
+  "weaponGift": "{weapon}: en gåva, den väntar i hangaren.",
   "requiredTasksHint": "De obligatoriska uppgifterna avgör noden. Flyg den igen — det du tjänat behåller du.",
   "objClear": "Rensa sektorn",
   "objKills": "{count, plural, one{Skjut ner 1 fiende} other{Skjut ner {count} fiender}}",
