@@ -432,7 +432,9 @@ const List<CampaignBoss> kCampaignBosses = [
 const List<CampaignNode> kCampaignNodes = [
   CampaignNode(0, 'System Perimeter I', 1, objectives: [
     ObjectiveSpec.clear,
-    ObjectiveSpec.kills(22, required: true),
+    // A third, not half: nothing can be bought yet and the waves overlap, so
+    // the stock Bubble Gun leaves most of the later ones flying (Prompts/45).
+    ObjectiveSpec.kills(16, required: true),
     ObjectiveSpec.untouched(),
     ObjectiveSpec.withWeapon(WeaponFamily.bubble, 18, 'Bubble Gun'),
   ]),
