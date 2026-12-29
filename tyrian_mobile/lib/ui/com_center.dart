@@ -3,6 +3,7 @@ import 'package:flame/components.dart' show Sprite;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../rendering/health_bar.dart';
+import '../game/game_config.dart' as config;
 import '../game/tyrian_game.dart';
 import '../game/telemetry_probe.dart';
 import '../services/telemetry_service.dart' show ComCenterAction;
@@ -145,7 +146,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   late final ZoneCursor _zones = ZoneCursor(
     zones: CcZone.values,
     chipsIn: (row) =>
-        _rows[row] == WeaponSlot.generator ? 1 : catalogue(_rows[row]).length,
+        _rows[row] == WeaponSlot.generator
+        ? 1 + Defence.values.length
+        : catalogue(_rows[row]).length,
   );
   late final StickRepeater _leftStick = StickRepeater(_moveLeft);
   late final StickRepeater _rightStick = StickRepeater(_moveRight);
@@ -228,6 +231,30 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   CcDetail _detail = const GunDetail(WeaponSlot.frontGun);
 
   WeaponSlot get _zoneSlot => _rows[_zones.row];
+
+  /// The part of the ship last picked in the GEN row of a wide layout.
+  Defence? _part;
+
+  @override
+  Defence? get part =>
+      rowFocused(WeaponSlot.generator) ? _partAt(_zones.chip) : _part;
+
+  static Defence? _partAt(int chip) =>
+      chip == 0 ? null : Defence.values[chip - 1];
+
+  @override
+  bool partFocused(Defence? part) =>
+      rowFocused(WeaponSlot.generator) && this.part == part;
+
+  @override
+  void tapPart(Defence? part) => setState(() {
+    _part = part;
+    _pointLoadout(
+      _rows.indexOf(WeaponSlot.generator),
+      part == null ? 0 : part.index + 1,
+    );
+    _describeZone();
+  });
 
   DevType? get _zoneType => _zoneSlot == WeaponSlot.generator
       ? null
@@ -366,7 +393,18 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     return cells;
   }
 
-  List<int> get _cellCounts => [for (final s in _rows) _cells(s).length];
+  /// The column's rows: the slots, then the hull and the shield with one
+  /// button each.
+  List<int> get _cellCounts => [
+    for (final s in _rows) _cells(s).length,
+    for (final _ in Defence.values) 1,
+  ];
+
+  /// The part of the ship under the column's cursor, below the slots.
+  Defence? get _cursorPart =>
+      _cursor.region == LoadoutRegion.loadout && _cursor.row >= _rows.length
+      ? Defence.values[_cursor.row - _rows.length]
+      : null;
 
   /// Bottom-bar buttons in the order _buildBottomBar lays them out.
   List<String> get _bottomActions => [
@@ -384,7 +422,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   bool _cellFocused(WeaponSlot slot, _Cell cell) {
     if (!_padUi) return false;
     if (_cursor.region != LoadoutRegion.loadout) return false;
-    if (_rows[_cursor.row] != slot) return false;
+    if (_cursorPart != null || _rows[_cursor.row] != slot) return false;
     final cells = _cells(slot);
     if (_cursor.cell >= cells.length) return false;
     final c = cells[_cursor.cell];
@@ -444,8 +482,10 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   @override
   void runAction(WeaponSlot slot, CcAction action) {
     final t = target(slot);
+    final part = slot == WeaponSlot.generator ? this.part : null;
     final price = switch (action) {
       CcAction.buy => t!.price,
+      CcAction.upgrade when part != null => vessel.defencePrice(part),
       CcAction.upgrade => vessel.getDevice(slot)!.price,
       CcAction.fit || CcAction.sell => 0,
     };
@@ -460,14 +500,18 @@ class _ComCenterScreenState extends State<ComCenterScreen>
       case CcAction.buy:
         _buy(t!, slot);
       case CcAction.upgrade:
-        _upgradeSlot(slot);
+        part == null ? _upgradeSlot(slot) : _upgradePart(part);
       case CcAction.sell:
         sellSlot(slot);
     }
     setState(() {
       _pointLoadout(
         _rows.indexOf(slot),
-        t == null ? _zones.chip : catalogue(slot).indexOf(t),
+        t != null
+            ? catalogue(slot).indexOf(t)
+            : part == null
+            ? 0
+            : part.index + 1,
       );
       _describeZone();
     });
@@ -508,11 +552,18 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   void _describeZone() {
     _detail = switch (_zones.zone) {
-      CcZone.loadout => GunDetail(_zoneSlot, _zoneType),
+      CcZone.loadout => _rowDetail,
       CcZone.hangar => const HangarDetail(),
       // Built with the screen: they read the translations and the grid.
       CcZone.skins || CcZone.bar => _detail,
     };
+  }
+
+  CcDetail get _rowDetail {
+    final part = _zoneSlot == WeaponSlot.generator
+        ? _partAt(_zones.chip)
+        : null;
+    return part == null ? GunDetail(_zoneSlot, _zoneType) : PartDetail(part);
   }
 
   CcDetail get _shownDetail {
@@ -545,6 +596,9 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     switch (_zones.zone) {
       case CcZone.loadout:
         final slot = _zoneSlot;
+        if (part case final part?) {
+          return vessel.defenceAtMax(part) ? null : p.defence(part);
+        }
         final atMax = (vessel.getDevice(slot)?.level ?? 0) >= Device.maxLevel;
         return switch (_zoneAction) {
           CcAction.fit || CcAction.buy => p.fit(slot, _zoneType!),
@@ -649,7 +703,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   /// Nothing in the hangar is selected any more.
   void _leaveHangar() {
     _hangar.leave();
-    if (_detail is HangarDetail) _detail = GunDetail(_zoneSlot, _zoneType);
+    if (_detail is HangarDetail) _detail = _rowDetail;
   }
 
   void _cycleZone(int delta) => _changeZone(() {
@@ -772,6 +826,19 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     game.saveProgress();
   }
 
+  void _upgradePart(Defence part) {
+    if (vessel.defenceAtMax(part)) return;
+    final cost = vessel.defencePrice(part);
+    if (vessel.credit < cost) {
+      return TelemetryProbe.comCenterAction(ComCenterAction.unavailable);
+    }
+    TelemetryProbe.comCenterAction(ComCenterAction.upgrade);
+    vessel.credit -= cost;
+    vessel.upgradeDefence(part);
+    _animateCreditChange(-cost);
+    game.saveProgress();
+  }
+
   /// Sell the fitted weapon. The slot stays empty even when the hangar holds
   /// something for it: switching is the player's call.
   void sellSlot(WeaponSlot slot) {
@@ -831,6 +898,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
     if (_cursor.region == LoadoutRegion.bottomBar) {
       return _pressBar(_cursor.bottomIndex);
     }
+    if (_cursorPart case final part?) return _upgradePart(part);
     final slot = _rows[_cursor.row];
     final cells = _cells(slot);
     if (cells.isEmpty) return;
@@ -848,7 +916,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
   /// X/Y / Delete: sell the fitted weapon of the cursor's row, wherever in the
   /// row the cursor sits.
   void _sellShortcut() {
-    if (_cursor.region != LoadoutRegion.loadout) return;
+    if (_cursor.region != LoadoutRegion.loadout || _cursorPart != null) return;
     final slot = _rows[_cursor.row];
     sellSlot(slot);
     setState(() => _cursor.clamp(_cells(slot).length));
@@ -2056,6 +2124,8 @@ class _ComCenterScreenState extends State<ComCenterScreen>
           _buildWeaponRow(_l.slotLeft, WeaponSlot.leftGun),
           _buildWeaponRow(_l.slotRight, WeaponSlot.rightGun),
           _buildGeneratorRow(),
+          _buildPartRow(Defence.hull),
+          _buildPartRow(Defence.shield),
           if (swapHintVisible(vessel) || swapHintMouseVisible(vessel))
             Padding(
               padding: const EdgeInsets.only(top: 2),
@@ -2393,30 +2463,69 @@ class _ComCenterScreenState extends State<ComCenterScreen>
 
   Widget _buildGeneratorRow() {
     final gen = vessel.getDevice(WeaponSlot.generator);
+    return _shipRow(
+      label: _l.slotGen,
+      color: _theme.upgrade,
+      icon: 'icon_gen',
+      text: gen == null
+          ? '---'
+          : '${gen.name} ${_l.levelShort(gen.level)} · ${vessel.genMax.toInt()}',
+      button: gen == null ? null : _upgradeButton(WeaponSlot.generator, gen),
+    );
+  }
+
+  /// The hull or the shield: its level, what it holds and what the next step
+  /// makes of it.
+  Widget _buildPartRow(Defence part) {
+    final hull = part == Defence.hull;
+    final now = hull ? vessel.hpMax : vessel.shieldMax;
+    final atMax = vessel.defenceAtMax(part);
+    final price = vessel.defencePrice(part);
+    final next = atMax ? '' : ' → ${(now * config.defenceStep).round()}';
+    return _shipRow(
+      label: hull ? _l.rackHull : _l.slotShield,
+      color: hull ? _theme.danger : _theme.accent,
+      icon: hull ? 'icon_life' : 'icon_shield',
+      text: '${_l.levelShort(vessel.defence[part]!)} · ${now.round()}$next',
+      button: _button(
+        label: atMax ? _l.max : '${_l.upgradeShort}\n${fmtNum(price)}',
+        color: _theme.upgrade,
+        onTap: atMax || vessel.credit < price ? null : () => _upgradePart(part),
+        focused: _padUi && _cursorPart == part,
+        hint: atMax ? null : _padHint('A'),
+      ),
+    );
+  }
+
+  Widget _shipRow({
+    required String label,
+    required Color color,
+    required String icon,
+    required String text,
+    required Widget? button,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          _rowLabel(_l.slotGen),
+          _rowLabel(label),
           Expanded(
             child: Container(
               constraints: const BoxConstraints(minHeight: 48),
               padding: const EdgeInsets.symmetric(horizontal: 8),
               alignment: AlignmentDirectional.centerStart,
               decoration: BoxDecoration(
-                color: _theme.upgrade.withAlpha(30),
-                border: Border.all(color: _theme.upgrade.withAlpha(140)),
+                color: color.withAlpha(30),
+                border: Border.all(color: color.withAlpha(140)),
                 borderRadius: BorderRadius.circular(_theme.cornerRadius),
               ),
               child: Row(
                 children: [
-                  _statIcon('icon_gen', size: 18) ?? const SizedBox(width: 18),
+                  _statIcon(icon, size: 18) ?? const SizedBox(width: 18),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      gen == null
-                          ? '---'
-                          : '${gen.name} ${_l.levelShort(gen.level)} · ${vessel.genMax.toInt()}',
+                      text,
                       overflow: TextOverflow.ellipsis,
                       style: _theme.styled(
                         TextStyle(
@@ -2436,9 +2545,7 @@ class _ComCenterScreenState extends State<ComCenterScreen>
             width: 2 * (_buttonWidth + 3),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                if (gen != null) _upgradeButton(WeaponSlot.generator, gen),
-              ],
+              children: [?button],
             ),
           ),
         ],

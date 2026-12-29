@@ -466,6 +466,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get slotGen => 'ஜெனரேட்டர்';
 
   @override
+  String get slotShield => 'கேடயம்';
+
+  @override
   String get power => 'PWR';
 
   @override

@@ -462,6 +462,9 @@ class AppLocalizationsPa extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => 'ਢਾਲ';
+
+  @override
   String get power => 'PWR';
 
   @override

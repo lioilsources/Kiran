@@ -468,6 +468,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => 'Štít';
+
+  @override
   String get power => 'ENG';
 
   @override

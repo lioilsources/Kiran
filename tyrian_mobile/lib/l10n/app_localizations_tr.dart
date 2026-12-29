@@ -457,6 +457,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get slotGen => 'Jen';
 
   @override
+  String get slotShield => 'Kalkan';
+
+  @override
   String get power => 'GÜÇ';
 
   @override

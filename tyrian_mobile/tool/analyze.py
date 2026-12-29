@@ -286,7 +286,10 @@ for n in N:
         row["nepr_dmg_peak5_pac"] = num(pac["potential_peak5"])
     r = run.get(("campaign", n, "b70", "aim"))
     if r:
-        hpm = num(r["hp_max"]) + num(r["shield_max"])
+        # As the ship launched, with what earlier missions left on it; the
+        # shield puts its recharge against the hits.
+        hpm = num(r["hp_start"]) + num(r["shield_start"])
+        rg = num(r["regen_start"])
         d = num(r["duration_s"])
         taken = num(r["dmg_taken"], 0) / d
         peak = num(r["taken_peak5"], 0)
@@ -294,8 +297,8 @@ for n in N:
         row["zasahy_peak5_b70_aim"] = peak
         row["smrti_b70_aim_bez_nesmrt"] = r["deaths"]
         row["hp_plus_stit"] = hpm
-        row["vydrz_s_prumer"] = hpm / (taken - 4) if taken > 4 else "nekonecno"
-        row["vydrz_s_peak5"] = hpm / (peak - 4) if peak > 4 else "nekonecno"
+        row["vydrz_s_prumer"] = hpm / (taken - rg) if taken > rg else "nekonecno"
+        row["vydrz_s_peak5"] = hpm / (peak - rg) if peak > rg else "nekonecno"
     e = run.get(("endless", n, "b100", "sway"))
     c = run.get(("campaign", n, "b100", "sway"))
     if e:

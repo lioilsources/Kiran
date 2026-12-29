@@ -1,5 +1,5 @@
 /// Pad/keyboard cursor for the ComCenter: a 2D grid over the LOADOUT rows
-/// (FRONT / LEFT / RIGHT / GEN) plus the bottom action bar.
+/// (FRONT / LEFT / RIGHT / GEN / HULL / SHIELD) plus the bottom action bar.
 ///
 /// Pure state, no widgets: the screen tells it how many cells each row has
 /// right now (chips that are not locked + UPG/BUY + SELL when there is
@@ -8,8 +8,6 @@
 enum LoadoutRegion { loadout, bottomBar }
 
 class LoadoutCursor {
-  static const rowCount = 4;
-
   LoadoutRegion region = LoadoutRegion.loadout;
   int row = 0;
   int cell = 0;
@@ -25,21 +23,21 @@ class LoadoutCursor {
     }
   }
 
-  /// ↑/↓ and LB/RB. [cellCounts] has [rowCount] entries; [bottomCount] is the
-  /// number of bottom-bar buttons. Moving down off GEN enters the bottom bar;
-  /// moving up from it returns to GEN. Up from FRONT stays put.
+  /// ↑/↓ and LB/RB. [cellCounts] has an entry per row; [bottomCount] is the
+  /// number of bottom-bar buttons. Moving down off the last row enters the
+  /// bottom bar; moving up from it returns there. Up from FRONT stays put.
   void moveRow(int delta, List<int> cellCounts, int bottomCount) {
     if (region == LoadoutRegion.bottomBar) {
       if (delta < 0) {
         region = LoadoutRegion.loadout;
-        row = rowCount - 1;
+        row = cellCounts.length - 1;
         clamp(cellCounts[row]);
       }
       return;
     }
     final next = row + delta;
     if (next < 0) return;
-    if (next >= rowCount) {
+    if (next >= cellCounts.length) {
       if (bottomCount > 0) {
         region = LoadoutRegion.bottomBar;
         bottomIndex = bottomIndex.clamp(0, bottomCount - 1);

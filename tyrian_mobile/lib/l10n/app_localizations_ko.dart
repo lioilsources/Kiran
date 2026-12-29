@@ -454,6 +454,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => '보호막';
+
+  @override
   String get power => 'EN';
 
   @override

@@ -453,6 +453,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => '护盾';
+
+  @override
   String get power => '能量';
 
   @override
@@ -2219,6 +2222,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get slotGen => 'Gen';
+
+  @override
+  String get slotShield => '護盾';
 
   @override
   String get power => '能量';

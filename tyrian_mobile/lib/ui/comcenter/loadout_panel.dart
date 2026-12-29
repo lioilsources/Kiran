@@ -32,6 +32,12 @@ abstract interface class LoadoutHost {
   void runAction(WeaponSlot slot, CcAction action);
   void tapChip(WeaponSlot slot, int index);
 
+  /// What the GEN row's button acts on: null for the generator itself, else
+  /// the part of the ship standing beside it.
+  Defence? get part;
+  void tapPart(Defence? part);
+  bool partFocused(Defence? part);
+
   bool rowFocused(WeaponSlot slot);
   bool chipFocused(WeaponSlot slot, DevType type);
   bool actionFocused(WeaponSlot slot, CcAction action);
@@ -46,7 +52,8 @@ abstract interface class LoadoutHost {
   bool padRow(WeaponSlot slot);
 }
 
-/// FRONT / LEFT / RIGHT / GEN as four rows of chips and actions.
+/// FRONT / LEFT / RIGHT / GEN as four rows of chips and actions; the hull and
+/// the shield stand beside the generator, where the height allows no more rows.
 class LoadoutPanel extends StatelessWidget {
   final LoadoutHost host;
   final CcStyle s;
@@ -141,7 +148,11 @@ class LoadoutPanel extends StatelessWidget {
   Widget _action(AppLocalizations l, WeaponSlot slot, CcAction a) {
     final t = s.theme;
     final d = v.getDevice(slot);
-    final atMax = d != null && d.level >= Device.maxLevel;
+    final part = slot == WeaponSlot.generator ? host.part : null;
+    final atMax = part != null
+        ? v.defenceAtMax(part)
+        : d != null && d.level >= Device.maxLevel;
+    final upgrade = part != null ? v.defencePrice(part) : d?.price;
     final (String label, int? price, Color color) = switch (a) {
       CcAction.fit => (l.modFit, null, s.accent),
       CcAction.buy => (
@@ -152,7 +163,7 @@ class LoadoutPanel extends StatelessWidget {
       CcAction.upgrade =>
         atMax
             ? (l.max, null, t.upgrade)
-            : (l.upgradeShort, d!.price, t.upgrade),
+            : (l.upgradeShort, upgrade, t.upgrade),
       CcAction.sell => (l.sell, d!.price, t.danger),
     };
     final can = switch (a) {
@@ -294,23 +305,68 @@ class LoadoutPanel extends StatelessWidget {
 
   Widget _generator(AppLocalizations l) {
     final gen = v.getDevice(WeaponSlot.generator);
-    final icon = AssetLibrary.instance.getIcon('icon_gen');
-    final c = s.theme.upgrade;
     return _row(l.slotGen, [
-      s.cursor(
-        left: host.rowFocused(WeaponSlot.generator),
-        letter: host.padRow(WeaponSlot.generator),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          decoration: s.frame(c.withAlpha(150), fill: c.withAlpha(35)),
+      _shipCell(
+        l,
+        null,
+        gen?.name ?? '—',
+        gen == null ? '' : '${l.levelShort(gen.level)} · ${v.genMax.round()}',
+        'icon_gen',
+        s.theme.upgrade,
+      ),
+      _shipCell(
+        l,
+        Defence.hull,
+        l.rackHull,
+        '${l.levelShort(v.defence[Defence.hull]!)} · ${v.hpMax}',
+        'icon_life',
+        s.theme.danger,
+      ),
+      _shipCell(
+        l,
+        Defence.shield,
+        l.slotShield,
+        '${l.levelShort(v.defence[Defence.shield]!)} · ${v.shieldMax.round()}',
+        'icon_shield',
+        s.accent,
+      ),
+    ], _actions(l, WeaponSlot.generator));
+  }
+
+  /// The generator ([part] null), the hull or the shield.
+  Widget _shipCell(
+    AppLocalizations l,
+    Defence? part,
+    String name,
+    String sub,
+    String iconKey,
+    Color c,
+  ) {
+    final icon = AssetLibrary.instance.getIcon(iconKey);
+    final picked = host.part == part;
+    return s.cursor(
+      left: host.partFocused(part),
+      letter: host.padRow(WeaponSlot.generator),
+      GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => host.tapPart(part),
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: icons ? 8 : 5),
+          decoration: s.frame(
+            c.withAlpha(picked ? 220 : 110),
+            fill: c.withAlpha(picked ? 45 : 20),
+          ),
           child: Row(
             children: [
-              if (AssetLibrary.instance.weaponIcon('gen') != null) ...[
+              if (!icons)
+                ...const <Widget>[]
+              else if (part == null &&
+                  AssetLibrary.instance.weaponIcon('gen') != null) ...[
                 WeaponIcon(
                   id: 'gen',
                   fallback: null,
                   color: c,
-                  size: s.compact ? 30 : 40,
+                  size: 40,
                 ),
                 const SizedBox(width: 8),
               ] else if (icon != null) ...[
@@ -321,19 +377,20 @@ class LoadoutPanel extends StatelessWidget {
                 const SizedBox(width: 8),
               ],
               Expanded(
-                child: s.txt(
-                  gen == null
-                      ? '—'
-                      : '${gen.name} ${l.levelShort(gen.level)} · '
-                            '${v.genMax.round()}',
-                  bold: true,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    s.txt(name, bold: true),
+                    if (sub.isNotEmpty) s.txt(sub, color: Colors.white),
+                  ],
                 ),
               ),
             ],
           ),
         ),
       ),
-    ], _actions(l, WeaponSlot.generator));
+    );
   }
 }
 

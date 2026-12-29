@@ -457,6 +457,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get slotGen => 'MP';
 
   @override
+  String get slotShield => 'Khiên';
+
+  @override
   String get power => 'NL';
 
   @override

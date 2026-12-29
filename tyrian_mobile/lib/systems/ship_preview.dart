@@ -52,6 +52,8 @@ class ShipPreview {
         c.fitMod(i, r);
       });
 
+  ShipDelta defence(Defence d) => _with((c) => c.upgradeDefence(d));
+
   ShipDelta hull(HullSpec h) => _with((c) => c.setHull(h));
 
   ShipDelta _with(void Function(Vessel copy) change) {

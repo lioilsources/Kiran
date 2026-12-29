@@ -466,6 +466,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get slotGen => 'גנר';
 
   @override
+  String get slotShield => 'מגן';
+
+  @override
   String get power => 'אנר';
 
   @override

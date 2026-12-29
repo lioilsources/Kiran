@@ -462,6 +462,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => 'कवच';
+
+  @override
   String get power => 'PWR';
 
   @override

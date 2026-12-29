@@ -8,7 +8,8 @@ enum CcZone { loadout, hangar, skins, bar }
 /// the wide screen and the phone's pages share it. The skins' grid keeps its
 /// own cursor and asks to [leaveSkins].
 class ZoneCursor {
-  /// FRONT / LEFT / RIGHT / GEN.
+  /// FRONT / LEFT / RIGHT / GEN; the last one holds the generator, the hull
+  /// and the shield side by side.
   static const rowCount = 4;
 
   /// The zones a pad can reach, in LB/RB order; the bar is always the last.

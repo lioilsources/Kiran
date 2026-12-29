@@ -395,4 +395,45 @@ void main() {
     expect(await tester.sendKeyEvent(LogicalKeyboardKey.keyS), isTrue);
     await wait(tester, 1300);
   });
+
+  testWidgets('the hull and the shield stand beside the generator', (
+    tester,
+  ) async {
+    final v = await open(tester);
+    v.credit = 5000;
+    for (var i = 0; i < 3; i++) {
+      await press(tester, 'dd');
+    }
+    // From the Vulcan's column straight down: the hull.
+    expect(find.text('HP 125 → 138'), findsOneWidget);
+    final stats = tester.widget<StatsPanel>(find.byType(StatsPanel));
+    expect((stats.delta!.hp, stats.delta!.shield), (13, 0));
+    await press(tester, 'a');
+    expect((v.hpMax, v.defence[Defence.hull], v.credit), (138, 1, 3000));
+    await press(tester, 'dr');
+    expect(find.text('SH 100 → 110'), findsOneWidget);
+    await press(tester, 'a');
+    expect((v.shieldMax.round(), v.defence[Defence.shield]), (110, 1));
+    expect(v.credit, 1000);
+    // Too dear now: refused, and nothing changes.
+    await press(tester, 'a');
+    expect((v.credit, v.defence[Defence.shield]), (1000, 1));
+    await press(tester, 'dl');
+    await press(tester, 'dl');
+    v.credit = 2000;
+    await press(tester, 'a');
+    expect(v.getDevice(WeaponSlot.generator)!.level, 1);
+    await wait(tester, 1300);
+  });
+
+  testWidgets('a tap picks the part, the button buys it', (tester) async {
+    final v = await open(tester);
+    await tester.tap(find.text('Shield'));
+    await wait(tester, 60);
+    expect(find.byType(DetailPanel), findsOneWidget);
+    await tester.tap(find.text(fmtNum(2000)).first);
+    await wait(tester, 60);
+    expect(v.defence, {Defence.hull: 0, Defence.shield: 1});
+    await wait(tester, 1300);
+  });
 }

@@ -112,4 +112,24 @@ void main() {
     expect(find.byIcon(Icons.menu), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('hull and shield have rows of their own under the generator',
+      (tester) async {
+    final v = (await open(tester)).vessel;
+    for (var i = 0; i < 4; i++) {
+      await press(tester, 'dd');
+    }
+    await press(tester, 'a');
+    expect((v.hpMax, v.defence[Defence.hull]), (138, 1));
+    await press(tester, 'dd');
+    await press(tester, 'x');
+    expect(v.getDevice(WeaponSlot.frontGun), isNotNull,
+        reason: 'nothing to sell down here');
+    await press(tester, 'a');
+    expect((v.shieldMax.round(), v.defence[Defence.shield]), (110, 1));
+    await press(tester, 'dd');
+    await press(tester, 'a');
+    expect(launches, 1, reason: 'the bar is the next step down');
+    await tester.pump(const Duration(milliseconds: 1300));
+  });
 }

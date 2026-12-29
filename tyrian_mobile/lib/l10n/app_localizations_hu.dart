@@ -464,6 +464,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => 'Pajzs';
+
+  @override
   String get power => 'EN';
 
   @override

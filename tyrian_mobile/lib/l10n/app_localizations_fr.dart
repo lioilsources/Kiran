@@ -467,6 +467,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get slotGen => 'Gén';
 
   @override
+  String get slotShield => 'Bouclier';
+
+  @override
   String get power => 'ÉNE';
 
   @override

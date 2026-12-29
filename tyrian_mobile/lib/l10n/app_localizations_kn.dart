@@ -463,6 +463,9 @@ class AppLocalizationsKn extends AppLocalizations {
   String get slotGen => 'ಜನರೇಟರ್';
 
   @override
+  String get slotShield => 'ಗುರಾಣಿ';
+
+  @override
   String get power => 'PWR';
 
   @override

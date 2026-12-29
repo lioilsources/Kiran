@@ -162,8 +162,10 @@ class Sector extends Component with HasGameReference<TyrianGame> {
           // generator cannot feed and never drops, so a pilot who changed to a
           // new tier met a boss built for the old, upgraded gun.
           dps: max(Campaign.sustainedDps(game.vessel), 100.0),
-          // No boss kills before its third hit; hull and shield only grow from
-          // pickups, while the VB6 damage curve jumps past level 20.
+          // No boss kills before its third hit: hull and shield grow slowly,
+          // from pickups and from the shop, while the VB6 damage curve jumps
+          // past level 20. The cap follows the ship, so a thicker one is hit
+          // harder there, but never in fewer hits.
           maxDamage: max(
               75, (game.vessel.hpMax + game.vessel.shieldMax) ~/ 3),
           ttk: 20.0 + 3.0 * n, // target time-to-kill grows forever

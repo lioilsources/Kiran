@@ -457,6 +457,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => 'Perisai';
+
+  @override
   String get power => 'DAYA';
 
   @override

@@ -465,6 +465,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get slotGen => 'Ger';
 
   @override
+  String get slotShield => 'Escudo';
+
+  @override
   String get power => 'ENE';
 
   @override
@@ -2330,6 +2333,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get slotGen => 'Ger';
+
+  @override
+  String get slotShield => 'Escudo';
 
   @override
   String get power => 'EN';

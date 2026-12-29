@@ -462,6 +462,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get slotGen => 'Gen';
 
   @override
+  String get slotShield => 'ঢাল';
+
+  @override
   String get power => 'PWR';
 
   @override
