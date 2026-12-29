@@ -74,6 +74,9 @@ jobs:
 
   build-ios-debug:
     name: iOS Debug Build (Simulator)
+    # Once per commit: a PR from this repo already has the push run, and hosted
+    # Macs are scarce. Never on the self-hosted Mac: the repo is public.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: macos-15
     needs: test
 
