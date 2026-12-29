@@ -1048,6 +1048,12 @@ class TyrianGame extends FlameGame
   VoidCallback? onShowComCenter;
   VoidCallback? onSectorComplete;
   VoidCallback? onLoaded;
+
+  /// Bot control for the headless RL environment (test/balance/). When set it
+  /// replaces touch, keyboard and gamepad input for the local vessel: called
+  /// once per playing frame, dx/dy in -1..1 like a stick, fire like the button.
+  /// The bot flies the classic scheme: no sigils, no duel stick.
+  ({double dx, double dy, bool fire}) Function()? botInput;
   VoidCallback? onPauseToggle;
   VoidCallback? onSkinRequested;
   bool skinSelectorOpen = false;
@@ -1525,7 +1531,12 @@ class TyrianGame extends FlameGame
     }
 
     // Desktop keyboard + gamepad input (handles pause toggle even when paused)
-    _processDesktopInput(inputDt);
+    final bot = botInput;
+    if (bot == null) {
+      _processDesktopInput(inputDt);
+    } else if (state == GameState.playing) {
+      _processBotInput(bot(), inputDt);
+    }
 
     // Only the `playing` state runs the full simulation. paused, comCenter AND
     // gameOver keep just the visual backdrop alive — previously gameOver was
@@ -2430,6 +2441,20 @@ class TyrianGame extends FlameGame
       vessel2!.fire = gp2.fire;
       vessel2!.fireRateMult = gp2.fireRate;
     }
+  }
+
+  /// [botInput]'s frame: the classic pad path without the pad. A duel's
+  /// locked close-up or a talk still holds the trigger, as for a player.
+  void _processBotInput(({double dx, double dy, bool fire}) a, double dt) {
+    vessel.caster.enabled = false;
+    if (duelTalk != null || duel.inputLocked) {
+      vessel.fire = false;
+      return;
+    }
+    _applyMovement(vessel, a.dx.clamp(-1.0, 1.0), a.dy.clamp(-1.0, 1.0),
+        _kbSpeed, dt);
+    vessel.fire = a.fire;
+    vessel.fireRateMult = 1.0;
   }
 
   /// On a phone the finger owns the fire: the pad and the keys write it only
