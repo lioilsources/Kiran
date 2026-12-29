@@ -749,8 +749,8 @@ void _l5p2(Sector s) {
   s.fleets.add(f1);
   final f2 = Fleet.create(
     id: 2, enterTime: 24, caption: '',
-    hostType: HostType.falconx3, count: 4, bonus: CollType.shieldUpgrade,
-    triggerSteps: 60, durationSec: 20, bonusMoney: 4000,
+    hostType: HostType.falconx3, count: 3, bonus: CollType.shieldUpgrade,
+    triggerSteps: 60, durationSec: 28, bonusMoney: 4000,
     srcX: w / 2, srcY: -100 * hs, dstX: w / 2, dstY: h + 100,
     pathType: PathType.cosinus, amplitude: 180, cycles: 7, amplMultiplier: 0.9991,
   );
@@ -823,8 +823,8 @@ void _l6p1(Sector s) {
 
   final f0 = Fleet.create(
     id: 0, enterTime: 2, caption: '',
-    hostType: HostType.falconx3, count: 10, bonus: CollType.frontWepUpgrade,
-    triggerSteps: 80, durationSec: 24, bonusMoney: 6000,
+    hostType: HostType.falconx3, count: 8, bonus: CollType.frontWepUpgrade,
+    triggerSteps: 80, durationSec: 34, bonusMoney: 6000,
     srcX: w / 2, srcY: -55 * hs, dstX: w / 2, dstY: h + 5,
     pathType: PathType.cosinus, amplitude: 14, cycles: 9, amplMultiplier: 1.0025,
   );
@@ -848,9 +848,9 @@ void _l6p1(Sector s) {
   f2.addWeapon(15, 280);
   s.fleets.add(f2);
   final f3 = Fleet.create(
-    id: 3, enterTime: 32, caption: '',
-    hostType: HostType.falconx3, count: 4, bonus: CollType.shieldUpgrade,
-    triggerSteps: 60, durationSec: 17, bonusMoney: 5000,
+    id: 3, enterTime: 29.4, caption: '',
+    hostType: HostType.falconx3, count: 3, bonus: CollType.shieldUpgrade,
+    triggerSteps: 60, durationSec: 24, bonusMoney: 5000,
     srcX: -70, srcY: 500 * hs, dstX: w + 70, dstY: 380 * hs,
     pathType: PathType.sinus, amplitude: 45 * hs, cycles: 5,
   );
@@ -919,8 +919,8 @@ void _l6p3(Sector s) {
 
   final f0 = Fleet.create(
     id: 0, enterTime: 2, caption: '',
-    hostType: HostType.falconx3, count: 7, bonus: CollType.frontWepUpgrade,
-    triggerSteps: 55, durationSec: 20, bonusMoney: 8000,
+    hostType: HostType.falconx3, count: 5, bonus: CollType.frontWepUpgrade,
+    triggerSteps: 55, durationSec: 28, bonusMoney: 8000,
     srcX: w + 80, srcY: -150 * hs, dstX: -80, dstY: h + 150,
     pathType: PathType.sinCos, amplitude: 220 * hs, cycles: 7,
   );
@@ -945,9 +945,9 @@ void _l6p3(Sector s) {
   f2.addWeapon(45, 200);
   s.fleets.add(f2);
   final f3 = Fleet.create(
-    id: 3, enterTime: 32, caption: '',
-    hostType: HostType.falconx3, count: 5, bonus: CollType.bonusCredit,
-    triggerSteps: 40, durationSec: 17, bonusMoney: 8000,
+    id: 3, enterTime: 29.5, caption: '',
+    hostType: HostType.falconx3, count: 4, bonus: CollType.bonusCredit,
+    triggerSteps: 40, durationSec: 24, bonusMoney: 8000,
     srcX: -80, srcY: -150 * hs, dstX: w + 80, dstY: h + 150,
     pathType: PathType.sinCos, amplitude: 200 * hs, cycles: 8,
   );
@@ -1018,8 +1018,8 @@ void _l7p2(Sector s) {
   s.fleets.add(f0);
   final f1 = Fleet.create(
     id: 1, enterTime: 12, caption: '',
-    hostType: HostType.falconx3, count: 6, bonus: CollType.frontWepUpgrade,
-    triggerSteps: 50, durationSec: 15, bonusMoney: 8000,
+    hostType: HostType.falconx3, count: 5, bonus: CollType.frontWepUpgrade,
+    triggerSteps: 50, durationSec: 21, bonusMoney: 8000,
     srcX: w + 80, srcY: -150 * hs, dstX: -80, dstY: h + 150,
     pathType: PathType.sinCos, amplitude: 200 * hs, cycles: 6,
   );
@@ -1035,9 +1035,9 @@ void _l7p2(Sector s) {
   f2.addWeapon(46, 200);
   s.fleets.add(f2);
   final f3 = Fleet.create(
-    id: 3, enterTime: 34, caption: '',
-    hostType: HostType.falconx3, count: 6, bonus: CollType.shieldUpgrade,
-    triggerSteps: 50, durationSec: 16, bonusMoney: 8000,
+    id: 3, enterTime: 29.5, caption: '',
+    hostType: HostType.falconx3, count: 5, bonus: CollType.shieldUpgrade,
+    triggerSteps: 50, durationSec: 22, bonusMoney: 8000,
     srcX: 80, srcY: -45 * hs, dstX: w - 80, dstY: h + 5,
     pathType: PathType.cosinus, amplitude: 120, cycles: 5,
   );

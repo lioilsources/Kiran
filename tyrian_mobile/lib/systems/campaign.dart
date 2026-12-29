@@ -533,7 +533,7 @@ const List<CampaignNode> kCampaignNodes = [
   ]),
   CampaignNode(15, 'Industry Zone I', 6, objectives: [
     ObjectiveSpec.clear,
-    ObjectiveSpec.kills(24, required: true),
+    ObjectiveSpec.kills(23, required: true),
     ObjectiveSpec.under(50),
     ObjectiveSpec.wipeFleets(3),
   ]),
@@ -545,9 +545,9 @@ const List<CampaignNode> kCampaignNodes = [
   ]),
   CampaignNode(17, 'Industry Zone III', 6, objectives: [
     ObjectiveSpec.clear,
-    ObjectiveSpec.kills(16, required: true),
+    ObjectiveSpec.kills(14, required: true),
     ObjectiveSpec.untouched(),
-    ObjectiveSpec.sweep(29),
+    ObjectiveSpec.sweep(26),
   ]),
   CampaignNode(18, 'Deep Core I', 7, objectives: [
     ObjectiveSpec.clear,
@@ -559,7 +559,7 @@ const List<CampaignNode> kCampaignNodes = [
   ]),
   CampaignNode(19, 'Deep Core II', 7, bossOrdinal: 4, objectives: [
     ObjectiveSpec.clear,
-    ObjectiveSpec.kills(16, required: true),
+    ObjectiveSpec.kills(15, required: true),
     ObjectiveSpec.strip(),
     ObjectiveSpec.untouched(),
     ObjectiveSpec.bossUnder(40),
