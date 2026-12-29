@@ -396,9 +396,21 @@ void main() {
       expect(Campaign.applyBossGift(bossNode(1), v, firstWin: false), isNull);
       expect(owned(v), 0, reason: 'sold is sold: a replay is not a bank');
 
-      expect(Campaign.applyBossGift(bossNode(2), v, firstWin: true), isNull);
+      expect(Campaign.applyBossGift(bossNode(3), v, firstWin: true), isNull);
       expect(Campaign.applyBossGift(kCampaignNodes[0], v, firstWin: true),
           isNull);
+    });
+
+    test('boss 2 leaves a Star Gun, for the side that has none', () {
+      String? gift(Vessel v) =>
+          Campaign.applyBossGift(bossNode(2), v, firstWin: true);
+      final v = Vessel();
+      for (final slot in [WeaponSlot.leftGun, WeaponSlot.rightGun]) {
+        expect(gift(v), 'Star Gun');
+        expect((v.hangar.last.slot, v.hangar.last.level), (slot, 0));
+      }
+      expect(gift(v), isNull, reason: 'both sides have one');
+      expect(v.hangar, hasLength(2));
     });
 
     test('every tier the bosses hand out is actually stocked by the shop', () {

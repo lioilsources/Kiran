@@ -562,7 +562,7 @@ const List<CampaignNode> kCampaignNodes = [
     ObjectiveSpec.kills(15, required: true),
     ObjectiveSpec.strip(),
     ObjectiveSpec.untouched(),
-    ObjectiveSpec.bossUnder(40),
+    ObjectiveSpec.bossUnder(45),
   ]),
 ];
 
@@ -740,21 +740,29 @@ abstract final class Campaign {
     return '${DevType.frontWeapons[tier].name} · ${DevType.sideWeapons[tier].name}';
   }
 
-  /// The gun a campaign boss hands over the first time it falls: mission 7
-  /// asks for it by name, and nothing told a pilot to save up (Prompts/45).
-  static const _bossGift = {1: DevType.vulcanCannon};
+  /// The gun a campaign boss hands over the first time it falls, and the slots
+  /// it may go to: missions 7 and 12 ask for these by name, and nothing told a
+  /// pilot to save up (Prompts/45).
+  static const _bossGift = {
+    1: (DevType.vulcanCannon, [WeaponSlot.frontGun]),
+    2: (DevType.starGun, [WeaponSlot.leftGun, WeaponSlot.rightGun]),
+  };
 
-  /// Put that gun into the hangar and return its name; null when there is
-  /// none. [firstWin] is the campaign's own record of the node, not a key in
+  /// Put that gun into the hangar, for the first of its slots without one, and
+  /// return its name; null when there is none. [firstWin] is the campaign's own record of the node, not a key in
   /// `ModsState.claimed`: that one is the account's and outlives a restarted
   /// campaign, which has to be given the gun again.
   static String? applyBossGift(CampaignNode node, Vessel v,
       {required bool firstWin}) {
     final gift = _bossGift[node.bossOrdinal];
     if (gift == null || !firstWin) return null;
-    if (v.ownsWeapon(gift.name, WeaponSlot.frontGun)) return null;
-    v.hangar.add(Device.fromType(gift, WeaponSlot.frontGun)..parentVessel = v);
-    return gift.name;
+    final (type, slots) = gift;
+    for (final slot in slots) {
+      if (v.ownsWeapon(type.name, slot)) continue;
+      v.hangar.add(Device.fromType(type, slot)..parentVessel = v);
+      return type.name;
+    }
+    return null;
   }
 
   /// DPS of the weapons the generator can actually sustain. `Vessel.totalDps`
