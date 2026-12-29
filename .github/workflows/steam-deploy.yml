@@ -254,7 +254,9 @@ jobs:
         with:
           flutter-version: '3.50.x'
           channel: stable
-          cache: true
+          # The self-hosted Mac keeps the SDK on disk; the 2 GB cache upload
+          # took 22 minutes there.
+          cache: ${{ runner.environment == 'github-hosted' }}
 
       - name: Install dependencies
         working-directory: tyrian_mobile
