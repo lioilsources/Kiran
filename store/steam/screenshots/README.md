@@ -14,7 +14,7 @@ the Command Center.
 | 6 | `06_campaign.png` | Campaign map: eight missions cleared with stars, the DASH lesson due |
 | 7 | `07_arcade.png` | Dense wave, Arcade Formation skin (`galaga`) |
 | 8 | `08_skins.png` | Main menu: modes and skin select |
-| 9 | `09_coop.png` | Local co-op: two ships against a boss |
+| 9 | `09_coop.png` | Local co-op: two ships against a boss (TwinBee-style skin) |
 
 ## How they were made
 
@@ -30,6 +30,10 @@ in English, in a borderless 1280×720 pt window at 2× (2560×1440 px).
   through mission 8 with stars, a level-9 loadout with mods), captured with
   `screencapture -l` on the game window only. The window's rounded corners
   were filled from the edge pixels, then scaled to 1920×1080.
+- Retakes of 8 and 9 (same day): 8 is the main menu in a 1280×900 pt window,
+  taken with the driver's own screenshot and cropped to 16:9 so both skin rows
+  show in full. 9 was rendered at 2560×1440 and cropped to a 1920×1080 window
+  around the boss and the two ships, with a light gamma lift (1.15).
 
 The capture entry point, the driver and the seed were local to a worktree and
 are not committed.
