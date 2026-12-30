@@ -353,3 +353,11 @@ const List<double> finaleWaves = [0.3, 0.6, 0.95]; // s of game time: further bu
 const int finaleWavePieces = 10;         // fragments each further burst throws
 const double finaleZoom = 5.5;           // how much nearer a fragment ends (scale ×)
 const double finaleEnd = 2.6;            // s of game time the finale holds the sector
+
+// ── Boss flank burst (flight only) ──
+/// Frames (40 fps) a ship may stay level with the boss or above it before the
+/// core turns on it, the length of its warning flash, and the burst itself.
+const double bossFlankGrace = 50;
+const double bossFlankTell = 24;
+const int bossFlankShots = 3;
+const double bossFlankShotSpeed = 13;

@@ -107,6 +107,13 @@ class Boss extends Hostile {
   double _burstCD = 0;
   int _phaseSeen = 1;
 
+  /// The flight's answer to a ship beside or above the core, where the volleys
+  /// (which only ever travel down) cannot reach: how long it has been there,
+  /// in VB6 frames, and the shots left of the running burst.
+  double _flankT = 0;
+  int _flankLeft = 0;
+  double _flankCD = 0;
+
   // ── Duel (Prompts/30 §7) ──
 
   /// Spawned into a duel: the brain moves it, it stands upright and fires
@@ -362,6 +369,7 @@ class Boss extends Hostile {
       _fireCD = 0;
       _fireVolley();
     }
+    if (!duel) _flankStep(dt * config.originalFps * game.enemyTimeScale);
 
     // Phase 3: aimed 3-shot burst trailing every third volley
     if (_burstLeft > 0) {
@@ -470,6 +478,42 @@ class Boss extends Hostile {
     for (final vx in vxs) {
       _spawnShot(origin, vx, 15.0);
     }
+  }
+
+  /// A ship level with the core or above it is out of every volley's way, so
+  /// a corner up there used to be safe for good. Linger and the core flashes,
+  /// then sends a burst straight at the ship, whichever way that is. Passing
+  /// by costs nothing.
+  void _flankStep(double frames) {
+    final v = _nearestVessel();
+    if (v == null || v.position.y > y2) {
+      _flankT = 0;
+      _flankLeft = 0;
+      return;
+    }
+    _flankT += frames;
+    if (_flankLeft > 0) {
+      _flankCD += frames;
+      if (_flankCD < 8) return;
+      _flankCD = 0;
+      _flankLeft--;
+      final origin = _duelMuzzle(v.position);
+      final dir = v.position - origin;
+      final len = dir.length;
+      if (len > 1) {
+        _spawnShot(origin, config.bossFlankShotSpeed * dir.x / len,
+            config.bossFlankShotSpeed * dir.y / len);
+      }
+      return;
+    }
+    if (_flankT < config.bossFlankGrace) return;
+    if (_flankT < config.bossFlankGrace + config.bossFlankTell) {
+      if (hit == 0) hit = 1;
+      return;
+    }
+    _flankT = 0;
+    _flankLeft = config.bossFlankShots;
+    _flankCD = 8;
   }
 
   /// The flight's fan, its axis on the ship — or, at a perch or in an
