@@ -15,9 +15,9 @@ tyrian_mobile/
 │   ├── net/            # UDP co-op multiplayer protocol
 │   ├── rendering/      # BatchRenderer, ParallaxBg, shader passes (bloom, vignette, CRT, chromatic aberration)
 │   ├── services/       # AssetLibrary (singleton), SaveService, SoundService, SkinRegistry
-│   ├── systems/        # Device/Weapon, Fleet, Sector, PathSystem
+│   ├── systems/        # Device/Weapon, Fleet, Sector, PathSystem, Campaign, sigils/, mods/, duel
 │   └── ui/             # Flutter overlays: OsdPanel, ComCenter, SkinSelector, FloatText
-├── assets/skins/       # 14 skins, each with sprites/, ui/, sfx/, backgrounds/, atlas.png, atlas.json
+├── assets/skins/       # 24 skin dirs (23 + default), each with sprites/, ui/, sfx/, backgrounds/, atlas.png, atlas.json
 ├── shaders/            # GLSL fragment shaders (.frag)
 └── tool/               # pack_atlas.dart — texture atlas builder
 
@@ -38,6 +38,8 @@ flutter run -d macos
 # Build
 flutter build ios
 flutter build apk
+
+flutter analyze --no-fatal-infos && flutter test   # gate, same as CI
 
 # Rebuild texture atlases
 dart run tool/pack_atlas.dart
@@ -73,5 +75,6 @@ dart run tool/pack_atlas.dart           # pack sprites → atlas.png + atlas.jso
 - **Web = demo only** — `tyrian_mobile/web/` builds the browser demo (first level, `default` skin, store links; `lib/web/web_demo.dart`, deployed by `.github/workflows/web.yml` under `/play/`). Platform checks go through `kIsWeb`-safe helpers in `platform_config.dart`; never call `dart:io` `Platform` unguarded.
 - **VB6 parity — stats only (since v2.4.0)** — HP, damage, prices and per-level economy (±20%) still track the original VB6 values. Sector *composition* does not: waves are hand-authored in `lib/systems/sector_parts.dart`, three ~60s parts per level, with design rules enforced by `test/sector_parts_test.dart`.
 - **Difficulty**: `Challenge` (`lib/game/challenge.dart`) multiplies enemy HP, damage, cadence and score at four choke points. `normal` is 1.0 everywhere — that is where VB6 parity lives and what the parity tests build at. Do not add a fifth scaling site; route new enemy damage through `spawnEnemyProjectile`.
+- **Demo builds** — `lib/game/demo.dart` holds the limits for the web demo and the Steam demo (`STEAM_DEMO` dart-define; missions 1–5, first 3 endless sectors, 3 skins); build the Steam demo without `TELEMETRY_KEY` (plans: `tyrian_mobile/Prompts/44-*`; see also `AGENTS.md`).
 - **Audio**: Use `just_audio` only — `flame_audio` was removed for cross-platform `.ogg` support.
 - **Sprite scale**: `spriteScale` in `game_config.dart` is the single source of truth for all entity sizing. Do not hardcode pixel sizes in entities.
