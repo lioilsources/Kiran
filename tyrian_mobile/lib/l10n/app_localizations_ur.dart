@@ -1838,6 +1838,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get bossFightWon => 'تمام باس ہار گئے';
 
   @override
+  String get bossFightBuild => 'مکمل گیم میں ایسے جہاز آپ خود بناتے ہیں۔';
+
+  @override
   String get demoEndTitle => 'ڈیمو ختم';
 
   @override

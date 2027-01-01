@@ -1849,6 +1849,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get bossFightWon => 'ALLE BOSSER BESEJRET';
 
   @override
+  String get bossFightBuild =>
+      'I det fulde spil bygger du selv skibe som dette.';
+
+  @override
   String get demoEndTitle => 'DEMOEN ER SLUT';
 
   @override

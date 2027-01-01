@@ -1845,6 +1845,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get bossFightWon => 'ALLE BOSSER BESEIRET';
 
   @override
+  String get bossFightBuild => 'I fullversjonen bygger du slike skip selv.';
+
+  @override
   String get demoEndTitle => 'DEMOEN ER SLUTT';
 
   @override

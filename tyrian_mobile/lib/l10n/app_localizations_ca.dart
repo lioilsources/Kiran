@@ -1864,6 +1864,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get bossFightWon => 'TOTS ELS BOSSOS VENÇUTS';
 
   @override
+  String get bossFightBuild => 'Al joc complet construeixes naus com aquesta.';
+
+  @override
   String get demoEndTitle => 'FI DE LA DEMO';
 
   @override

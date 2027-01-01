@@ -1809,6 +1809,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get bossFightWon => 'כל הבוסים הובסו';
 
   @override
+  String get bossFightBuild => 'במשחק המלא בונים ספינות כאלה לבד.';
+
+  @override
   String get demoEndTitle => 'סוף הדמו';
 
   @override

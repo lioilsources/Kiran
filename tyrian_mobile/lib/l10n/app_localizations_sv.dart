@@ -1855,6 +1855,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get bossFightWon => 'ALLA BOSSAR BESEGRADE';
 
   @override
+  String get bossFightBuild =>
+      'I hela spelet bygger du sådana här skepp själv.';
+
+  @override
   String get demoEndTitle => 'DEMOT ÄR SLUT';
 
   @override

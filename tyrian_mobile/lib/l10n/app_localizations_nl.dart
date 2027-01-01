@@ -1867,6 +1867,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get bossFightWon => 'ALLE BAZEN VERSLAGEN';
 
   @override
+  String get bossFightBuild =>
+      'In de volledige game bouw je zulke schepen zelf.';
+
+  @override
   String get demoEndTitle => 'EINDE VAN DE DEMO';
 
   @override

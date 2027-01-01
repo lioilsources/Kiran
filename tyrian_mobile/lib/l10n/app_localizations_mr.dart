@@ -1828,6 +1828,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get bossFightWon => 'सर्व बॉस हरले';
 
   @override
+  String get bossFightBuild => 'पूर्ण गेममध्ये अशी जहाजे तुम्ही स्वतः बनवता.';
+
+  @override
   String get demoEndTitle => 'डेमो संपला';
 
   @override

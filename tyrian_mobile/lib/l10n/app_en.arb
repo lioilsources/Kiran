@@ -1750,6 +1750,7 @@
   },
   "bossFight": "BOSS FIGHT",
   "bossFightWon": "ALL BOSSES BEATEN",
+  "bossFightBuild": "In the full game you build ships like this yourself.",
   "demoEndTitle": "END OF THE DEMO",
   "demoFullGame": "The full game has all 20 missions, every skin, the arena and co-op. Your progress comes with you.",
   "demoGetFull": "GET THE FULL GAME",

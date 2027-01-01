@@ -3221,6 +3221,12 @@ abstract class AppLocalizations {
   /// **'ALL BOSSES BEATEN'**
   String get bossFightWon;
 
+  /// No description provided for @bossFightBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'In the full game you build ships like this yourself.'**
+  String get bossFightBuild;
+
   /// No description provided for @demoEndTitle.
   ///
   /// In en, this message translates to:

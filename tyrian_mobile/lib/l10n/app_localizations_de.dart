@@ -1883,6 +1883,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bossFightWon => 'ALLE BOSSE BESIEGT';
 
   @override
+  String get bossFightBuild =>
+      'Im vollständigen Spiel baust du solche Schiffe selbst.';
+
+  @override
   String get demoEndTitle => 'ENDE DER DEMO';
 
   @override

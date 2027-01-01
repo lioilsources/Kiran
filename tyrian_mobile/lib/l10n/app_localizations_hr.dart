@@ -1843,6 +1843,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get bossFightWon => 'SVI BOSSOVI PORAŽENI';
 
   @override
+  String get bossFightBuild => 'U punoj igri gradiš ovakve brodove.';
+
+  @override
   String get demoEndTitle => 'KRAJ DEMA';
 
   @override

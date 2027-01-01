@@ -1839,6 +1839,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bossFightWon => 'TÜM BOSSLAR YENİLDİ';
 
   @override
+  String get bossFightBuild => 'Tam oyunda böyle gemileri kendin kurarsın.';
+
+  @override
   String get demoEndTitle => 'DEMONUN SONU';
 
   @override

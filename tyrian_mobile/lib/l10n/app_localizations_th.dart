@@ -1803,6 +1803,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get bossFightWon => 'ล้มบอสครบทุกตัว';
 
   @override
+  String get bossFightBuild => 'ในเกมเต็ม คุณสร้างยานแบบนี้ได้เอง';
+
+  @override
   String get demoEndTitle => 'จบเดโมแล้ว';
 
   @override

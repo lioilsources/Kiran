@@ -40,6 +40,7 @@ import 'ui/join_dialog.dart';
 import 'ui/osd_panel.dart';
 import 'ui/lesson_overlay.dart';
 import 'ui/main_menu.dart';
+import 'ui/rush_picker.dart';
 import 'ui/skin_selector.dart';
 import 'services/achievement_service.dart';
 import 'services/asset_library.dart';
@@ -306,6 +307,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   /// The arena's dials, opened from the main menu.
   bool _showArenaSetup = false;
+
+  /// The boss fight's ships, opened from the main menu (the Steam demo).
+  bool _showRushPicker = false;
+  RushShip _rushShip = RushShip.dynamo;
+  Map<RushShip, double> _rushBest = const {};
 
   @override
   void initState() {
@@ -870,8 +876,29 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     });
   }
 
-  /// BOSS FIGHT from the demo's main menu, or once more from its end.
-  Future<void> _enterRush() async {
+  /// Each ship on each difficulty is its own race.
+  String _rushKey(RushShip s) =>
+      'boss_fight_best_${Challenge.selected.id}_${s.name}';
+
+  /// BOSS FIGHT from the demo's main menu, or once more from its end: which
+  /// ship, first.
+  Future<void> _openRush() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      _rushBest = {
+        for (final s in RushShip.values) s: ?prefs.getDouble(_rushKey(s)),
+      };
+      _rushResult = null;
+      _showDemoEnd = false;
+      _showRushPicker = true;
+      _screen = _ScreenState.mainMenu;
+    });
+  }
+
+  /// A ship picked: into the fight.
+  Future<void> _enterRush(RushShip ship) async {
+    _rushShip = ship;
     if (_game.mode == GameMode.campaign) {
       _runInProgress = await _game.enterEndless();
     }
@@ -880,8 +907,9 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     _game.refreshSprites();
     if (!mounted) return;
     _game.suppressStartEdge();
-    _game.enterRush(demo!.bosses);
+    _game.enterRush(demo!.bosses, ship);
     setState(() {
+      _showRushPicker = false;
       _showDemoEnd = false;
       _rushResult = null;
       _screen = _ScreenState.game;
@@ -894,8 +922,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     final run = _game.rush!;
     _game.leaveArena();
     final prefs = await SharedPreferences.getInstance();
-    // Each difficulty is its own race.
-    final key = 'boss_fight_best_${Challenge.selected.id}';
+    final key = _rushKey(run.ship);
     final old = prefs.getDouble(key);
     final best = old == null || run.time < old ? run.time : old;
     await prefs.setDouble(key, best);
@@ -904,9 +931,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     setState(() {
       _rushResult = (
         l.bossFightWon,
-        '${BossRush.clock(run.time)}  ·  '
+        '${run.ship.hull.name}  ·  ${BossRush.clock(run.time)}  ·  '
             '${l.arenaColTime} ${BossRush.clock(best)}  ·  '
-            'K.O. ${run.knockouts}',
+            'K.O. ${run.knockouts}\n'
+            '${l.bossFightBuild}',
       );
       _showDemoEnd = true;
     });
@@ -935,7 +963,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   /// The way back into the demo from its end.
   (String, VoidCallback)? get _demoAgain {
-    if (_rushResult != null) return (context.l10n.webDemoReplay, _enterRush);
+    if (_rushResult != null) return (context.l10n.webDemoReplay, _openRush);
     if (_game.mode == GameMode.campaign) {
       return (context.l10n.campaign, () {
         setState(() {
@@ -1103,7 +1131,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           // Main menu with skin selector
           if (_game.isLoaded &&
               _screen == _ScreenState.mainMenu &&
-              !_showArenaSetup)
+              !_showArenaSetup &&
+              !_showRushPicker)
             Builder(builder: (context) {
               // A controller turns a phone, and the menu with it.
               MediaQuery.sizeOf(context);
@@ -1112,7 +1141,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                   demo == null && _game.sigilsAvailable ? _openArena : null;
               final bossFight =
                   (demo?.bosses ?? 0) > 0 && _game.sigilsAvailable
-                      ? _enterRush
+                      ? _openRush
                       : null;
               void play() {
                 _game.refreshSprites();
@@ -1339,6 +1368,14 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               onFight: _enterArena,
               onResume: () {},
               onLeave: () => setState(() => _showArenaSetup = false),
+            ),
+
+          if (_game.isLoaded && _showRushPicker)
+            RushPicker(
+              initial: _rushShip,
+              best: _rushBest,
+              onPick: _enterRush,
+              onBack: () => setState(() => _showRushPicker = false),
             ),
 
           // FPS overlay (visible during gameplay)

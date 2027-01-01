@@ -1769,6 +1769,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bossFightWon => '击败所有首领';
 
   @override
+  String get bossFightBuild => '在完整版中，你可以亲手打造这样的飞船。';
+
+  @override
   String get demoEndTitle => '试玩版结束';
 
   @override
@@ -3534,6 +3537,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get bossFightWon => '擊敗所有首領';
+
+  @override
+  String get bossFightBuild => '在完整版中，你可以親手打造這樣的飛船。';
 
   @override
   String get demoEndTitle => '試玩版結束';

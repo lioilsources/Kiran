@@ -1818,6 +1818,9 @@ class AppLocalizationsGu extends AppLocalizations {
   String get bossFightWon => 'બધા બોસ હાર્યા';
 
   @override
+  String get bossFightBuild => 'સંપૂર્ણ ગેમમાં આવાં જહાજ તમે જાતે બનાવો છો.';
+
+  @override
   String get demoEndTitle => 'ડેમો પૂરો થયો';
 
   @override

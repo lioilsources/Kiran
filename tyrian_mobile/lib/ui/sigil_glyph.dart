@@ -17,12 +17,21 @@ class SigilGlyph extends StatelessWidget {
   final double size;
   final bool dim;
 
-  const SigilGlyph({super.key, required this.spec, this.size = 44, this.dim = false});
+  /// Write on each dot the letter that types it, for a keyboard without a
+  /// numpad.
+  final bool keys;
+
+  const SigilGlyph(
+      {super.key,
+      required this.spec,
+      this.size = 44,
+      this.dim = false,
+      this.keys = false});
 
   @override
   Widget build(BuildContext context) => CustomPaint(
         size: Size.square(size),
-        painter: _GlyphPainter(spec, dim),
+        painter: _GlyphPainter(spec, dim, keys),
       );
 }
 
@@ -37,8 +46,33 @@ void paintSigilGlyph(Canvas canvas, Offset centre, double size, SigilSpec spec,
 
 class _GlyphPainter extends CustomPainter {
   final SigilSpec spec;
-  final bool dim;
-  _GlyphPainter(this.spec, this.dim);
+  final bool dim, keys;
+  _GlyphPainter(this.spec, this.dim, [this.keys = false]);
+
+  static const _letters = ['U', 'I', 'O', 'J', 'K', 'L', 'M', ',', '.'];
+
+  void _keys(Canvas canvas, Size s) {
+    for (var i = 0; i < 9; i++) {
+      // Laid out as on the keyboard, whichever way the ship flies.
+      final x = i % 3 - 1, y = i ~/ 3 - 1;
+      final r = s.width * (x != 0 && y != 0 ? 0.4 * math.sqrt1_2 : 0.4);
+      final at = Offset(s.width / 2 + x * r, s.height / 2 + y * r);
+      canvas.drawCircle(
+          at, s.width * 0.062, Paint()..color = const Color(0xE6101A2C));
+      final t = TextPainter(
+        text: TextSpan(
+            text: _letters[i],
+            style: TextStyle(
+                color: Colors.white,
+                fontSize: s.width * 0.075,
+                height: 1,
+                fontWeight: FontWeight.w900)),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      t.paint(canvas, at - Offset(t.width / 2, t.height / 2));
+      t.dispose();
+    }
+  }
 
   Offset _at(Size s, double x, double y) {
     final (sx, sy) = platform.gameToScreen(x, y);
@@ -73,6 +107,7 @@ class _GlyphPainter extends CustomPainter {
         canvas.drawLine(_at(s, 0, 0), _at(s, math.sin(a) * 0.8, -math.cos(a) * 0.8),
             stroke..strokeWidth = s.width * 0.04);
       }
+      if (keys) _keys(canvas, s);
       return;
     }
     final line = SigilAccuracy.idealLine(
@@ -99,8 +134,10 @@ class _GlyphPainter extends CustomPainter {
     }
     canvas.drawCircle(_at(s, line[1].$1, line[1].$2), s.width * 0.06,
         Paint()..color = col);
+    if (keys) _keys(canvas, s);
   }
 
   @override
-  bool shouldRepaint(_GlyphPainter old) => old.spec != spec || old.dim != dim;
+  bool shouldRepaint(_GlyphPainter old) =>
+      old.spec != spec || old.dim != dim || old.keys != keys;
 }

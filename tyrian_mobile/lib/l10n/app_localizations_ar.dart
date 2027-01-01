@@ -1825,6 +1825,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bossFightWon => 'هزمت كل الزعماء';
 
   @override
+  String get bossFightBuild => 'في اللعبة الكاملة تبني سفنًا كهذه بنفسك.';
+
+  @override
   String get demoEndTitle => 'نهاية النسخة التجريبية';
 
   @override

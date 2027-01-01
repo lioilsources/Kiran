@@ -1849,6 +1849,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get bossFightWon => 'అన్ని బాస్‌లు ఓడారు';
 
   @override
+  String get bossFightBuild =>
+      'పూర్తి గేమ్‌లో ఇలాంటి నౌకలను మీరే నిర్మిస్తారు.';
+
+  @override
   String get demoEndTitle => 'డెమో ముగిసింది';
 
   @override

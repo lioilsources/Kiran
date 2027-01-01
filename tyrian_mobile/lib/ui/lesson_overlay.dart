@@ -15,6 +15,7 @@ import '../systems/campaign_curriculum.dart';
 import '../systems/sigils/sigil_spec.dart';
 import '../systems/training/campaign_lesson.dart';
 import 'guide_cast.dart';
+import 'pad_picture.dart';
 import 'sigil_glyph.dart';
 
 /// The campaign's sigil lesson over the field (Prompts/40 §3.5): a big grid
@@ -140,8 +141,8 @@ class _LessonOverlayState extends State<LessonOverlay> {
                 Alignment(0, live ? -0.92 : (box.maxHeight < 400 ? -0.88 : -0.45)),
             child: IgnorePointer(
                 child: run.talkOnly
-                    ? const SizedBox.shrink()
-                    : _grid(run, live ? side * 0.4 : side)),
+                    ? _talkPad(run, side)
+                    : _withPad(run, live ? side * 0.4 : side, box.maxWidth)),
           ),
           Align(
             alignment: Alignment.bottomCenter,
@@ -153,6 +154,37 @@ class _LessonOverlayState extends State<LessonOverlay> {
         ]);
       }),
     );
+  }
+
+  /// The duel's door: what to hold there, once JAX names it.
+  Widget _talkPad(CampaignLesson run, double side) =>
+      LastInput.pad && run.line == GuideLine.duelDraw
+          ? PadPicture(held: GuideButtons.stance, width: side * 1.2)
+          : const SizedBox.shrink();
+
+  /// The grid, and beside it the pad with the buttons this drawing takes.
+  Widget _withPad(CampaignLesson run, double side, double room) {
+    final grid = _grid(run, side);
+    final w = math.max(side * 0.95, 120.0);
+    // Symmetrical, so the grid itself stays in the middle.
+    if (!LastInput.pad || room < side + 2 * (w + 24)) return grid;
+    final spec = run.shown;
+    final sys = run.step.system;
+    final held = spec != null
+        ? GuideButtons.layer(spec.layer, keys: false)
+        : (sys == null ? '' : GuideButtons.system(sys, keys: false));
+    return Stack(clipBehavior: Clip.none, children: [
+      grid,
+      Positioned(
+        right: -(w + 20),
+        top: 0,
+        child: PadPicture(
+          held: held,
+          draws: spec != null || sys == CampaignSystem.mega,
+          width: w,
+        ),
+      ),
+    ]);
   }
 
   Widget _grid(CampaignLesson run, double side) {
@@ -177,7 +209,11 @@ class _LessonOverlayState extends State<LessonOverlay> {
           if (spec == null)
             _button(run, side)
           else
-            SigilGlyph(spec: spec, size: side, dim: true),
+            SigilGlyph(
+                spec: spec,
+                size: side,
+                dim: true,
+                keys: !LastInput.pad && platform.isDesktop),
           CustomPaint(
             size: Size.square(side),
             painter: _StrokePainter(
