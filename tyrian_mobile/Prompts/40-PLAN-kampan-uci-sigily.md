@@ -149,8 +149,8 @@ Lekci vedou **JAX a MIRA**. Trvá 30 až 60 s a má 4 kroky. Vychází z `Lesson
 | Krok | Svět | Co dělá hráč | Dialog |
 |---|---|---|---|
 | Dívej se | 50 % | nic, `ArenaGhost` sigil jednou zakreslí a loď ho provede | 2 repliky sigilu z Field Guide (JAX ho pojmenuje, MIRA řekne, k čemu je) |
-| Obkresli | stojí | nakreslí tvar, stačí 1 správné čtení | 1 replika: jak ho nakreslit |
-| Pravidla | stojí | potvrzuje repliky | JAX a MIRA řeknou pravidla obou bran: tři za sebou, chyba nebo jiný sigil sérii ruší, další mise chce totéž, do splnění je to zdarma. V první lekci celé, v dalších jen připomenutí |
+| Obkresli | 100 %, nic neútočí | nakreslí tvar, loď ho hned provede; stačí 1 správné čtení | 1 replika: jak ho nakreslit |
+| Pravidla | 100 %, nic neútočí | potvrzuje repliky | JAX a MIRA řeknou pravidla obou bran: tři za sebou, chyba nebo jiný sigil sérii ruší, další mise chce totéž, do splnění je to zdarma. V první lekci celé, v dalších jen připomenutí |
 | Naostro | 100 % | **3× za sebou** ho použije proti hrozbě, kterou právě ten sigil řeší. Nepovedený pokus i jiný sigil počítadlo nulují | krátké reakce na úspěch a na chybu, na konci pochvala |
 
 - **Kreslení na obrazovku:** uprostřed velká mřížka 3×3. Tvar se na ní kreslí tah za tahem podle stopy ducha, potom podle hráčovy páčky. Rozšiř malíře ze `SigilGlyph` o průběh tahu. Vzhled drž podle `diagram()` z videí, ať hra a videa vypadají stejně.
@@ -304,7 +304,10 @@ Odchylky od návrhu:
 - Z událostí v §4 jsou jen ty o lekcích. `sigil_gate_failed` a první použití v misi se neposílají: souhlas byl k lekcím; opakování mise je vidět ze `sector_start` a `sector_end`.
 - Zamčený tvar pozná caster (`SigilCaster.lastLocked`), ne rozpoznávač; `SigilMiss.locked` není. Rozpoznávač se nemění a brána je opravdu na jednom místě.
 - Lekce „Souboj“ je jen rozhovor nad zastaveným světem při nástupu prvního bosse, nic se v ní neplní.
-- Útočné sigily se cvičí proti stěně střel, ne proti terčům.
+- Od 3.17.0 (zpětná vazba vlastníka 1. 1. 2027): zkušební pokus loď opravdu provede (svět nestojí),
+  předváděcí pilot při lekci nestřílí (jen u ECHO a OVERSTREAM, kde je střelba podstatou) a naostro
+  přilétají střely jen u úhybných sigilů. STRIKE, RETREAT a ostatní útočné dostanou tři neozbrojené
+  terče (`CampaignLesson.targets`).
 - BREAK a FLOW se otevírají spolu (`SigilAccess.flow`).
 - „Lekce znovu“ je na mapě u splněné mise (klávesa L, na ovladači LB), ne v grimoáru.
 - Triky (THROUGH, první S) jsou hvězda navíc; odměna za čistou misi počítá jen hvězdy samotné mise.

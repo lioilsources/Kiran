@@ -209,6 +209,7 @@ void main() {
     }
     await fly(4);
     draw(1);
+    await fly(0.5); // the first try really flies; let it land
     while (run.phase == CampaignLessonPhase.rules) {
       game.confirmLesson();
     }

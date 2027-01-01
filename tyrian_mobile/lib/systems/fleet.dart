@@ -237,7 +237,9 @@ class Fleet extends Component with HasGameReference<TyrianGame> {
       active = false;
       // VB6: bonus only drops when ALL enemies were killed (not path-destroyed)
       if (kills >= count) {
-        game.campaignTracker?.onFleetCleared();
+        if (game.mode != GameMode.training) {
+          game.campaignTracker?.onFleetCleared();
+        }
         _spawnBonus();
       }
     }
@@ -340,7 +342,9 @@ class Fleet extends Component with HasGameReference<TyrianGame> {
     if (gameInstance.mode != GameMode.training) {
       AchievementService.instance.onKill(h.hostType, isBoss: h is Boss);
     }
-    gameInstance.campaignTracker?.onKill(h, at: gameInstance.elapsed);
+    if (gameInstance.mode != GameMode.training) {
+      gameInstance.campaignTracker?.onKill(h, at: gameInstance.elapsed);
+    }
     lastKillX = h.position.x + h.size.x / 2;
     lastKillY = h.position.y + h.size.y / 2;
 
