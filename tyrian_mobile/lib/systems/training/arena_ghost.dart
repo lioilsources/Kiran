@@ -12,7 +12,11 @@ import '../sigils/stick_trace.dart';
 /// on it; with `--dart-define=SIGIL_DEMO=true` it flies the arena.
 class ArenaGhost {
   ArenaGhost(this.sigils,
-      {this.rest = 1.4, this.mirrorEvery = 2, this.once = false, double lead = 0.8})
+      {this.rest = 1.4,
+      this.mirrorEvery = 2,
+      this.once = false,
+      this.fires = true,
+      double lead = 0.8})
       : _wait = lead;
 
   /// Every sigil in teaching order, flicks drawn forward.
@@ -32,6 +36,10 @@ class ArenaGhost {
 
   /// Draw one sigil and then rest for good (a filmed take).
   final bool once;
+
+  /// Hold the trigger in the flight. Not in a lesson: a ship that fires by
+  /// itself hides what the sigil does.
+  final bool fires;
 
   int _next = 0;
   int _drawn = 0;
@@ -67,7 +75,7 @@ class ArenaGhost {
   bool _release = false;
 
   PadFrame _rest() {
-    if (!duel) return const PadFrame(fire: true);
+    if (!duel) return PadFrame(fire: fires);
     if (_release) {
       // One frame in the centre, so the stick may aim again.
       _release = false;
@@ -84,7 +92,7 @@ class ArenaGhost {
     return PadFrame(
       drawX: drawX,
       drawY: drawY,
-      fire: !duel || (hull && binding == DuelBinding.rtStance),
+      fire: duel ? hull && binding == DuelBinding.rtStance : fires,
       fireRate: 1,
       stream: duel && hull && binding == DuelBinding.ltStance ? 0.2 : 0,
       arms: _layer == SigilLayer.arms,

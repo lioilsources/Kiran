@@ -110,11 +110,14 @@ void main() {
     await fly(4);
     expect(run.phase, CampaignLessonPhase.trace, reason: 'the ghost drew it');
     expect(game.ghost, isNull);
+    expect(game.vessel.fire, isFalse, reason: 'the ghost keeps its guns still');
     final before = game.vessel.position.clone();
     draw([1]);
     expect(run.phase, CampaignLessonPhase.rules);
     await fly(1.5);
-    expect(game.vessel.position, before, reason: 'traced, not flown');
+    expect(game.vessel.position.distanceTo(before), greaterThan(30),
+        reason: 'the first try flies');
+    expect(game.enemyProjectiles, isEmpty, reason: 'nothing in the way yet');
     await snap('3_rules');
     while (run.phase == CampaignLessonPhase.rules) {
       game.confirmLesson();
@@ -337,6 +340,16 @@ void main() {
         expect((caster.meter.flow, caster.companions.length), (0, 0),
             reason: 'nothing left of the ghost');
         await fly(0.7);
+        if (run.targets && run.threat) {
+          for (var i = 0; i < 20 && game.activeFleets.isEmpty; i++) {
+            await fly(0.1);
+          }
+          await fly(0.8);
+          expect(game.activeFleets.expand((f) => f.hostiles), isNotEmpty,
+              reason: '${step.id}: something to hit');
+          expect(game.enemyProjectiles, isEmpty,
+              reason: '${step.id}: nothing it cannot dodge');
+        }
         await snap('${step.afterNode + 1}_${step.id}_live');
         await live(run);
         expect(run.phase, CampaignLessonPhase.done, reason: step.id);

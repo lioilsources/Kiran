@@ -80,7 +80,7 @@ enum CampaignLessonPhase {
   /// The ghost shows it while the guides introduce it.
   watch,
 
-  /// The world stands still; one right drawing moves on.
+  /// The player's turn, nothing in the way; one right drawing moves on.
   trace,
 
   /// The guides say the rules of both gates.
@@ -292,16 +292,29 @@ class CampaignLesson {
         CampaignLessonPhase.watch => talkOnly
             ? 1.0
             : (_drawn || step.rule == PracticeRule.through ? 0.5 : 1.0),
-        CampaignLessonPhase.trace || CampaignLessonPhase.rules => 0.0,
-        CampaignLessonPhase.live || CampaignLessonPhase.done => 1.0,
+        // The first try flies like any other: a ship that stands still looks
+        // as if the drawing had not worked.
+        _ => 1.0,
       };
 
   bool get ghostPlays => phase == CampaignLessonPhase.watch && !talkOnly;
 
-  /// Drawings are read, never flown.
-  bool get countOnly => phase != CampaignLessonPhase.live;
+  /// The sigils that get the ship out of the way. What they are for is a
+  /// shot; the rest attack, and want something to hit.
+  static const _dodges = {
+    SigilKind.hop,
+    SigilKind.sidestep,
+    SigilKind.dash,
+    SigilKind.roll,
+    SigilKind.loop,
+    SigilKind.corkscrew,
+  };
 
-  /// Something shoots at the player.
+  /// The live part sends enemies to hit instead of shots to dodge.
+  bool get targets =>
+      !_dodges.contains(step.kind) && step.rule != PracticeRule.graze;
+
+  /// Something comes at the player.
   bool get threat =>
       phase == CampaignLessonPhase.live && step.rule != PracticeRule.chain;
 

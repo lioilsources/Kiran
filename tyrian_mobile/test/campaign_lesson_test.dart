@@ -135,6 +135,18 @@ void main() {
     expect(l.finished, isTrue);
   });
 
+  test('dodges meet shots, attacks meet targets', () {
+    final targets = {
+      for (final s in CampaignCurriculum.steps)
+        if (CampaignLesson(s).targets) s.id,
+    };
+    expect(targets, containsAll(['strike', 'retreat', 'arms', 'shadow']));
+    expect(
+        targets.intersection(
+            {'hop', 'sidestep', 'roll', 'dash', 'loop', 'through', 'focus'}),
+        isEmpty);
+  });
+
   const all = [...CampaignCurriculum.steps, CampaignCurriculum.duel];
 
   test('every lesson can be passed, and none by confirming alone', () {

@@ -514,7 +514,7 @@ class TyrianGame extends FlameGame
     state = GameState.comCenter;
   }
 
-  /// The ghost draws while the lesson says watch; tracing only counts.
+  /// The ghost draws while the lesson says watch.
   void _syncLesson() {
     final run = lessonRun;
     if (run == null) return;
@@ -525,7 +525,11 @@ class TyrianGame extends FlameGame
       var left = max(1, demo.length);
       ghost = (demo.isEmpty
           ? SystemGhost(sys!)
-          : ArenaGhost(demo, mirrorEvery: 0, rest: demo.length > 1 ? 0.7 : 1.4))
+          : ArenaGhost(demo,
+              mirrorEvery: 0,
+              rest: demo.length > 1 ? 0.7 : 1.4,
+              // ECHO replays the guns; every other sigil speaks for itself.
+              fires: run.step.kind == SigilKind.echo))
         ..onDrawn = () {
           if (--left > 0) return;
           run.onDemo();
@@ -538,13 +542,23 @@ class TyrianGame extends FlameGame
         ..reset()
         ..meter.reset();
     }
-    vessel.caster.countOnly = run.countOnly && !run.ghostPlays;
+    vessel.caster.countOnly = false;
   }
 
   /// The overlay's press: the talk moves on.
   void confirmLesson() {
+    final was = lessonRun?.phase;
     talk?.confirm();
     _syncLesson();
+    if (was == CampaignLessonPhase.rules &&
+        lessonRun?.phase == CampaignLessonPhase.live) {
+      // The first try was flown for real; three in a row start clean. One
+      // still in the air lands first: cut short, STRIKE would leave the ship
+      // at the far end.
+      final c = vessel.caster;
+      if (c.run == null) c.reset();
+      c.meter.reset();
+    }
   }
 
   void _onLessonReading(SigilReading r) {
@@ -558,10 +572,15 @@ class TyrianGame extends FlameGame
   void _tickLesson(double dt) {
     final run = lessonRun;
     if (run == null) return;
-    vessel.caster.countOnly = run.countOnly && !run.ghostPlays;
     if (!run.threat) return;
+    if (run.targets && activeFleets.any((f) => f.active)) return;
     _threatIn -= dt;
     if (_threatIn > 0) return;
+    if (run.targets) {
+      _threatIn = 1.0;
+      _sendTargets();
+      return;
+    }
     final x = vessel.position.x + vessel.size.x / 2;
     final y = max(0.0, vessel.position.y - 460);
     switch (run.step.rule) {
@@ -590,6 +609,42 @@ class TyrianGame extends FlameGame
   }
 
   int _rows = 0;
+
+  /// Three unarmed enemies side by side, coming down on the ship: something
+  /// for STRIKE to hit and RETREAT to back away from. They pay nothing.
+  void _sendTargets() {
+    const type = HostType.falcon1;
+    final w = (AssetLibrary.instance
+                .getSprite(Hostile.spriteNameFor(type))
+                ?.srcSize
+                .x ??
+            40) *
+        config.spriteScale;
+    final mid = vessel.position.x
+        .clamp(config.gameWidth * 0.2, config.gameWidth * 0.8);
+    for (var i = -1; i <= 1; i++) {
+      final x = mid + i * w * 1.4 - w / 2;
+      final f = Fleet.create(
+        id: 900 + i,
+        enterTime: 0,
+        caption: 'TARGET',
+        hostType: type,
+        count: 1,
+        triggerSteps: 0,
+        durationSec: 7,
+        srcX: x,
+        srcY: -w,
+        dstX: x,
+        dstY: config.gameHeight + w,
+        hpOverride: 60,
+        creditOverride: 0,
+      )
+        ..active = true
+        ..started = true;
+      activeFleets.add(f);
+      world.add(f);
+    }
+  }
 
   // ── The first duel's door ──
 
