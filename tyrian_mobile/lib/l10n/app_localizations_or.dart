@@ -1815,6 +1815,12 @@ class AppLocalizationsOr extends AppLocalizations {
       'ସେମାନେ ଝାମ୍ପି ଫାଟନ୍ତି, ଆଉ ଆପଣ ଚାର୍ଜ ଫେରି ପାଆନ୍ତି।';
 
   @override
+  String get bossFight => 'ବସ ଲଢ଼େଇ';
+
+  @override
+  String get bossFightWon => 'ସବୁ ବସ ପରାସ୍ତ';
+
+  @override
   String get demoEndTitle => 'ଡେମୋ ଶେଷ';
 
   @override

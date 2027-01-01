@@ -1843,6 +1843,12 @@ class AppLocalizationsTe extends AppLocalizations {
       'వాళ్లు దూకి పేలిపోతారు, మీ ఛార్జ్ మీకు తిరిగొస్తుంది.';
 
   @override
+  String get bossFight => 'బాస్ పోరాటం';
+
+  @override
+  String get bossFightWon => 'అన్ని బాస్‌లు ఓడారు';
+
+  @override
   String get demoEndTitle => 'డెమో ముగిసింది';
 
   @override

@@ -1763,6 +1763,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guideSacrificeMira => '它们俯冲过去自爆，能量还给你。';
 
   @override
+  String get bossFight => '首领战';
+
+  @override
+  String get bossFightWon => '击败所有首领';
+
+  @override
   String get demoEndTitle => '试玩版结束';
 
   @override
@@ -3522,6 +3528,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get guideSacrificeMira => '它們俯衝過去自爆，能量還給你。';
+
+  @override
+  String get bossFight => '首領戰';
+
+  @override
+  String get bossFightWon => '擊敗所有首領';
 
   @override
   String get demoEndTitle => '試玩版結束';

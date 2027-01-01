@@ -1849,6 +1849,12 @@ class AppLocalizationsSv extends AppLocalizations {
       'De dyker in och exploderar, och du får tillbaka laddningen.';
 
   @override
+  String get bossFight => 'BOSSTRID';
+
+  @override
+  String get bossFightWon => 'ALLA BOSSAR BESEGRADE';
+
+  @override
   String get demoEndTitle => 'DEMOT ÄR SLUT';
 
   @override

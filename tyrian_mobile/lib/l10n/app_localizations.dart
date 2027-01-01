@@ -3209,6 +3209,18 @@ abstract class AppLocalizations {
   /// **'They dive in and explode, and you get your charge back.'**
   String get guideSacrificeMira;
 
+  /// No description provided for @bossFight.
+  ///
+  /// In en, this message translates to:
+  /// **'BOSS FIGHT'**
+  String get bossFight;
+
+  /// No description provided for @bossFightWon.
+  ///
+  /// In en, this message translates to:
+  /// **'ALL BOSSES BEATEN'**
+  String get bossFightWon;
+
   /// No description provided for @demoEndTitle.
   ///
   /// In en, this message translates to:

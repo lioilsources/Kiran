@@ -1846,6 +1846,12 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಅವರು ಧುಮುಕಿ ಸ್ಫೋಟಿಸುತ್ತಾರೆ, ನಿಮ್ಮ ಚಾರ್ಜ್ ವಾಪಸ್ ಸಿಗುತ್ತದೆ.';
 
   @override
+  String get bossFight => 'ಬಾಸ್ ಕಾಳಗ';
+
+  @override
+  String get bossFightWon => 'ಎಲ್ಲಾ ಬಾಸ್‌ಗಳು ಸೋತರು';
+
+  @override
   String get demoEndTitle => 'ಡೆಮೊ ಮುಗಿಯಿತು';
 
   @override

@@ -15,9 +15,11 @@ import 'l10n/l10n.dart';
 import 'l10n/language_choice.dart';
 
 import 'game/platform_config.dart' as platform;
+import 'game/challenge.dart';
 import 'game/demo.dart';
 import 'ui/demo_end.dart';
 import 'game/tyrian_game.dart';
+import 'systems/training/boss_rush.dart';
 import 'ui/arena_panel.dart';
 import 'game/capture_director.dart';
 import 'systems/sigils/sigil_catalog.dart';
@@ -291,6 +293,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   /// The end of the demo (lib/game/demo.dart) is on screen.
   bool _showDemoEnd = false;
+
+  /// How the boss fight went, for the demo's end screen; null at any other
+  /// end.
+  (String, String)? _rushResult;
   CoopDiscovery? _autoDiscovery;
   // Nearby (Multipeer) players who accepted the host's advertisement
   StreamSubscription<MultipeerEvent>? _nearbySub;
@@ -446,6 +452,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
         }
       });
     };
+
+    _game.onRushDone = _rushDone;
 
     _game.onOsdUpdate = () {
       if (mounted) setState(() {});
@@ -862,6 +870,48 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     });
   }
 
+  /// BOSS FIGHT from the demo's main menu, or once more from its end.
+  Future<void> _enterRush() async {
+    if (_game.mode == GameMode.campaign) {
+      _runInProgress = await _game.enterEndless();
+    }
+    if (!_runInProgress) _game.resetForNewGame();
+    _runInProgress = true;
+    _game.refreshSprites();
+    if (!mounted) return;
+    _game.suppressStartEdge();
+    _game.enterRush(demo!.bosses);
+    setState(() {
+      _showDemoEnd = false;
+      _rushResult = null;
+      _screen = _ScreenState.game;
+      _showComCenter = false;
+    });
+  }
+
+  /// All down: the time, the best one, and the way to the full game.
+  Future<void> _rushDone() async {
+    final run = _game.rush!;
+    _game.leaveArena();
+    final prefs = await SharedPreferences.getInstance();
+    // Each difficulty is its own race.
+    final key = 'boss_fight_best_${Challenge.selected.id}';
+    final old = prefs.getDouble(key);
+    final best = old == null || run.time < old ? run.time : old;
+    await prefs.setDouble(key, best);
+    if (!mounted) return;
+    final l = context.l10n;
+    setState(() {
+      _rushResult = (
+        l.bossFightWon,
+        '${BossRush.clock(run.time)}  ·  '
+            '${l.arenaColTime} ${BossRush.clock(best)}  ·  '
+            'K.O. ${run.knockouts}',
+      );
+      _showDemoEnd = true;
+    });
+  }
+
   /// LEAVE ARENA: the endless ship as it went in, back at the main menu.
   void _leaveArena() {
     _game.leaveArena();
@@ -885,6 +935,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
 
   /// The way back into the demo from its end.
   (String, VoidCallback)? get _demoAgain {
+    if (_rushResult != null) return (context.l10n.webDemoReplay, _enterRush);
     if (_game.mode == GameMode.campaign) {
       return (context.l10n.campaign, () {
         setState(() {
@@ -960,6 +1011,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     await _game.disposeCoop();
     // A lesson left half way waits on the map; the ship goes back first.
     _game.leaveLesson();
+    if (_game.rush != null) _game.leaveArena();
     _game.abandonMission();
     if (!mounted) return;
     setState(() {
@@ -969,6 +1021,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
       _showCampaignResult = false;
       _showPauseSkinSelector = false;
       _showDemoEnd = false;
+      _rushResult = null;
       _clientWaiting = false;
     });
   }
@@ -1057,6 +1110,10 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               final campaign = demo?.missions == 0 ? null : _startCampaign;
               final arena =
                   demo == null && _game.sigilsAvailable ? _openArena : null;
+              final bossFight =
+                  (demo?.bosses ?? 0) > 0 && _game.sigilsAvailable
+                      ? _enterRush
+                      : null;
               void play() {
                 _game.refreshSprites();
                 _startAsAutoHost();
@@ -1067,6 +1124,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                       onEndless: play,
                       onCampaign: campaign,
                       onArena: arena,
+                      onBossFight: bossFight,
                       onSkinChanged: _game.refreshSprites,
                     )
                   : SkinSelector(
@@ -1089,6 +1147,7 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
             // The arena's own pause: its dials and scoreboard.
             if (_game.mode == GameMode.training &&
                 _game.lessonRun == null &&
+                _game.rush == null &&
                 _game.state == GameState.paused &&
                 !_game.grimoireOpen &&
                 !_showPauseSkinSelector)
@@ -1104,7 +1163,9 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               ),
 
             // Dimming overlay when paused
-            if ((_game.mode != GameMode.training || _game.lessonRun != null) &&
+            if ((_game.mode != GameMode.training ||
+                    _game.lessonRun != null ||
+                    _game.rush != null) &&
                 _game.state == GameState.paused &&
                 !_game.grimoireOpen &&
                 !_showPauseSkinSelector)
@@ -1139,6 +1200,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
                     _game.saveProgress();
                     setState(() {});
                   })
+            else if (_game.rush != null && _game.state == GameState.playing)
+              RushStrip(rush: _game.rush!)
             else if (_game.mode == GameMode.training &&
                 _game.state == GameState.playing)
               ArenaStrip(game: _game),
@@ -1246,7 +1309,11 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
               _buildWaitingOverlay(),
 
             if (_showDemoEnd)
-              DemoEnd(again: _demoAgain, onMainMenu: _quitToMainMenu),
+              DemoEnd(
+                result: _rushResult,
+                again: _demoAgain,
+                onMainMenu: _quitToMainMenu,
+              ),
 
             // Game Over
             if (_game.state == GameState.gameOver)

@@ -1819,6 +1819,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get guideSacrificeMira => 'ينقضّون وينفجرون، وتستعيد شحنتك.';
 
   @override
+  String get bossFight => 'قتال الزعماء';
+
+  @override
+  String get bossFightWon => 'هزمت كل الزعماء';
+
+  @override
   String get demoEndTitle => 'نهاية النسخة التجريبية';
 
   @override

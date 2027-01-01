@@ -501,6 +501,8 @@
   "guideAlone": "No hay nadie que te oiga. Llama antes a un acompañante.",
   "guideBroken": "La cadena se ha roto. Empieza otra vez.",
   "guideDoneSystem": "Eso es. Ya es tuyo.",
+  "bossFight": "COMBATE CONTRA JEFES",
+  "bossFightWon": "TODOS LOS JEFES DERROTADOS",
   "demoEndTitle": "FIN DE LA DEMO",
   "demoFullGame": "El juego completo tiene las 20 misiones, todos los aspectos, la arena y el cooperativo. Conservas tu progreso.",
   "demoGetFull": "CONSEGUIR EL JUEGO COMPLETO",

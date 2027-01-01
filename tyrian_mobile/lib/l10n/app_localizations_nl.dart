@@ -1861,6 +1861,12 @@ class AppLocalizationsNl extends AppLocalizations {
       'Ze duiken erin en ontploffen, en jij krijgt je lading terug.';
 
   @override
+  String get bossFight => 'BAASGEVECHT';
+
+  @override
+  String get bossFightWon => 'ALLE BAZEN VERSLAGEN';
+
+  @override
   String get demoEndTitle => 'EINDE VAN DE DEMO';
 
   @override

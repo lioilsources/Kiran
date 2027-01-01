@@ -1827,6 +1827,12 @@ class AppLocalizationsVi extends AppLocalizations {
       'Họ lao vào và phát nổ, còn bạn nhận lại năng lượng.';
 
   @override
+  String get bossFight => 'ĐẤU TRÙM';
+
+  @override
+  String get bossFightWon => 'ĐÃ HẠ MỌI TRÙM';
+
+  @override
   String get demoEndTitle => 'HẾT BẢN DEMO';
 
   @override

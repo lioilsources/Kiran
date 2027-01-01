@@ -1843,6 +1843,12 @@ class AppLocalizationsDa extends AppLocalizations {
       'De styrtdykker og eksploderer, og du får din ladning igen.';
 
   @override
+  String get bossFight => 'BOSSKAMP';
+
+  @override
+  String get bossFightWon => 'ALLE BOSSER BESEJRET';
+
+  @override
   String get demoEndTitle => 'DEMOEN ER SLUT';
 
   @override

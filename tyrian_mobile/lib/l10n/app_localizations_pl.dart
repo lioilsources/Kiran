@@ -1853,6 +1853,12 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nurkują, wybuchają, a ładunek wraca do ciebie.';
 
   @override
+  String get bossFight => 'WALKA Z BOSSEM';
+
+  @override
+  String get bossFightWon => 'WSZYSCY BOSSOWIE POKONANI';
+
+  @override
   String get demoEndTitle => 'KONIEC DEMA';
 
   @override

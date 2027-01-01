@@ -1765,6 +1765,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guideSacrificeMira => '突っ込んで自爆、チャージが戻ってくる。';
 
   @override
+  String get bossFight => 'ボスバトル';
+
+  @override
+  String get bossFightWon => '全ボス撃破';
+
+  @override
   String get demoEndTitle => 'デモはここまで';
 
   @override

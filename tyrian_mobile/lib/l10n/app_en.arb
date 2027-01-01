@@ -1748,6 +1748,8 @@
   "@guideSacrificeMira": {
     "description": "Sigil lesson: MIRA explains the sigil. Spoken, at most 70 characters. From store/guides/guides.json"
   },
+  "bossFight": "BOSS FIGHT",
+  "bossFightWon": "ALL BOSSES BEATEN",
   "demoEndTitle": "END OF THE DEMO",
   "demoFullGame": "The full game has all 20 missions, every skin, the arena and co-op. Your progress comes with you.",
   "demoGetFull": "GET THE FULL GAME",

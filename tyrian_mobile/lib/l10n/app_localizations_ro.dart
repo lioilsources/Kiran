@@ -1862,6 +1862,12 @@ class AppLocalizationsRo extends AppLocalizations {
       'Plonjează și explodează, iar tu îți recapeți încărcarea.';
 
   @override
+  String get bossFight => 'LUPTĂ CU BOȘII';
+
+  @override
+  String get bossFightWon => 'TOȚI BOȘII ÎNVINȘI';
+
+  @override
   String get demoEndTitle => 'SFÂRȘITUL DEMO-ULUI';
 
   @override

@@ -1860,6 +1860,12 @@ class AppLocalizationsId extends AppLocalizations {
       'Mereka menukik dan meledak, lalu muatanmu kembali.';
 
   @override
+  String get bossFight => 'LAWAN BOS';
+
+  @override
+  String get bossFightWon => 'SEMUA BOS DIKALAHKAN';
+
+  @override
   String get demoEndTitle => 'DEMO SELESAI';
 
   @override

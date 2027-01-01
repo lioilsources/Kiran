@@ -1861,6 +1861,12 @@ class AppLocalizationsEl extends AppLocalizations {
       'Βουτάνε, σκάνε, κι εσύ παίρνεις πίσω τη φόρτισή σου.';
 
   @override
+  String get bossFight => 'ΜΑΧΗ ΜΕ BOSS';
+
+  @override
+  String get bossFightWon => 'ΟΛΑ ΤΑ BOSS ΝΙΚΗΘΗΚΑΝ';
+
+  @override
   String get demoEndTitle => 'ΤΕΛΟΣ ΤΟΥ DEMO';
 
   @override

@@ -501,6 +501,8 @@
   "guideAlone": "Non c'è nessuno che ti senta. Prima chiama un compagno.",
   "guideBroken": "La catena si è spezzata. Ricomincia.",
   "guideDoneSystem": "Ecco fatto. Ora è roba tua.",
+  "bossFight": "SFIDA AI BOSS",
+  "bossFightWon": "TUTTI I BOSS SCONFITTI",
   "demoEndTitle": "FINE DELLA DEMO",
   "demoFullGame": "Il gioco completo ha tutte le 20 missioni, tutte le skin, l'arena e la co-op. I tuoi progressi restano.",
   "demoGetFull": "OTTIENI IL GIOCO COMPLETO",

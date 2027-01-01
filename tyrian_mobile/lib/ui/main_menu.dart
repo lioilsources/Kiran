@@ -23,7 +23,7 @@ import 'comcenter/cc_style.dart';
 import 'skin_selector.dart' show SkinShopSection, SkinShopSectionState;
 import 'ui_theme.dart';
 
-enum MenuMode { campaign, endless, arena }
+enum MenuMode { campaign, bossFight, endless, arena }
 
 enum _Zone { modes, skins, options }
 
@@ -36,6 +36,9 @@ class MainMenu extends StatefulWidget {
   final VoidCallback onEndless;
   final VoidCallback? onCampaign, onArena;
 
+  /// The Steam demo's boss fight; null everywhere else.
+  final VoidCallback? onBossFight;
+
   /// The skin was switched and its art is in.
   final VoidCallback onSkinChanged;
 
@@ -44,6 +47,7 @@ class MainMenu extends StatefulWidget {
     required this.onEndless,
     required this.onCampaign,
     required this.onArena,
+    this.onBossFight,
     required this.onSkinChanged,
   });
 
@@ -79,6 +83,7 @@ class _MainMenuState extends State<MainMenu> {
 
   List<MenuMode> get _modes => [
     if (widget.onCampaign != null) MenuMode.campaign,
+    if (widget.onBossFight != null) MenuMode.bossFight,
     MenuMode.endless,
     if (widget.onArena != null) MenuMode.arena,
   ];
@@ -143,6 +148,7 @@ class _MainMenuState extends State<MainMenu> {
     if (_busy) return;
     final start = switch (m) {
       MenuMode.campaign => widget.onCampaign!,
+      MenuMode.bossFight => widget.onBossFight!,
       MenuMode.endless => widget.onEndless,
       MenuMode.arena => widget.onArena!,
     };
@@ -457,9 +463,11 @@ class _MainMenuState extends State<MainMenu> {
     final (name, status) = switch (m) {
       MenuMode.campaign => (l.campaign, _campaignStatus),
       MenuMode.endless => (l.modeEndless, l.nodeLevel(_endlessLevel)),
+      MenuMode.bossFight => (l.bossFight, null),
       MenuMode.arena => (l.arena, null),
     };
-    final color = m == MenuMode.arena ? const Color(0xFFFFB84D) : s.accent;
+    final color = m == MenuMode.arena || m == MenuMode.bossFight
+        ? const Color(0xFFFFB84D) : s.accent;
     return GestureDetector(
       key: ValueKey('mode_${m.name}'),
       behavior: HitTestBehavior.opaque,
@@ -538,6 +546,7 @@ class _MainMenuState extends State<MainMenu> {
             'START',
             switch (_mode) {
               MenuMode.campaign => l.campaign,
+              MenuMode.bossFight => l.bossFight,
               MenuMode.endless => l.modeEndless,
               MenuMode.arena => l.arena,
             },

@@ -1818,6 +1818,12 @@ class AppLocalizationsBn extends AppLocalizations {
       'ওরা ঝাঁপিয়ে পড়ে ফাটে, আর তুমি চার্জ ফেরত পাও।';
 
   @override
+  String get bossFight => 'বসের লড়াই';
+
+  @override
+  String get bossFightWon => 'সব বস পরাজিত';
+
+  @override
   String get demoEndTitle => 'ডেমো শেষ';
 
   @override

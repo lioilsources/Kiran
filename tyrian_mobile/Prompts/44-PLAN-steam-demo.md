@@ -9,7 +9,12 @@ Demo má na stránce s jednou recenzí ukázat hru dřív, než za ni člověk z
   boss (`kCampaignNodes`), takže demo má vlastní vrchol.
 - **Endless: první 3 sektory** (dnešní `webDemoSectors`).
 - **3 skiny z 24** (Kiran, Arcade Formation, Neon Grid), ostatní jsou ve výběru vidět zamčené s textem „v plné hře“.
-- Bez arény a LAN co-opu.
+- **Souboj s bossem** (rozhodnuto 1. 1. 2027): tlačítko v hlavním menu vedle kampaně. První tři
+  bossové kampaně za sebou, na čas, v půjčené lodi stejné pro všechny. Poprvé předchází lekce
+  HOP a rozhovor o míření. Porážka vrátí téhož bosse a stojí jen čas. Na konci čas, nejlepší čas
+  a odkaz na plnou hru. Kód: `lib/systems/training/boss_rush.dart`, testy `test/boss_rush_test.dart`.
+  Druhé demo nebude: dělilo by hráče a všechno kolem by bylo dvakrát.
+- Bez tréninkové arény (cvičení, kata) a LAN co-opu.
 - Konec dema: obrazovka „Pokračuj v plné hře“. Postup se přenese.
 
 ## Uložená hra

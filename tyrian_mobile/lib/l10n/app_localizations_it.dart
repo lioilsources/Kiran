@@ -1869,6 +1869,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Si tuffano ed esplodono, e tu riprendi la carica.';
 
   @override
+  String get bossFight => 'SFIDA AI BOSS';
+
+  @override
+  String get bossFightWon => 'TUTTI I BOSS SCONFITTI';
+
+  @override
   String get demoEndTitle => 'FINE DELLA DEMO';
 
   @override

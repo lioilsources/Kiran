@@ -38,6 +38,7 @@ import '../systems/training/arena.dart';
 import '../systems/training/campaign_lesson.dart';
 import '../systems/training/duel_drill.dart';
 import '../systems/training/arena_ghost.dart';
+import '../systems/training/boss_rush.dart';
 import '../systems/training/system_ghost.dart';
 import '../systems/training/lesson.dart';
 import '../systems/training/kata.dart';
@@ -294,7 +295,7 @@ class TyrianGame extends FlameGame
   int zoneForIndex(int index) => mode == GameMode.training
       ? BgZones.forLevel(lessonRun != null
           ? Campaign.levelForNode(_lessonNode)
-          : arena.level)
+          : rush?.level ?? arena.level)
       : BgZones.forLevel(levelForIndex(index));
 
   // ── The campaign teaches the sigils (Prompts/40) ──
@@ -423,6 +424,11 @@ class TyrianGame extends FlameGame
     _lessonNode = currentSectorIndex;
     lessonRun = CampaignLesson(step, firstEver: c.lessons.isEmpty);
     mode = GameMode.training;
+    _beginLesson();
+  }
+
+  /// The lesson's empty field, whoever lent the ship.
+  void _beginLesson() {
     gauntlet = null;
     lesson = null;
     kataRun = null;
@@ -459,6 +465,14 @@ class TyrianGame extends FlameGame
       ..meter.infinite = false
       ..meter.reset()
       ..countOnly = false;
+    if (rush != null) {
+      if (run.finished) {
+        SigilMastery.instance.of(run.step.kind!).learned = true;
+        SigilMastery.instance.save();
+        _startRush();
+      }
+      return;
+    }
     final back = _lessonReturn;
     if (back != null) vessel.loadFromSave(back);
     _lessonReturn = null;
@@ -585,7 +599,10 @@ class TyrianGame extends FlameGame
   void endDuelTalk() {
     if (duelTalk == null) return;
     duelTalk = null;
-    campaign?.lessons.add(CampaignCurriculum.duel.id);
+    // The boss fight borrows the talk; the campaign still has its own.
+    if (mode == GameMode.campaign) {
+      campaign?.lessons.add(CampaignCurriculum.duel.id);
+    }
     DuelDirector.markHintShown();
     touchReset();
   }
@@ -875,6 +892,69 @@ class TyrianGame extends FlameGame
     TelemetryProbe.sectorStart(this);
   }
 
+  // ── The demo's boss fight (Prompts/44) ──
+
+  /// The boss fight under way, or null.
+  BossRush? rush;
+
+  /// The last boss is down; [rush] has the time.
+  VoidCallback? onRushDone;
+
+  /// Into the boss fight in the lent ship; the endless one comes back with
+  /// [leaveArena]. A pilot who never drew a sigil is shown one first.
+  void enterRush(int bosses) {
+    if (mode == GameMode.campaign) return;
+    _arenaReturn = vessel.toSaveMap();
+    vessel.loadFromSave(BossRush.shipSave(vessel.pilotName));
+    mode = GameMode.training;
+    gauntlet = null;
+    rush = BossRush(bosses);
+    final hop = CampaignCurriculum.steps.first;
+    if (SigilMastery.instance.of(hop.kind!).learned) return _startRush();
+    _lessonNode = 0;
+    lessonRun = CampaignLesson(hop, alone: true);
+    _beginLesson();
+  }
+
+  void _startRush() {
+    vessel.visible = true;
+    vessel.resetPosition();
+    // What the boss fight teaches nobody about must not linger.
+    lesson = null;
+    kataRun = null;
+    duelDrillRun = null;
+    vessel.caster
+      ..meter.reset()
+      ..meter.infinite = false
+      ..countOnly = false;
+    _startRushRound();
+    // Once, before the first boss of all: what the stick does now.
+    if (!DuelDirector.hintShown) {
+      duelTalk = CampaignLesson(CampaignCurriculum.duel);
+      vessel.fire = false;
+    }
+    state = GameState.playing;
+    touchReset();
+    _startSectorMusic();
+    TelemetryProbe.sectorStart(this);
+  }
+
+  void _startRushRound({bool next = false}) {
+    vessel.resetVessel();
+    loadSector(0);
+    duel.startArena(place: !next);
+  }
+
+  void _rushBossDown(BossRush r) {
+    r.bossDown();
+    if (r.done) {
+      state = GameState.comCenter;
+      onRushDone?.call();
+      return;
+    }
+    _startRushRound(next: true);
+  }
+
   /// Apply changed dials: a fresh boss, the ship patched up.
   void restartArenaRound() {
     if (mode != GameMode.training) return;
@@ -904,6 +984,7 @@ class TyrianGame extends FlameGame
 
   /// The boss beaten: the next one, straight away.
   void _arenaBossDown() {
+    if (rush case final r?) return _rushBossDown(r);
     arenaStats.bossDown();
     gauntlet?.bossDown(vessel.caster.meter.flow);
     showMessage('${arenaStats.bosses}×');
@@ -915,7 +996,7 @@ class TyrianGame extends FlameGame
   bool arenaKnockout(Vessel v) {
     if (mode != GameMode.training) return false;
     arenaStats.knockouts++;
-    if (gauntlet != null) {
+    if (gauntlet != null || (rush != null && lessonRun == null)) {
       // Not here: this runs inside a collision walk (enemy shots, rams,
       // beams), and the restart's loadSector empties the very lists being
       // walked — the shot loop then indexed an empty list and the frame loop
@@ -936,6 +1017,7 @@ class TyrianGame extends FlameGame
     if (mode != GameMode.training) return;
     TelemetryProbe.sectorEnd(this, 'menu');
     _gauntletKnockout = false;
+    rush = null;
     duel.reset();
     _leaveMission();
     _hookCaster();
@@ -954,6 +1036,7 @@ class TyrianGame extends FlameGame
   }
 
   Sector _arenaSector() {
+    if (rush case final r?) return r.sector(Campaign.sustainedDps(vessel));
     final g = gauntlet;
     return g == null
         ? arena.sector(Campaign.poweredDps(vessel))
@@ -1506,6 +1589,7 @@ class TyrianGame extends FlameGame
       inputDt = s > 0 ? dt : inputDt;
       if (state == GameState.playing) {
         arenaStats.tick(dt);
+        if (lessonRun == null && duelTalk == null) rush?.tick(dt);
         kataRun?.tick(dt);
         _tickDuelDrill(dt);
         _tickLesson(dt);
@@ -1608,6 +1692,12 @@ class TyrianGame extends FlameGame
     if (_gauntletKnockout) {
       _gauntletKnockout = false;
       if (mode == GameMode.training && gauntlet != null) _gauntletOver();
+      if (mode == GameMode.training && rush != null) {
+        // The same boss again; the clock runs on.
+        rush!.knockouts++;
+        showMessage('K.O. ${rush!.knockouts}');
+        _startRushRound();
+      }
     }
 
     // Check sector completion — once per sector, see _sectorCompleteFired.

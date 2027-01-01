@@ -501,6 +501,8 @@
   "guideAlone": "Personne pour t'entendre. Appelle d'abord un compagnon.",
   "guideBroken": "La chaîne s'est brisée. Recommence.",
   "guideDoneSystem": "C'est ça. C'est à toi, maintenant.",
+  "bossFight": "COMBAT DE BOSS",
+  "bossFightWon": "TOUS LES BOSS VAINCUS",
   "demoEndTitle": "FIN DE LA DÉMO",
   "demoFullGame": "Le jeu complet contient les 20 missions, toutes les apparences, l'arène et la coop. Ta progression est conservée.",
   "demoGetFull": "OBTENIR LE JEU COMPLET",

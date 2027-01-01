@@ -1833,6 +1833,12 @@ class AppLocalizationsPa extends AppLocalizations {
       'ਉਹ ਗੋਤਾ ਲਾ ਕੇ ਫਟਦੇ ਹਨ, ਅਤੇ ਤੁਹਾਡਾ ਚਾਰਜ ਮੁੜ ਆਉਂਦਾ ਹੈ।';
 
   @override
+  String get bossFight => 'ਬੌਸ ਨਾਲ ਲੜਾਈ';
+
+  @override
+  String get bossFightWon => 'ਸਾਰੇ ਬੌਸ ਹਾਰੇ';
+
+  @override
   String get demoEndTitle => 'ਡੈਮੋ ਖ਼ਤਮ';
 
   @override

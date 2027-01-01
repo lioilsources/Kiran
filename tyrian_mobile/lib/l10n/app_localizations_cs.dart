@@ -1821,6 +1821,12 @@ class AppLocalizationsCs extends AppLocalizations {
       'Vrhnou se vpřed, vybuchnou a vrátí ti náboj.';
 
   @override
+  String get bossFight => 'SOUBOJ S BOSSEM';
+
+  @override
+  String get bossFightWon => 'VŠICHNI BOSSOVÉ PORAŽENI';
+
+  @override
   String get demoEndTitle => 'KONEC DEMA';
 
   @override

@@ -1834,6 +1834,12 @@ class AppLocalizationsSk extends AppLocalizations {
       'Vrhnú sa vpred, vybuchnú a vrátia ti náboj.';
 
   @override
+  String get bossFight => 'SÚBOJ S BOSSOM';
+
+  @override
+  String get bossFightWon => 'VŠETCI BOSSOVIA PORAZENÍ';
+
+  @override
   String get demoEndTitle => 'KONIEC DEMA';
 
   @override

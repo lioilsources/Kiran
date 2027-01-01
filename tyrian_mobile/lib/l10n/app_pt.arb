@@ -501,6 +501,8 @@
   "guideAlone": "Não tem ninguém para ouvir. Chame um companheiro primeiro.",
   "guideBroken": "A corrente quebrou. Comece de novo.",
   "guideDoneSystem": "É isso aí. Agora é seu.",
+  "bossFight": "LUTA CONTRA CHEFES",
+  "bossFightWon": "TODOS OS CHEFES DERROTADOS",
   "demoEndTitle": "FIM DA DEMO",
   "demoFullGame": "O jogo completo tem todas as 20 missões, todos os visuais, a arena e o modo cooperativo. Seu progresso é mantido.",
   "demoGetFull": "OBTER O JOGO COMPLETO",

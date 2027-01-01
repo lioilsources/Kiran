@@ -1847,6 +1847,12 @@ class AppLocalizationsSl extends AppLocalizations {
       'Zaletijo se, eksplodirajo in ti vrnejo naboj.';
 
   @override
+  String get bossFight => 'BOJ Z BOSSOM';
+
+  @override
+  String get bossFightWon => 'VSI BOSSI PREMAGANI';
+
+  @override
   String get demoEndTitle => 'KONEC DEMA';
 
   @override
