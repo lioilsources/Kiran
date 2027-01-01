@@ -1803,6 +1803,12 @@ class AppLocalizationsHe extends AppLocalizations {
   String get guideSacrificeMira => 'הם צוללים ומתפוצצים, והטעינה חוזרת אליך.';
 
   @override
+  String get bossFight => 'קרב בוסים';
+
+  @override
+  String get bossFightWon => 'כל הבוסים הובסו';
+
+  @override
   String get demoEndTitle => 'סוף הדמו';
 
   @override

@@ -1861,6 +1861,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'Eles mergulham e explodem, e você recebe sua carga de volta.';
 
   @override
+  String get bossFight => 'LUTA CONTRA CHEFES';
+
+  @override
+  String get bossFightWon => 'TODOS OS CHEFES DERROTADOS';
+
+  @override
   String get demoEndTitle => 'FIM DA DEMO';
 
   @override
@@ -3720,6 +3726,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get guideSacrificeMira =>
       'Mergulham e explodem, e tu recuperas carga.';
+
+  @override
+  String get bossFight => 'LUTA CONTRA CHEFES';
+
+  @override
+  String get bossFightWon => 'TODOS OS CHEFES DERROTADOS';
 
   @override
   String get demoEndTitle => 'FIM DA DEMO';

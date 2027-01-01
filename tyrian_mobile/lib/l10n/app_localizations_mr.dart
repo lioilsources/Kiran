@@ -1822,6 +1822,12 @@ class AppLocalizationsMr extends AppLocalizations {
       'ते सूर मारून फुटतात, आणि तुमचा चार्ज परत मिळतो.';
 
   @override
+  String get bossFight => 'बॉसशी लढाई';
+
+  @override
+  String get bossFightWon => 'सर्व बॉस हरले';
+
+  @override
   String get demoEndTitle => 'डेमो संपला';
 
   @override

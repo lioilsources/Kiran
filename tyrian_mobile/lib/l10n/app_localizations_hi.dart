@@ -1832,6 +1832,12 @@ class AppLocalizationsHi extends AppLocalizations {
       'वे गोता लगाकर फटते हैं, और आपका चार्ज लौट आता है।';
 
   @override
+  String get bossFight => 'बॉस से लड़ाई';
+
+  @override
+  String get bossFightWon => 'सभी बॉस हारे';
+
+  @override
   String get demoEndTitle => 'डेमो समाप्त';
 
   @override

@@ -1767,6 +1767,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guideSacrificeMira => '동료기가 돌진해 폭발하고, 충전을 돌려받아요.';
 
   @override
+  String get bossFight => '보스전';
+
+  @override
+  String get bossFightWon => '모든 보스 격파';
+
+  @override
   String get demoEndTitle => '데모 종료';
 
   @override

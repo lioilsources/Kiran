@@ -1857,6 +1857,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Они пикируют и взрываются, а заряд возвращается к тебе.';
 
   @override
+  String get bossFight => 'БОЙ С БОССОМ';
+
+  @override
+  String get bossFightWon => 'ВСЕ БОССЫ ПОБЕЖДЕНЫ';
+
+  @override
   String get demoEndTitle => 'КОНЕЦ ДЕМОВЕРСИИ';
 
   @override

@@ -14,6 +14,7 @@ import '../rendering/sigil_hud.dart';
 import '../systems/sigils/sigil_catalog.dart';
 import '../systems/sigils/sigil_spec.dart';
 import '../systems/training/arena.dart';
+import '../systems/training/boss_rush.dart';
 import '../systems/training/duel_drill.dart';
 import '../systems/training/lesson.dart';
 import 'sigil_glyph.dart';
@@ -463,6 +464,37 @@ class _ArenaPanelState extends State<ArenaPanel> {
       ],
     );
   }
+}
+
+/// The boss fight's line: which boss, the clock, the knockouts.
+class RushStrip extends StatelessWidget {
+  final BossRush rush;
+  const RushStrip({super.key, required this.rush});
+
+  @override
+  Widget build(BuildContext context) => Positioned(
+        top: 8,
+        left: 12,
+        child: IgnorePointer(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.55),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              '${context.l10n.bossFight} '
+              '${(rush.round + 1).clamp(1, rush.bosses)}/${rush.bosses}'
+              '  ·  ${BossRush.clock(rush.time)}  ·  K.O. ${rush.knockouts}',
+              style: const TextStyle(
+                  color: Color(0xFFFFE070),
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1),
+            ),
+          ),
+        ),
+      );
 }
 
 /// A thin strip over the arena fight: the round, the drill and how it goes.

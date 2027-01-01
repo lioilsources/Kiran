@@ -1854,6 +1854,12 @@ class AppLocalizationsFi extends AppLocalizations {
       'Ne syöksyvät ja räjähtävät, ja sinä saat latausta takaisin.';
 
   @override
+  String get bossFight => 'BOSSITAISTELU';
+
+  @override
+  String get bossFightWon => 'KAIKKI BOSSIT VOITETTU';
+
+  @override
   String get demoEndTitle => 'DEMO PÄÄTTYI';
 
   @override

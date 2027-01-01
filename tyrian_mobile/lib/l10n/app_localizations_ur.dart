@@ -1832,6 +1832,12 @@ class AppLocalizationsUr extends AppLocalizations {
       'وہ غوطہ لگا کر پھٹتے ہیں، اور آپ کا چارج واپس آ جاتا ہے۔';
 
   @override
+  String get bossFight => 'باس سے لڑائی';
+
+  @override
+  String get bossFightWon => 'تمام باس ہار گئے';
+
+  @override
   String get demoEndTitle => 'ڈیمو ختم';
 
   @override

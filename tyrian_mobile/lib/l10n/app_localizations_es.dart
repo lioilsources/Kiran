@@ -1863,6 +1863,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guideSacrificeMira => 'Se lanzan, explotan y recuperas tu carga.';
 
   @override
+  String get bossFight => 'COMBATE CONTRA JEFES';
+
+  @override
+  String get bossFightWon => 'TODOS LOS JEFES DERROTADOS';
+
+  @override
   String get demoEndTitle => 'FIN DE LA DEMO';
 
   @override

@@ -1839,6 +1839,12 @@ class AppLocalizationsNb extends AppLocalizations {
       'De stuper inn og eksploderer, og du får ladningen tilbake.';
 
   @override
+  String get bossFight => 'BOSSKAMP';
+
+  @override
+  String get bossFightWon => 'ALLE BOSSER BESEIRET';
+
+  @override
   String get demoEndTitle => 'DEMOEN ER SLUTT';
 
   @override

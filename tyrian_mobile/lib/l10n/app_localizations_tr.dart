@@ -1833,6 +1833,12 @@ class AppLocalizationsTr extends AppLocalizations {
       'Dalıp patlarlar, şarjın da sana geri döner.';
 
   @override
+  String get bossFight => 'BOSS SAVAŞI';
+
+  @override
+  String get bossFightWon => 'TÜM BOSSLAR YENİLDİ';
+
+  @override
   String get demoEndTitle => 'DEMONUN SONU';
 
   @override

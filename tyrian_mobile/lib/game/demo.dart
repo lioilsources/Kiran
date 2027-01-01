@@ -16,10 +16,14 @@ class DemoLimits {
   /// The skins that can be flown; the rest show locked.
   final Set<String> skins;
 
+  /// Bosses in the boss fight on the main menu. 0: no such button.
+  final int bosses;
+
   const DemoLimits({
     required this.missions,
     required this.sectors,
     required this.skins,
+    this.bosses = 0,
   });
 
   /// The last mission of the demo: its end, not the way to the next one.
@@ -34,6 +38,7 @@ const steamDemoLimits = DemoLimits(
   missions: 5,
   sectors: 3,
   skins: {'default', 'galaga', 'geometry_wars'},
+  bosses: 3,
 );
 
 /// The browser demo (lib/web/web_demo.dart): one skin and level 1, which is

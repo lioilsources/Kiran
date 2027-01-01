@@ -1797,6 +1797,12 @@ class AppLocalizationsTh extends AppLocalizations {
       'พวกมันพุ่งเข้าไประเบิด แล้วคุณได้พลังงานคืน';
 
   @override
+  String get bossFight => 'สู้กับบอส';
+
+  @override
+  String get bossFightWon => 'ล้มบอสครบทุกตัว';
+
+  @override
   String get demoEndTitle => 'จบเดโมแล้ว';
 
   @override

@@ -1838,6 +1838,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'They dive in and explode, and you get your charge back.';
 
   @override
+  String get bossFight => 'BOSS FIGHT';
+
+  @override
+  String get bossFightWon => 'ALL BOSSES BEATEN';
+
+  @override
   String get demoEndTitle => 'END OF THE DEMO';
 
   @override

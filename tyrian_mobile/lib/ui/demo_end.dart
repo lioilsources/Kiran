@@ -15,12 +15,16 @@ class DemoEnd extends StatefulWidget {
   /// The way back in: its label and where it leads. Null when the save is
   /// already past the demo, where going back would rewind the full game.
   final (String, VoidCallback)? again;
+
+  /// A title and a line of its own, for an end that was won: the boss fight.
+  final (String, String)? result;
   final VoidCallback onMainMenu;
   final VoidCallback onFullGame;
 
   const DemoEnd({
     super.key,
     required this.again,
+    this.result,
     required this.onMainMenu,
     this.onFullGame = openFullGame,
   });
@@ -128,7 +132,8 @@ class _DemoEndState extends State<DemoEnd> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  kIsWeb ? l.webDemoEndTitle : l.demoEndTitle,
+                  widget.result?.$1 ??
+                      (kIsWeb ? l.webDemoEndTitle : l.demoEndTitle),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.cyanAccent,
@@ -137,6 +142,18 @@ class _DemoEndState extends State<DemoEnd> {
                     letterSpacing: 2,
                   ),
                 ),
+                if (widget.result case (_, final line)) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    line,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Color(0xFFFFE070),
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 Text(
                   kIsWeb ? l.webDemoEndBody : l.demoFullGame,

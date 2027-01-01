@@ -1812,6 +1812,12 @@ class AppLocalizationsGu extends AppLocalizations {
       'એ ઝંપલાવીને ફાટે છે, અને તમારો ચાર્જ પાછો મળે છે.';
 
   @override
+  String get bossFight => 'બોસની લડાઈ';
+
+  @override
+  String get bossFightWon => 'બધા બોસ હાર્યા';
+
+  @override
   String get demoEndTitle => 'ડેમો પૂરો થયો';
 
   @override

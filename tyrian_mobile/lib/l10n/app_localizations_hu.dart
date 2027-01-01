@@ -1857,6 +1857,12 @@ class AppLocalizationsHu extends AppLocalizations {
       'Lecsapnak, felrobbannak, te pedig visszakapod a töltésed.';
 
   @override
+  String get bossFight => 'BOSSHARC';
+
+  @override
+  String get bossFightWon => 'MINDEN BOSS LEGYŐZVE';
+
+  @override
   String get demoEndTitle => 'A DEMÓ VÉGE';
 
   @override

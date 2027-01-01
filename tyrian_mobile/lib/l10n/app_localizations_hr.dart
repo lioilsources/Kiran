@@ -1837,6 +1837,12 @@ class AppLocalizationsHr extends AppLocalizations {
   String get guideSacrificeMira => 'Obruše se, eksplodiraju i vrate ti naboj.';
 
   @override
+  String get bossFight => 'BORBA S BOSSOM';
+
+  @override
+  String get bossFightWon => 'SVI BOSSOVI PORAŽENI';
+
+  @override
   String get demoEndTitle => 'KRAJ DEMA';
 
   @override

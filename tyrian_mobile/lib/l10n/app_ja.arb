@@ -501,6 +501,8 @@
   "guideAlone": "聞いてくれる味方がいません。先に僚機を呼んで。",
   "guideBroken": "チェーンが切れました。最初からつないで。",
   "guideDoneSystem": "それだ。もう自分のものだな。",
+  "bossFight": "ボスバトル",
+  "bossFightWon": "全ボス撃破",
   "demoEndTitle": "デモはここまで",
   "demoFullGame": "製品版には全20ミッション、すべてのスキン、アリーナ、協力プレイを収録。進行状況は引き継がれます。",
   "demoGetFull": "製品版を入手",

@@ -97,7 +97,7 @@ enum CampaignLessonPhase {
 /// feeds it readings and casts and reads back the world's speed; the overlay
 /// shows [line] and calls [confirm]. There is no way to skip it.
 class CampaignLesson {
-  CampaignLesson(this.step, {this.firstEver = false})
+  CampaignLesson(this.step, {this.firstEver = false, this.alone = false})
       : streak = step.rule == null ? null : step.streak() {
     _demoSeen = step.rule == null;
   }
@@ -106,6 +106,9 @@ class CampaignLesson {
 
   /// The first lesson of all says the rules in full and explains CHARGE.
   final bool firstEver;
+
+  /// Outside the campaign: not a word about a next mission.
+  final bool alone;
 
   /// What has to be done live; null in a lesson that only talks.
   final SigilStreak? streak;
@@ -139,7 +142,9 @@ class CampaignLesson {
     CampaignLessonPhase.rules: [
       if (_drawn) ...[
         const GuideCue(GuideLine.rulesRow),
-        if (firstEver) ...const [
+        if (alone)
+          const GuideCue(GuideLine.rulesReset)
+        else if (firstEver) ...const [
           GuideCue(GuideLine.rulesReset),
           GuideCue(GuideLine.rulesMission),
           GuideCue(GuideLine.rulesFree),
@@ -164,8 +169,10 @@ class CampaignLesson {
     CampaignLessonPhase.done: [
       if (_drawn) ...const [
         GuideCue(GuideLine.doneJax),
-        GuideCue(GuideLine.doneMira),
-      ] else
+      ],
+      if (_drawn && !alone)
+        const GuideCue(GuideLine.doneMira)
+      else if (!_drawn)
         const GuideCue(GuideLine.doneSystem),
     ],
   };

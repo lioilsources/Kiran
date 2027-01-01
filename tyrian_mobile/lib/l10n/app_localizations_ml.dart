@@ -1859,6 +1859,12 @@ class AppLocalizationsMl extends AppLocalizations {
       'അവർ കുതിച്ചുചെന്ന് പൊട്ടിത്തെറിക്കും, ചാർജ് തിരികെ കിട്ടും.';
 
   @override
+  String get bossFight => 'ബോസ് പോരാട്ടം';
+
+  @override
+  String get bossFightWon => 'എല്ലാ ബോസുകളും തോറ്റു';
+
+  @override
   String get demoEndTitle => 'ഡെമോ കഴിഞ്ഞു';
 
   @override

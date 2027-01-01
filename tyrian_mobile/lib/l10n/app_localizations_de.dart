@@ -1877,6 +1877,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie stürzen sich rein, explodieren, und du kriegst Ladung zurück.';
 
   @override
+  String get bossFight => 'BOSSKAMPF';
+
+  @override
+  String get bossFightWon => 'ALLE BOSSE BESIEGT';
+
+  @override
   String get demoEndTitle => 'ENDE DER DEMO';
 
   @override

@@ -1853,6 +1853,12 @@ class AppLocalizationsUk extends AppLocalizations {
       'Вони пікірують і вибухають, а заряд повертається до тебе.';
 
   @override
+  String get bossFight => 'БІЙ ІЗ БОСОМ';
+
+  @override
+  String get bossFightWon => 'УСІХ БОСІВ ПЕРЕМОЖЕНО';
+
+  @override
   String get demoEndTitle => 'КІНЕЦЬ ДЕМОВЕРСІЇ';
 
   @override

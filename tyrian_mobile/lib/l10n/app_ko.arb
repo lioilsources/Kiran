@@ -501,6 +501,8 @@
   "guideWhirlMira": "동료기가 주위를 돌며 날아오는 탄을 삼켜요.",
   "guideSacrificeJax": "그리고 Sacrifice, 아래로 반원.",
   "guideSacrificeMira": "동료기가 돌진해 폭발하고, 충전을 돌려받아요.",
+  "bossFight": "보스전",
+  "bossFightWon": "모든 보스 격파",
   "demoEndTitle": "데모 종료",
   "demoFullGame": "정식 버전에는 20개 임무 전체, 모든 스킨, 아레나, 협동 플레이가 있습니다. 진행 상황은 그대로 이어집니다.",
   "demoGetFull": "정식 버전 받기",
