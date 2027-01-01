@@ -15,6 +15,9 @@ import '../systems/sigils/sigil_catalog.dart';
 import '../systems/sigils/sigil_spec.dart';
 import '../systems/training/arena.dart';
 import '../systems/training/boss_rush.dart';
+import 'guide_cast.dart';
+import 'pad_picture.dart';
+import '../input/last_input.dart';
 import '../systems/training/duel_drill.dart';
 import '../systems/training/lesson.dart';
 import 'sigil_glyph.dart';
@@ -482,15 +485,36 @@ class RushStrip extends StatelessWidget {
               color: Colors.black.withValues(alpha: 0.55),
               borderRadius: BorderRadius.circular(6),
             ),
-            child: Text(
-              '${context.l10n.bossFight} '
-              '${(rush.round + 1).clamp(1, rush.bosses)}/${rush.bosses}'
-              '  ·  ${BossRush.clock(rush.time)}  ·  K.O. ${rush.knockouts}',
-              style: const TextStyle(
-                  color: Color(0xFFFFE070),
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '${context.l10n.bossFight} '
+                  '${(rush.round + 1).clamp(1, rush.bosses)}/${rush.bosses}'
+                  '  ·  ${BossRush.clock(rush.time)}  ·  K.O. ${rush.knockouts}',
+                  style: const TextStyle(
+                      color: Color(0xFFFFE070),
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1),
+                ),
+                // The lesson drew HOP with a bare flick; here the stick aims
+                // and fires until something is held.
+                Text(
+                  LastInput.pad
+                      ? '${context.l10n.duelHintPad1}\n'
+                          'HOP: ${GuideButtons.stance} + ${context.l10n.hintHop}'
+                      : '${context.l10n.duelHintKeys1}\n'
+                          'HOP: 1–9  /  U I O  J L  M , .',
+                  style: const TextStyle(color: Colors.white70, fontSize: 13),
+                ),
+                if (LastInput.pad && rush.round == 0)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6, bottom: 2),
+                    child: PadPicture(held: GuideButtons.stance, width: 150),
+                  ),
+              ],
             ),
           ),
         ),

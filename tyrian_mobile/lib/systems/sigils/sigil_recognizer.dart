@@ -83,6 +83,20 @@ class SigilReading {
   });
 
   bool get cast => spec != null;
+
+  /// Where a flick really went: the unit direction of the stroke's farthest
+  /// point. Null for a key, which has only its dot.
+  (double, double)? get flickDir {
+    if (flickDot == null || keyed) return null;
+    var best = 0.0, x = 0.0, y = 0.0;
+    for (final (px, py) in trail) {
+      final m = px * px + py * py;
+      if (m > best) (best, x, y) = (m, px, py);
+    }
+    if (best == 0) return null;
+    final l = math.sqrt(best);
+    return (x / l, y / l);
+  }
 }
 
 /// Turns a stream of right-stick samples into sigils (Prompts/28 §4).

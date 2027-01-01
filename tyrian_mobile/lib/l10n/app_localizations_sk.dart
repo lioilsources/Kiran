@@ -1840,6 +1840,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get bossFightWon => 'VŠETCI BOSSOVIA PORAZENÍ';
 
   @override
+  String get bossFightBuild => 'V plnej hre si takéto lode postavíš.';
+
+  @override
   String get demoEndTitle => 'KONIEC DEMA';
 
   @override

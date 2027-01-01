@@ -30,9 +30,12 @@ class SigilRun {
   double elapsed = 0;
   final Set<int> _fired = {};
 
-  SigilRun(this.spec, {this.mirrored = false, int? flickDot})
-      : dirX = _dir(flickDot).$1,
-        dirY = _dir(flickDot).$2;
+  /// [flick]: the direction itself, for a flick that is not held to the
+  /// eight dots.
+  SigilRun(this.spec,
+      {this.mirrored = false, int? flickDot, (double, double)? flick})
+      : dirX = (flick ?? _dir(flickDot)).$1,
+        dirY = (flick ?? _dir(flickDot)).$2;
 
   static (double, double) _dir(int? dot) {
     if (dot == null) return (0, -1);

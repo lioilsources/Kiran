@@ -1839,6 +1839,9 @@ class AppLocalizationsPa extends AppLocalizations {
   String get bossFightWon => 'ਸਾਰੇ ਬੌਸ ਹਾਰੇ';
 
   @override
+  String get bossFightBuild => 'ਪੂਰੀ ਗੇਮ ਵਿੱਚ ਅਜਿਹੇ ਜਹਾਜ਼ ਤੁਸੀਂ ਆਪ ਬਣਾਉਂਦੇ ਹੋ।';
+
+  @override
   String get demoEndTitle => 'ਡੈਮੋ ਖ਼ਤਮ';
 
   @override

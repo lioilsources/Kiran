@@ -1824,6 +1824,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get bossFightWon => 'সব বস পরাজিত';
 
   @override
+  String get bossFightBuild => 'সম্পূর্ণ গেমে এমন জাহাজ আপনি নিজেই বানাবেন।';
+
+  @override
   String get demoEndTitle => 'ডেমো শেষ';
 
   @override

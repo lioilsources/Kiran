@@ -313,8 +313,30 @@ class TyrianGame extends FlameGame
     if (run != null) {
       return CampaignCurriculum.taught({...?c?.lessons, run.step.id});
     }
+    if (rush != null) return _rushAccess;
     if (mode != GameMode.campaign || c == null) return SigilAccess.all;
     return CampaignCurriculum.accessFor(c.lessons);
+  }
+
+  /// The boss fight teaches HOP and nothing of the shoulders. Until a pilot
+  /// has learned a layer, its shoulder draws what the lesson showed, or a
+  /// flick under RB comes out as PING and HOP seems not to work.
+  SigilAccess get _rushAccess {
+    bool knows(SigilLayer l) => SigilMastery.instance.entries.entries
+        .any((e) => e.value.learned && SigilCatalog.of(e.key).layer == l);
+    return SigilAccess(
+      shapes: null,
+      flick: true,
+      layers: {
+        SigilLayer.hull,
+        for (final l in const [SigilLayer.arms, SigilLayer.wing])
+          if (knows(l)) l,
+      },
+      overstream: true,
+      focus: true,
+      mega: true,
+      flow: true,
+    );
   }
 
   /// The lesson the pilot has earned and not passed: the next node waits for
@@ -902,13 +924,15 @@ class TyrianGame extends FlameGame
 
   /// Into the boss fight in the lent ship; the endless one comes back with
   /// [leaveArena]. A pilot who never drew a sigil is shown one first.
-  void enterRush(int bosses) {
+  void enterRush(int bosses, RushShip ship) {
     if (mode == GameMode.campaign) return;
     _arenaReturn = vessel.toSaveMap();
-    vessel.loadFromSave(BossRush.shipSave(vessel.pilotName));
+    vessel
+      ..loadFromSave(BossRush.shipSave(ship, vessel.pilotName))
+      ..refreshSprite();
     mode = GameMode.training;
     gauntlet = null;
-    rush = BossRush(bosses);
+    rush = BossRush(bosses, ship);
     final hop = CampaignCurriculum.steps.first;
     if (SigilMastery.instance.of(hop.kind!).learned) return _startRush();
     _lessonNode = 0;
@@ -1017,6 +1041,7 @@ class TyrianGame extends FlameGame
     if (mode != GameMode.training) return;
     TelemetryProbe.sectorEnd(this, 'menu');
     _gauntletKnockout = false;
+    final lent = rush != null;
     rush = null;
     duel.reset();
     _leaveMission();
@@ -1028,6 +1053,7 @@ class TyrianGame extends FlameGame
     SigilMastery.instance.save();
     final back = _arenaReturn;
     if (back != null) vessel.loadFromSave(back);
+    if (lent) vessel.refreshSprite(); // the lent hull had its own look
     _arenaReturn = null;
     mode = GameMode.endless;
     MusicService.instance.setPaused(false);
@@ -1036,7 +1062,7 @@ class TyrianGame extends FlameGame
   }
 
   Sector _arenaSector() {
-    if (rush case final r?) return r.sector(Campaign.sustainedDps(vessel));
+    if (rush case final r?) return r.sector();
     final g = gauntlet;
     return g == null
         ? arena.sector(Campaign.poweredDps(vessel))
@@ -2618,6 +2644,11 @@ class TyrianGame extends FlameGame
       if (out.stanceOpened) {
         // The nose holds where it is; strokes read in its frame from here.
         vessel.targetHeading = vessel.heading;
+        _stanceFrame = _snapped(vessel.heading);
+      } else if (out.role == StickRole.draw && !caster.recognizer.drawing) {
+        // A sigil turns the nose to the boss while it flies. With the stance
+        // still held, the next stroke starts from where the nose is now, or
+        // it would be read in one frame and flown in another.
         _stanceFrame = _snapped(vessel.heading);
       }
       final pf = _padFrame(out.role);

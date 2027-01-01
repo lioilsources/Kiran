@@ -1865,6 +1865,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get bossFightWon => 'SEMUA BOS DITEWASKAN';
 
   @override
+  String get bossFightBuild =>
+      'Dalam permainan penuh anda membina sendiri kapal seperti ini.';
+
+  @override
   String get demoEndTitle => 'TAMAT DEMO';
 
   @override

@@ -1871,6 +1871,10 @@ class AppLocalizationsTa extends AppLocalizations {
   String get bossFightWon => 'எல்லாத் தலைவர்களும் வீழ்ந்தனர்';
 
   @override
+  String get bossFightBuild =>
+      'முழு விளையாட்டில் இத்தகைய கப்பல்களை நீங்களே உருவாக்குவீர்கள்.';
+
+  @override
   String get demoEndTitle => 'டெமோ முடிந்தது';
 
   @override

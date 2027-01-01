@@ -1865,6 +1865,10 @@ class AppLocalizationsMl extends AppLocalizations {
   String get bossFightWon => 'എല്ലാ ബോസുകളും തോറ്റു';
 
   @override
+  String get bossFightBuild =>
+      'പൂർണ്ണ ഗെയിമിൽ ഇതുപോലുള്ള കപ്പലുകൾ നിങ്ങൾ തന്നെ നിർമ്മിക്കും.';
+
+  @override
   String get demoEndTitle => 'ഡെമോ കഴിഞ്ഞു';
 
   @override

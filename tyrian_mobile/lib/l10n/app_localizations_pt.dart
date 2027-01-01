@@ -1867,6 +1867,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get bossFightWon => 'TODOS OS CHEFES DERROTADOS';
 
   @override
+  String get bossFightBuild =>
+      'No jogo completo você constrói naves como esta.';
+
+  @override
   String get demoEndTitle => 'FIM DA DEMO';
 
   @override
@@ -3732,6 +3736,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get bossFightWon => 'TODOS OS CHEFES DERROTADOS';
+
+  @override
+  String get bossFightBuild => 'No jogo completo constróis tu naves como esta.';
 
   @override
   String get demoEndTitle => 'FIM DA DEMO';

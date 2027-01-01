@@ -1868,6 +1868,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get bossFightWon => 'TOȚI BOȘII ÎNVINȘI';
 
   @override
+  String get bossFightBuild => 'În jocul complet construiești astfel de nave.';
+
+  @override
   String get demoEndTitle => 'SFÂRȘITUL DEMO-ULUI';
 
   @override

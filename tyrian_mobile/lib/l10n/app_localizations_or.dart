@@ -1821,6 +1821,10 @@ class AppLocalizationsOr extends AppLocalizations {
   String get bossFightWon => 'ସବୁ ବସ ପରାସ୍ତ';
 
   @override
+  String get bossFightBuild =>
+      'ସମ୍ପୂର୍ଣ୍ଣ ଗେମରେ ଏଭଳି ଜାହାଜ ଆପଣ ନିଜେ ତିଆରି କରିବେ।';
+
+  @override
   String get demoEndTitle => 'ଡେମୋ ଶେଷ';
 
   @override

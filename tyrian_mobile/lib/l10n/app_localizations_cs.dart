@@ -1827,6 +1827,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get bossFightWon => 'VŠICHNI BOSSOVÉ PORAŽENI';
 
   @override
+  String get bossFightBuild => 'V plné hře si takové lodě postavíš.';
+
+  @override
   String get demoEndTitle => 'KONEC DEMA';
 
   @override

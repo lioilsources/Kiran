@@ -1771,6 +1771,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bossFightWon => '全ボス撃破';
 
   @override
+  String get bossFightBuild => '製品版では、こんな機体を自分で組み上げられます。';
+
+  @override
   String get demoEndTitle => 'デモはここまで';
 
   @override

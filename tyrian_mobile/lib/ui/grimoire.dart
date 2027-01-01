@@ -12,6 +12,8 @@ import '../systems/campaign_curriculum.dart';
 import '../systems/sigils/sigil_access.dart';
 import '../systems/sigils/sigil_catalog.dart';
 import '../systems/sigils/sigil_spec.dart';
+import 'guide_cast.dart';
+import 'pad_picture.dart';
 import 'sigil_glyph.dart';
 
 /// One line on what a sigil does, in the player's language. The name itself
@@ -187,6 +189,17 @@ class _GrimoireOverlayState extends State<GrimoireOverlay> {
           Expanded(
             child: ListView(
               children: [
+                if (LastInput.pad)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: PadPicture(
+                          held: GuideButtons.layer(layer, keys: false),
+                          width: 130,
+                          color: col),
+                    ),
+                  ),
                 for (final s in sigils)
                   if (!widget.access.allows(s))
                     _locked(context, s)

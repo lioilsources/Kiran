@@ -1869,6 +1869,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bossFightWon => 'TODOS LOS JEFES DERROTADOS';
 
   @override
+  String get bossFightBuild =>
+      'En el juego completo construyes naves como esta.';
+
+  @override
   String get demoEndTitle => 'FIN DE LA DEMO';
 
   @override

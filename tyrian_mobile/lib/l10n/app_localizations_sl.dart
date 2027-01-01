@@ -1853,6 +1853,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get bossFightWon => 'VSI BOSSI PREMAGANI';
 
   @override
+  String get bossFightBuild => 'V polni igri gradiš takšne ladje.';
+
+  @override
   String get demoEndTitle => 'KONEC DEMA';
 
   @override

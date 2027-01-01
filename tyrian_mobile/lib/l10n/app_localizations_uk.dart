@@ -1859,6 +1859,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get bossFightWon => 'УСІХ БОСІВ ПЕРЕМОЖЕНО';
 
   @override
+  String get bossFightBuild =>
+      'У повній грі такі кораблі ти збираєш власноруч.';
+
+  @override
   String get demoEndTitle => 'КІНЕЦЬ ДЕМОВЕРСІЇ';
 
   @override

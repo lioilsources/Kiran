@@ -1773,6 +1773,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bossFightWon => '모든 보스 격파';
 
   @override
+  String get bossFightBuild => '정식 버전에서는 이런 기체를 직접 만듭니다.';
+
+  @override
   String get demoEndTitle => '데모 종료';
 
   @override

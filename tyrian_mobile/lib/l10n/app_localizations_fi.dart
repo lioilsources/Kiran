@@ -1860,6 +1860,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get bossFightWon => 'KAIKKI BOSSIT VOITETTU';
 
   @override
+  String get bossFightBuild =>
+      'Täydessä pelissä rakennat tällaisia aluksia itse.';
+
+  @override
   String get demoEndTitle => 'DEMO PÄÄTTYI';
 
   @override

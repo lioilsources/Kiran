@@ -1859,6 +1859,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get bossFightWon => 'WSZYSCY BOSSOWIE POKONANI';
 
   @override
+  String get bossFightBuild =>
+      'W pełnej grze takie statki budujesz samodzielnie.';
+
+  @override
   String get demoEndTitle => 'KONIEC DEMA';
 
   @override

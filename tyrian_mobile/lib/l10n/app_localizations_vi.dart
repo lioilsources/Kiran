@@ -1833,6 +1833,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get bossFightWon => 'ĐÃ HẠ MỌI TRÙM';
 
   @override
+  String get bossFightBuild =>
+      'Trong bản đầy đủ, bạn tự chế tạo những con tàu như thế này.';
+
+  @override
   String get demoEndTitle => 'HẾT BẢN DEMO';
 
   @override

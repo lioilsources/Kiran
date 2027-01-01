@@ -390,7 +390,12 @@ class SigilCaster {
       _spawnEcho();
       return;
     }
-    run = SigilRun(spec, mirrored: r.mirrored, flickDot: r.flickDot);
+    // In a duel the eight dots turn with the nose, so a hop held to them
+    // lands beside where the thumb pointed: there it goes exactly that way.
+    run = SigilRun(spec,
+        mirrored: r.mirrored,
+        flickDot: r.flickDot,
+        flick: vessel.frame.isIdentity ? null : r.flickDir);
     _origin = vessel.position.clone();
     _runFrame = vessel.frame;
   }

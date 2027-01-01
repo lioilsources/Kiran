@@ -1863,6 +1863,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get bossFightWon => 'MINDEN BOSS LEGYŐZVE';
 
   @override
+  String get bossFightBuild =>
+      'A teljes játékban te magad építesz ilyen hajókat.';
+
+  @override
   String get demoEndTitle => 'A DEMÓ VÉGE';
 
   @override

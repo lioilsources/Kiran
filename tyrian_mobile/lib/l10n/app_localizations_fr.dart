@@ -1880,6 +1880,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bossFightWon => 'TOUS LES BOSS VAINCUS';
 
   @override
+  String get bossFightBuild =>
+      'Dans le jeu complet, tu construis toi-même des vaisseaux comme celui-ci.';
+
+  @override
   String get demoEndTitle => 'FIN DE LA DÉMO';
 
   @override
